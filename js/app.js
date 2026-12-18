@@ -251,7 +251,6 @@ function Home(){
  const gids=garageIds();const body=homeBody();
  app.innerHTML=`<header class="top"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><h1>E-Sanayi</h1><button class="back" style="margin-left:auto" onclick="AR.go('#/hakkinda')" aria-label="Hakkında ve ayarlar">i</button></header>
  <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
- ${newsStrip()}
  <div class="chips" id="hchips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["bakim","Bakım"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${installCard()}
@@ -765,11 +764,16 @@ if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||lo
 /* Haberler: js/haberler.js içindeki NEWS listesinden okunur */
 const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma"};
 const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]):[];
-function ncard(n){return `<a class="ncard" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(n.b)}</b><span class="sub">${esc(NKAT[n.k])} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</span></a>`}
-function newsStrip(){if(!NLIST.length)return "";return `<div class="nstrip" aria-label="Son haberler">${NLIST.slice(0,8).map(ncard).join("")}</div>`}
+/* Haber resimleri için kategoriye göre çizilmiş simgeler (dış görsel kullanılmaz) */
+const NIMG={ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
+const NBG={ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(135deg,#2a3b55,#4b6a9a)",ariza:"linear-gradient(135deg,#7a3b12,#c0662a)"};
+function nsvg(k,big){return `<div class="${big?"nimg":"nth"}" style="background:${NBG[k]||"#333"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg></div>`}
+function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(NKAT[n.k])} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0)}</a>`}
 function News(){const g=k=>NLIST.filter(n=>n.k===k);
+ const one=NLIST.slice(0,3);
  app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
- <p class="sub">Elektrikli araç, sanayi ve parça arızası haberleri. Her haberin kaynağı yanındadır; tarihi olmayan haberlerde tarih doğrulanmamıştır.</p>
- ${["ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(ncard).join("")}</div>`:"").join("")}
+ <p class="sub">Elektrikli araç, sanayi ve parça arızası haberleri. Tarihi olmayan haberlerde tarih doğrulanmamıştır.</p>
+ ${one.length?`<div class="nbigs">${one.map(n=>ncard(n,1)).join("")}</div>`:""}
+ ${["ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
  ${NLIST.length?"":`<div class="empty">Şu an gösterilecek haber yok.</div>`}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
