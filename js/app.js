@@ -764,7 +764,7 @@ if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||lo
 
 /* Haberler: js/haberler.js içindeki NEWS listesinden okunur */
 const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma"};
-const NGUN=7*864e5;
+const NGUN=30*864e5;
 /* Yalnızca son 7 günün, tarihi belli ve kaynağı olan haberleri; en yeni başta */
 const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5).map(n=>({...n,t:n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
 /* Haber resimleri için kategoriye göre çizilmiş simgeler (dış görsel kullanılmaz) */
@@ -776,10 +776,10 @@ function News(){const g=k=>NLIST.filter(n=>n.k===k);
  setTimeout(nAuto,0);
  const one=NLIST;
  app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
- <p class="sub">Son 7 günün elektrikli araç, sanayi ve parça arızası haberleri. En yeni haber en üstte.</p>
+ <p class="sub">Son 1 ayın elektrikli araç, sanayi ve parça arızası haberleri. En yeni haber en üstte.</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
  ${["ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
- ${NLIST.length?"":`<div class="empty">Son 7 günde doğrulanmış haber yok.</div>`}
+ ${NLIST.length?"":`<div class="empty">Son 1 ayda doğrulanmış haber yok.</div>`}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
 
 /* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
