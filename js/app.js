@@ -624,5 +624,5 @@ Promise.all([getJ("data/catalog.json").catch(()=>null),getJ("data/nhtsa-map.json
  {const GIZLI=new Set(["lancia","leapmotor","lexus","porsche","smart"]);BRANDS=BRANDS.filter(b=>!GIZLI.has(b.id));Object.keys(VARS).forEach(k=>{if(GIZLI.has(VARS[k].brand.id))delete VARS[k]})}
  migrate();mark(0);addEventListener("hashchange",onHash);
  /* İlk girişte araç ekleme ekranı; bir kez araç eklendikten sonra bir daha çıkmaz */
- if(["","#","#/"].includes(location.hash)&&!LS.get("aracEklendi",false)&&!garageIds().length)replaceWith("#/arac-ekle");else render()});
+ render()});
 if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
