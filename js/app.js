@@ -37,7 +37,7 @@ function cleanIssue(x){if(!x||!/^u\d+$/.test(x.id)||!str(x.baslik,200))return nu
  const it={id:x.id,baslik:str(x.baslik,200),belirti:str(x.belirti,2000),km:str(x.km,60),obd:arr(x.obd,o=>OBD_RE.test(o)?o:null),sev:Object.keys(SEV).includes(x.sev)?x.sev:"maliyetli",maliyet:Math.min(3,Math.max(1,Math.round(num(x.maliyet))||1)),cozum:arr(x.cozum,c=>str(c,2000)||null),yt:str(x.yt||x.baslik,200),kullanici:true,etiket:[]};
  if(Array.isArray(x.motor))it.motor=x.motor.filter(okKey);else if(okKey(x.varyant))it.varyant=x.varyant;else return null;
  return it}
-const VKEY=/^[ydv]:[\w-]{1,20}$/;
+const VKEY=/^[ydvc]:[\w-]{1,20}$/;
 const CLEAN={
  garaj:v=>[...new Set((Array.isArray(v)?v:[v]).filter(okKey))].slice(0,10),
  aracEklendi:v=>!!v,
@@ -340,7 +340,12 @@ const VMAX=33*60;
 const videosOf=i=>(VLIST[i.id]||[]).filter(x=>Array.isArray(x)&&VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&typeof x[2]==="string"&&!(x[4]>VMAX||x[4]<0));
 /* Süre yalnızca dakika olarak biliniyorsa (tam dakika) "23 dk" yazılır */
 const sure=t=>!(t>0)?"":t%60===0?`${t/60} dk`:`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
-const findVideo=(p,id,i)=>(i?videosOf(i):[]).find(x=>x[0]===p&&x[1]===id)||Object.keys(VLIST).reduce((f,k)=>f||(VLIST[k]||[]).find(x=>x[0]===p&&x[1]===id),null);
+/* Adresinde "/" olan videolar (CarCareKiosk) için kısa, sabit bir anahtar */
+const vhash=t=>{let h=2166136261;for(let k=0;k<t.length;k++){h^=t.charCodeAt(k);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const vsid=x=>VPL[x[0]]&&VPL[x[0]].dis?vhash(x[1]):x[1];
+const vkey=x=>x[0]+":"+vsid(x);
+const vsame=(x,p,id)=>x[0]===p&&vsid(x)===id;
+const findVideo=(p,id,i)=>(i?videosOf(i):[]).find(x=>vsame(x,p,id))||Object.keys(VLIST).reduce((f,k)=>f||(VLIST[k]||[]).find(x=>VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&vsame(x,p,id)),null);
 const vcomments=k=>read("vcomments",{})[k]||[];
 let vidTab="y",vctx=null,vpick=null;
 /* YouTube'daki güncel adı ve kanal adı (oEmbed). Bağlantı yoksa kayıtlı ad kalır; silinmiş video gizlenir. */
@@ -353,31 +358,32 @@ function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach
  if(m.t){const t=el.querySelector(".t,h1");if(t)t.textContent=m.t}
  if(m.c){const c=el.querySelector(".ch");if(c)c.textContent=m.c+" · "}
  if(m.kapali){const n=el.querySelector(".vnot");if(n)n.textContent="Video sahibi başka sitelerde oynatılmasına izin vermiyor; aşağıdaki düğmeyle YouTube’da izleyebilirsiniz."}}))}
-function vcard(x,i,v){const [p,id,ad,dil,t]=x,P=VPL[p],n=P.dis?0:vcomments(p+":"+id).length;
- if(P.dis){const is=VIS[id.split("/").slice(1).join("/")],ad2=(VAD.find(([re])=>re.test(id))||[])[1];
-  return `<a class="vcard" href="${esc(P.url(id))}" target="_blank" rel="noopener noreferrer"><div class="vt"><div class="t">${esc(ad)}</div>${is?`<div class="sub w">${esc(is)}</div>`:""}<div class="sub">${esc(DIL_AD[dil]||"")} · ${esc(P.ad)}</div>${ad2?`<div class="sub w">${esc(ad2)}</div>`:""}</div><div class="vth"><img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="AR.vimg(this,1)"></div></a>`}
- /* Solda video adı, sağda küçük kapak resmi */
- return `<a class="vcard"${p==="y"?` data-yt="${id}"`:""} href="#/video/${p}/${id}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}"><div class="vt"><div class="t">${esc(ad)}</div><div class="sub"><span class="ch"></span>${esc(DIL_AD[dil]||"")}${p!=="y"?" · "+P.ad:""}${n?` · ${n} yorum`:""}</div></div><div class="vth">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
+function vcard(x,i,v){const [p,id,ad,dil,t]=x,P=VPL[p],n=vcomments(vkey(x)).length;
+ /* Her video kendi sayfasına açılır; yorum oradan yapılır. Dış siteli videolarda sayfa "siteye git" düğmesi verir. */
+ const is=P.dis&&VIS[id.split("/").slice(1).join("/")],ad2=P.dis&&(VAD.find(([re])=>re.test(id))||[])[1];
+ return `<a class="vcard"${p==="y"?` data-yt="${id}"`:""} href="#/video/${p}/${encodeURIComponent(vsid(x))}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}"><div class="vt"><div class="t">${esc(ad)}</div>${is?`<div class="sub w">${esc(is)}</div>`:""}<div class="sub"><span class="ch"></span>${esc(DIL_AD[dil]||"")}${p!=="y"?" · "+P.ad:""}${n?` · ${n} yorum`:""}</div>${ad2?`<div class="sub w">${esc(ad2)}</div>`:""}</div><div class="vth">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
 function videoList(l,i,v,k){
- if(!l.length)return `<div class="empty">${k==="y"?"Bu arıza için YouTube videosu henüz eklenmedi.":"Bu arıza için başka sitelerden video henüz eklenmedi."}</div>`;
- const tr=l.filter(x=>x[3]==="tr"),yab=l.filter(x=>x[3]!=="tr").sort((a,b)=>DIL_SIRA.indexOf(a[3])-DIL_SIRA.indexOf(b[3]));
- if(k==="d"&&!tr.length)return `<p class="sub">Bu videolar YouTube dışındaki sitelerdedir. Dokununca videonun kendi sitesinde açılır.</p><div class="vlist">${yab.map(x=>vcard(x,i,v)).join("")}</div>`;
- return (tr.length?`<div class="vlist">${tr.map(x=>vcard(x,i,v)).join("")}</div>`:`<p class="sub">Türkçe video henüz eklenmedi.</p>`)+(yab.length?`<h3 class="yabanci">Yabancı videolar</h3><div class="vlist">${yab.map(x=>vcard(x,i,v)).join("")}</div>`:"")}
-function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>x[0]==="y"),d:all.filter(x=>x[0]!=="y")};vctx={i,v};
+ if(!l.length)return `<div class="empty">${k==="y"?"Bu arıza için Türkçe video henüz eklenmedi.":"Bu arıza için yabancı video henüz eklenmedi."}</div>`;
+ const o=k==="y"?l:l.slice().sort((a,b)=>DIL_SIRA.indexOf(a[3])-DIL_SIRA.indexOf(b[3]));
+ return `<div class="vlist">${o.map(x=>vcard(x,i,v)).join("")}</div>`}
+function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>x[0]==="y"&&x[3]==="tr"),d:all.filter(x=>!(x[0]==="y"&&x[3]==="tr"))};vctx={i,v};
  const o=vidTab==="y"?"d":"y",k=vpick===i.id||T[vidTab].length||!T[o].length?vidTab:o;
- return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Diğer Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
-function VideoPage(p,id,sid,vid){const P=VPL[p];if(!P||!P.re.test(id||""))return NotFound();
+ return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
+function VideoPage(p,id,sid,vid){const P=VPL[p];if(!P||!/^[\w-]{1,20}$/.test(id||""))return NotFound();
  const i=sid?issueById(sid):null,x=findVideo(p,id,i);if(!x)return NotFound();
- const ad=x[2],dil=x[3],key=p+":"+id,cm=vcomments(key),v=VARS[vid]||null;
- app.innerHTML=`<header class="top"${p==="y"?` data-yt="${id}"`:""}>${backBtn}<div><div class="sub"><span class="ch"></span>${esc(P.ad)} videosu</div><h1 style="font-size:18px">${esc(ad)}</h1></div></header>
- <div class="vframe"><iframe src="${P.emb(id)}" title="${esc(ad)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
- <p class="sub vnot" style="margin:0 0 8px"${p==="y"?` data-yt="${id}"`:""}>${esc(DIL_AD[dil]||"")} · Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa aşağıdaki düğmeyle açın.</p>
- <a class="btn ghost" href="${P.url(id)}" target="_blank" rel="noopener">${esc(P.ad)}’da aç</a>
- ${i?`<div class="note" style="margin-top:12px">İlgili arıza: <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">${esc(i.baslik)}</a></div>`:""}
+ const rid=x[1],ad=x[2],dil=x[3],key=vkey(x),cm=vcomments(key),v=VARS[vid]||null,gc=i?comments(i.id).length:0;
+ const is=P.dis&&VIS[rid.split("/").slice(1).join("/")],ad2=P.dis&&(VAD.find(([re])=>re.test(rid))||[])[1];
+ app.innerHTML=`<header class="top"${p==="y"?` data-yt="${rid}"`:""}>${backBtn}<div><div class="sub"><span class="ch"></span>${esc(P.ad)} videosu</div><h1 style="font-size:18px">${esc(ad)}</h1></div></header>
+ ${P.dis?`<div class="vframe vdis"><img src="${P.img(rid)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>${is?`<p style="margin:0 0 4px"><b>${esc(is)}</b></p>`:""}${ad2?`<p class="sub" style="margin:0 0 6px">${esc(ad2)}</p>`:""}<p class="sub vnot" style="margin:0 0 8px">${esc(DIL_AD[dil]||"")} · Bu video ${esc(P.ad)} sitesindedir ve burada oynatılamaz. Aşağıdaki düğmeyle sitesinde açılır.</p>`
+ :`<div class="vframe"><iframe src="${P.emb(rid)}" title="${esc(ad)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <p class="sub vnot" style="margin:0 0 8px"${p==="y"?` data-yt="${rid}"`:""}>${esc(DIL_AD[dil]||"")} · Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa aşağıdaki düğmeyle açın.</p>`}
+ <a class="btn ghost" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}’da aç</a>
+ ${i?`<div class="note" style="margin-top:12px">İlgili arıza: <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">${esc(i.baslik)}</a>${gc?` · <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">Arızanın genel yorumları (${gc})</a>`:""}</div>`:""}
  <h2>Bu videonun yorumları (${cm.length})</h2>
  <div class="card">
   <label for="vcm" style="margin-top:0">Yorumunuz</label><textarea id="vcm" placeholder="Video işinize yaradı mı? Sorunu nasıl çözdünüz?"></textarea>
   <button class="btn" style="margin-top:12px" onclick="AR.addVComment('${key}')">Yorumu kaydet</button>
+  <p class="sub" style="margin:8px 0 0">Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
   ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${esc(c.m)}</div><button class="link" onclick="AR.delVComment('${key}',${k})">Sil</button></div>`).join("")}
  </div>`;ytFill(app)}
 const kaynakSayisi=i=>new Set((i.kaynak||[]).map(([,u])=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}})).size;
@@ -391,7 +397,8 @@ function Issue(id,vid){const i=issueById(id);if(!i)return NotFound();
  ${i.not?`<p class="sub" style="margin-top:6px">Not: ${esc(i.not)}</p>`:""}
  ${i.cozum?.length?`<h2>Çözüm yolu</h2><div class="card"><ol class="steps">${i.cozum.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
  <h2>Çözüm Videoları</h2>${videoBlock(i,v)}
- <h2>Yorum</h2>
+ <h2>Bu arıza hakkında yorumlar (${cm.length})</h2>
+ <p class="sub" style="margin:0 0 6px">Videodan bağımsız; bu arızayla ilgili deneyiminizi, çözümünüzü ya da sorunuzu yazabilirsiniz. Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
  <div class="card">
   <label for="cm" style="margin-top:0">Nasıl çözdünüz?</label><textarea id="cm" placeholder="Hangi parça çıktı, kaç km’de, nerede yaptırdınız?"></textarea>
   ${filePick("cp","image/*","Fotoğraf Ekle")}
