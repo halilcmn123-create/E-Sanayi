@@ -327,7 +327,11 @@ const filePick=(id,accept,text)=>`<label class="file btn ghost"><span>${text}</s
 const VPL={
  y:{ad:"YouTube",re:/^[\w-]{11}$/,img:id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,emb:id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=tr`,url:id=>`https://www.youtube.com/watch?v=${id}`},
  d:{ad:"Dailymotion",re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:id=>`https://geo.dailymotion.com/player.html?video=${id}`,url:id=>`https://www.dailymotion.com/video/${id}`},
- v:{ad:"Vimeo",re:/^\d{5,12}$/,img:null,emb:id=>`https://player.vimeo.com/video/${id}`,url:id=>`https://vimeo.com/${id}`}};
+ v:{ad:"Vimeo",re:/^\d{5,12}$/,img:null,emb:id=>`https://player.vimeo.com/video/${id}`,url:id=>`https://vimeo.com/${id}`},
+ c:{ad:"CarCareKiosk",dis:1,re:/^\d{4}_[\w.\-]+\/[a-z_]+\/[a-z_]+$/,img:id=>`https://d2n97g4vasjwsk.cloudfront.net/${id.split("/")[0].replace(/_/g,"+")}%2FOpen+Hood%20-%20480p.webp`,emb:null,url:id=>`https://www.carcarekiosk.com/video/${id}`}};
+/* Dış sitedeki videonun ne gösterdiği (Türkçe) ve ABD'de başka adla satılan araçlar */
+const VIS={"coolant_antifreeze/check_coolant_level":"Soğutma suyu seviyesi nasıl kontrol edilir","oil/check_oil_level":"Motor yağı seviyesi nasıl kontrol edilir","oil/add_oil":"Motora yağ nasıl eklenir","battery/replace_battery":"Akü nasıl değiştirilir","brake_fluid/check_fluid_level":"Fren hidroliği seviyesi nasıl kontrol edilir"};
+const VAD=[[/_Ford_Escape_/,"Ford Escape, Kuga’nın ABD’deki adıdır"],[/_Golf_SportWagen_/,"Golf SportWagen, Golf Variant’ın ABD’deki adıdır"]];
 const DIL_AD=Object.fromEntries([["tr","Türkçe"]].concat(DILLER));
 const DIL_SIRA=["tr"].concat(DILLER.map(d=>d[0]));
 const VLIST=typeof VIDEOS==="object"&&VIDEOS?VIDEOS:{};
@@ -338,7 +342,7 @@ const videosOf=i=>(VLIST[i.id]||[]).filter(x=>Array.isArray(x)&&VPL[x[0]]&&VPL[x
 const sure=t=>!(t>0)?"":t%60===0?`${t/60} dk`:`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
 const findVideo=(p,id,i)=>(i?videosOf(i):[]).find(x=>x[0]===p&&x[1]===id)||Object.keys(VLIST).reduce((f,k)=>f||(VLIST[k]||[]).find(x=>x[0]===p&&x[1]===id),null);
 const vcomments=k=>read("vcomments",{})[k]||[];
-let vidTab="y",vctx=null;
+let vidTab="y",vctx=null,vpick=null;
 /* YouTube'daki güncel adı ve kanal adı (oEmbed). Bağlantı yoksa kayıtlı ad kalır; silinmiş video gizlenir. */
 const YTMETA=new Map();
 /* Aynı anda en çok 4 başlık sorgusu: telefonu ve ağı yormasın */
@@ -349,15 +353,19 @@ function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach
  if(m.t){const t=el.querySelector(".t,h1");if(t)t.textContent=m.t}
  if(m.c){const c=el.querySelector(".ch");if(c)c.textContent=m.c+" · "}
  if(m.kapali){const n=el.querySelector(".vnot");if(n)n.textContent="Video sahibi başka sitelerde oynatılmasına izin vermiyor; aşağıdaki düğmeyle YouTube’da izleyebilirsiniz."}}))}
-function vcard(x,i,v){const [p,id,ad,dil,t]=x,P=VPL[p],n=vcomments(p+":"+id).length;
+function vcard(x,i,v){const [p,id,ad,dil,t]=x,P=VPL[p],n=P.dis?0:vcomments(p+":"+id).length;
+ if(P.dis){const is=VIS[id.split("/").slice(1).join("/")],ad2=(VAD.find(([re])=>re.test(id))||[])[1];
+  return `<a class="vcard" href="${esc(P.url(id))}" target="_blank" rel="noopener noreferrer"><div class="vt"><div class="t">${esc(ad)}</div>${is?`<div class="sub w">${esc(is)}</div>`:""}<div class="sub">${esc(DIL_AD[dil]||"")} · ${esc(P.ad)}</div>${ad2?`<div class="sub w">${esc(ad2)}</div>`:""}</div><div class="vth"><img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="AR.vimg(this,1)"></div></a>`}
  /* Solda video adı, sağda küçük kapak resmi */
  return `<a class="vcard"${p==="y"?` data-yt="${id}"`:""} href="#/video/${p}/${id}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}"><div class="vt"><div class="t">${esc(ad)}</div><div class="sub"><span class="ch"></span>${esc(DIL_AD[dil]||"")}${p!=="y"?" · "+P.ad:""}${n?` · ${n} yorum`:""}</div></div><div class="vth">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
 function videoList(l,i,v,k){
  if(!l.length)return `<div class="empty">${k==="y"?"Bu arıza için YouTube videosu henüz eklenmedi.":"Bu arıza için başka sitelerden video henüz eklenmedi."}</div>`;
  const tr=l.filter(x=>x[3]==="tr"),yab=l.filter(x=>x[3]!=="tr").sort((a,b)=>DIL_SIRA.indexOf(a[3])-DIL_SIRA.indexOf(b[3]));
+ if(k==="d"&&!tr.length)return `<p class="sub">Bu videolar YouTube dışındaki sitelerdedir. Dokununca videonun kendi sitesinde açılır.</p><div class="vlist">${yab.map(x=>vcard(x,i,v)).join("")}</div>`;
  return (tr.length?`<div class="vlist">${tr.map(x=>vcard(x,i,v)).join("")}</div>`:`<p class="sub">Türkçe video henüz eklenmedi.</p>`)+(yab.length?`<h3 class="yabanci">Yabancı videolar</h3><div class="vlist">${yab.map(x=>vcard(x,i,v)).join("")}</div>`:"")}
 function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>x[0]==="y"),d:all.filter(x=>x[0]!=="y")};vctx={i,v};
- return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Diğer Videolar"]].map(([k,t])=>`<button class="chip ${vidTab===k?"on":""}" role="tab" aria-selected="${vidTab===k}" onclick="AR.vtab('${k}')">${t} (${T[k].length})</button>`).join("")}</div>${videoList(T[vidTab],i,v,vidTab)}</div>`}
+ const o=vidTab==="y"?"d":"y",k=vpick===i.id||T[vidTab].length||!T[o].length?vidTab:o;
+ return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Diğer Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
 function VideoPage(p,id,sid,vid){const P=VPL[p];if(!P||!P.re.test(id||""))return NotFound();
  const i=sid?issueById(sid):null,x=findVideo(p,id,i);if(!x)return NotFound();
  const ad=x[2],dil=x[3],key=p+":"+id,cm=vcomments(key),v=VARS[vid]||null;
@@ -652,7 +660,7 @@ const AR={go,toast,
   if(f&&!img)return toast("Fotoğraf okunamadı");
   const all=read("comments",{});(all[id]=all[id]||[]).unshift({m,img,t:Date.now()});if(!save("comments",all))return;
   clearFields("cm","cp");toast("Notunuz kaydedildi");render()},
- vtab(k){if(!(k in {y:1,d:1})||!vctx)return;vidTab=k;const b=$("#vblock");if(b){b.outerHTML=videoBlock(vctx.i,vctx.v);a11y($("#vblock"));ytFill($("#vblock"))}},
+ vtab(k){if(!(k in {y:1,d:1})||!vctx)return;vidTab=k;vpick=vctx.i.id;const b=$("#vblock");if(b){b.outerHTML=videoBlock(vctx.i,vctx.v);a11y($("#vblock"));ytFill($("#vblock"))}},
  vimg(im,err){const c=im.closest(".vcard");if(!c)return;
   /* Silinmiş YouTube videosu 120 piksellik gri resim döndürür: kart gizlenir. Bağlantı yoksa yer tutucu gösterilir. */
   if(err){const d=document.createElement("div");d.className="vph";d.textContent="▶";im.replaceWith(d)}else if(im.naturalWidth&&im.naturalWidth<=120)c.remove()},
