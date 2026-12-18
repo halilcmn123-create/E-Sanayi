@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma: önce ağ, olmazsa önbellek. Yeni sürüm yayınlarken V değerini artırın. */
-const V = "ar-v30";
+const V = "ar-v31";
 const SHELL = ["./", "./index.html", "./css/style.css", "./js/data.js", "./js/tsb.js", "./js/app.js", "./manifest.webmanifest", "./gizlilik.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(e.request.url, { cache: "no-cache" }).then(r => {
       if (r.ok) { const copy = r.clone(); caches.open(V).then(c => c.put(e.request, copy)); }
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: true })
