@@ -238,35 +238,53 @@ let famQ="";
 
 /* ================= Ekranlar ================= */
 let filter="tumu",lastQuery="",installPrompt=null;
-function Home(){
- const gids=garageIds();
+function homeBody(){
  let body="";
  if(filter==="ciddi")body=`<h2>Arızalar <span class="sub" id="gc"></span></h2><p class="sub">Tüm arızalar A–Z sıralı. Arıza, parça veya marka yazarak arayın.</p><div class="search"><input id="gq" type="search" placeholder="Arıza ara: örn. triger, turbo, yağ…" aria-label="Arıza ara"></div><div id="glist" class="list"></div>`
  else if(filter==="motor")body=`<h2>Motor Aileleri</h2>${famList()}`;
  else if(filter==="obd")body=`<h2>Arıza Kodları</h2>`+obdBody("");
  else if(filter==="kontrol")body=`<h2>2. El Kontrol</h2>${yearBar()}<p class="sub">Önce model yılını seçin (istemezseniz “Tüm yıllar” kalsın), sonra aracın markasını seçin.</p><div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/kontrol-sec/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;
  else body=`<h2>${filter==="bakim"?"Bakım":"Markalar"} <span class="sub">(${BRANDS.length})</span></h2><div class="grid">${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')">${badge(b)}<span>${esc(b.ad)}</span></div>`).join("")}</div>`;
+ return body}
+function bindHome(){if(filter==="ciddi")bindG();if(filter==="obd")bindObd()}
+function Home(){
+ const gids=garageIds();const body=homeBody();
  app.innerHTML=`<header class="top"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><h1>E-Sanayi</h1><button class="back" style="margin-left:auto" onclick="AR.go('#/hakkinda')" aria-label="Hakkında ve ayarlar">i</button></header>
  <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
  <div class="chips" id="hchips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["bakim","Bakım"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${installCard()}
- ${body}
+ <div id="hbody">${body}</div>
  <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.<br><a href="#/hakkinda">Hakkında, gizlilik ve yedekleme</a></p>`;
- if(filter==="ciddi")bindG();if(filter==="obd")bindObd();
- /* Sekme şeridi en son kaldığı yerde kalır; seçili sekme görünmüyorsa yalnızca görünecek kadar kaydırılır */
- const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right<c.left+20)hc.scrollLeft-=c.left-o.left+8;else if(o.left>c.right-20)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
+ bindHome();chipFix()}
+/* Sekme şeridi en son kaldığı yerde kalır; seçili sekme görünmüyorsa yalnızca görünecek kadar kaydırılır */
+function chipFix(){const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right<c.left+20)hc.scrollLeft-=c.left-o.left+8;else if(o.left>c.right-20)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
 let chipScroll=0;
 const HOME_TABS=["tumu","ciddi","obd","bakim","motor","kontrol"];
-/* Ana sayfada yatay kaydırma ile yan sekmeye geçiş */
-{let sx=0,sy=0,ok=false;
- addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;const el=e.target;ok=(location.hash||"#/")==="#/"&&e.touches.length===1&&!el.closest("input,select,textarea,.chips,#modal")},{passive:true});
- addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
-  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const i=HOME_TABS.indexOf(filter),n=i+(dx<0?1:-1);
-  if(i<0||n<0||n>=HOME_TABS.length)return;filter=HOME_TABS[n];famQ="";render();window.scrollTo(0,0)},{passive:true})}
+/* Ana sayfada parmakla yana kaydırma: içerik parmağı izler, bırakınca hızla yan sekmeye geçer */
+function switchTab(k){filter=k;famQ="";const hb=$("#hbody");if(!hb)return render();
+ document.querySelectorAll("#hchips .chip").forEach((c,i)=>c.classList.toggle("on",HOME_TABS[i]===k));hb.innerHTML=homeBody();a11y(hb);bindHome();chipFix()}
+{let sx=0,sy=0,st=0,mode=0,hb=null,busy=false;const W=()=>innerWidth;
+ const tr=(x,ms)=>{hb.style.transition=ms?`transform ${ms}ms cubic-bezier(.2,.7,.3,1)`:"none";hb.style.transform=x?`translate3d(${x}px,0,0)`:""};
+ addEventListener("touchstart",e=>{mode=0;hb=null;if(busy||e.touches.length!==1||(location.hash||"#/")!=="#/")return;const el=e.target;if(el.closest("input,select,textarea,.chips,#modal"))return;
+  hb=$("#hbody");if(!hb||!hb.contains(el)&&!el.closest("#app"))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=performance.now()},{passive:true});
+ addEventListener("touchmove",e=>{if(!hb)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(!mode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;mode=Math.abs(dx)>Math.abs(dy)*1.2?1:-1}
+  if(mode!==1)return;const i=HOME_TABS.indexOf(filter),edge=(dx>0&&i===0)||(dx<0&&i===HOME_TABS.length-1);tr(edge?dx/4:dx,0)},{passive:true});
+ addEventListener("touchend",e=>{if(!hb||mode!==1){hb=null;return}const t=e.changedTouches[0],dx=t.clientX-sx,v=Math.abs(dx)/Math.max(1,performance.now()-st);
+  const i=HOME_TABS.indexOf(filter),n=i+(dx<0?1:-1),el=hb;
+  if(n<0||n>=HOME_TABS.length||(Math.abs(dx)<W()*0.22&&v<0.35)){tr(0,180);hb=null;return}
+  busy=true;const dir=dx<0?-1:1;tr(dir*W(),140);
+  setTimeout(()=>{switchTab(HOME_TABS[n]);hb=$("#hbody")||el;window.scrollTo(0,0);tr(-dir*W()*0.35,0);hb.offsetWidth;tr(0,200);setTimeout(()=>{if(hb)hb.style.transition="";busy=false},210)},140)},{passive:true});
+ addEventListener("touchcancel",()=>{if(hb&&mode===1)tr(0,180);hb=null},{passive:true})}
 function gList(q){const w=norm(q).trim().split(/\s+/).filter(Boolean);
  return allIssues().filter(i=>{const t=norm([i.baslik,i.belirti,i.neden,i.ara?i.ara[0]:"",ilgili(i),(i.obd||[]).join(" ")].join(" "));return w.every(k=>t.includes(k))}).sort((x,y)=>x.baslik.localeCompare(y.baslik,"tr")||ilgili(x).localeCompare(ilgili(y),"tr"))}
-function bindG(){const draw=()=>{const l=gList($("#gq").value);$("#glist").innerHTML=l.map(i=>issueCard(i,null,true)).join("")||`<div class="empty">Sonuç yok.</div>`;$("#gc").textContent=`(${l.length})`;a11y($("#glist"))};$("#gq").oninput=draw;draw()}
+/* Uzun listeler: ilk parça hemen, kalanı sonraki karelerde eklenir; arayüz takılmaz */
+let _fillTok=0;
+function fillList(el,items,empty){const tok=++_fillTok;if(!items.length){el.innerHTML=empty;return}
+ el.innerHTML=items.slice(0,20).join("");a11y(el);let k=20;
+ const step=()=>{if(tok!==_fillTok||!el.isConnected||k>=items.length)return;el.insertAdjacentHTML("beforeend",items.slice(k,k+60).join(""));k+=60;a11y(el);requestAnimationFrame(step)};requestAnimationFrame(step)}
+function bindG(){const draw=()=>{const l=gList($("#gq").value);fillList($("#glist"),l.map(i=>issueCard(i,null,true)),`<div class="empty">Sonuç yok.</div>`);$("#gc").textContent=`(${l.length})`};$("#gq").oninput=draw;draw()}
 const _ic=new Map();
 const issueCount=id=>{if(!_ic.has(id)){const v=VARS[id];_ic.set(id,v?issuesFor(v).length:0)}return _ic.get(id)};
 const modelCount=m=>(m.tsb||[]).concat(m.varyant.map(v=>v.id)).filter(id=>issueCount(id)>0).length;
@@ -364,7 +382,7 @@ function Issue(id,vid){const i=issueById(id);if(!i)return NotFound();
  ${i.neden?`<h2>Olası kök neden</h2><p>${esc(i.neden)}</p>`:""}
  ${i.not?`<p class="sub" style="margin-top:6px">Not: ${esc(i.not)}</p>`:""}
  ${i.cozum?.length?`<h2>Çözüm yolu</h2><div class="card"><ol class="steps">${i.cozum.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
- <h2>Çözüm videoları</h2>${videoBlock(i,v)}
+ <h2>Çözüm Videoları</h2>${videoBlock(i,v)}
  <h2>Yorum</h2>
  <div class="card">
   <label for="cm" style="margin-top:0">Nasıl çözdünüz?</label><textarea id="cm" placeholder="Hangi parça çıktı, kaç km’de, nerede yaptırdınız?"></textarea>
@@ -432,7 +450,8 @@ function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod s�
 const obdBody=q0=>`<div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
 function bindObd(){
  const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>!n||norm(k+" "+d).includes(n));
-  $("#ores").innerHTML=ents.map(([k,d])=>{const rel=allIssues().filter(i=>(i.obd||[]).includes(k));return `<div class="card"><h3>${k}</h3><div>${esc(d)}</div>${rel.length?`<div class="list" style="margin-top:10px">${rel.map(i=>issueCard(i)).join("")}</div>`:""}</div>`}).join("")||`<div class="empty">Bu kod sözlükte yok. Aracınızın sayfasından kendi kaydınız olarak ekleyebilirsiniz.</div>`;a11y($("#ores"))};
+  const by={};allIssues().forEach(i=>(i.obd||[]).forEach(o=>(by[o]=by[o]||[]).push(i)));
+  fillList($("#ores"),ents.map(([k,d])=>{const rel=by[k]||[];return `<div class="card"><h3>${k}</h3><div>${esc(d)}</div>${rel.length?`<div class="list" style="margin-top:10px">${rel.map(i=>issueCard(i)).join("")}</div>`:""}</div>`}),`<div class="empty">Bu kod sözlükte yok. Aracınızın sayfasından kendi kaydınız olarak ekleyebilirsiniz.</div>`)};
  $("#oq").oninput=draw;draw()}
 const LIC=['<path d="M3 11h11l2 2h4"/><path d="M3 11v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/><path d="M6 8h5M8.5 8v3"/><path d="M21 15.5c-1 1.4-1.4 1.9-1.4 2.5a1.4 1.4 0 0 0 2.8 0c0-.6-.4-1.1-1.4-2.5z"/><path d="M3 11.5L1.5 10"/>', '<path d="M8 4v9.5a3.2 3.2 0 1 0 4 0V4a2 2 0 0 0-4 0z"/><path d="M10 8v6"/><path d="M15 7h5M15 11h5"/><path d="M3 20c1.7-2 3.3 2 5 0s3.3 2 5 0 3.3 2 5 0"/>', '<circle cx="12" cy="12" r="5"/><path d="M12 9.5v3M12 14.8v.1"/><path d="M5.5 6.5a8 8 0 0 0 0 11M18.5 6.5a8 8 0 0 1 0 11"/>', '<rect x="3" y="8" width="18" height="11" rx="1.5"/><path d="M6.5 8V5.5h3V8M14.5 8V5.5h3V8"/><path d="M6.5 13.5h4M16.5 11.5v4M14.5 13.5h4"/>', '<circle cx="8" cy="5.5" r="2"/><path d="M8 8.5c-1.7.5-2.3 2-2.3 4l.8 5h3"/><path d="M8 8.5l3.2 3.8h2"/><circle cx="17" cy="14.5" r="4"/>', '<circle cx="10" cy="12" r="7.5"/><circle cx="10" cy="12" r="1.8"/><path d="M2.8 10l5.6 1.2M17.2 10l-5.6 1.2M10 13.8V19.4"/><path d="M21 6.5v5M21 15v.1"/>', '<path d="M7 9h3V7h5v2h2l2 2h2v5h-2l-1.5 2.5H9L6 15.5V13H4v-3h3z"/><path d="M2 11.5v3"/>', '<path d="M7 9h3V7h5v2h2l2 2h2v5h-2l-1.5 2.5H9L6 15.5V13H4v-3h3z"/><path d="M2 11.5v3"/><path d="M5.2 3.5L3.5 5.2M12 2.5v2M18.8 3.5l1.7 1.7"/>', '<circle cx="12" cy="12" r="8"/><text x="12" y="14.8" font-size="5.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">ABS</text><path d="M4.5 6.5a9 9 0 0 0 0 11M19.5 6.5a9 9 0 0 1 0 11"/>', '<path d="M5.5 19c-1.2-3.2-1.2-9.8 1.5-12.5C8.5 5 15.5 5 17 6.5c2.700 2.700 2.700 9.300 1.500 12.500h-3c-.7-1.500-1.200-3-3-3H11.500c-1.800 0-2.300 1.500-3 3z"/><path d="M12 8.5v4M12 14v.1"/>', '<rect x="5.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M2.5 12h3M18.5 12h3"/><circle cx="9.500" cy="10" r=".7"/><circle cx="12.500" cy="10" r=".7"/><circle cx="15" cy="10" r=".7"/><circle cx="9.500" cy="14" r=".7"/><circle cx="12.500" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/>', '<path d="M4 15c0-5 3-5 3 0s3 5 3 0 3-5 3 0 3 5 3 0"/><path d="M17 15h3"/><path d="M4 20h16"/><path d="M7 4v3M12 4v3M17 4v3"/>', '<path d="M12 3c-3.800 4.800-6 7.700-6 10.600a6 6 0 0 0 12 0C18 10.700 15.800 7.800 12 3z"/><text x="12" y="16.300" font-size="5.500" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">Ad</text>', '<path d="M4 14l1.800-4.200A2 2 0 0 1 7.600 8.500h6.800a2 2 0 0 1 1.800 1.300L18 14"/><path d="M3.500 14h15v3h-15z"/><circle cx="7" cy="17.500" r="1.300"/><circle cx="15" cy="17.500" r="1.300"/><path d="M4 21c2-1.200 3 1.200 5 0s3 1.200 5 0 3 1.200 5 0"/>'];
 function Lights(){app.innerHTML=`<header class="top">${backBtn}<h1>İkaz ışıkları</h1></header><p class="sub">Kırmızı: ciddi uyarı. Sarı: yakın zamanda kontrol ettirin. Aracınızın kullanım kılavuzu her zaman önceliklidir.</p><div class="card" style="margin-top:10px">${LIGHTS.map(([c,t,d],k)=>`<div class="light"><span class="lic" style="color:${c}" role="img" aria-label="${esc(t)} simgesi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIC[k]||""}</svg></span><div><b>${esc(t)}</b><div class="sub">${esc(d)}</div></div></div>`).join("")}</div>`}
@@ -599,7 +618,7 @@ const AR={go,toast,
  back(){if(depth>0)history.back();else go("#/")},
  close:closeModal,
  yes(){const f=confirmFn;closeModal();if(f)f()},
- setFilter(k){filter=k;famQ="";render()},
+ setFilter(k){if($("#hbody")&&(location.hash||"#/")==="#/")return switchTab(k);filter=k;famQ="";render()},
  setYear(v){chkYear=+v||0;render()},
  famFilter(v){famQ=v;const el=$("#flist");if(!el)return;const h=document.createElement("div");h.innerHTML=famList();el.innerHTML=h.querySelector("#flist").innerHTML;a11y(el)},
  seg(btn){btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")},
