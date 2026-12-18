@@ -252,7 +252,7 @@ function Home(){
  app.innerHTML=`<header class="top"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><h1>E-Sanayi</h1><button class="back" style="margin-left:auto" onclick="AR.go('#/hakkinda')" aria-label="Hakkında ve ayarlar">i</button></header>
  <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
  ${newsStrip()}
- <div class="chips" id="hchips">${[["bakim","Bakım"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["tumu","Markalar"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
+ <div class="chips" id="hchips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["bakim","Bakım"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${installCard()}
  <div id="hbody">${body}</div>
@@ -261,7 +261,7 @@ function Home(){
 /* Sekme şeridi en son kaldığı yerde kalır; seçili sekme görünmüyorsa yalnızca görünecek kadar kaydırılır */
 function chipFix(){const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right<c.left+20)hc.scrollLeft-=c.left-o.left+8;else if(o.left>c.right-20)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
 let chipScroll=0;
-const HOME_TABS=["bakim","ciddi","obd","tumu","motor","kontrol"];
+const HOME_TABS=["tumu","ciddi","obd","bakim","motor","kontrol"];
 /* Ana sayfada parmakla yana kaydırma: içerik parmağı izler, bırakınca hızla yan sekmeye geçer */
 function switchTab(k){filter=k;bakimMod=k==="bakim";famQ="";const hb=$("#hbody");if(!hb)return render();
  document.querySelectorAll("#hchips .chip").forEach((c,i)=>c.classList.toggle("on",HOME_TABS[i]===k));hb.innerHTML=homeBody();a11y(hb);bindHome();chipFix()}
