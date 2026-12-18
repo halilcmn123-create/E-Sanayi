@@ -727,6 +727,7 @@ let lastRoute=null,depth=0;
 function render(){
  const h=location.hash.slice(1)||"/";const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean).map(dec);const q=new URLSearchParams(qs||"");
  const r=p[0];
+ clearInterval(nTimer);
  bakimMod=!r?filter==="bakim":bakimMod&&["marka","model","arac","ekle"].includes(r);
  /* Aynı sayfa yeniden çizilirken yazılmış ama kaydedilmemiş alanlar korunur */
  const keep=h===lastRoute?[...app.querySelectorAll("input[id]:not([type=file]):not([type=checkbox]),textarea[id]")].map(e=>[e.id,e.value]):[];
@@ -770,10 +771,19 @@ const NBG={ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(
 function nsvg(k,big){return `<div class="${big?"nimg":"nth"}" style="background:${NBG[k]||"#333"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg></div>`}
 function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(NKAT[n.k])} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0)}</a>`}
 function News(){const g=k=>NLIST.filter(n=>n.k===k);
+ setTimeout(nAuto,0);
  const one=NLIST.slice(0,3);
  app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
  <p class="sub">Elektrikli araç, sanayi ve parça arızası haberleri. Tarihi olmayan haberlerde tarih doğrulanmamıştır.</p>
- ${one.length?`<div class="nbigs">${one.map(n=>ncard(n,1)).join("")}</div>`:""}
+ ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
  ${["ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
  ${NLIST.length?"":`<div class="empty">Şu an gösterilecek haber yok.</div>`}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
+
+/* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
+let nTimer=null;
+function nAuto(){const box=$("#nbigs");if(!box||box.children.length<2)return;const dots=$("#ndots");let k=0,pause=0;
+ const go=i=>{const w=box.clientWidth;box.scrollTo({left:i*w,behavior:"smooth"})};
+ box.addEventListener("touchstart",()=>{pause=Date.now()+4000},{passive:true});
+ box.addEventListener("scroll",()=>{const i=Math.round(box.scrollLeft/box.clientWidth);if(dots)[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));k=i},{passive:true});
+ nTimer=setInterval(()=>{if(Date.now()<pause)return;k=(k+1)%box.children.length;if(k===0)box.scrollTo({left:0,behavior:"smooth"});else go(k)},3000)}
