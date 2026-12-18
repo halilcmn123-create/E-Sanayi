@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://api.nhtsa.gov https://commons.wikimedia.org; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>E-Sanayi</title>
+<meta name="description" content="Marka, model ve motora göre araçların arızaları, OBD kodları, ikinci el kontrol listesi ve bakım günlüğü.">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="E-Sanayi">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs" aria-label="Ana menü"></nav>
+<div class="toast" id="toast" role="status"></div>
+<div id="modal"></div>
+<noscript><p style="padding:16px">Bu uygulama için JavaScript gereklidir.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/tsb.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

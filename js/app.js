@@ -1,0 +1,628 @@
+"use strict";
+/* ================= Yardımcılar ================= */
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const ANDROID_APP=location.hostname==="appassets.androidplatform.net";
+/* claude.ai önizlemesinde dosya indirme ve kurulum çalışmaz; ilgili düğmeler gizlenir */
+const PREVIEW=!!window.ONIZLEME;
+const LS={
+ get(k,d){try{const v=localStorage.getItem("ar_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem("ar_"+k,JSON.stringify(v));return true}catch(e){return false}},
+ del(k){try{localStorage.removeItem("ar_"+k)}catch(e){}},
+ keys(){try{return Object.keys(localStorage).filter(k=>k.startsWith("ar_")).map(k=>k.slice(3))}catch(e){return[]}}
+};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Arama için: büyük/küçük harf, Türkçe I/ı/İ ve aksanlar (ë, é, ç, ş…) farkını yok say */
+const norm=s=>String(s??"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const go=h=>{location.hash=h};
+const tl=n=>Math.round(n).toLocaleString("tr-TR")+" ₺";
+const day=t=>new Date(t).toLocaleDateString("tr-TR");
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+function clearCache(){LS.keys().filter(k=>k.startsWith("nh3_")).forEach(k=>LS.del(k))}
+/* Her kayıt buradan geçer: başarısızsa kullanıcıya söylenir, "kaydedildi" denmez */
+function save(k,v){if(LS.set(k,v))return true;clearCache();if(LS.set(k,v))return true;toast("Kaydedilemedi: cihaz depolaması dolu veya kapalı");return false}
+
+/* ================= Saklanan verinin doğrulanması ================= */
+const SEV={guvenlik:"Güvenlik riski",maliyetli:"Maliyetli",kozmetik:"Kozmetik"};
+const OBD_RE=/^[PBCU][0-9A-F]{4}$/;
+const str=(s,n)=>typeof s==="string"?s.slice(0,n):"";
+const num=x=>{const n=Number(x);return Number.isFinite(n)&&n>=0?n:0};
+const dateStr=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"")?s:"";
+const numStr=x=>x===""||x==null?"":String(num(x));
+const okKey=k=>typeof k==="string"&&/^[A-Za-z0-9-]{1,240}$/.test(k);
+const obj=(o,fn)=>Object.fromEntries(Object.entries(o&&typeof o==="object"&&!Array.isArray(o)?o:{}).filter(([k])=>okKey(k)).map(([k,v])=>[k,fn(v)]));
+const arr=(a,fn)=>(Array.isArray(a)?a:[]).slice(0,1000).map(fn).filter(Boolean);
+function cleanIssue(x){if(!x||!/^u\d+$/.test(x.id)||!str(x.baslik,200))return null;
+ const it={id:x.id,baslik:str(x.baslik,200),belirti:str(x.belirti,2000),km:str(x.km,60),obd:arr(x.obd,o=>OBD_RE.test(o)?o:null),sev:Object.keys(SEV).includes(x.sev)?x.sev:"maliyetli",maliyet:Math.min(3,Math.max(1,Math.round(num(x.maliyet))||1)),cozum:arr(x.cozum,c=>str(c,2000)||null),yt:str(x.yt||x.baslik,200),kullanici:true,etiket:[]};
+ if(Array.isArray(x.motor))it.motor=x.motor.filter(okKey);else if(okKey(x.varyant))it.varyant=x.varyant;else return null;
+ return it}
+const CLEAN={
+ garaj:v=>[...new Set((Array.isArray(v)?v:[v]).filter(okKey))].slice(0,10),
+ aracEklendi:v=>!!v,
+ gorunum:v=>obj(v,o=>({web:cleanWeb(o&&o.web),renk:/^#[0-9a-f]{6}$/.test((o&&o.renk)||"")?o.renk:"",foto:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test((o&&o.foto)||"")?o.foto:""})),
+ issues:v=>arr(v,cleanIssue),
+ comments:v=>obj(v,l=>arr(l,c=>c&&{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null})),
+ costs:v=>obj(v,l=>arr(l,c=>c&&num(c.tl)>0?{tl:num(c.tl),yer:str(c.yer,60),sehir:str(c.sehir,60),t:num(c.t)}:null)),
+ votes:v=>obj(v,o=>({b:!!(o&&o.b),y:!!(o&&o.y)})),
+ bilgi:v=>obj(v,o=>({km:numStr(o&&o.km),yagKm:numStr(o&&o.yagKm),aralik:numStr(o&&o.aralik)})),
+ gunlukler:v=>obj(v,l=>arr(l,x=>x&&{n:str(x.n,300),km:numStr(x.km),tl:numStr(x.tl),d:dateStr(x.d),t:num(x.t)})),
+ bakim:v=>obj(v,o=>obj(o,x=>({km:numStr(x&&x.km),ar:numStr(x&&x.ar),d:dateStr(x&&x.d)}))),
+ symScope:v=>okKey(v)?v:""
+};
+const cleanWeb=w=>w&&/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"'<>\s]+$/.test(w.src||"")&&/^https:\/\/commons\.wikimedia\.org\/[^"'<>\s]+$/.test(w.page||"")?{src:w.src,page:w.page,by:String(w.by||"").slice(0,120)}:null;
+const cleanCheck=v=>obj(v,b=>!!b);
+const read=(k,d)=>{const v=LS.get(k,null);return v==null?d:CLEAN[k](v)};
+
+/* ================= Katalog ================= */
+let BRANDS=[],VARS=Object.create(null),FAM=Object.create(null),FAMCOUNT=Object.create(null),LEGACY=Object.create(null);
+const PAL=["#1e3a8a","#9f1239","#166534","#7c2d12","#334155","#0f766e","#a16207","#6b21a8","#b91c1c","#1d4ed8"];
+const COL={};RAW.forEach(([id,ad,kisa,renk])=>COL[id]=[kisa,renk]);COL.alfaromeo=COL.alfa;COL.tofas=["TF","#991b1b"];COL.daewoo=["DW","#1d4ed8"];
+function pal(id){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]}
+function rawToCatalog(){return{markalar:RAW.map(([id,ad,kisa,renk,ms])=>({id,ad,modeller:ms.map(m=>{const [mad,vs]=Array.isArray(m)?m:[m,null];const g={};(vs||[]).forEach(([kasa,motor,sz])=>{(g[kasa]=g[kasa]||[]).push({ad:ENGINES[motor].ad,aile:motor,yakit:ENGINES[motor].yakit,sanziman:[sz]})});return{ad:mad,nesiller:Object.entries(g).map(([k,ms2])=>{const [a,y]=k.split(" · ");return{ad:y?a:k,yillar:y||"",kasa:[],motorlar:ms2}})}})})),aileler:{}}}
+function build(cat){
+ FAM=Object.create(null);Object.entries(cat.aileler||{}).forEach(([k,f])=>FAM[k]={...f});
+ Object.entries(ENGINES).forEach(([k,e])=>FAM[k]={...(FAM[k]||{}),...e});
+ if(typeof ENGINES2!=="undefined")ENGINES2.forEach(e=>{if(e.ad)FAM[e.k]={ad:e.ad,yakit:e.yakit,triger:e.triger,uretici:e.uretici}});
+ const used=new Set();LEGACY=Object.create(null);
+ BRANDS=cat.markalar.map(b=>{const c=COL[b.id]||[b.ad.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,"").slice(0,2).toLocaleUpperCase("tr"),pal(b.id)];
+  return{id:b.id,ad:b.ad,kisa:c[0],renk:c[1],modeller:b.modeller.map(m=>{const mid=slug(m.ad);const vs=[];
+   (m.nesiller||[]).forEach((n,ni)=>(n.motorlar||[]).forEach((e,ei)=>{
+    /* Kimlik içerikten üretilir; katalog sırası değişse de garaj başka araca kaymaz */
+    let id=[b.id,mid,slug(n.ad+" "+(n.yillar||"")),slug(e.ad),slug((e.sanziman||[]).join(" "))].filter(Boolean).join("-");
+    while(used.has(id))id+="-2";used.add(id);LEGACY[`${b.id}-${mid}-${ni}-${ei}`]=id;
+    vs.push({id,ni,nesil:n.ad,yillar:n.yillar||"",kasaTip:n.kasa||[],kasa:trKasa(n.ad)+(n.yillar?" · "+n.yillar:""),motor:e.aile||null,motorAd:e.ad,hp:e.hp,yakit:e.yakit||(FAM[e.aile]||{}).yakit||"",sanziman:e.sanziman||[]})}));
+   return{id:mid,ad:m.ad,tip:m.tip||"binek",detay:vs.length>0,nesiller:m.nesiller||[],varyant:vs.length?vs:[{id:`${b.id}-${mid}-x`,kasa:"Tüm kasalar",motor:null,sanziman:[],kasaTip:[]}]}})}}).sort((a,b)=>a.ad.localeCompare(b.ad,"tr"));
+ VARS=Object.create(null);FAMCOUNT=Object.create(null);
+ BRANDS.forEach(b=>b.modeller.forEach(m=>m.varyant.forEach(v=>{VARS[v.id]={...v,brand:b,model:m,q:norm([b.ad,m.ad,v.nesil,v.motorAd,v.motor,famName(v.motor)].join(" "))};if(v.motor)FAMCOUNT[v.motor]=(FAMCOUNT[v.motor]||0)+1})));
+}
+const trKasa=s=>String(s||"").replace("HB","Beş kapılı").replace(/\bSW\b/,"Steyşın");
+const famName=c=>c?((FAM[c]||{}).ad||c):"";
+const gearTxt=v=>(v.sanziman||[]).map(g=>GEARS[g]||g).join(" / ");
+
+/* TSB listesindeki marka, model ve alt modelleri kataloğa ekler; kimlik marka ve tip kodundan gelir */
+/* Motor ailesi atanmamış alt modelleri, ailenin marka ve ad desenine göre eşleştirir */
+function matchEngines(){
+ if(typeof ENGINES2==="undefined")return;
+ const L=ENGINES2.filter(e=>e.re).map(e=>({...e,r:new RegExp(e.re),h:e.haric&&new RegExp(e.haric),mr:e.m&&new RegExp(e.m),bs:new Set(e.b||[])}));
+ Object.values(VARS).forEach(v=>{
+  if(!v.tsb||v.motor)return;const t=norm(v.tip),mn=norm(v.model.ad);
+  const hit=L.find(e=>e.bs.has(v.brand.id)&&e.r.test(t)&&!(e.h&&e.h.test(t))&&(!e.mr||e.mr.test(mn))&&(!e.y0||v.y0>=e.y0)&&(!e.y1||v.y0<=e.y1));
+  if(hit){v.motor=hit.k;v.q+=" "+norm(famName(hit.k));FAMCOUNT[hit.k]=(FAMCOUNT[hit.k]||0)+1}});
+}
+function addTSB(){
+ if(typeof TSB==="undefined")return;
+ const key=s=>norm(s).replace(/[^a-z0-9]/g,"");
+ const bm=new Map(BRANDS.map(b=>[key(b.ad),b]));
+ TSB.forEach(([bad,models])=>{
+  let b=bm.get(key(bad));
+  if(!b){const id=slug(bad);const c=COL[id]||[bad.replace(/[^A-Za-zÇĞİÖŞÜçğıöşü]/g,"").slice(0,2).toLocaleUpperCase("tr"),pal(id)];b={id,ad:bad,kisa:c[0],renk:c[1],modeller:[]};BRANDS.push(b);bm.set(key(bad),b)}
+  const mm=new Map(b.modeller.map(m=>[key(m.ad),m]));
+  models.forEach(([mad,trims])=>{
+   let m=mm.get(key(mad));
+   if(!m){const id=slug(mad)||"m"+b.modeller.length;m={id,ad:mad,tip:"binek",detay:false,nesiller:[],varyant:[{id:`${b.id}-${id}-x`,kasa:"Tüm kasalar",motor:null,sanziman:[],kasaTip:[]}]};
+    VARS[m.varyant[0].id]={...m.varyant[0],brand:b,model:m,q:norm(b.ad+" "+mad)};b.modeller.push(m);mm.set(key(mad),m)}
+   m.tsb=(m.tsb||[]).concat(trims.map(([code,tip,mask,fam])=>{
+    const ys=[];for(let i=0;i<15;i++)if(mask&(1<<i))ys.push(2012+i);
+    const id="t-"+code,kasa="Model yılı: "+(ys.length>1?ys[0]+"–"+ys[ys.length-1]:ys[0]);
+    const up=m.ad.toLocaleUpperCase("en")+" ";const ad=tip.toLocaleUpperCase("en").startsWith(up)?tip.slice(up.length):tip;
+    VARS[id]={id,tsb:true,tip,y0:ys[0],brand:b,model:m,kasa,motor:fam&&FAM[fam]?fam:null,motorAd:ad,sanziman:[],kasaTip:[],yakit:"",q:norm(b.ad+" "+m.ad+" "+tip)};
+    return id}));
+  })});
+ BRANDS.sort((a,b)=>a.ad.localeCompare(b.ad,"tr"));
+}
+/* Alt model listesi: uzun listeler için süzme kutusu */
+function trimList(m){
+ return `<h2>Motor ve paket seçin <span class="sub">(${m.tsb.length} alt model)</span></h2><div class="search"><input id="tq" type="search" placeholder="Süz: 1.6, tdi, dsg, yıl…" aria-label="Alt model süz"></div><label class="check" style="border:0"><input type="checkbox" id="tonly"><span>Yalnızca arıza kaydı olanlar</span></label><div id="tres" class="list"></div>`}
+/* Alt model adını motor (üst grup) ve paket olarak ayırır */
+const TEK=/^(T-?GDI|GDI|MPI|CRDI|TDI|TSI|TFSI|FSI|DCI|TCE|SCE|HDI|BLUEHDI|E-HDI|PURETECH|VTI|THP|MULTIJET|MJET|JTD|JTDM|TB|FIRE|CDTI|TDCI|TI-VCT|ECOBOOST|ECOBLUE|DIG-T|I-VTEC|VTEC|I-DTEC|D-4D|D-CAT|HYBRID|SKYACTIV-G|SKYACTIV-D|CDI|ETSI|E-TSI|ETDI|TFSIE|E-TFSI|BLUEDCI|EDCI|E-DCI|MHEV|T-JET|MULTIAIR|DIESEL|TURBO|D|I|T)$/i;
+function motorOf(ad){
+ const w=ad.split(/\s+/);let i=w.findIndex(x=>/^\d[.,]\d[a-z]{0,4}$/i.test(x)),n=1;
+ if(i>=0){if(w[i+1]&&TEK.test(w[i+1]))n=2}else i=w.findIndex(x=>/^[a-z]?\d{3}[a-z]{0,2}$/i.test(x));
+ if(i<0)return["Diğer",ad];
+ return[w.slice(i,i+n).join(" ").toLocaleUpperCase("en"),w.slice(0,i).concat(w.slice(i+n)).join(" ")||ad]}
+function bindTrims(m,action,yr){
+ const mine=garageIds(),open=new Set();
+ const draw=()=>{const w=norm($("#tq").value).trim().split(/\s+/).filter(Boolean);
+  const l=m.tsb.filter(id=>{const v=VARS[id];if(yr&&!inYears(v,yr))return false;if($("#tonly")&&$("#tonly").checked&&!issueCount(id))return false;const t=v.q+" "+v.kasa;return w.every(k=>/^20\d\d$/.test(k)?inYears(v,+k):t.includes(k))});
+  const g=new Map();l.forEach(id=>{const [k,p]=motorOf(VARS[id].motorAd);(g.get(k)||g.set(k,[]).get(k)).push([id,p])});
+  const keys=[...g.keys()].sort((a,b)=>(a==="Diğer")-(b==="Diğer")||a.localeCompare(b,"tr",{numeric:true}));
+  $("#tres").innerHTML=keys.map(k=>`<details class="motor" data-k="${esc(k)}" ${w.length||open.has(k)||keys.length===1?"open":""}><summary><b>${esc(k)}</b><span class="sub">${g.get(k).length} paket</span></summary><div class="list">${g.get(k).map(([id,p])=>{const v=VARS[id];return `<div class="row" onclick="${action(id)}"><div><div class="t">${esc(p)}</div><div class="sub">${esc(v.kasa)}</div>${issueCount(id)?`<div class="sub"><b>${issueCount(id)} arıza</b></div>`:""}</div>${mine.includes(id)?`<span class="sub" style="margin-left:auto">✓ Garajımda</span>`:chev}</div>`}).join("")}</div></details>`).join("")||`<div class="empty">Sonuç yok.</div>`;
+  $("#tres").querySelectorAll("details").forEach(d=>d.ontoggle=()=>{if(w.length)return;d.open?open.add(d.dataset.k):open.delete(d.dataset.k)});a11y($("#tres"))};
+ $("#tq").oninput=draw;if($("#tonly"))$("#tonly").onchange=draw;draw()}
+const inYears=(v,y)=>{const n=(v.kasa.match(/\d{4}/g)||[]).map(Number);return !n.length||y>=n[0]&&y<=n[n.length-1]};
+const hasYears=v=>/\d{4}/.test(v.kasa||"");
+
+/* Eski sürümün sıra numaralı kimliklerini ve araçtan bağımsız garaj verisini taşır */
+function migrate(){
+ const g=LS.get("garaj",null);
+ if(g){const list=CLEAN.garaj(g).map(x=>!VARS[x]&&LEGACY[x]?LEGACY[x]:x);LS.set("garaj",list);if(list.length)LS.set("aracEklendi",true)}
+ const gid=garageIds()[0];
+ if(gid&&VARS[gid]){
+  const ob=LS.get("garajBilgi",null);if(ob){const all=read("bilgi",{});all[gid]=ob;if(LS.set("bilgi",all))LS.del("garajBilgi")}
+  const ol=LS.get("gunluk",null);if(ol){const all=read("gunlukler",{});all[gid]=ol;if(LS.set("gunlukler",all))LS.del("gunluk")}
+ }
+ const is=LS.get("issues",[]);let changed=false;
+ if(Array.isArray(is)){is.forEach(i=>{if(i&&i.varyant&&!VARS[i.varyant]&&LEGACY[i.varyant]){i.varyant=LEGACY[i.varyant];changed=true}});if(changed)LS.set("issues",is)}
+}
+
+/* ================= Ortak parçalar ================= */
+const userIssues=()=>read("issues",[]);
+const allIssues=()=>ISSUES.concat(userIssues());
+const issueById=id=>allIssues().find(x=>x.id===id);
+/* Marka, model, alt model adı ve yıla göre eşleşme */
+const RX=new Map();const rx=s=>RX.get(s)||RX.set(s,new RegExp(s,"i")).get(s);
+function hedefte(h,v){
+ if(!v.tsb||!h.b.includes(v.brand.id))return false;
+ if(h.model&&!rx(h.model).test(v.model.ad)||h.modelHaric&&rx(h.modelHaric).test(v.model.ad))return false;
+ const ad=(v.tip||"").toLocaleUpperCase("en");
+ if(!rx(h.ad).test(ad)||h.haric&&rx(h.haric).test(ad))return false;
+ const y=v.kasa.match(/\d{4}/g).map(Number);return y[0]<=h.yil[1]&&y[y.length-1]>=h.yil[0]}
+function issuesFor(v,pool){
+ /* Bir kayıt tek bir hedefe (hedef) ya da birden çok marka/model/motora (hedefler) bağlanabilir */
+ const l=(pool||allIssues()).filter(i=>(i.hedef&&hedefte(i.hedef,v))||(i.hedefler||[]).some(h=>hedefte(h,v))||(v.motor&&(i.motor||[]).includes(v.motor))||(i.sanziman||[]).some(g=>(v.sanziman||[]).includes(g))||i.varyant===v.id);
+ /* Aynı sorunu anlatan (ayni anahtarlı) kayıtlardan yalnızca kaynağı en çok olanı göster */
+ const en=new Map();l.forEach(i=>{if(!i.ayni)return;const b=en.get(i.ayni);if(!b||(i.kaynak||[]).length>(b.kaynak||[]).length)en.set(i.ayni,i)});
+ return l.filter(i=>!i.ayni||en.get(i.ayni)===i)}
+const SEVRANK={guvenlik:3,maliyetli:2,kozmetik:1};
+const bySeverity=(a,b)=>SEVRANK[b.sev]-SEVRANK[a.sev]||b.maliyet-a.maliyet;
+const siblings=code=>Object.values(VARS).filter(v=>v.motor===code&&!v.tsb);
+const vname=v=>`${v.brand.ad} ${v.model.ad}${v.motorAd?" "+v.motorAd:""}`;
+const MAX_ARAC=10;
+const garageIds=()=>read("garaj",[]).filter(id=>VARS[id]);
+const mine=id=>read("votes",{})[id]||{};
+const costs=id=>read("costs",{})[id]||[];
+const comments=id=>read("comments",{})[id]||[];
+function median(a){if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+/* Marka logoları ticari marka olduğu için harf rozeti kullanılır */
+function badge(b,size){const st=size?`width:${size}px;height:${size}px;font-size:${Math.round(size/3.1)}px;margin:0`:"";return `<div class="badge" aria-hidden="true" style="background:${esc(b.renk)};${st}">${esc(b.kisa)}</div>`}
+const money=n=>"₺".repeat(n||1);
+const backBtn=`<button class="back" onclick="AR.back()" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
+const chev=`<span class="chev" aria-hidden="true">›</span>`;
+const ico={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',car:'<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',code:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',light:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',engine:'<path d="M4 10h3l2-3h6v3h3l2 2v5h-2v-2h-2v3H8l-2-3H4z"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ico[n]}</svg>`;
+const isStandalone=()=>ANDROID_APP||PREVIEW||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+/* Ana sayfadaki kurulum önerisi: yalnızca kurulabiliyorsa ve kapatılmadıysa */
+function installCard(){
+ if(isStandalone()||LS.get("kurKapat",false)||!(installPrompt||isIOS()))return"";
+ return `<div class="note"><b>Uygulamayı kurun</b><div>${installPrompt?"Ana ekrandan açın, internetsiz de kullanın.":"Safari’de Paylaş → “Ana Ekrana Ekle”."}</div>${installPrompt?`<button class="link" onclick="AR.install()">Kur</button> `:""}<button class="link" onclick="AR.hideInstall()">Kapat</button></div>`}
+const modelHref=(b,m)=>m.detay?`#/model/${b.id}/${m.id}`:`#/arac/${m.varyant[0].id}`;
+/* Kaydın hangi marka ve modellere ait olduğunu kısa bir satırda gösterir */
+function ilgili(i){const hs=i.hedefler||(i.hedef?[i.hedef]:[]);if(!hs.length)return i.ara?i.ara[0]:"";
+ const ad=id=>{const b=BRANDS.find(x=>x.id===id);return b?b.ad:id};
+ const grup=h=>{const md=(h.model||"").replace(/[\^$()]/g,"").split("|").filter(x=>x&&!/[\\\[\]?*+.]/.test(x));
+  return h.b.map(ad).join(" · ")+(md.length&&md.length<=4?" — "+md.join(" / "):"")};
+ const l=[...new Set(hs.map(grup))];return l.length>3?l.slice(0,3).join("; ")+" …":l.join("; ")}
+function issueCard(i,v,ctx){return `<div class="issue" onclick="AR.go('#/sorun/${i.id}${v?`?v=${v.id}`:""}')"><div class="h"><b>${esc(i.baslik)}</b></div>${ctx&&ilgili(i)?`<div class="sub" style="margin-top:2px">${esc(ilgili(i))}</div>`:""}<div class="sub" style="margin-top:4px">${esc(i.belirti)}</div>${(i.obd||[]).length||i.kullanici?`<div class="meta">${(i.obd||[]).length?`<span>Arıza Kodu: ${(i.obd||[]).map(esc).join(", ")}</span>`:""}${i.kullanici?"<span>Sizin kaydınız</span>":""}</div>`:""}</div>`}
+function riskCard(list){
+ if(!list.length)return `<div class="card"><b>Kayıt yok</b><p class="sub">Bu, aracın sorunsuz olduğu anlamına gelmez; uygulamada henüz bilgi bulunmuyor.</p></div>`;
+ return `<div class="card"><b>${list.length} arıza kaydı</b><p class="sub">Yalnızca uygulamadaki kayıtları özetler; aracınızın güvenilirliği hakkında bir not değildir.</p></div>`}
+function famList(){const q=norm(typeof famQ==="string"?famQ:"").trim().split(/\s+/).filter(Boolean);
+ const fams=Object.keys(FAM).filter(k=>{const t=norm(famName(k)+" "+k+" "+(FAM[k].uretici||"")+" "+(FAM[k].yakit||""));return q.every(w=>t.includes(w))}).sort((x,y)=>famName(x).localeCompare(famName(y),"tr",{numeric:true}));
+ return `<p class="sub">Aynı motoru kullanan tüm araçlar ve ortak arızalar (A–Z)</p><div class="search"><input id="fq" type="search" placeholder="Motor ara: örn. TSI, dCi, 1.5…" aria-label="Motor ara" value="${esc(typeof famQ==="string"?famQ:"")}" oninput="AR.famFilter(this.value)"></div><div class="list" id="flist">${fams.map(k=>{const c=allIssues().filter(i=>(i.motor||[]).includes(k)).length,n=FAMCOUNT[k]||0;return `<div class="row" onclick="AR.go('#/motor/${encodeURIComponent(k)}')"><div><div class="t">${esc(famName(k))}</div><div class="sub">${[n?`${n} araç seçeneği`:"",FAM[k].yakit||"",c?`${c} arıza`:""].filter(Boolean).join(" · ")}</div></div>${chev}</div>`}).join("")||`<div class="empty">Sonuç yok.</div>`}</div>`}
+let famQ="";
+
+/* ================= Ekranlar ================= */
+let filter="tumu",lastQuery="",installPrompt=null;
+function Home(){
+ const gids=garageIds();
+ let body="";
+ if(filter==="ciddi")body=`<h2>Arızalar <span class="sub" id="gc"></span></h2><p class="sub">Tüm arızalar A–Z sıralı. Arıza, parça veya marka yazarak arayın.</p><div class="search"><input id="gq" type="search" placeholder="Arıza ara: örn. triger, turbo, yağ…" aria-label="Arıza ara"></div><div id="glist" class="list"></div>`
+ else if(filter==="motor")body=`<h2>Motor Aileleri</h2>${famList()}`;
+ else body=`<h2>Markalar <span class="sub">(${BRANDS.length})</span></h2><div class="grid">${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')">${badge(b)}<span>${esc(b.ad)}</span></div>`).join("")}</div>`;
+ app.innerHTML=`<header class="top"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><h1>E-Sanayi</h1><button class="back" style="margin-left:auto" onclick="AR.go('#/hakkinda')" aria-label="Hakkında ve ayarlar">i</button></header>
+ <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
+ <div class="chips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>k==="obd"||k==="kontrol"?`<button class="chip" onclick="AR.go('#/${k}')">${t}</button>`:`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
+ ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
+ ${installCard()}
+ ${body}
+ <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.<br><a href="#/hakkinda">Hakkında, gizlilik ve yedekleme</a></p>`;
+ if(filter==="ciddi")bindG()}
+function gList(q){const w=norm(q).trim().split(/\s+/).filter(Boolean);
+ return allIssues().filter(i=>{const t=norm([i.baslik,i.belirti,i.neden,i.ara?i.ara[0]:"",ilgili(i),(i.obd||[]).join(" ")].join(" "));return w.every(k=>t.includes(k))}).sort((x,y)=>x.baslik.localeCompare(y.baslik,"tr")||ilgili(x).localeCompare(ilgili(y),"tr"))}
+function bindG(){const draw=()=>{const l=gList($("#gq").value);$("#glist").innerHTML=l.map(i=>issueCard(i,null,true)).join("")||`<div class="empty">Sonuç yok.</div>`;$("#gc").textContent=`(${l.length})`;a11y($("#glist"))};$("#gq").oninput=draw;draw()}
+const _ic=new Map();
+const issueCount=id=>{if(!_ic.has(id)){const v=VARS[id];_ic.set(id,v?issuesFor(v).length:0)}return _ic.get(id)};
+const modelCount=m=>(m.tsb||[]).concat(m.varyant.map(v=>v.id)).filter(id=>issueCount(id)>0).length;
+function Brand(id){const b=BRANDS.find(x=>x.id===id);if(!b)return NotFound();
+ app.innerHTML=`<header class="top">${backBtn}${badge(b,42)}<h1>${esc(b.ad)}</h1></header><p class="sub">Modelinizi seçin (${b.modeller.length} model)</p><div class="list">${[...b.modeller].map(m=>[m,modelCount(m)]).sort(([x,cx],[y,cy])=>(cy>0)-(cx>0)||y.detay-x.detay||!!y.tsb-!!x.tsb||x.ad.localeCompare(y.ad,"tr",{numeric:true})).map(([m,mc])=>`<div class="row" onclick="AR.go('${modelHref(b,m)}')"><div><div class="t">${esc(m.ad)}</div>${mc?`<div class="sub"><b>Arıza kaydı var (${mc} seçenekte)</b></div>`:""}<div class="sub">${m.tsb?`${m.tsb.length} alt model${m.detay?" · arıza kayıtlı motorlar":""}`:m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:"Motor bilgisi henüz yok"}${m.tip==="hafif-ticari"?" · Hafif ticari":""}</div></div>${chev}</div>`).join("")}</div>`}
+function Model(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.find(x=>x.id===mid);if(!m)return NotFound();
+ const groups={};m.varyant.forEach(v=>{(groups[v.ni]=groups[v.ni]||[]).push(v)});
+ app.innerHTML=`<header class="top">${backBtn}<h1>${esc(b.ad+" "+m.ad)}</h1></header><p class="sub">${m.detay?"Arıza kayıtları için motorunuzu seçin; tüm donanımlar aşağıdaki alt model listesinde.":"Alt modelinizi seçin"}</p>${(m.detay||!m.tsb?Object.values(groups):[]).map(vs=>{const n=vs[0];return `<h2>${esc(trKasa(n.nesil))} <span class="sub">${esc(n.yillar||"")}</span></h2>${n.kasaTip.length?`<p class="sub" style="margin-top:-6px">${esc(n.kasaTip.join(" · "))}</p>`:""}<div class="list">${vs.map(v=>{const c=issuesFor(VARS[v.id]).length;return `<div class="row" onclick="AR.go('#/arac/${v.id}')"><div><div class="t">${esc(v.motorAd||m.ad)}</div><div class="sub">${esc(v.yakit||"")}${v.sanziman.length?" · "+esc(gearTxt(v)):""}</div>${c?`<div class="sub"><b>${c} arıza</b></div>`:""}</div>${chev}</div>`}).join("")}</div>`}).join("")}${m.tsb?modelSorunlari(m)+trimList(m):""}`;
+ if(m.tsb)bindTrims(m,id=>`AR.go('#/arac/${id}')`)}
+/* Model sayfası: alt modellerde geçen arızalar, kaç alt modelde göründüğüyle birlikte */
+function modelSorunlari(m){const pool=allIssues(),c=new Map();
+ m.tsb.forEach(id=>{const v=VARS[id];if(v)issuesFor(v,pool).forEach(i=>{const e=c.get(i.id)||c.set(i.id,{i,n:0}).get(i.id);e.n++})});
+ const l=[...c.values()].sort((a,b)=>bySeverity(a.i,b.i)||b.n-a.n);if(!l.length)return"";
+ return `<details class="motor" style="margin:14px 0"><summary><b>Bu modelde bildirilen sorunlar</b><span class="sub">${l.length} kayıt</span></summary><p class="sub">Alt modellerdeki kayıtlardan derlendi. Aracınıza özel sonuç için aşağıdan alt modelinizi seçin.</p><div class="list">${l.map(({i,n})=>`<div class="row" onclick="AR.go('#/sorun/${i.id}')"><div><div class="t">${esc(i.baslik)}</div><div class="sub">${n} alt modelde</div></div>${chev}</div>`).join("")}</div></details>`}
+function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&FAM[v.motor];const list=issuesFor(v).sort(bySeverity);const inG=garageIds().includes(id);
+ const sib=v.motor?[...new Set(siblings(v.motor).filter(s=>s.brand.id!==v.brand.id||s.model.id!==v.model.id).map(s=>s.brand.ad+" "+s.model.ad))]:[];
+ app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}</div></div></header>
+ ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="#/motor/${encodeURIComponent(v.motor)}">${esc(famName(v.motor))}</a></b></div>`:""}</div></div><div class="note">${v.motor?"Motor ailesi, alt model adı ve yıla göre eşleştirildi. Motor kodunu servisten doğrulayın.":"Bu alt model için motor bilgisi henüz eklenmedi; arıza kaydı bulunmaması sorun olmadığı anlamına gelmez."}</div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="#/motor/${encodeURIComponent(v.motor)}">${esc(famName(v.motor))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
+ <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button><button class="btn ghost" onclick="AR.go('#/kontrol/${id}')">2. el kontrol</button></div>
+ ${sib.length?`<div class="note">Aynı motor ailesi: ${esc(sib.slice(0,8).join(", "))}${sib.length>8?` ve ${sib.length-8} model daha`:""}. <a href="#/motor/${encodeURIComponent(v.motor)}">Motor sayfası ›</a></div>`:""}
+ <h2>Arızalar (${list.length})</h2>
+ <div class="list">${list.length?list.map(i=>issueCard(i,v)).join(""):`<div class="empty">Bu araç için henüz arıza kaydı yok. Kayıtlı araçları görmek için Arızalar listesine ya da model sayfasındaki “Yalnızca arıza kaydı olanlar” seçeneğine bakın.</div>`}</div>
+ ${NMAP[`${v.brand.id}|${v.model.ad}`]&&v.motorAd&&!v.tsb?`<h2>ABD verisi (NHTSA)</h2><div class="card" id="nht"></div>`:""}
+ <h2>Geri çağırma</h2><div class="card"><p class="sub">Aracınızın geri çağırma kapsamında olup olmadığını şasi numarasıyla yetkili servise sorabilirsiniz. Resmi kayıtlar:</p><div class="list" style="margin-top:8px"><a class="row" href="https://ec.europa.eu/safety-gate-alerts/screen/search" target="_blank" rel="noopener"><div><div class="t">AB Safety Gate</div><div class="sub">Avrupa geri çağırma uyarıları</div></div>${chev}</a><a class="row" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener"><div><div class="t">NHTSA geri çağırmaları</div><div class="sub">ABD geri çağırma kayıtları</div></div>${chev}</a></div></div>
+ <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;
+ if($("#nht"))loadNHTSA(v)}
+function MotorList(){famQ="";app.innerHTML=`<header class="top">${backBtn}<h1>Motor Aileleri</h1></header>${famList()}`}
+function MotorPage(code){const f=FAM[code];if(!f)return NotFound();const vs=siblings(code);const list=allIssues().filter(i=>(i.motor||[]).includes(code)).sort(bySeverity);
+ const models=[...new Map(vs.map(v=>[v.brand.id+v.model.id,v])).values()];
+ app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">Motor ailesi · ${esc(code)}</div><h1 style="font-size:22px">${esc(f.ad||code)}</h1></div></header>
+ <div class="card"><div class="spec"><div><small>Yakıt</small><b>${esc(f.yakit||"-")}</b></div><div><small>Triger</small><b>${esc(f.triger||"-")}</b></div>${f.uretici?`<div class="wide"><small>Üretici</small><b>${esc(f.uretici)}</b></div>`:""}${f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div>${f.not?`<p class="sub" style="margin-top:8px">${esc(f.not)}</p>`:""}</div>
+ <h2>Motorun Arızaları (${list.length})</h2><div class="list">${list.map(i=>issueCard(i)).join("")||`<div class="empty">Bu motor ailesi için henüz kayıt yok.</div>`}</div>
+ <h2>Bu motoru kullanan modeller (${models.length})</h2><div class="list">${models.map(v=>`<div class="row" onclick="AR.go('#/arac/${v.id}')">${badge(v.brand,40)}<div><div class="t">${esc(v.brand.ad+" "+v.model.ad)}</div><div class="sub">${esc(v.kasa)} · ${esc(v.motorAd)}</div></div>${chev}</div>`).join("")}</div>`}
+const filePick=(id,accept,text)=>`<label class="file btn ghost"><span>${text}</span><input type="file" id="${id}" accept="${accept}" onchange="this.previousElementSibling.textContent=this.files[0]?this.files[0].name:'${text}'"></label>`;
+function videoLinks(i,v){
+ const u=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+ const arac=v?v.brand.ad+" "+v.model.ad+" ":"";
+ /* Birden çok motora ait kayıtta seçili aracın motoru aranır */
+ const motor=v&&v.motor&&(i.motor||[]).length>1?famName(v.motor).split(" (")[0].split(" / ")[0]:"";
+ let diller=[];
+ if(i.ara){const [ad,konu]=i.ara;diller=DILLER.map(([kod,dil],n)=>[dil,(arac+(motor||ad)+" "+KONULAR[konu][n]).trim()])}
+ else if(i.obd&&i.obd.length)diller=DILLER.map(([kod,dil])=>[dil,arac+i.obd[0]]);
+ return `<a class="btn yt" href="${u(arac+i.yt)}" target="_blank" rel="noopener">▶ Türkçe videolar</a>${diller.length?`<h3 class="yabanci">Yabancı videolar</h3><div class="diller">${diller.map(([dil,q])=>`<a class="btn ghost" href="${u(q)}" target="_blank" rel="noopener">${dil}</a>`).join("")}</div>`:""}`}
+const kaynakSayisi=i=>new Set((i.kaynak||[]).map(([,u])=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}})).size;
+function Issue(id,vid){const i=issueById(id);if(!i)return NotFound();
+ /* Adresten gelen değer asla doğrudan kullanılmaz; yalnızca katalogdaki araç */
+ const v=VARS[vid]||null;const m=mine(id);const cm=comments(id);const cs=costs(id);const vals=cs.map(c=>c.tl);
+ app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">${v?esc(vname(v)):"Arıza"}</div><h1 style="font-size:21px">${esc(i.baslik)}</h1></div></header>
+  ${(i.obd||[]).length?`<p style="margin:0 0 4px"><b>Arıza Kodu:</b> ${i.obd.map(o=>`<a href="#/obd?q=${encodeURIComponent(o)}">${esc(o)}</a>`).join(", ")}</p>`:""}
+  <h2>Belirti</h2><p>${esc(i.belirti)}</p>
+ ${i.neden?`<h2>Olası kök neden</h2><p>${esc(i.neden)}</p>`:""}
+ ${i.not?`<p class="sub" style="margin-top:6px">Not: ${esc(i.not)}</p>`:""}
+ ${i.cozum?.length?`<h2>Çözüm yolu</h2><div class="card"><ol class="steps">${i.cozum.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
+ <h2>Çözüm videoları</h2><div class="list">${videoLinks(i,v)}</div>
+ <h2>Yorum</h2>
+ <div class="card">
+  <label for="cm" style="margin-top:0">Nasıl çözdünüz?</label><textarea id="cm" placeholder="Hangi parça çıktı, kaç km’de, nerede yaptırdınız?"></textarea>
+  ${filePick("cp","image/*","Fotoğraf Ekle")}
+  <button class="btn" style="margin-top:12px" onclick="AR.addComment('${id}')">Yorumu kaydet</button>
+  ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${esc(c.m)}</div>${c.img?`<img src="${esc(c.img)}" alt="Eklediğiniz fotoğraf">`:""}<button class="link" onclick="AR.delComment('${id}',${k})">Sil</button></div>`).join("")}
+ </div>
+ ${i.kullanici?`<button class="btn ghost" style="margin-top:14px;color:var(--red)" onclick="AR.delIssue('${id}')">Bu kaydımı sil</button>`:""}`}
+function Add(vid){const v=VARS[vid];if(!v)return NotFound();
+ app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">${esc(vname(v))}</div><h1 style="font-size:22px">Kendi kaydımı ekle</h1></div></header>
+ <label for="fb">Sorun başlığı</label><input type="text" id="fb" maxlength="200" placeholder="Örn. Soğukta marş geç basıyor">
+ <label for="fbel">Belirti</label><textarea id="fbel" maxlength="2000" placeholder="Ne oluyor, ne zaman oluyor?"></textarea>
+ <label for="fkm">Kaç km’de oldu?</label><input type="text" id="fkm" maxlength="60" placeholder="Örn. 95.000 km">
+ <label for="fobd">OBD arıza kodu (varsa)</label><input type="text" id="fobd" maxlength="5" autocapitalize="characters" placeholder="Örn. P0299">
+ <label for="fcoz">Çözüm (biliyorsanız)</label><textarea id="fcoz" maxlength="2000"></textarea>
+ ${v.motor?`<label class="check" style="border:0"><input type="checkbox" id="fmotor" checked><span>Aynı motoru kullanan tüm araçlarda göster</span></label>`:""}
+ <button class="btn" style="margin-top:16px" onclick="AR.saveIssue('${vid}')">Kaydet</button>
+ <p class="foot">Kayıtlar yalnızca bu cihazda tutulur, başkalarıyla paylaşılmaz.</p>`}
+/* 2. el kontrol: marka → model → motor/paket; her adımda listeye geçilebilir */
+let chkYear=0;
+const yearBar=()=>{const now=new Date().getFullYear();return `<label for="cy" style="margin-top:0">Model yılı</label><select id="cy" onchange="AR.setYear(this.value)" aria-label="Model yılı"><option value="0">Tüm yıllar</option>${Array.from({length:now-1999},(_,k)=>now-k).map(y=>`<option value="${y}" ${chkYear===y?"selected":""}>${y}</option>`).join("")}</select>`};
+const modelYear=m=>{if(!chkYear)return true;const l=(m.tsb||[]).map(id=>VARS[id]).concat(m.varyant.filter(v=>hasYears(v)));return !l.length||l.some(v=>inYears(v,chkYear))};
+function CheckPick(bid,mid){
+ const b=bid&&BRANDS.find(x=>x.id===bid),m=b&&mid&&b.modeller.find(x=>x.id===mid);
+ if(bid&&!b||mid&&!m)return NotFound();
+ const head=t=>`<header class="top">${backBtn}<h1>2. el kontrol</h1></header>${yearBar()}<p class="sub">${t}${chkYear?` · ${chkYear} model yılına uygun seçenekler`:""}</p>`;
+ if(!b){app.innerHTML=head("Önce model yılını seçin (istemezseniz “Tüm yıllar” kalsın), sonra aracın markasını seçin.")+`<div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/kontrol-sec/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;return}
+ const all=(id,t)=>`<button class="btn" style="margin-bottom:12px" onclick="AR.go('#/kontrol/${id}')">${esc(t)}</button>`;
+ if(!m){app.innerHTML=head(esc(b.ad)+" · isterseniz model seçerek daraltın")+all("mk--"+b.id,b.ad+" için kontrol listesi")+`<div class="list">${[...b.modeller].filter(modelYear).sort((x,y)=>y.detay-x.detay||!!y.tsb-!!x.tsb||x.ad.localeCompare(y.ad,"tr",{numeric:true})).map(y=>`<div class="row" onclick="AR.go('#/kontrol-sec/${b.id}/${y.id}')"><div><div class="t">${esc(y.ad)}</div></div>${chev}</div>`).join("")||`<div class="empty">Bu yıl için model bulunamadı.</div>`}</div>`;return}
+ const vs=(m.detay||!m.tsb?m.varyant.filter(v=>v.motor):[]).filter(v=>!chkYear||inYears(v,chkYear));
+ app.innerHTML=head(esc(b.ad+" "+m.ad)+" · isterseniz motor ve paket seçerek daraltın")+all(`md--${b.id}--${m.id}`,m.ad+" için kontrol listesi")+
+  (vs.length?`<h2>Motorlar</h2><div class="list">${vs.map(v=>`<div class="row" onclick="AR.go('#/kontrol/${v.id}')"><div><div class="t">${esc(v.motorAd)}</div><div class="sub">${esc(v.kasa)}${v.sanziman.length?" · "+esc(gearTxt(VARS[v.id])):""}</div></div>${chev}</div>`).join("")}</div>`:"")+(m.tsb?trimList(m):"");
+ if(m.tsb)bindTrims(m,id=>`AR.go('#/kontrol/${id}')`,chkYear)}
+/* Kontrol listesinin kapsamı: tek araç, bir modelin tümü ya da bir markanın tümü */
+function checkScope(id){
+ if(VARS[id]){const v=VARS[id];return{ad:vname(v),issues:issuesFor(v),genel:false}}
+ const [tip,bid,mid]=String(id||"").split("--");const b=BRANDS.find(x=>x.id===bid);
+ const models=!b?[]:tip==="mk"?b.modeller:tip==="md"?b.modeller.filter(x=>x.id===mid):[];
+ if(!models.length)return null;
+ const found=new Map();
+ models.forEach(m=>m.varyant.map(v=>v.id).concat(m.tsb||[]).forEach(vid=>issuesFor(VARS[vid]).forEach(i=>{if(!found.has(i.id))found.set(i.id,[i,new Set()]);found.get(i.id)[1].add(m.ad)})));
+ const issues=[...found.values()].map(([i,set])=>{const l=[...set];return{...i,kontrol:(i.kontrol||i.belirti)+(tip==="mk"?` (İlgili: ${l.slice(0,4).join(", ")}${l.length>4?" ve diğerleri":""})`:"")}});
+ return{ad:tip==="mk"?b.ad:b.ad+" "+models[0].ad,issues,genel:true}}
+const BASE_CHECKS=[["b-servis","Servis/bakım geçmişi","Faturalar ve servis kayıtları eksiksiz mi?"],["b-ekspertiz","Ekspertiz","Boya-değişen ve şasi kontrolü yaptırıldı mı?"],["b-obd","Arıza kodları","OBD ile kayıtlı arıza kodu var mı?"],["b-geri","Geri çağırma","Şasi numarasıyla açık geri çağırma kontrol edildi mi?"]];
+const checkItems=sc=>BASE_CHECKS.concat([...sc.issues].sort(bySeverity).map(i=>[i.id,i.baslik,i.kontrol||i.belirti]));
+const checkState=vid=>cleanCheck(LS.get("check_"+vid,{}));
+function Check(vid){const sc=checkScope(vid);if(!sc)return NotFound();const st=checkState(vid);const items=checkItems(sc);const done=items.filter(([k])=>st[k]).length;
+ app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">${esc(sc.ad)}</div><h1 style="font-size:22px">2. el kontrol listesi</h1></div></header>
+ ${sc.genel?`<p class="sub">Genel liste: maddelerin hepsi her motor ve pakette geçerli değildir. Daraltmak için geri dönüp seçim yapın.</p>`:""}
+ <div class="note">${done} / ${items.length} madde kontrol edildi</div><div class="bar" style="margin-bottom:12px"><i style="width:${done/items.length*100}%;background:var(--blue)"></i></div>
+ <div class="card">${items.map(([k,t,d])=>`<label class="check"><input type="checkbox" ${st[k]?"checked":""} onchange="AR.ck('${vid}','${k}',this.checked)"><div><b>${esc(t)}</b><div class="sub">${esc(d)}</div></div></label>`).join("")}</div>
+ <button class="btn ghost" style="margin-top:12px" onclick="AR.shareCheck('${vid}')">Listeyi kopyala</button>`}
+function Search(){app.innerHTML=`<header class="top">${backBtn}<div class="search" style="flex:1;margin:0"><input id="q" type="search" placeholder="Örn. golf tdi, P2002, DSG" aria-label="Ara" value="${esc(lastQuery)}"></div></header><div id="res" class="list"></div>`;
+ const q=$("#q");q.oninput=()=>{lastQuery=q.value;doSearch(q.value)};if(!lastQuery)q.focus();doSearch(lastQuery)}
+function doSearch(s){const n=norm(s).trim();const res=$("#res");if(!n){res.innerHTML=`<p class="sub">Marka, model, motor (1.6 tdi, K9K…) veya arıza kodu (P2002…) yazın.</p>`;return}
+ const words=n.split(/\s+/);const all=t=>{const x=norm(t);return words.every(w=>x.includes(w))};
+ const ms=[];BRANDS.forEach(b=>b.modeller.forEach(m=>{if(all(b.ad+" "+m.ad))ms.push([b,m])}));
+ const vs=Object.values(VARS).filter(v=>(v.motor||v.tsb)&&words.every(w=>v.q.includes(w))).slice(0,20);
+ const is=allIssues().filter(i=>all([i.baslik,i.belirti,(i.obd||[]).join(" ")].join(" "))).slice(0,12);
+ const codes=Object.entries(OBD).filter(([k,d])=>all(k+" "+d)).slice(0,6);
+ res.innerHTML=(ms.length?`<h2>Modeller</h2>`+ms.slice(0,12).map(([b,m])=>`<div class="row" onclick="AR.go('${modelHref(b,m)}')">${badge(b,40)}<div><div class="t">${esc(b.ad+" "+m.ad)}</div><div class="sub">${m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:"Motor detayları hazırlanıyor"}</div></div>${chev}</div>`).join(""):"")+(vs.length?`<h2>Motor seçenekleri</h2>`+vs.map(v=>`<div class="row" onclick="AR.go('#/arac/${v.id}')">${badge(v.brand,40)}<div><div class="t">${esc(v.brand.ad+" "+v.model.ad+" "+v.motorAd)}</div><div class="sub">${esc(v.kasa)}</div></div>${chev}</div>`).join(""):"")+(codes.length?`<h2>OBD kodları</h2>`+codes.map(([k,d])=>`<div class="row" onclick="AR.go('#/obd?q=${k}')"><div><div class="t">${k}</div><div class="sub">${esc(d)}</div></div>${chev}</div>`).join(""):"")+(is.length?`<h2>Arızalar</h2>`+is.map(i=>issueCard(i)).join(""):"")+(!ms.length&&!vs.length&&!is.length&&!codes.length?`<div class="empty">Sonuç bulunamadı.</div>`:"");a11y(res)}
+function Tools(){const T=[["light","İkaz ışıkları","Hangi lamba yanarken sürülür?","#/ikaz"],["wand","Belirti sihirbazı","Belirtiyi seç, olası arızaları gör","#/belirti"],["engine","Motor Aileleri","Ortak motoru kullanan araçlar","#/motorlar"],["car","Garajım","Bakım ve masraf kayıtları","#/garaj"],["shield","Hakkında","Gizlilik, yedekleme, kurulum","#/hakkinda"]];
+ app.innerHTML=`<header class="top"><h1>Araçlar</h1></header><div class="tiles">${T.map(([i,t,d,h])=>`<div class="tile" onclick="AR.go('${h}')"><div class="ic">${svg(i)}</div><b>${t}</b><div class="sub">${d}</div></div>`).join("")}</div>`}
+function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü</h1></header><div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
+ const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>!n||norm(k+" "+d).includes(n));
+  $("#ores").innerHTML=ents.map(([k,d])=>{const rel=allIssues().filter(i=>(i.obd||[]).includes(k));return `<div class="card"><h3>${k}</h3><div>${esc(d)}</div>${rel.length?`<div class="list" style="margin-top:10px">${rel.map(i=>issueCard(i)).join("")}</div>`:""}</div>`}).join("")||`<div class="empty">Bu kod sözlükte yok. Aracınızın sayfasından kendi kaydınız olarak ekleyebilirsiniz.</div>`;a11y($("#ores"))};
+ $("#oq").oninput=draw;draw()}
+const LIC=['<path d="M3 11h11l2 2h4"/><path d="M3 11v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3"/><path d="M6 8h5M8.5 8v3"/><path d="M21 15.5c-1 1.4-1.4 1.9-1.4 2.5a1.4 1.4 0 0 0 2.8 0c0-.6-.4-1.1-1.4-2.5z"/><path d="M3 11.5L1.5 10"/>', '<path d="M8 4v9.5a3.2 3.2 0 1 0 4 0V4a2 2 0 0 0-4 0z"/><path d="M10 8v6"/><path d="M15 7h5M15 11h5"/><path d="M3 20c1.7-2 3.3 2 5 0s3.3 2 5 0 3.3 2 5 0"/>', '<circle cx="12" cy="12" r="5"/><path d="M12 9.5v3M12 14.8v.1"/><path d="M5.5 6.5a8 8 0 0 0 0 11M18.5 6.5a8 8 0 0 1 0 11"/>', '<rect x="3" y="8" width="18" height="11" rx="1.5"/><path d="M6.5 8V5.5h3V8M14.5 8V5.5h3V8"/><path d="M6.5 13.5h4M16.5 11.5v4M14.5 13.5h4"/>', '<circle cx="8" cy="5.5" r="2"/><path d="M8 8.5c-1.7.5-2.3 2-2.3 4l.8 5h3"/><path d="M8 8.5l3.2 3.8h2"/><circle cx="17" cy="14.5" r="4"/>', '<circle cx="10" cy="12" r="7.5"/><circle cx="10" cy="12" r="1.8"/><path d="M2.8 10l5.6 1.2M17.2 10l-5.6 1.2M10 13.8V19.4"/><path d="M21 6.5v5M21 15v.1"/>', '<path d="M7 9h3V7h5v2h2l2 2h2v5h-2l-1.5 2.5H9L6 15.5V13H4v-3h3z"/><path d="M2 11.5v3"/>', '<path d="M7 9h3V7h5v2h2l2 2h2v5h-2l-1.5 2.5H9L6 15.5V13H4v-3h3z"/><path d="M2 11.5v3"/><path d="M5.2 3.5L3.5 5.2M12 2.5v2M18.8 3.5l1.7 1.7"/>', '<circle cx="12" cy="12" r="8"/><text x="12" y="14.8" font-size="5.6" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">ABS</text><path d="M4.5 6.5a9 9 0 0 0 0 11M19.5 6.5a9 9 0 0 1 0 11"/>', '<path d="M5.5 19c-1.2-3.2-1.2-9.8 1.5-12.5C8.5 5 15.5 5 17 6.5c2.700 2.700 2.700 9.300 1.500 12.500h-3c-.7-1.500-1.200-3-3-3H11.500c-1.800 0-2.300 1.500-3 3z"/><path d="M12 8.5v4M12 14v.1"/>', '<rect x="5.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M2.5 12h3M18.5 12h3"/><circle cx="9.500" cy="10" r=".7"/><circle cx="12.500" cy="10" r=".7"/><circle cx="15" cy="10" r=".7"/><circle cx="9.500" cy="14" r=".7"/><circle cx="12.500" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/>', '<path d="M4 15c0-5 3-5 3 0s3 5 3 0 3-5 3 0 3 5 3 0"/><path d="M17 15h3"/><path d="M4 20h16"/><path d="M7 4v3M12 4v3M17 4v3"/>', '<path d="M12 3c-3.800 4.800-6 7.700-6 10.600a6 6 0 0 0 12 0C18 10.700 15.800 7.800 12 3z"/><text x="12" y="16.300" font-size="5.500" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif" font-weight="700">Ad</text>', '<path d="M4 14l1.800-4.200A2 2 0 0 1 7.600 8.500h6.800a2 2 0 0 1 1.800 1.300L18 14"/><path d="M3.500 14h15v3h-15z"/><circle cx="7" cy="17.500" r="1.300"/><circle cx="15" cy="17.500" r="1.300"/><path d="M4 21c2-1.200 3 1.200 5 0s3 1.200 5 0 3 1.200 5 0"/>'];
+function Lights(){app.innerHTML=`<header class="top">${backBtn}<h1>İkaz ışıkları</h1></header><p class="sub">Kırmızı: ciddi uyarı. Sarı: yakın zamanda kontrol ettirin. Aracınızın kullanım kılavuzu her zaman önceliklidir.</p><div class="card" style="margin-top:10px">${LIGHTS.map(([c,t,d],k)=>`<div class="light"><span class="lic" style="color:${c}" role="img" aria-label="${esc(t)} simgesi"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIC[k]||""}</svg></span><div><b>${esc(t)}</b><div class="sub">${esc(d)}</div></div></div>`).join("")}</div>`}
+let symSel=[];
+function symScore(i){const T=norm([i.baslik,i.belirti,i.neden].join(" "));return symSel.filter(k=>(i.etiket||[]).includes(k)||(()=>{const p=(SYMPTOMS.find(s=>s[0]===k)||[])[2];return p&&new RegExp(p).test(T)})()).length}
+function Symptom(){const gids=garageIds();let scope=LS.get("symScope",null);if(scope===null)scope=gids[0]||"";const sv=VARS[scope]||null;
+ const pool=sv?issuesFor(sv):allIssues();const res=symSel.length?pool.map(i=>[i,symScore(i)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||bySeverity(a[0],b[0])):[];
+ app.innerHTML=`<header class="top">${backBtn}<h1>Belirti sihirbazı</h1></header>
+ <label for="sv">Araç</label><select id="sv" onchange="AR.setScope(this.value)"><option value="">Tüm araçlar</option>${gids.map(x=>`<option value="${x}" ${scope===x?"selected":""}>Garajım: ${esc(vname(VARS[x]))}</option>`).join("")}</select>
+ <label>Ne hissediyorsunuz?</label><div class="chips wrap">${SYMPTOMS.map(([k,t])=>`<button class="chip ${symSel.includes(k)?"on":""}" aria-pressed="${symSel.includes(k)}" onclick="AR.sym('${k}')">${t}</button>`).join("")}</div>
+ <h2>${symSel.length?`Olası arızalar (${res.length})`:"Belirti seçin"}</h2><div class="list">${res.map(([i])=>issueCard(i,sv)).join("")||(symSel.length?`<div class="empty">Eşleşen kayıt yok.</div>`:"")}</div>
+ <p class="foot">Bu bir teşhis değildir; olası arızaları gösterir. Kesin teşhis için arıza kodlarını okutun.</p>`}
+const BAKIM=[["yag","Motor yağı ve yağ filtresi",10000],["triger","Triger kayışı / zinciri ve seti",90000],["polen","Polen (kabin) filtresi",15000],["hava","Hava filtresi",15000],["yakit","Yakıt filtresi",30000],["buji","Buji",40000],["balata","Fren balatası",40000],["hidrolik","Fren hidroliği",40000],["antifriz","Antifriz (soğutma suyu)",60000],["sanziman","Şanzıman yağı",60000],["lastik","Lastik değişimi",50000]];
+function bakimKayit(vid,k){const g=read("bilgi",{})[vid]||{},b=(read("bakim",{})[vid]||{})[k]||{};
+ if(k==="yag")return{km:b.km||g.yagKm||"",ar:b.ar||g.aralik||"10000",d:b.d||""};
+ return{km:b.km||"",ar:b.ar||String((BAKIM.find(x=>x[0]===k)||[])[2]||""),d:b.d||""}}
+function sonraki(r,cur){if(!r.km||!r.ar)return"";const due=+r.km+ +r.ar,kal=cur?due-cur:null;return`Sonraki: ${due.toLocaleString("tr-TR")} km${kal==null?"":kal>0?` · ${kal.toLocaleString("tr-TR")} km kaldı`:" · zamanı geldi"}`}
+function nextService(vid){const g=read("bilgi",{})[vid]||{};if(!g.km)return"";const l=BAKIM.map(([k,n])=>{const r=bakimKayit(vid,k);if(!r.km||!r.ar)return null;return[n,+r.km+ +r.ar-(+g.km)]}).filter(Boolean).sort((x,y)=>x[1]-y[1]);if(!l.length)return"";const[n,kal]=l[0];return kal<=0?`${n}: zamanı geldi`:`${n}: ${kal.toLocaleString("tr-TR")} km kaldı`}
+let logEdit=null;
+const tarih=x=>x.d?new Date(x.d+"T12:00:00").toLocaleDateString("tr-TR"):day(x.t);
+/* Araç görünümü: kullanıcının fotoğrafı, yoksa seçtiği renkte temsili çizim */
+const RENKLER=[["#f4f4f2","Beyaz"],["#17181a","Siyah"],["#b9bec4","Gümüş"],["#6b7078","Gri"],["#b3141c","Kırmızı"],["#1d4ea8","Mavi"],["#14284b","Lacivert"],["#1f5c43","Yeşil"],["#6a1f2b","Bordo"],["#c9b99a","Bej"],["#5a3d2b","Kahverengi"],["#e8b30c","Sarı"],["#e0661f","Turuncu"]];
+function bodyType(v){const t=(v.model.ad+" "+(v.tip||v.kasa||"")).toLocaleUpperCase("en");
+ if(/RANGER|HILUX|L200|AMAROK|NAVARA|D-MAX|MUSSO|FULLBACK/.test(t))return"pikap";
+ if(/TRANSIT|COURIER|CONNECT|DOBLO|FIORINO|DUCATO|SCUDO|CADDY|CRAFTER|TRANSPORTER|CARAVELLE|SPRINTER|VITO|KANGOO|MASTER|TRAFIC|BERLINGO|PARTNER|BOXER|JUMPER|JUMPY|EXPERT|RIFTER|COMBO|VIVARO|DOKKER|PROACE|BIPPER|NEMO|PRATICO/.test(t))return"ticari";
+ if(/SEDAN|FLUENCE|SYMBOL|LINEA|PASSAT|JETTA|SUPERB|ELANTRA|COROLLA(?! CROSS)/.test(t)&&!/\bHB\b|\bSW\b|VARIANT|COMBI/.test(t))return"sedan";
+ if(/QASHQAI|TIGUAN|TUCSON|SPORTAGE|DUSTER|3008|2008|5008|CAPTUR|KADJAR|AUSTRAL|T-ROC|T-CROSS|TAIGO|KODIAQ|KAROQ|KAMIQ|ATECA|ARONA|KUGA|PUMA|C-HR|RAV4|CROSS|SUV|DISCOVERY|DEFENDER|RANGE|T10X|X[1-7]\b|Q[2-8]\b|XC\d|GL[A-Z]\b|AIRCROSS|MOKKA|GRANDLAND|JUKE|X-TRAIL|BAYON|KONA|STONIC|SORENTO|TIGGO|RENEGADE|COMPASS/.test(t))return"suv";
+ return"hb"}
+const BODY={hb:"M14 72V52l12-4 26-24q4-4 12-4h62q9 0 15 7l20 23 27 7q8 3 8 11v4z",sedan:"M10 72V54l30-7 30-22q5-4 14-4h48q8 0 14 5l28 22 20 5q6 2 6 9v10z",suv:"M14 72V44l12-5 22-22q4-4 12-4h78q9 0 14 7l17 25 25 7q6 2 6 10v10z",ticari:"M12 72V18q0-6 8-6h112q9 0 15 7l23 26 24 8q6 2 6 9v10z",pikap:"M10 72V46h72l12-24q3-5 11-5h34q8 0 13 6l17 23 23 7q8 3 8 10v9z"};
+let photoList=[];
+const look=id=>read("gorunum",{})[id]||{};
+function carArt(v,cls){const g=look(v.id);
+ const src=g.foto||(g.web&&g.web.src);
+ if(src)return`<img class="art ${cls}" src="${esc(src)}" alt="${esc(vname(v))}">`;
+ const c=g.renk||"#b9bec4",t=bodyType(v),cam={hb:"M62 29q2-3 7-3h24v20H45zM99 26h26q6 0 10 5l13 15H99z",sedan:"M76 30q3-3 9-3h19v20H53zM110 27h21q5 0 9 3l20 17h-50z",suv:"M57 23q2-3 7-3h32v22H39zM102 20h35q6 0 9 5l11 17h-55z",ticari:"M116 20h15q5 0 9 5l19 21h-43z",pikap:"M101 26q2-3 6-3h14v22H92zM127 23h11q5 0 8 4l13 18h-32z"}[t];
+ return`<svg class="art ${cls}" viewBox="0 0 200 96" role="img" aria-label="Temsili araç çizimi"><path d="${BODY[t]}" fill="${c}" stroke="#64748b" stroke-width="1.5"/><path d="${cam}" fill="#334a63"/>${[50,154].map(x=>`<circle cx="${x}" cy="73" r="17" fill="#111827"/><circle cx="${x}" cy="73" r="8" fill="#cbd5e1"/>`).join("")}</svg>`}
+function lookCard(id){const g=look(id);return`<div class="card">${carArt(VARS[id],"big")}
+ ${g.foto?`<button class="btn ghost" onclick="AR.setLook('${id}','foto','')">Fotoğrafı kaldır</button>`:g.web?`<p class="sub">Fotoğraf: ${esc(g.web.by)} · <a href="${esc(g.web.page)}" target="_blank" rel="noopener">Wikimedia Commons kaynağı</a></p><button class="btn ghost" onclick="AR.findPhoto('${id}')">Başka fotoğraf seç</button><button class="btn ghost" style="margin-top:8px" onclick="AR.setLook('${id}','web',null)">Fotoğrafı kaldır</button>`:`<button class="btn" style="margin-bottom:10px" onclick="AR.findPhoto('${id}')">Aracımın gerçek fotoğrafını bul</button><p class="sub">Temsili çizimdir. Aracınızın rengini seçin ya da kendi fotoğrafını ekleyin.</p><div class="swatches">${RENKLER.map(([c,n])=>`<button class="swatch ${g.renk===c?"on":""}" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${g.renk===c}" onclick="AR.setLook('${id}','renk','${c}')"></button>`).join("")}</div><label class="btn ghost file">Aracımın fotoğrafını ekle<input type="file" accept="image/*" onchange="AR.setPhoto('${id}',this.files[0])"></label>`}</div>`}
+const addCarBtn=n=>n<MAX_ARAC?`<button class="btn" onclick="AR.go('#/arac-ekle')">+ Yeni Araç Ekle</button>`:`<p class="sub" style="text-align:center">En fazla ${MAX_ARAC} araç ekleyebilirsiniz.</p>`;
+function Garage(id){const ids=garageIds();
+ if(id&&ids.includes(id))return GarageCar(id);
+ app.innerHTML=`<header class="top"><h1>Garajım</h1>${ids.length?`<span class="sub" style="margin-left:auto">${ids.length} / ${MAX_ARAC} araç</span>`:""}</header>
+ ${ids.length?ids.map(x=>{const v=VARS[x],ns=nextService(x);return `<div class="garage" onclick="AR.go('#/garaj/${x}')">${carArt(v,"thumb")}<div><b style="margin-top:0">${esc(vname(v))}</b><span class="sub">${esc(v.kasa)}</span><br><span class="sub">${issuesFor(v).length} arıza kaydı${ns?" · "+esc(ns):""}</span></div><div class="go">›</div></div>`}).join(""):`<div class="empty">Garajınızda araç yok.</div>`}
+ ${addCarBtn(ids.length)}
+ ${ids.length?`<p class="foot">Bakım hatırlatıcı ve araç günlüğü için aracın üzerine dokunun.</p>`:""}`}
+function GarageCar(gid){const v=VARS[gid];
+ const g=read("bilgi",{})[gid]||{};const log=read("gunlukler",{})[gid]||[];const ns=nextService(gid);const total=log.reduce((s,x)=>s+(+x.tl||0),0);const le=logEdit&&logEdit.gid===gid?log[logEdit.k]:null;
+ app.innerHTML=`<header class="top">${backBtn}<h1>Aracım</h1></header>
+ <div class="garage" onclick="AR.go('#/arac/${gid}')"><div><span class="tag">ARACIM</span><b>${esc(vname(v))}</b><span class="sub">${issuesFor(v).length} arıza kaydı · arızalara git</span></div><div class="go">›</div></div>
+ ${lookCard(gid)}
+ <h2>Bakım</h2><div class="card">
+ ${ns?`<div class="note" style="margin-top:0">${esc(ns)}</div>`:""}
+ <p class="sub" style="margin-top:0">Yaptırdığınız bakımın km ve tarihini, tekrar için km aralığını girin. İstediğinizi boş bırakabilir, sonra değiştirebilirsiniz.</p>
+ <label for="gkm" style="margin-top:0">Güncel km</label><input type="number" min="0" id="gkm" inputmode="numeric" value="${esc(g.km||"")}">
+ ${BAKIM.map(([k,n])=>{const r=bakimKayit(gid,k);return `<div class="bk"><b>${n}</b><div class="spec plain"><div><label for="bk_${k}_km">Yapıldığı km</label><input type="number" min="0" id="bk_${k}_km" inputmode="numeric" value="${esc(r.km)}"></div><div><label for="bk_${k}_ar">Tekrar (km)</label><input type="number" min="0" id="bk_${k}_ar" inputmode="numeric" value="${esc(r.ar)}"></div><div class="wide"><label for="bk_${k}_d">Tarih</label><input type="date" id="bk_${k}_d" value="${esc(r.d)}"></div></div><div class="sub">${esc(sonraki(r,+g.km||0))}</div></div>`}).join("")}
+ <button class="btn" style="margin-top:10px" onclick="AR.saveGarage('${gid}')">Kaydet</button></div>
+ <h2>Diğer bakım ve masraflar</h2><div class="card">
+ <div class="kv"><span>Toplam kayıtlı masraf</span><b>${tl(total)}</b></div>
+ <label for="lnote">Yapılan işlem</label><input type="text" id="lnote" maxlength="300" placeholder="Örn. Balata değişimi, akü, lastik" value="${esc(le?le.n:"")}">
+ <div class="spec plain" style="margin-top:8px"><div><label for="ld">Tarih</label><input type="date" id="ld" value="${esc(le?le.d:"")}"></div><div><label for="ltl">Fiyat (₺)</label><input type="number" min="0" id="ltl" inputmode="numeric" value="${esc(le?le.tl:"")}"></div><div class="wide"><label for="lkm">Km</label><input type="number" min="0" id="lkm" inputmode="numeric" value="${esc(le?le.km:g.km||"")}"></div></div>
+ <div class="btns" style="margin-top:10px"><button class="btn ghost" onclick="AR.addLog('${gid}')">${le?"Güncelle":"Ekle"}</button>${le?`<button class="btn ghost" onclick="AR.cancelLog()">Vazgeç</button>`:""}</div>
+ ${log.map((x,k)=>`<div class="comment"><div class="who">${tarih(x)}${x.km?" · "+(+x.km).toLocaleString("tr-TR")+" km":""}</div><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(x.n)}</span><b>${x.tl?tl(+x.tl):""}</b></div><button class="link" onclick="AR.editLog('${gid}',${k})">Düzenle</button> <button class="link" onclick="AR.delLog('${gid}',${k})">Sil</button></div>`).join("")}
+ </div>
+ <button class="btn ghost" style="margin-top:14px" onclick="AR.toggleGarage('${gid}')">Aracı garajdan çıkar</button>
+ <p class="foot">Günlük ve bakım bilgisi araca bağlı saklanır; aracı tekrar eklerseniz geri gelir.</p>`}
+/* ================= Araç ekleme (ilk giriş ve Garajım) ================= */
+let pickBase=null,pickQuery="",pending=null;
+function AddCar(bid,mid){
+ const b=bid&&BRANDS.find(x=>x.id===bid),m=b&&mid&&b.modeller.find(x=>x.id===mid);
+ if(bid&&!b||mid&&!m)return NotFound();
+ const ilk=!garageIds().length;
+ const head=`<header class="top">${b?backBtn:""}<h1>Araç Ekle</h1><button class="back" style="margin-left:auto" onclick="AR.pickClose()" aria-label="Kapat">✕</button></header>`;
+ if(!b){app.innerHTML=head+`<p class="sub">${ilk?"Aracınızı ekleyin; arızalarını, bakım hatırlatıcısını ve günlüğünü tek yerde görün.":"Eklemek istediğiniz aracın markasını seçin."}</p>
+  <div class="search"><input id="pq" type="search" placeholder="Marka veya model ara" aria-label="Marka veya model ara" value="${esc(pickQuery)}"></div><div id="pres"></div>`;
+  const draw=()=>{pickQuery=$("#pq").value;const w=norm(pickQuery).trim().split(/\s+/).filter(Boolean);
+   if(!w.length)$("#pres").innerHTML=`<div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/arac-ekle/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;
+   else{const ms=[];BRANDS.forEach(x=>x.modeller.forEach(y=>{const t=norm(x.ad+" "+y.ad);if(w.every(k=>t.includes(k)))ms.push([x,y])}));
+    $("#pres").innerHTML=`<div class="list">${ms.slice(0,40).map(([x,y])=>`<div class="row" onclick="AR.go('#/arac-ekle/${x.id}/${y.id}')">${badge(x,40)}<div><div class="t">${esc(x.ad+" "+y.ad)}</div></div>${chev}</div>`).join("")||`<div class="empty">Sonuç yok.</div>`}</div>`}
+   a11y($("#pres"))};
+  $("#pq").oninput=draw;draw();return}
+ if(!m){app.innerHTML=head+`<p class="sub">${esc(b.ad)} · modelinizi seçin</p><div class="list">${[...b.modeller].sort((x,y)=>y.detay-x.detay||!!y.tsb-!!x.tsb||x.ad.localeCompare(y.ad,"tr",{numeric:true})).map(y=>`<div class="row" onclick="AR.go('#/arac-ekle/${b.id}/${y.id}')"><div><div class="t">${esc(y.ad)}</div></div>${chev}</div>`).join("")}</div>`;return}
+ const groups={};m.varyant.forEach(v=>{(groups[v.ni]=groups[v.ni]||[]).push(v)});const mevcut=garageIds();
+ const row=v=>`<div class="row" onclick="AR.pickCar('${v.id}')"><div><div class="t">${esc(v.motorAd||"Bu modeli ekle")}</div><div class="sub">${m.detay?esc(v.yakit||"")+(v.sanziman.length?" · "+esc(gearTxt(VARS[v.id])):""):"Motor bilgisi henüz yok"}</div></div>${mevcut.includes(v.id)?`<span class="sub" style="margin-left:auto">✓ Garajımda</span>`:chev}</div>`;
+ app.innerHTML=head+`<p class="sub">${esc(b.ad+" "+m.ad)} · ${m.detay?"kasa kuşağını ve motorunuzu seçin":"aracı ekleyin"}</p>`+(m.detay||!m.tsb?Object.values(groups):[]).map(vs=>{const n=vs[0];return `${m.detay?`<h2>${esc(trKasa(n.nesil))} <span class="sub">${esc(n.yillar||"")}</span></h2>`:""}<div class="list">${vs.map(row).join("")}</div>`}).join("")+(m.tsb?trimList(m):"");
+ if(m.tsb)bindTrims(m,id=>`AR.pickCar('${id}')`)}
+function addToGarage(id){const ids=garageIds();
+ if(ids.includes(id)){toast("Bu araç zaten garajınızda");return true}
+ if(ids.length>=MAX_ARAC){toast(`Garaj dolu: en fazla ${MAX_ARAC} araç`);return false}
+ if(!save("garaj",ids.concat(id)))return false;
+ LS.set("aracEklendi",true);toast("Garajınıza eklendi");return true}
+/* Seçim adımlarını geçmişten çıkarıp hedef sayfaya geçer: geri tuşu seçiciye dönmez */
+function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){location.hash=h}render();window.scrollTo(0,0)}
+function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
+ if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
+
+function About(){
+ const standalone=isStandalone();
+ app.innerHTML=`<header class="top">${backBtn}<h1>Hakkında</h1></header>
+ <div class="card"><b>E-Sanayi</b><p class="sub">Bağımsız bir bilgi uygulamasıdır; hiçbir araç markasının resmi uygulaması değildir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir ve aracınızda görüleceği anlamına gelmez. Teşhis ve onarım için yetkin bir servise başvurun.</p><p class="sub">Alt model listesi: Türkiye Sigorta Birliği kasko değer listesi, Aralık 2026 (model yılı 2012–2026).</p></div>
+ <h2>Gizlilik</h2><div class="card"><p class="sub">Garajınız, notlarınız ve masraf kayıtlarınız yalnızca bu cihazda saklanır. Hesap yoktur, reklam veya analiz aracı kullanılmaz. Video ve resmi kayıt bağlantıları ilgili siteyi açar.</p><a href="gizlilik.html">Gizlilik metnini oku ›</a></div>
+ ${standalone?"":`<h2>Uygulamayı kur</h2><div class="card">${installPrompt?`<button class="btn" onclick="AR.install()">Cihazıma kur</button>`:`<p class="sub"><b>iPhone/iPad:</b> Safari’de Paylaş → “Ana Ekrana Ekle”.<br><b>Android / bilgisayar:</b> Tarayıcı menüsünden “Uygulamayı yükle” veya “Ana ekrana ekle”.</p>`}</div>`}
+ <h2>Verilerim</h2><div class="card"><p class="sub">Tarayıcı verisi silinirse kayıtlarınız da silinir. Ara sıra yedek alın.</p>
+ <div class="btns" style="margin-top:8px"><button class="btn ghost" onclick="AR.backup()">Yedek al</button><button class="btn ghost" onclick="AR.restoreForm()">Geri yükle</button></div>
+ <button class="btn ghost" style="margin-top:8px;color:var(--red)" onclick="AR.wipe()">Tüm verilerimi sil</button></div>`}
+function NotFound(){app.innerHTML=`<header class="top">${backBtn}<h1>Bulunamadı</h1></header><div class="empty">Bu sayfa yok.</div>`}
+
+/* ================= NHTSA (ABD) — data/nhtsa-map.json varsa görünür ================= */
+let NMAP={},nOff=false,nFail=0;const NSNAPS={};
+async function getSnap(bid){if(bid in NSNAPS)return NSNAPS[bid];try{const r=await fetch(`data/nhtsa/${encodeURIComponent(bid)}.json`);NSNAPS[bid]=r.ok?await r.json():null}catch(e){NSNAPS[bid]=null}return NSNAPS[bid]}
+const NCOMP={"AIR BAGS":"Hava yastıkları","ENGINE":"Motor","ENGINE AND ENGINE COOLING":"Motor ve soğutma","POWER TRAIN":"Şanzıman / aktarma","ELECTRICAL SYSTEM":"Elektrik sistemi","STEERING":"Direksiyon","SERVICE BRAKES":"Frenler","SERVICE BRAKES, HYDRAULIC":"Frenler (hidrolik)","SERVICE BRAKES, ELECTRIC":"Frenler (elektrikli)","SERVICE BRAKES, AIR":"Frenler (havalı)","TRAILER HITCHES":"Çeki demiri","INTERIOR LIGHTING":"İç aydınlatma","PARKING BRAKE":"El freni","SUSPENSION":"Süspansiyon","FUEL/PROPULSION SYSTEM":"Yakıt / tahrik sistemi","FUEL SYSTEM, GASOLINE":"Yakıt sistemi (benzin)","FUEL SYSTEM, DIESEL":"Yakıt sistemi (dizel)","FUEL SYSTEM, OTHER":"Yakıt sistemi","HYBRID PROPULSION SYSTEM":"Hibrit / elektrikli tahrik","ELECTRONIC STABILITY CONTROL (ESC)":"ESP","VEHICLE SPEED CONTROL":"Hız kontrolü","STRUCTURE":"Gövde / şasi","VISIBILITY":"Görüş / cam / silecek","VISIBILITY/WIPER":"Görüş / silecek","LATCHES/LOCKS/LINKAGES":"Kapı kilitleri / mandallar","SEATS":"Koltuklar","SEAT BELTS":"Emniyet kemerleri","TIRES":"Lastikler","WHEELS":"Jantlar","EXTERIOR LIGHTING":"Dış aydınlatma","BACK OVER PREVENTION":"Geri görüş / park","FORWARD COLLISION AVOIDANCE":"Çarpışma önleme","LANE DEPARTURE":"Şerit takip","EQUIPMENT":"Ekipman","CHILD SEAT":"Çocuk koltuğu","UNKNOWN OR OTHER":"Diğer / belirsiz","EXHAUST SYSTEM":"Egzoz sistemi","COMMUNICATION":"İletişim / multimedya","AIR CONDITIONING":"Klima","BRAKES":"Frenler"};
+const trComp=c=>{const k=String(c||"").split(":")[0].trim().toUpperCase();return NCOMP[k]||"Diğer"};
+const splitComps=s=>String(s||"").split(/,(?! )/).map(x=>x.trim()).filter(Boolean);
+function genYears(v){const m=String(v.yillar||"").match(/(\d{4})(?:\D+(\d{4}))?/);if(!m)return[];const a=+m[1],b=m[2]?+m[2]:(/\+/.test(v.yillar)?new Date().getFullYear():a);const ys=[];for(let y=Math.max(a,1995);y<=Math.min(b,new Date().getFullYear());y++)ys.push(y);return ys}
+const nurl="https://api.nhtsa.gov";
+async function njson(u,t=2){for(let i=0;i<t;i++){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),30000);try{const r=await fetch(u,{signal:ac.signal});if(r.status===400||r.status===404){try{return await r.json()}catch(_){return{results:[]}}}if(!r.ok)throw new Error("http "+r.status);return await r.json()}catch(e){if(i===t-1)throw e}finally{clearTimeout(tm)}}}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+async function nYear(mk,phrase,exc,y,snap){
+ const key=`${mk}|${phrase}|${y}`;
+ if(snap&&snap.d&&snap.d[key])return snap.d[key];
+ const ck="nh3_"+key,c=LS.get(ck,null);if(c&&Date.now()-c.t<7*864e5)return c.d;
+ if(nOff)throw new Error("offline");
+ const re=new RegExp("(^|[^A-Z0-9])"+reEsc(phrase)+"($|[^A-Z0-9])","i"),ex=exc?new RegExp(exc,"i"):null;
+ const names=async t=>{const j=await njson(`${nurl}/products/vehicle/models?modelYear=${y}&make=${encodeURIComponent(mk)}&issueType=${t}`);return [...new Set([phrase.toUpperCase(),...(j.results||[]).map(r=>String(r.model).toUpperCase())])].filter(n=>re.test(n)&&!(ex&&ex.test(n.replace(new RegExp(reEsc(phrase),"i"),""))))};
+ const [nc,nr]=await Promise.all([names("c"),names("r")]);
+ const d={c:0,comp:{},crash:0,fire:0,inj:0,r:[]};const seen=new Set();
+ for(const n of nc){const j=await njson(`${nurl}/complaints/complaintsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(n)}&modelYear=${y}`);(j.results||[]).forEach(x=>{d.c++;if(x.crash)d.crash++;if(x.fire)d.fire++;d.inj+=x.numberOfInjuries||0;splitComps(x.components).forEach(k=>d.comp[k]=(d.comp[k]||0)+1)})}
+ for(const n of nr){const j=await njson(`${nurl}/recalls/recallsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(n)}&modelYear=${y}`);(j.results||j.Results||[]).forEach(x=>{if(seen.has(x.NHTSACampaignNumber))return;seen.add(x.NHTSACampaignNumber);d.r.push([x.NHTSACampaignNumber,x.Component,String(x.Summary||"").slice(0,420),x.ReportReceivedDate])})}
+ LS.set(ck,{t:Date.now(),d});return d}
+function nhtsaFor(v){const items=NMAP[`${v.brand.id}|${v.model.ad}`];if(!items)return null;const gy=genYears(v);const jobs=[];items.forEach(([mk,ph,f,t,exc])=>gy.filter(y=>y>=f&&y<=t).forEach(y=>jobs.push([mk,ph,exc||"",y])));return{items,jobs}}
+const dmy=s=>String(s||"").split("/").reverse().join("");
+async function loadNHTSA(v){const box=$("#nht");if(!box)return;const N=nhtsaFor(v);
+ const fail=`<p class="sub">NHTSA verisine şu an ulaşılamadı. İnternet bağlantınızı kontrol edip daha sonra tekrar deneyin.</p><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls ›</a>`;
+ if(!N.jobs.length){box.innerHTML=`<p class="sub">Bu kuşak (${esc(v.yillar)}) ABD’de satılmadığı için NHTSA kaydı yok. ABD’deki karşılığı: ${esc(N.items.map(i=>i[0]+" "+i[1]+" ("+i[2]+"–"+i[3]+")").join(", "))}.</p>`;return}
+ const snap=await getSnap(v.brand.id);if($("#nht")!==box)return;let done=0,fails=0;const res=new Array(N.jobs.length);box.innerHTML=`<p class="sub" id="nhp">ABD verisi yükleniyor… 0/${N.jobs.length} model yılı</p>`;
+ try{let i=0;const worker=async()=>{while(i<N.jobs.length){const k=i++;const [mk,ph,ex,y]=N.jobs[k];try{res[k]=[y,await nYear(mk,ph,ex,y,snap)];nFail=0}catch(e){res[k]=null;fails++;if(++nFail>=3){nOff=true;setTimeout(()=>{nOff=false;nFail=0},60000)}}done++;const p=$("#nhp");if(p)p.textContent=`ABD verisi yükleniyor… ${done}/${N.jobs.length} model yılı`}};await Promise.all([worker(),worker(),worker()])}
+ catch(e){if($("#nht")===box)box.innerHTML=fail;return}
+ if($("#nht")!==box)return;
+ const ok=res.filter(Boolean);if(!ok.length){box.innerHTML=fail;return}
+ const byY={};const comp={};let tot=0,crash=0,fire=0;const rec=new Map();
+ ok.forEach(([y,d])=>{byY[y]=(byY[y]||0)+d.c;tot+=d.c;crash+=d.crash;fire+=d.fire;Object.entries(d.comp).forEach(([k,n])=>{const t=trComp(k);comp[t]=(comp[t]||0)+n});d.r.forEach(r=>{if(!rec.has(r[0]))rec.set(r[0],{r,ys:[y]});else rec.get(r[0]).ys.push(y)})});
+ const ys=Object.keys(byY).map(Number).sort();const maxY=Math.max(1,...Object.values(byY));const comps=Object.entries(comp).sort((a,b)=>b[1]-a[1]).slice(0,7);const maxC=Math.max(1,...comps.map(c=>c[1]));
+ const recs=[...rec.values()].sort((a,b)=>dmy(b.r[3]).localeCompare(dmy(a.r[3])));
+ box.innerHTML=`<div class="spec"><div><small>Şikâyet</small><span class="big">${tot.toLocaleString("tr-TR")}</span></div><div><small>Geri çağırma</small><span class="big">${rec.size}</span></div><div><small>Kaza bildirilen</small><b>${+crash}</b></div><div><small>Yangın bildirilen</small><b>${+fire}</b></div></div>
+ <h3 style="margin-top:14px">Yıllara göre şikâyet</h3>${ys.map(y=>`<div class="kv" style="border:0;padding:3px 0"><span style="width:44px">${y}</span><div class="bar" style="flex:1;margin:6px 8px 0"><i style="width:${byY[y]/maxY*100}%;background:var(--blue)"></i></div><b style="width:42px;text-align:right">${+byY[y]}</b></div>`).join("")}
+ ${comps.length?`<h3 style="margin-top:14px">En çok şikâyet edilen sistemler</h3>${comps.map(([k,n])=>`<div style="margin:6px 0"><div class="kv" style="border:0;padding:0"><span>${esc(k)}</span><b>${+n}</b></div><div class="bar"><i style="width:${n/maxC*100}%;background:var(--amber)"></i></div></div>`).join("")}`:""}
+ <h3 style="margin-top:14px">Geri çağırmalar (${rec.size})</h3>${recs.slice(0,12).map(({r,ys})=>`<details class="comment"><summary><b>${esc(trComp(r[1]))}</b> <span class="sub">· ${esc(r[3]||"")} · ${esc(ys.sort().join(", "))}</span></summary><a href="https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(r[0])}" target="_blank" rel="noopener">NHTSA ${esc(r[0])} ›</a></details>`).join("")||`<p class="sub">Bu yıllar için geri çağırma yok.</p>`}${recs.length>12?`<p class="sub">+${recs.length-12} geri çağırma daha</p>`:""}
+ ${fails?`<p class="sub">${fails} model yılı yüklenemedi; gösterilen veriler eksik olabilir.</p>`:""}<p class="foot" style="text-align:left">${snap&&snap.t?`Veri tarihi: ${esc(snap.t)}. `:""}Kaynak: NHTSA (ABD). Veriler ABD’de satılan ${esc(N.items.map(i=>i[1]).join(" / "))} modeline aittir; Türkiye’deki motor ve donanım seçenekleri farklı olabilir.</p>`}
+
+/* ================= Eylemler ================= */
+let lastFocus=null,confirmFn=null;
+function modal(html){lastFocus=document.activeElement;$("#modal").innerHTML=`<div class="modal" onclick="if(event.target===this)AR.close()"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>`;$("#modal .sheet").focus()}
+function closeModal(){if(!$("#modal").innerHTML)return;$("#modal").innerHTML="";confirmFn=null;if(lastFocus&&lastFocus.isConnected)lastFocus.focus()}
+function ask(text,yes,fn){modal(`<p>${esc(text)}</p><div class="btns" style="margin-top:14px"><button class="btn ghost" onclick="AR.close()">Vazgeç</button><button class="btn danger" onclick="AR.yes()">${esc(yes)}</button></div>`);confirmFn=fn}
+const val=id=>{const e=$("#"+id);return e?e.value.trim():""};
+const clearFields=(...ids)=>ids.forEach(id=>{const e=$("#"+id);if(e)e.value=""});
+function backupText(){const data={};LS.keys().filter(k=>k in CLEAN||k.startsWith("check_")).forEach(k=>data[k]=LS.get(k,null));return JSON.stringify({app:"arac-rehberi",v:1,data})}
+function restore(text){
+ let j;try{j=JSON.parse(text)}catch(e){return toast("Bu metin geçerli bir yedek değil")}
+ if(!j||j.app!=="arac-rehberi"||!j.data||typeof j.data!=="object")return toast("Bu metin geçerli bir yedek değil");
+ let ok=true;Object.entries(j.data).forEach(([k,v])=>{if(v==null)return;
+  if(Object.prototype.hasOwnProperty.call(CLEAN,k))ok=save(k,CLEAN[k](v))&&ok;
+  else if(k.startsWith("check_")&&okKey(k.slice(6)))ok=save(k,cleanCheck(v))&&ok});
+ migrate();closeModal();render();if(ok)toast("Yedek geri yüklendi")}
+const AR={go,toast,
+ back(){if(depth>0)history.back();else go("#/")},
+ close:closeModal,
+ yes(){const f=confirmFn;closeModal();if(f)f()},
+ setFilter(k){filter=k;famQ="";render()},
+ setYear(v){chkYear=+v||0;render()},
+ famFilter(v){famQ=v;const el=$("#flist");if(!el)return;const h=document.createElement("div");h.innerHTML=famList();el.innerHTML=h.querySelector("#flist").innerHTML;a11y(el)},
+ seg(btn){btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")},
+ toggleGarage(id){const ids=garageIds();
+  if(!ids.includes(id)){if(addToGarage(id))render();return}
+  if(!save("garaj",ids.filter(x=>x!==id)))return;toast("Garajdan çıkarıldı");
+  if(location.hash.startsWith("#/garaj/"))replaceWith("#/garaj");else render()},
+ setLook(id,k,val){const all=read("gorunum",{});all[id]={...all[id],[k]:val};if(save("gorunum",all))render()},
+ async setPhoto(id,f){if(!f)return;const img=await shrink(f);if(!img)return toast("Fotoğraf okunamadı");AR.setLook(id,"foto",img)},
+ async findPhoto(id){const v=VARS[id];if(!v)return;
+  modal(`<h2 style="margin-top:0">${esc(v.brand.ad+" "+v.model.ad)}</h2><div id="ph"><p class="sub">Fotoğraflar aranıyor…</p></div><button class="btn ghost" style="margin-top:10px" onclick="AR.close()">Kapat</button>`);
+  const box=$("#ph");
+  try{
+   const q=new URLSearchParams({action:"query",format:"json",origin:"*",generator:"search",gsrnamespace:"6",gsrlimit:"20",gsrsearch:`${v.brand.ad} ${v.model.ad} filetype:bitmap`,prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"800",iiextmetadatafilter:"Artist|LicenseShortName"});
+   const j=await (await fetch("https://commons.wikimedia.org/w/api.php?"+q)).json();
+   const list=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).map(p=>{const i=(p.imageinfo||[])[0]||{},m=i.extmetadata||{};
+    const lic=(m.LicenseShortName||{}).value||"",who=new DOMParser().parseFromString((m.Artist||{}).value||"","text/html").body.textContent.trim();
+    return /^(CC0|CC BY|Public domain)/i.test(lic)&&cleanWeb({src:i.thumburl,page:i.descriptionurl,by:(who||"Bilinmiyor")+" · "+lic})}).filter(Boolean);
+   if(!box.isConnected)return;
+   photoList=list;
+   box.innerHTML=list.length?`<p class="sub">Aracınıza ve renginize en çok benzeyeni seçin.</p><div class="photos">${list.map((w,i)=>`<button onclick="AR.pickPhoto('${id}',${i})"><img src="${esc(w.src)}" alt="Fotoğraf ${i+1}" loading="lazy"><span>${esc(w.by)}</span></button>`).join("")}</div>`:`<div class="empty">Bu model için serbest lisanslı fotoğraf bulunamadı. Kendi fotoğrafınızı ekleyebilirsiniz.</div>`;
+  }catch(e){if(box.isConnected)box.innerHTML=`<div class="empty">Fotoğraflar alınamadı. İnternet bağlantınızı kontrol edin.</div>`}},
+ pickPhoto(id,i){if(!photoList[i])return;closeModal();AR.setLook(id,"web",photoList[i])},
+ pickCar(id){if(addToGarage(id))leavePicker("#/garaj")},
+ /* Çıkış: Garajım'dan gelindiyse oraya, ilk girişte ana sayfaya döner */
+ pickClose(){leavePicker(pickBase>0?"#/garaj":"#/")},
+ vote(id,k,btn){const all=read("votes",{});all[id]=all[id]||{};all[id][k]=!all[id][k];if(!save("votes",all))return;
+  /* Sayfa yeniden çizilmez; yazılmakta olan not kaybolmaz */
+  btn.classList.toggle("on",all[id][k]);btn.setAttribute("aria-pressed",all[id][k])},
+ async addComment(id){const m=val("cm");if(m.length<5)return toast("Biraz daha detay yazın");const f=$("#cp").files[0];const img=f?await shrink(f):null;
+  if(f&&!img)return toast("Fotoğraf okunamadı");
+  const all=read("comments",{});(all[id]=all[id]||[]).unshift({m,img,t:Date.now()});if(!save("comments",all))return;
+  clearFields("cm","cp");toast("Notunuz kaydedildi");render()},
+ delComment(id,k){ask("Bu not silinsin mi?","Sil",()=>{const all=read("comments",{});(all[id]||[]).splice(k,1);if(save("comments",all))render()})},
+ costForm(id){modal(`<h2 style="margin-top:0">Masraf ekle</h2><p class="sub">Toplam ne ödediniz? (parça + işçilik)</p><label for="ctl">Tutar (₺)</label><input type="number" min="0" id="ctl" inputmode="numeric"><label for="cyer">Nerede yaptırdınız?</label><select id="cyer"><option>Özel servis / sanayi</option><option>Yetkili servis</option><option>Kendim yaptım</option></select><label for="csehir">Şehir</label><input type="text" id="csehir" maxlength="60" placeholder="Örn. Bursa"><div class="btns" style="margin-top:14px"><button class="btn ghost" onclick="AR.close()">Vazgeç</button><button class="btn" onclick="AR.saveCost('${id}')">Kaydet</button></div>`)},
+ saveCost(id){const v=+val("ctl");if(!(v>0))return toast("Tutar girin");const all=read("costs",{});(all[id]=all[id]||[]).push({tl:v,yer:val("cyer"),sehir:val("csehir"),t:Date.now()});if(!save("costs",all))return;closeModal();toast("Masraf kaydedildi");render()},
+ delCost(id,k){ask("Bu masraf kaydı silinsin mi?","Sil",()=>{const all=read("costs",{});(all[id]||[]).splice(k,1);if(save("costs",all))render()})},
+ shopNote(id,vid){const i=issueById(id),v=VARS[vid];if(!i)return;const t=`SANAYİ NOTU\nAraç: ${v?vname(v)+" ("+v.kasa+")":"-"}\nSorun: ${i.baslik}\nBelirti: ${i.belirti}\n${(i.obd||[]).length?"Arıza kodları: "+i.obd.join(", ")+"\n":""}\nUstaya soracaklarım:\n• Arıza kodları okundu mu, kayıt verebilir misiniz?\n• Kök neden nedir, sadece belirtiyi mi gideriyoruz?\n• Parça orijinal mi, muadil mi? Marka ve kodu nedir?\n• Parça ve işçilik ayrı ayrı ne kadar?\n• Yapılan işin garantisi ne kadar?\n• Değişen parçayı görebilir miyim?`;
+  modal(`<h2 style="margin-top:0">Sanayi notu</h2><p class="sub">Servise giderken yanınızda olsun.</p><pre class="note-text" id="sn">${esc(t)}</pre><div class="btns"><button class="btn ghost" onclick="AR.close()">Kapat</button><button class="btn" onclick="AR.copy(document.getElementById('sn').textContent)">Kopyala</button></div>`)},
+ async copy(t){try{await navigator.clipboard.writeText(t);toast("Kopyalandı")}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();toast(ok?"Kopyalandı":"Kopyalanamadı, metni seçip kopyalayın")}},
+ saveIssue(vid){const v=VARS[vid];if(!v)return;const b=val("fb"),bel=val("fbel");if(b.length<5||bel.length<5)return toast("Başlık ve belirti en az 5 karakter olmalı");
+  const obd=val("fobd").toUpperCase();if(obd&&!OBD_RE.test(obd))return toast("OBD kodu P0299 biçiminde olmalı");
+  const coz=val("fcoz");const sev="maliyetli";
+  const it={id:"u"+Date.now(),baslik:b,belirti:bel,km:val("fkm")||"Belirtilmedi",obd:obd?[obd]:[],sev,maliyet:1,cozum:coz?[coz]:[],yt:b,kullanici:true,etiket:[]};
+  if(v.motor&&$("#fmotor")?.checked)it.motor=[v.motor];else it.varyant=vid;
+  const all=userIssues();all.push(it);if(!save("issues",all))return;toast("Kaydınız eklendi");const hedef=`#/sorun/${it.id}?v=${vid}`;
+  /* Form geçmişte kalmaz: aynı girdinin yerine kayıt sayfası konur */
+  try{history.replaceState({d:depth},"",hedef);render();window.scrollTo(0,0)}catch(e){go(hedef)}},
+ delIssue(id){ask("Bu kaydınız kalıcı olarak silinsin mi?","Sil",()=>{if(save("issues",userIssues().filter(i=>i.id!==id))){toast("Silindi");AR.back()}})},
+ ck(vid,k,on){const st=checkState(vid);st[k]=on;if(save("check_"+vid,st))render()},
+ shareCheck(vid){const sc=checkScope(vid);if(!sc)return;const st=checkState(vid);AR.copy(`${sc.ad} almadan önce kontrol listesi:\n`+checkItems(sc).map(([k,t,d])=>`${st[k]?"[x]":"[ ]"} ${t}: ${d}`).join("\n"))},
+ sym(k){symSel=symSel.includes(k)?symSel.filter(x=>x!==k):[...symSel,k];render()},
+ setScope(v){if(save("symScope",v))render()},
+ saveGarage(gid){if(!garageIds().includes(gid))return;const all=read("bilgi",{}),bk=read("bakim",{});const m={};
+  BAKIM.forEach(([k])=>{const r={km:numStr(val(`bk_${k}_km`)),ar:numStr(val(`bk_${k}_ar`)),d:dateStr(val(`bk_${k}_d`))};if(r.km||r.d)m[k]=r});
+  bk[gid]=m;const y=m.yag||{};all[gid]={km:numStr(val("gkm")),yagKm:y.km||"",aralik:y.ar||""};
+  if(save("bilgi",all)&&save("bakim",bk)){toast("Kaydedildi");render()}},
+ addLog(gid){if(!garageIds().includes(gid))return;const n=val("lnote"),d=dateStr(val("ld")),km=numStr(val("lkm")),t$=numStr(val("ltl"));if(!n&&!d&&!km&&!t$)return toast("En az bir alanı doldurun");
+  const all=read("gunlukler",{});const l=all[gid]=all[gid]||[];
+  if(logEdit&&logEdit.gid===gid&&l[logEdit.k])l[logEdit.k]={...l[logEdit.k],n,km,tl:t$,d};else l.unshift({n,km,tl:t$,d,t:Date.now()});
+  logEdit=null;if(!save("gunlukler",all))return;toast("Kaydedildi");render()},
+ editLog(gid,k){logEdit={gid,k};render();setTimeout(()=>{const e=$("#lnote");if(e)e.scrollIntoView({block:"center"})},50)},
+ cancelLog(){logEdit=null;render()},
+ delLog(gid,k){ask("Bu günlük kaydı silinsin mi?","Sil",()=>{const all=read("gunlukler",{});(all[gid]||[]).splice(k,1);if(save("gunlukler",all))render()})},
+ backup(){const t=backupText();modal(`<h2 style="margin-top:0">Yedek</h2><p class="sub">Bu metni kopyalayıp güvenli bir yere kaydedin.</p><textarea id="bk" readonly aria-label="Yedek metni">${esc(t)}</textarea><div class="btns" style="margin-top:10px"><button class="btn ghost" onclick="AR.close()">Kapat</button><button class="btn" onclick="AR.copy(document.getElementById('bk').value)">Kopyala</button></div>${ANDROID_APP||PREVIEW?"":`<button class="btn ghost" style="margin-top:8px" onclick="AR.download()">Dosya olarak indir</button>`}`)},
+ download(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backupText()],{type:"application/json"}));a.download="e-sanayi-yedek.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},
+ restoreForm(){modal(`<h2 style="margin-top:0">Geri yükle</h2><p class="sub">Aynı başlıktaki mevcut kayıtların üzerine yazılır.</p><label for="rt">Yedek metni</label><textarea id="rt"></textarea><label>ya da yedek dosyası</label>${filePick("rf",".json,application/json","Dosya seç")}<div class="btns" style="margin-top:14px"><button class="btn ghost" onclick="AR.close()">Vazgeç</button><button class="btn" onclick="AR.doRestore()">Geri yükle</button></div>`)},
+ async doRestore(){const f=$("#rf").files[0];const t=f?await f.text():val("rt");if(!t)return toast("Yedek metni ya da dosyası seçin");restore(t)},
+ wipe(){ask("Garajınız, notlarınız, masraflarınız ve eklediğiniz kayıtlar bu cihazdan kalıcı olarak silinecek. Bu geri alınamaz.","Hepsini sil",()=>{LS.keys().forEach(k=>LS.del(k));lastQuery="";symSel=[];toast("Verileriniz silindi");render()})},
+ hideInstall(){LS.set("kurKapat",true);render()},
+ async install(){if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;render()}
+};
+window.AR=AR;
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onerror=()=>res(null);r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,800/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,im.width*s);c.height=Math.max(1,im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.7))};im.onerror=()=>res(null);im.src=r.result};r.readAsDataURL(file)})}
+
+/* ================= Yönlendirme ve erişilebilirlik ================= */
+function a11y(root){root.querySelectorAll(".row[onclick],.issue,.brand,.tile,.garage,.search[onclick]").forEach(e=>{e.tabIndex=0;e.setAttribute("role","button")})}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")return closeModal();
+ if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
+function tabs(cur){const T=[["#/","home","Keşfet"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"]];$("#tabs").innerHTML=`<div>${T.map(([h,i,t])=>`<a href="${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${svg(i)}${t}</a>`).join("")}</div>`}
+const dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
+let lastRoute=null,depth=0;
+function render(){
+ const h=location.hash.slice(1)||"/";const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean).map(dec);const q=new URLSearchParams(qs||"");
+ const r=p[0];
+ /* Aynı sayfa yeniden çizilirken yazılmış ama kaydedilmemiş alanlar korunur */
+ const keep=h===lastRoute?[...app.querySelectorAll("input[id]:not([type=file]):not([type=checkbox]),textarea[id]")].map(e=>[e.id,e.value]):[];
+ closeModal();
+ if(r==="arac-ekle"&&!p[1])pickBase=depth;
+ $("#tabs").style.display=r==="arac-ekle"?"none":"";
+ tabs(!r?"#/":r==="garaj"?"#/garaj":["araclar","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","hakkinda"].includes(r)?"#/araclar":"#/");
+ if(!r)Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"");else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
+ keep.forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
+ a11y(app);lastRoute=h}
+/* Geri düğmesi için uygulama içi derinlik: doğrudan bağlantıyla gelen kullanıcı uygulamadan atılmaz */
+const mark=d=>{try{history.replaceState({d},"")}catch(e){}};
+function onHash(){if(history.state&&typeof history.state.d==="number")depth=history.state.d;else{depth++;mark(depth)}
+ if(pending){const t=pending;pending=null;return replaceWith(t)}
+ render();window.scrollTo(0,0)}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;if(BRANDS.length&&["","#/","#/hakkinda"].includes(location.hash))render()});
+addEventListener("appinstalled",()=>{installPrompt=null;toast("Uygulama kuruldu");if(BRANDS.length)render()});
+/* Tarayıcıdan, depolama temizlenirken kullanıcı kayıtlarını silmemesini iste */
+if(!PREVIEW&&navigator.storage&&navigator.storage.persist&&read("garaj",[]).length)navigator.storage.persist().catch(()=>{});
+
+/* ================= Başlangıç ================= */
+app.innerHTML=`<header class="top"><h1>E-Sanayi</h1></header><div class="empty">Katalog yükleniyor…</div>`;
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([getJ("data/catalog.json").catch(()=>null),getJ("data/nhtsa-map.json").catch(()=>({}))]).then(([c,m])=>{
+ NMAP=m;try{if(!c||!Array.isArray(c.markalar))throw 0;build(c)}catch(e){build(rawToCatalog())}
+ addTSB();matchEngines();
+ {const GIZLI=new Set(["lancia","leapmotor","lexus","porsche","smart"]);BRANDS=BRANDS.filter(b=>!GIZLI.has(b.id));Object.keys(VARS).forEach(k=>{if(GIZLI.has(VARS[k].brand.id))delete VARS[k]})}
+ migrate();mark(0);addEventListener("hashchange",onHash);
+ /* İlk girişte araç ekleme ekranı; bir kez araç eklendikten sonra bir daha çıkmaz */
+ if(["","#","#/"].includes(location.hash)&&!LS.get("aracEklendi",false)&&!garageIds().length)replaceWith("#/arac-ekle");else render()});
+if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
