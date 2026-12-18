@@ -764,7 +764,9 @@ if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||lo
 
 /* Haberler: js/haberler.js içindeki NEWS listesinden okunur */
 const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma"};
-const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]):[];
+const NGUN=7*864e5;
+/* Yalnızca son 7 günün, tarihi belli ve kaynağı olan haberleri; en yeni başta */
+const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5).map(n=>({...n,t:n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
 /* Haber resimleri için kategoriye göre çizilmiş simgeler (dış görsel kullanılmaz) */
 const NIMG={ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
 const NBG={ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(135deg,#2a3b55,#4b6a9a)",ariza:"linear-gradient(135deg,#7a3b12,#c0662a)"};
@@ -774,10 +776,10 @@ function News(){const g=k=>NLIST.filter(n=>n.k===k);
  setTimeout(nAuto,0);
  const one=NLIST.slice(0,3);
  app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
- <p class="sub">Elektrikli araç, sanayi ve parça arızası haberleri. Tarihi olmayan haberlerde tarih doğrulanmamıştır.</p>
+ <p class="sub">Son 7 günün elektrikli araç, sanayi ve parça arızası haberleri. En yeni haber en üstte.</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
  ${["ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
- ${NLIST.length?"":`<div class="empty">Şu an gösterilecek haber yok.</div>`}
+ ${NLIST.length?"":`<div class="empty">Son 7 günde doğrulanmış haber yok.</div>`}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
 
 /* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
