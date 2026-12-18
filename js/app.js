@@ -254,7 +254,9 @@ function Home(){
  ${body}
  <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.<br><a href="#/hakkinda">Hakkında, gizlilik ve yedekleme</a></p>`;
  if(filter==="ciddi")bindG();if(filter==="obd")bindObd();
- const on=$("#hchips .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"})}
+ /* Sekme şeridi en son kaldığı yerde kalır; seçili sekme görünmüyorsa yalnızca görünecek kadar kaydırılır */
+ const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right<c.left+20)hc.scrollLeft-=c.left-o.left+8;else if(o.left>c.right-20)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
+let chipScroll=0;
 const HOME_TABS=["tumu","ciddi","obd","bakim","motor","kontrol"];
 /* Ana sayfada yatay kaydırma ile yan sekmeye geçiş */
 {let sx=0,sy=0,ok=false;
