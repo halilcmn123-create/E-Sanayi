@@ -302,7 +302,11 @@ const VPL={
 const DIL_AD=Object.fromEntries([["tr","Türkçe"]].concat(DILLER));
 const DIL_SIRA=["tr"].concat(DILLER.map(d=>d[0]));
 const VLIST=typeof VIDEOS==="object"&&VIDEOS?VIDEOS:{};
-const videosOf=i=>(VLIST[i.id]||[]).filter(x=>Array.isArray(x)&&VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&typeof x[2]==="string");
+/* 33 dakikadan uzun videolar ve canlı yayınlar gösterilmez */
+const VMAX=33*60;
+const videosOf=i=>(VLIST[i.id]||[]).filter(x=>Array.isArray(x)&&VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&typeof x[2]==="string"&&!(x[4]>VMAX||x[4]<0));
+/* Süre yalnızca dakika olarak biliniyorsa (tam dakika) "23 dk" yazılır */
+const sure=t=>!(t>0)?"":t%60===0?`${t/60} dk`:`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;
 const findVideo=(p,id,i)=>(i?videosOf(i):[]).find(x=>x[0]===p&&x[1]===id)||Object.keys(VLIST).reduce((f,k)=>f||(VLIST[k]||[]).find(x=>x[0]===p&&x[1]===id),null);
 const vcomments=k=>read("vcomments",{})[k]||[];
 let vidTab="y",vctx=null;
@@ -314,8 +318,9 @@ function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach
  if(m.t){const t=el.querySelector(".t,h1");if(t)t.textContent=m.t}
  if(m.c){const c=el.querySelector(".ch");if(c)c.textContent=m.c+" · "}
  if(m.kapali){const n=el.querySelector(".vnot");if(n)n.textContent="Video sahibi başka sitelerde oynatılmasına izin vermiyor; aşağıdaki düğmeyle YouTube’da izleyebilirsiniz."}}))}
-function vcard(x,i,v){const [p,id,ad,dil]=x,P=VPL[p],n=vcomments(p+":"+id).length;
- return `<a class="vcard"${p==="y"?` data-yt="${id}"`:""} href="#/video/${p}/${id}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}<div class="vt"><div class="t">${esc(ad)}</div><div class="sub"><span class="ch"></span>${esc(DIL_AD[dil]||"")}${p!=="y"?" · "+P.ad:""}${n?` · ${n} yorum`:""}</div></div></a>`}
+function vcard(x,i,v){const [p,id,ad,dil,t]=x,P=VPL[p],n=vcomments(p+":"+id).length;
+ /* Solda video adı, sağda küçük kapak resmi */
+ return `<a class="vcard"${p==="y"?` data-yt="${id}"`:""} href="#/video/${p}/${id}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}"><div class="vt"><div class="t">${esc(ad)}</div><div class="sub"><span class="ch"></span>${esc(DIL_AD[dil]||"")}${p!=="y"?" · "+P.ad:""}${n?` · ${n} yorum`:""}</div></div><div class="vth">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
 function videoList(l,i,v,k){
  if(!l.length)return `<div class="empty">${k==="y"?"Bu arıza için YouTube videosu henüz eklenmedi.":"Bu arıza için başka sitelerden video henüz eklenmedi."}</div>`;
  const tr=l.filter(x=>x[3]==="tr"),yab=l.filter(x=>x[3]!=="tr").sort((a,b)=>DIL_SIRA.indexOf(a[3])-DIL_SIRA.indexOf(b[3]));
