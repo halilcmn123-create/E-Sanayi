@@ -220,7 +220,7 @@ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platfo
 function installCard(){
  if(isStandalone()||LS.get("kurKapat",false)||!(installPrompt||isIOS()))return"";
  return `<div class="note"><b>Uygulamayı kurun</b><div>${installPrompt?"Ana ekrandan açın, internetsiz de kullanın.":"Safari’de Paylaş → “Ana Ekrana Ekle”."}</div>${installPrompt?`<button class="link" onclick="AR.install()">Kur</button> `:""}<button class="link" onclick="AR.hideInstall()">Kapat</button></div>`}
-const modelHref=(b,m)=>m.detay?`#/model/${b.id}/${m.id}`:`#/arac/${m.varyant[0].id}`;
+const modelHref=(b,m)=>m.detay||m.tsb&&m.tsb.length?`#/model/${b.id}/${m.id}`:`#/arac/${m.varyant[0].id}`;
 /* Kaydın hangi marka ve modellere ait olduğunu kısa bir satırda gösterir */
 function ilgili(i){const hs=i.hedefler||(i.hedef?[i.hedef]:[]);if(!hs.length)return i.ara?i.ara[0]:"";
  const ad=id=>{const b=BRANDS.find(x=>x.id===id);return b?b.ad:id};
@@ -243,15 +243,25 @@ function Home(){
  let body="";
  if(filter==="ciddi")body=`<h2>Arızalar <span class="sub" id="gc"></span></h2><p class="sub">Tüm arızalar A–Z sıralı. Arıza, parça veya marka yazarak arayın.</p><div class="search"><input id="gq" type="search" placeholder="Arıza ara: örn. triger, turbo, yağ…" aria-label="Arıza ara"></div><div id="glist" class="list"></div>`
  else if(filter==="motor")body=`<h2>Motor Aileleri</h2>${famList()}`;
+ else if(filter==="obd")body=`<h2>Arıza Kodları</h2>`+obdBody("");
+ else if(filter==="kontrol")body=`<h2>2. El Kontrol</h2>${yearBar()}<p class="sub">Önce model yılını seçin (istemezseniz “Tüm yıllar” kalsın), sonra aracın markasını seçin.</p><div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/kontrol-sec/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;
  else body=`<h2>${filter==="bakim"?"Bakım":"Markalar"} <span class="sub">(${BRANDS.length})</span></h2><div class="grid">${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')">${badge(b)}<span>${esc(b.ad)}</span></div>`).join("")}</div>`;
  app.innerHTML=`<header class="top"><img class="logo" src="icons/icon-192.png" alt="" width="36" height="36"><h1>E-Sanayi</h1><button class="back" style="margin-left:auto" onclick="AR.go('#/hakkinda')" aria-label="Hakkında ve ayarlar">i</button></header>
  <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
- <div class="chips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["bakim","Bakım"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>k==="obd"||k==="kontrol"?`<button class="chip" onclick="AR.go('#/${k}')">${t}</button>`:`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
+ <div class="chips" id="hchips">${[["tumu","Markalar"],["ciddi","Arızalar"],["obd","Arıza Kodları"],["bakim","Bakım"],["motor","Motor Aileleri"],["kontrol","2. El Kontrol"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${installCard()}
  ${body}
  <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.<br><a href="#/hakkinda">Hakkında, gizlilik ve yedekleme</a></p>`;
- if(filter==="ciddi")bindG()}
+ if(filter==="ciddi")bindG();if(filter==="obd")bindObd();
+ const on=$("#hchips .on");if(on)on.scrollIntoView({block:"nearest",inline:"center"})}
+const HOME_TABS=["tumu","ciddi","obd","bakim","motor","kontrol"];
+/* Ana sayfada yatay kaydırma ile yan sekmeye geçiş */
+{let sx=0,sy=0,ok=false;
+ addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;const el=e.target;ok=(location.hash||"#/")==="#/"&&e.touches.length===1&&!el.closest("input,select,textarea,.chips,#modal")},{passive:true});
+ addEventListener("touchend",e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6)return;const i=HOME_TABS.indexOf(filter),n=i+(dx<0?1:-1);
+  if(i<0||n<0||n>=HOME_TABS.length)return;filter=HOME_TABS[n];famQ="";render();window.scrollTo(0,0)},{passive:true})}
 function gList(q){const w=norm(q).trim().split(/\s+/).filter(Boolean);
  return allIssues().filter(i=>{const t=norm([i.baslik,i.belirti,i.neden,i.ara?i.ara[0]:"",ilgili(i),(i.obd||[]).join(" ")].join(" "));return w.every(k=>t.includes(k))}).sort((x,y)=>x.baslik.localeCompare(y.baslik,"tr")||ilgili(x).localeCompare(ilgili(y),"tr"))}
 function bindG(){const draw=()=>{const l=gList($("#gq").value);$("#glist").innerHTML=l.map(i=>issueCard(i,null,true)).join("")||`<div class="empty">Sonuç yok.</div>`;$("#gc").textContent=`(${l.length})`;a11y($("#glist"))};$("#gq").oninput=draw;draw()}
@@ -282,7 +292,6 @@ function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&F
  <h2>Sık Arızalar (${list.length})</h2>
  <div class="list">${list.length?list.map(i=>issueCard(i,v)).join(""):`<div class="empty">Bu araç için henüz arıza kaydı yok. Kayıtlı araçları görmek için Arızalar listesine ya da model sayfasındaki “Yalnızca arıza kaydı olanlar” seçeneğine bakın.</div>`}</div>
  ${NMAP[`${v.brand.id}|${v.model.ad}`]&&v.motorAd&&!v.tsb?`<h2>ABD verisi (NHTSA)</h2><div class="card" id="nht"></div>`:""}
- <h2>Geri çağırma</h2><div class="card"><p class="sub">Aracınızın geri çağırma kapsamında olup olmadığını şasi numarasıyla yetkili servise sorabilirsiniz. Resmi kayıtlar:</p><div class="list" style="margin-top:8px"><a class="row" href="https://ec.europa.eu/safety-gate-alerts/screen/search" target="_blank" rel="noopener"><div><div class="t">AB Safety Gate</div><div class="sub">Avrupa geri çağırma uyarıları</div></div>${chev}</a><a class="row" href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener"><div><div class="t">NHTSA geri çağırmaları</div><div class="sub">ABD geri çağırma kayıtları</div></div>${chev}</a></div></div>
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;
  if($("#nht"))loadNHTSA(v)}
 function MotorList(){famQ="";app.innerHTML=`<header class="top">${backBtn}<h1>Motor Aileleri</h1></header>${famList()}`}
@@ -397,7 +406,7 @@ function checkScope(id){
  models.forEach(m=>m.varyant.map(v=>v.id).concat(m.tsb||[]).forEach(vid=>issuesFor(VARS[vid]).forEach(i=>{if(!found.has(i.id))found.set(i.id,[i,new Set()]);found.get(i.id)[1].add(m.ad)})));
  const issues=[...found.values()].map(([i,set])=>{const l=[...set];return{...i,kontrol:(i.kontrol||i.belirti)+(tip==="mk"?` (İlgili: ${l.slice(0,4).join(", ")}${l.length>4?" ve diğerleri":""})`:"")}});
  return{ad:tip==="mk"?b.ad:b.ad+" "+models[0].ad,issues,genel:true}}
-const BASE_CHECKS=[["b-servis","Servis/bakım geçmişi","Faturalar ve servis kayıtları eksiksiz mi?"],["b-ekspertiz","Ekspertiz","Boya-değişen ve şasi kontrolü yaptırıldı mı?"],["b-obd","Arıza kodları","OBD ile kayıtlı arıza kodu var mı?"],["b-geri","Geri çağırma","Şasi numarasıyla açık geri çağırma kontrol edildi mi?"]];
+const BASE_CHECKS=[["b-servis","Servis/bakım geçmişi","Faturalar ve servis kayıtları eksiksiz mi?"],["b-ekspertiz","Ekspertiz","Boya-değişen ve şasi kontrolü yaptırıldı mı?"],["b-obd","Arıza kodları","OBD ile kayıtlı arıza kodu var mı?"]];
 const checkItems=sc=>BASE_CHECKS.concat([...sc.issues].sort(bySeverity).map(i=>[i.id,i.baslik,i.kontrol||i.belirti]));
 const checkState=vid=>cleanCheck(LS.get("check_"+vid,{}));
 function Check(vid){const sc=checkScope(vid);if(!sc)return NotFound();const st=checkState(vid);const items=checkItems(sc);const done=items.filter(([k])=>st[k]).length;
@@ -417,7 +426,9 @@ function doSearch(s){const n=norm(s).trim();const res=$("#res");if(!n){res.inner
  res.innerHTML=(ms.length?`<h2>Modeller</h2>`+ms.slice(0,12).map(([b,m])=>`<div class="row" onclick="AR.go('${modelHref(b,m)}')">${badge(b,40)}<div><div class="t">${esc(b.ad+" "+m.ad)}</div><div class="sub">${m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:"Motor detayları hazırlanıyor"}</div></div>${chev}</div>`).join(""):"")+(vs.length?`<h2>Motor seçenekleri</h2>`+vs.map(v=>`<div class="row" onclick="AR.go('#/arac/${v.id}')">${badge(v.brand,40)}<div><div class="t">${esc(v.brand.ad+" "+v.model.ad+" "+v.motorAd)}</div><div class="sub">${esc(v.kasa)}</div></div>${chev}</div>`).join(""):"")+(codes.length?`<h2>OBD kodları</h2>`+codes.map(([k,d])=>`<div class="row" onclick="AR.go('#/obd?q=${k}')"><div><div class="t">${k}</div><div class="sub">${esc(d)}</div></div>${chev}</div>`).join(""):"")+(is.length?`<h2>Arızalar</h2>`+is.map(i=>issueCard(i)).join(""):"")+(!ms.length&&!vs.length&&!is.length&&!codes.length?`<div class="empty">Sonuç bulunamadı.</div>`:"");a11y(res)}
 function Tools(){const T=[["light","İkaz ışıkları","Hangi lamba yanarken sürülür?","#/ikaz"],["wand","Belirti sihirbazı","Belirtiyi seç, olası arızaları gör","#/belirti"],["engine","Motor Aileleri","Ortak motoru kullanan araçlar","#/motorlar"],["shield","Hakkında","Gizlilik, yedekleme, kurulum","#/hakkinda"]];
  app.innerHTML=`<header class="top"><h1>Araçlar</h1></header><div class="tiles">${T.map(([i,t,d,h])=>`<div class="tile" onclick="AR.go('${h}')"><div class="ic">${svg(i)}</div><b>${t}</b><div class="sub">${d}</div></div>`).join("")}</div>`}
-function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü</h1></header><div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
+function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü</h1></header>`+obdBody(q0);bindObd()}
+const obdBody=q0=>`<div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
+function bindObd(){
  const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>!n||norm(k+" "+d).includes(n));
   $("#ores").innerHTML=ents.map(([k,d])=>{const rel=allIssues().filter(i=>(i.obd||[]).includes(k));return `<div class="card"><h3>${k}</h3><div>${esc(d)}</div>${rel.length?`<div class="list" style="margin-top:10px">${rel.map(i=>issueCard(i)).join("")}</div>`:""}</div>`}).join("")||`<div class="empty">Bu kod sözlükte yok. Aracınızın sayfasından kendi kaydınız olarak ekleyebilirsiniz.</div>`;a11y($("#ores"))};
  $("#oq").oninput=draw;draw()}
@@ -543,7 +554,7 @@ async function nYear(mk,phrase,exc,y,snap){
  if(nOff)throw new Error("offline");
  const re=new RegExp("(^|[^A-Z0-9])"+reEsc(phrase)+"($|[^A-Z0-9])","i"),ex=exc?new RegExp(exc,"i"):null;
  const names=async t=>{const j=await njson(`${nurl}/products/vehicle/models?modelYear=${y}&make=${encodeURIComponent(mk)}&issueType=${t}`);return [...new Set([phrase.toUpperCase(),...(j.results||[]).map(r=>String(r.model).toUpperCase())])].filter(n=>re.test(n)&&!(ex&&ex.test(n.replace(new RegExp(reEsc(phrase),"i"),""))))};
- const [nc,nr]=await Promise.all([names("c"),names("r")]);
+ const nc=await names("c"),nr=[];
  const d={c:0,comp:{},crash:0,fire:0,inj:0,r:[]};const seen=new Set();
  for(const n of nc){const j=await njson(`${nurl}/complaints/complaintsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(n)}&modelYear=${y}`);(j.results||[]).forEach(x=>{d.c++;if(x.crash)d.crash++;if(x.fire)d.fire++;d.inj+=x.numberOfInjuries||0;splitComps(x.components).forEach(k=>d.comp[k]=(d.comp[k]||0)+1)})}
  for(const n of nr){const j=await njson(`${nurl}/recalls/recallsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(n)}&modelYear=${y}`);(j.results||j.Results||[]).forEach(x=>{if(seen.has(x.NHTSACampaignNumber))return;seen.add(x.NHTSACampaignNumber);d.r.push([x.NHTSACampaignNumber,x.Component,String(x.Summary||"").slice(0,420),x.ReportReceivedDate])})}
@@ -551,7 +562,7 @@ async function nYear(mk,phrase,exc,y,snap){
 function nhtsaFor(v){const items=NMAP[`${v.brand.id}|${v.model.ad}`];if(!items)return null;const gy=genYears(v);const jobs=[];items.forEach(([mk,ph,f,t,exc])=>gy.filter(y=>y>=f&&y<=t).forEach(y=>jobs.push([mk,ph,exc||"",y])));return{items,jobs}}
 const dmy=s=>String(s||"").split("/").reverse().join("");
 async function loadNHTSA(v){const box=$("#nht");if(!box)return;const N=nhtsaFor(v);
- const fail=`<p class="sub">NHTSA verisine şu an ulaşılamadı. İnternet bağlantınızı kontrol edip daha sonra tekrar deneyin.</p><a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener">nhtsa.gov/recalls ›</a>`;
+ const fail=`<p class="sub">NHTSA verisine şu an ulaşılamadı. İnternet bağlantınızı kontrol edip daha sonra tekrar deneyin.</p>`;
  if(!N.jobs.length){box.innerHTML=`<p class="sub">Bu kuşak (${esc(v.yillar)}) ABD’de satılmadığı için NHTSA kaydı yok. ABD’deki karşılığı: ${esc(N.items.map(i=>i[0]+" "+i[1]+" ("+i[2]+"–"+i[3]+")").join(", "))}.</p>`;return}
  const snap=await getSnap(v.brand.id);if($("#nht")!==box)return;let done=0,fails=0;const res=new Array(N.jobs.length);box.innerHTML=`<p class="sub" id="nhp">ABD verisi yükleniyor… 0/${N.jobs.length} model yılı</p>`;
  try{let i=0;const worker=async()=>{while(i<N.jobs.length){const k=i++;const [mk,ph,ex,y]=N.jobs[k];try{res[k]=[y,await nYear(mk,ph,ex,y,snap)];nFail=0}catch(e){res[k]=null;fails++;if(++nFail>=3){nOff=true;setTimeout(()=>{nOff=false;nFail=0},60000)}}done++;const p=$("#nhp");if(p)p.textContent=`ABD verisi yükleniyor… ${done}/${N.jobs.length} model yılı`}};await Promise.all([worker(),worker(),worker()])}
@@ -562,10 +573,9 @@ async function loadNHTSA(v){const box=$("#nht");if(!box)return;const N=nhtsaFor(
  ok.forEach(([y,d])=>{byY[y]=(byY[y]||0)+d.c;tot+=d.c;crash+=d.crash;fire+=d.fire;Object.entries(d.comp).forEach(([k,n])=>{const t=trComp(k);comp[t]=(comp[t]||0)+n});d.r.forEach(r=>{if(!rec.has(r[0]))rec.set(r[0],{r,ys:[y]});else rec.get(r[0]).ys.push(y)})});
  const ys=Object.keys(byY).map(Number).sort();const maxY=Math.max(1,...Object.values(byY));const comps=Object.entries(comp).sort((a,b)=>b[1]-a[1]).slice(0,7);const maxC=Math.max(1,...comps.map(c=>c[1]));
  const recs=[...rec.values()].sort((a,b)=>dmy(b.r[3]).localeCompare(dmy(a.r[3])));
- box.innerHTML=`<div class="spec"><div><small>Şikâyet</small><span class="big">${tot.toLocaleString("tr-TR")}</span></div><div><small>Geri çağırma</small><span class="big">${rec.size}</span></div><div><small>Kaza bildirilen</small><b>${+crash}</b></div><div><small>Yangın bildirilen</small><b>${+fire}</b></div></div>
+ box.innerHTML=`<div class="spec"><div><small>Şikâyet</small><span class="big">${tot.toLocaleString("tr-TR")}</span></div><div><small>Kaza bildirilen</small><b>${+crash}</b></div><div><small>Yangın bildirilen</small><b>${+fire}</b></div></div>
  <h3 style="margin-top:14px">Yıllara göre şikâyet</h3>${ys.map(y=>`<div class="kv" style="border:0;padding:3px 0"><span style="width:44px">${y}</span><div class="bar" style="flex:1;margin:6px 8px 0"><i style="width:${byY[y]/maxY*100}%;background:var(--blue)"></i></div><b style="width:42px;text-align:right">${+byY[y]}</b></div>`).join("")}
  ${comps.length?`<h3 style="margin-top:14px">En çok şikâyet edilen sistemler</h3>${comps.map(([k,n])=>`<div style="margin:6px 0"><div class="kv" style="border:0;padding:0"><span>${esc(k)}</span><b>${+n}</b></div><div class="bar"><i style="width:${n/maxC*100}%;background:var(--amber)"></i></div></div>`).join("")}`:""}
- <h3 style="margin-top:14px">Geri çağırmalar (${rec.size})</h3>${recs.slice(0,12).map(({r,ys})=>`<details class="comment"><summary><b>${esc(trComp(r[1]))}</b> <span class="sub">· ${esc(r[3]||"")} · ${esc(ys.sort().join(", "))}</span></summary><a href="https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(r[0])}" target="_blank" rel="noopener">NHTSA ${esc(r[0])} ›</a></details>`).join("")||`<p class="sub">Bu yıllar için geri çağırma yok.</p>`}${recs.length>12?`<p class="sub">+${recs.length-12} geri çağırma daha</p>`:""}
  ${fails?`<p class="sub">${fails} model yılı yüklenemedi; gösterilen veriler eksik olabilir.</p>`:""}<p class="foot" style="text-align:left">${snap&&snap.t?`Veri tarihi: ${esc(snap.t)}. `:""}Kaynak: NHTSA (ABD). Veriler ABD’de satılan ${esc(N.items.map(i=>i[1]).join(" / "))} modeline aittir; Türkiye’deki motor ve donanım seçenekleri farklı olabilir.</p>`}
 
 /* ================= Eylemler ================= */
@@ -706,6 +716,8 @@ app.innerHTML=`<header class="top"><h1>E-Sanayi</h1></header><div class="empty">
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([getJ("data/catalog.json").catch(()=>null),getJ("data/nhtsa-map.json").catch(()=>({}))]).then(([c,m])=>{
  NMAP=m;try{if(!c||!Array.isArray(c.markalar))throw 0;build(c)}catch(e){build(rawToCatalog())}
+ /* Geri çağırma kayıtları gösterilmez */
+ {const GC=/geri çağır/i,KEEP=new Set(["kuga-tdci15-dpf-egr","ranger-10at","volvo-16-sogutma","b1-b37-egr"]);for(let k=ISSUES.length-1;k>=0;k--){const i=ISSUES[k];if(!KEEP.has(i.id)&&(i.id.endsWith("-gc")||GC.test(i.baslik)||GC.test(i.km||"")))ISSUES.splice(k,1);else if(KEEP.has(i.id)){i.baslik=i.baslik.replace(/\s*\([^)]*geri çağır[^)]*\)/i,"").replace(/\s+geri çağırması$/i," arızası");if(GC.test(i.km||""))i.km="Belirtilmedi"}}}
  addTSB();matchEngines();
  {const GIZLI=new Set(["lancia","leapmotor","lexus","porsche","smart"]);BRANDS=BRANDS.filter(b=>!GIZLI.has(b.id));Object.keys(VARS).forEach(k=>{if(GIZLI.has(VARS[k].brand.id))delete VARS[k]})}
  migrate();mark(0);addEventListener("hashchange",onHash);
