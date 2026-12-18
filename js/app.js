@@ -312,7 +312,9 @@ const vcomments=k=>read("vcomments",{})[k]||[];
 let vidTab="y",vctx=null;
 /* YouTube'daki güncel adı ve kanal adı (oEmbed). Bağlantı yoksa kayıtlı ad kalır; silinmiş video gizlenir. */
 const YTMETA=new Map();
-function ytMeta(id){if(!YTMETA.has(id))YTMETA.set(id,fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v="+id)}`,{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json().then(j=>({t:str(j.title,300),c:str(j.author_name,120)})):{yok:r.status===404||r.status===400,kapali:r.status===401||r.status===403}).catch(()=>({})));return YTMETA.get(id)}
+/* Aynı anda en çok 4 başlık sorgusu: telefonu ve ağı yormasın */
+let YTQ=[],YTN=0;function ytLimit(f){return new Promise(ok=>{const run=()=>{YTN++;f().then(ok,()=>ok({})).finally(()=>{YTN--;const n=YTQ.shift();if(n)n()})};YTN<4?run():YTQ.push(run)})}
+function ytMeta(id){if(!YTMETA.has(id))YTMETA.set(id,ytLimit(()=>fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v="+id)}`,{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json().then(j=>({t:str(j.title,300),c:str(j.author_name,120)})):{yok:r.status===404||r.status===400,kapali:r.status===401||r.status===403}).catch(()=>({}))));return YTMETA.get(id)}
 function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach(el=>ytMeta(el.dataset.yt).then(m=>{if(!el.isConnected)return;
  if(m.yok&&el.classList.contains("vcard"))return el.remove();
  if(m.t){const t=el.querySelector(".t,h1");if(t)t.textContent=m.t}
