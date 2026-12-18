@@ -267,7 +267,11 @@ function modelSorunlari(m){const pool=allIssues(),c=new Map();
  m.tsb.forEach(id=>{const v=VARS[id];if(v)issuesFor(v,pool).forEach(i=>{const e=c.get(i.id)||c.set(i.id,{i,n:0}).get(i.id);e.n++})});
  const l=[...c.values()].sort((a,b)=>bySeverity(a.i,b.i)||b.n-a.n);if(!l.length)return"";
  return `<details class="motor" style="margin:14px 0"><summary><b>Bu modelde bildirilen sorunlar</b><span class="sub">${l.length} kayıt</span></summary><p class="sub">Alt modellerdeki kayıtlardan derlendi. Aracınıza özel sonuç için aşağıdan alt modelinizi seçin.</p><div class="list">${l.map(({i,n})=>`<div class="row" onclick="AR.go('#/sorun/${i.id}')"><div><div class="t">${esc(i.baslik)}</div><div class="sub">${n} alt modelde</div></div>${chev}</div>`).join("")}</div></details>`}
+let bakimMod=false;
 function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&FAM[v.motor];const list=issuesFor(v).sort(bySeverity);const inG=garageIds().includes(id);
+ if(bakimMod){app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}</div></div></header>
+ <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button></div>
+ <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;return}
  const sib=v.motor?[...new Set(siblings(v.motor).filter(s=>s.brand.id!==v.brand.id||s.model.id!==v.model.id).map(s=>s.brand.ad+" "+s.model.ad))]:[];
  app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}</div></div></header>
  ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="#/motor/${encodeURIComponent(v.motor)}">${esc(famName(v.motor))}</a></b></div>`:""}</div></div><div class="note">${v.motor?"Motor ailesi, alt model adı ve yıla göre eşleştirildi. Motor kodunu servisten doğrulayın.":"Bu alt model için motor bilgisi henüz eklenmedi; arıza kaydı bulunmaması sorun olmadığı anlamına gelmez."}</div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="#/motor/${encodeURIComponent(v.motor)}">${esc(famName(v.motor))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
@@ -627,6 +631,7 @@ let lastRoute=null,depth=0;
 function render(){
  const h=location.hash.slice(1)||"/";const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean).map(dec);const q=new URLSearchParams(qs||"");
  const r=p[0];
+ bakimMod=!r?filter==="bakim":bakimMod&&["marka","model","arac","ekle"].includes(r);
  /* Aynı sayfa yeniden çizilirken yazılmış ama kaydedilmemiş alanlar korunur */
  const keep=h===lastRoute?[...app.querySelectorAll("input[id]:not([type=file]):not([type=checkbox]),textarea[id]")].map(e=>[e.id,e.value]):[];
  closeModal();
