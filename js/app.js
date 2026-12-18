@@ -774,7 +774,7 @@ function nsvg(k,big){return `<div class="${big?"nimg":"nth"}" style="background:
 function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(NKAT[n.k])} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0)}</a>`}
 function News(){const g=k=>NLIST.filter(n=>n.k===k);
  setTimeout(nAuto,0);
- const one=NLIST.slice(0,3);
+ const one=NLIST;
  app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
  <p class="sub">Son 7 günün elektrikli araç, sanayi ve parça arızası haberleri. En yeni haber en üstte.</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
