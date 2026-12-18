@@ -263,7 +263,7 @@ function chipFix(){const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onsc
 let chipScroll=0;
 const HOME_TABS=["bakim","ciddi","obd","tumu","motor","kontrol"];
 /* Ana sayfada parmakla yana kaydırma: içerik parmağı izler, bırakınca hızla yan sekmeye geçer */
-function switchTab(k){filter=k;famQ="";const hb=$("#hbody");if(!hb)return render();
+function switchTab(k){filter=k;bakimMod=k==="bakim";famQ="";const hb=$("#hbody");if(!hb)return render();
  document.querySelectorAll("#hchips .chip").forEach((c,i)=>c.classList.toggle("on",HOME_TABS[i]===k));hb.innerHTML=homeBody();a11y(hb);bindHome();chipFix()}
 {let sx=0,sy=0,st=0,mode=0,hb=null,busy=false;const W=()=>innerWidth;
  const tr=(x,ms)=>{hb.style.transition=ms?`transform ${ms}ms cubic-bezier(.2,.7,.3,1)`:"none";hb.style.transform=x?`translate3d(${x}px,0,0)`:""};
@@ -634,7 +634,7 @@ const AR={go,toast,
  back(){if(depth>0)history.back();else go("#/")},
  close:closeModal,
  yes(){const f=confirmFn;closeModal();if(f)f()},
- setFilter(k){if($("#hbody")&&(location.hash||"#/")==="#/")return switchTab(k);filter=k;famQ="";render()},
+ setFilter(k){if($("#hbody")&&(location.hash||"#/")==="#/")return switchTab(k);filter=k;bakimMod=k==="bakim";famQ="";render()},
  setYear(v){chkYear=+v||0;render()},
  famFilter(v){famQ=v;const el=$("#flist");if(!el)return;const h=document.createElement("div");h.innerHTML=famList();el.innerHTML=h.querySelector("#flist").innerHTML;a11y(el)},
  seg(btn){btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on")},

@@ -1,5 +1,5 @@
 /* Çevrimdışı çalışma: önce ağ, olmazsa önbellek. Yeni sürüm yayınlarken V değerini artırın. */
-const V = "ar-v45";
+const V = "ar-v46";
 const SHELL = ["./", "./index.html", "./css/style.css", "./js/data.js", "./js/tsb.js", "./js/video.js", "./js/app.js", "./manifest.webmanifest", "./gizlilik.html", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
