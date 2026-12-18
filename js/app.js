@@ -148,6 +148,37 @@ function migrate(){
 
 /* ================= Ortak parçalar ================= */
 const userIssues=()=>read("issues",[]);
+/* Arıza koduyla kaydı olmayan arızalara, başlığa göre ilgili olabilecek kodları ekler; ilgili kod yoksa boş kalır ("-" gösterilir) */
+const OBD_KURAL=[
+[/\bdpf\b|partikul filtre/,["P2002","P2463"]],
+[/\begr\b/,["P0401","P0402"]],
+[/swirl|girdap/,["P2004","P2006"]],
+[/adblue|\bscr\b|ure enjekt|redukt/,["P20EE","P204F"]],
+[/\bnox\b/,["P2200"]],
+[/turbo(nun)? ?(ariz|korug|hortum|kanat|atik|klape|aktuat|yatag|takirti|yag kacag)|turbo\/aktuator|kanatli turbo|turbo vakum|atik gaz|wastegate|atik kapi|kompresor kavra/,["P0299","P0234"]],
+[/^(?!.*(adblue|ure )).*(piezo|enjektor|yakit rampa|enjeksiyon hata)/,["P0200","P0087"]],
+[/yakit pompa/,["P0230","P0087"]],
+[/^(?!.*cvt).*(zincir|triger)/,["P0016","P0017"]],
+[/faz ayarlay|eksantrik ayar|valvematic/,["P0011","P0012"]],
+[/^(?!.*sanziman).*(yag basinc|yag pompas)/,["P0521","P0522"]],
+[/termostat/,["P0128"]],
+[/su pompasi|devirdaim|motor.*asiri isin|yetersiz sogutma|sogutma suyu.*(kacag|kayb|silindir)|asiri isinma riski/,["P0217","P0118"]],
+[/sogutma fan|radyator fan|fan sigort/,["P0480"]],
+[/kapak conta|silindir kapagi.*catlak/,["P0300"]],
+[/soguk.*sarsinti|supap.*karbon|karbon.*supap|bobin/,["P0300"]],
+[/bobin/,["P0351"]],
+[/pcv|karter havalandirma|emme hortum|emme manifoldunda catlak|plastik emme manifold/,["P0171"]],
+[/gaz kelebegi|\betm\b/,["P2111","P2112"]],
+[/gaz pedal/,["P2122","P2123"]],
+[/^(?!.*(manuel|senkro|debriyaj))(?:.*(sanziman|dct|dsg|cvt|powershift|mekatronik|vites).*(ariz|titre|kavrama|mekatronik|gecikme|silk|sert|takilma|vurunt|sarsint)|.*(ariz|titre|silk|sert).*(sanziman|powershift|dct))/,["P0700"]],
+[/konvertor titre|konvertor/,["P0741"]],
+[/aku.*(bosal|zayif kal|erken zayif|izleme)|akunun (sik|erken)/,["P0562","P0560"]],
+[/klima kompresor/,["P0645"]],
+[/kizdirma buj/,["P0380","P0670"]],
+[/^(?!.*adblue).*(katalizor|katalitik)/,["P0420"]]
+];
+function obdTahmin(i){const t=norm(i.baslik);const o=[];OBD_KURAL.forEach(([re,cs])=>{if(re.test(t))cs.forEach(c=>{if(!o.includes(c)&&OBD[c])o.push(c)})});return o.slice(0,6)}
+ISSUES.forEach(i=>{if(!(i.obd||[]).length){const o=obdTahmin(i);if(o.length)i.obd=o}});
 const allIssues=()=>ISSUES.concat(userIssues());
 const issueById=id=>allIssues().find(x=>x.id===id);
 /* Marka, model, alt model adı ve yıla göre eşleşme */
@@ -194,7 +225,7 @@ function ilgili(i){const hs=i.hedefler||(i.hedef?[i.hedef]:[]);if(!hs.length)ret
  const grup=h=>{const md=(h.model||"").replace(/[\^$()]/g,"").split("|").filter(x=>x&&!/[\\\[\]?*+.]/.test(x));
   return h.b.map(ad).join(" · ")+(md.length&&md.length<=4?" — "+md.join(" / "):"")};
  const l=[...new Set(hs.map(grup))];return l.length>3?l.slice(0,3).join("; ")+" …":l.join("; ")}
-function issueCard(i,v,ctx){return `<div class="issue" onclick="AR.go('#/sorun/${i.id}${v?`?v=${v.id}`:""}')"><div class="h"><b>${esc(i.baslik)}</b></div>${ctx&&ilgili(i)?`<div class="sub" style="margin-top:2px">${esc(ilgili(i))}</div>`:""}<div class="sub" style="margin-top:4px">${esc(i.belirti)}</div>${(i.obd||[]).length||i.kullanici?`<div class="meta">${(i.obd||[]).length?`<span>Arıza Kodu: ${(i.obd||[]).map(esc).join(", ")}</span>`:""}${i.kullanici?"<span>Sizin kaydınız</span>":""}</div>`:""}</div>`}
+function issueCard(i,v,ctx){return `<div class="issue" onclick="AR.go('#/sorun/${i.id}${v?`?v=${v.id}`:""}')"><div class="h"><b>${esc(i.baslik)}</b></div>${ctx&&ilgili(i)?`<div class="sub" style="margin-top:2px">${esc(ilgili(i))}</div>`:""}<div class="sub" style="margin-top:4px">${esc(i.belirti)}</div><div class="meta"><span>Arıza Kodu: ${(i.obd||[]).length?(i.obd||[]).map(esc).join(", "):"-"}</span>${i.kullanici?"<span>Sizin kaydınız</span>":""}</div></div>`}
 function riskCard(list){
  if(!list.length)return `<div class="card"><b>Kayıt yok</b><p class="sub">Bu, aracın sorunsuz olduğu anlamına gelmez; uygulamada henüz bilgi bulunmuyor.</p></div>`;
  return `<div class="card"><b>${list.length} arıza kaydı</b><p class="sub">Yalnızca uygulamadaki kayıtları özetler; aracınızın güvenilirliği hakkında bir not değildir.</p></div>`}
@@ -270,7 +301,7 @@ function Issue(id,vid){const i=issueById(id);if(!i)return NotFound();
  /* Adresten gelen değer asla doğrudan kullanılmaz; yalnızca katalogdaki araç */
  const v=VARS[vid]||null;const m=mine(id);const cm=comments(id);const cs=costs(id);const vals=cs.map(c=>c.tl);
  app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">${v?esc(vname(v)):"Arıza"}</div><h1 style="font-size:21px">${esc(i.baslik)}</h1></div></header>
-  ${(i.obd||[]).length?`<p style="margin:0 0 4px"><b>Arıza Kodu:</b> ${i.obd.map(o=>`<a href="#/obd?q=${encodeURIComponent(o)}">${esc(o)}</a>`).join(", ")}</p>`:""}
+  <p style="margin:0 0 4px"><b>Arıza Kodu:</b> ${(i.obd||[]).length?i.obd.map(o=>`<a href="#/obd?q=${encodeURIComponent(o)}">${esc(o)}</a>`).join(", "):"-"}</p>
   <h2>Belirti</h2><p>${esc(i.belirti)}</p>
  ${i.neden?`<h2>Olası kök neden</h2><p>${esc(i.neden)}</p>`:""}
  ${i.not?`<p class="sub" style="margin-top:6px">Not: ${esc(i.not)}</p>`:""}
