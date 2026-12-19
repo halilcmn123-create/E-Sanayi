@@ -164,3 +164,8 @@ label.btn.file{box-sizing:border-box}
 .ncard:not(.big){display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;color:var(--ink);text-decoration:none}.ncard:not(.big) .nt{flex:1;min-width:0}.ncard:not(.big) .t{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ncard .sub{font-size:12px;margin-top:2px}
 .ncard.big{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
 .nbigs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:8px 0 4px;border-radius:12px}.nbigs::-webkit-scrollbar{display:none}.nslide{flex:0 0 100%;scroll-snap-align:start}.nbigs .ncard.big{margin:0}.ndots{display:flex;gap:6px;justify-content:center;margin:0 0 10px}.ndots span{width:7px;height:7px;border-radius:50%;background:var(--line)}.ndots span.on{background:var(--ink)}
+/* Bakım bölümü */
+.brand .bn{display:block;font-size:11px;color:var(--muted);margin-top:2px;font-weight:500}
+.motor>p.sub{margin:0;padding:0 14px 10px}
+.bfam{margin:14px 0 6px;font-size:14px;font-weight:600}
+.bfam a{color:var(--blue)}
