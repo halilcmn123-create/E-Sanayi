@@ -392,7 +392,7 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,20}$/.test(
  ${bm?`<div class="note" style="margin-top:12px">İlgili model: <a href="#/bakim/${bm.b.id}/${bm.m.id}">${esc(bm.b.ad+" "+bm.m.ad)} bakım videoları</a>${bc?` · <a href="#/bakim/${bm.b.id}/${bm.m.id}">Modelin bakım yorumları (${bc})</a>`:""}</div>`:""}
  <h2>Bu videonun yorumları (${cm.length})</h2>
  <div class="card">
-  <label for="vcm" style="margin-top:0">Yorumunuz</label><textarea id="vcm" placeholder="Video işinize yaradı mı? Sorunu nasıl çözdünüz?"></textarea>
+  <label for="vcm" style="margin-top:0">Yorumunuz</label><textarea id="vcm" placeholder="${bm&&!i?"Video işinize yaradı mı? Bakımı nasıl yaptınız, neler kullandınız?":"Video işinize yaradı mı? Sorunu nasıl çözdünüz?"}"></textarea>
   <button class="btn" style="margin-top:12px" onclick="AR.addVComment('${key}')">Yorumu kaydet</button>
   <p class="sub" style="margin:8px 0 0">Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
   ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${esc(c.m)}</div><button class="link" onclick="AR.delVComment('${key}',${k})">Sil</button></div>`).join("")}
