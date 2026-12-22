@@ -53,6 +53,7 @@ const CLEAN={
  gecmis:v=>obj(v,l=>(Array.isArray(l)?l:[]).map(x=>x&&{k:str(x.k,20),km:numStr(x.km),nx:numStr(x.nx),d:dateStr(x.d),tl:numStr(x.tl),usd:numStr(x.usd),alt:numStr(x.alt),t:num(x.t)}).filter(Boolean)),
  symScope:v=>okKey(v)?v:"",
  talepler:v=>arr(v,x=>x&&str(x.m,1500)?{tur:str(x.tur,40),m:str(x.m,1500),t:num(x.t)}:null),
+ rehber:v=>{const o=v&&typeof v==="object"?v:{},n=o.numara||{},z=o.ozellik||{};return{plaka:str(o.plaka,12),numara:Object.fromEntries(["sigorta","cekici","usta","yakin"].map(k=>[k,str(n[k],24)])),ozellik:Object.fromEntries(["oto","elektrik","cekis","alcak"].map(k=>[k,!!z[k]]))}},
  tarihler:v=>obj(v,o=>Object.fromEntries(["muayene","egzoz","sigorta","kasko","ruhsat"].map(k=>[k,dateStr(o&&o[k])]))),
  yakit:v=>obj(v,l=>arr(l,x=>x&&dateStr(x.d)&&num(x.lt)>0?{d:x.d,km:numStr(x.km),lt:numStr(x.lt),tl:numStr(x.tl),tur:["Benzin","Motorin","LPG","Elektrik"].includes(x.tur)?x.tur:"Benzin",dolu:!!x.dolu,t:num(x.t)}:null)),
  vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
@@ -336,7 +337,7 @@ function Home(){
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${installCard()}
  ${yaklasanKart()}
- <button class="yoldabtn" onclick="AR.go('#/acil')">Yolda mı kaldınız? Ne yapılır ›</button>
+ <button class="yoldabtn" onclick="AR.go('#/acil')">Yolda mı kaldınız? Kurtarıcı çağır ›</button>
  <div id="hbody">${body}</div>
  <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.<br><a href="#/hakkinda">Hakkında, gizlilik ve yedekleme</a></p>`;
  bindHome();chipFix()}
@@ -617,7 +618,7 @@ function doSearch(s){const n=norm(s).trim();const res=$("#res");if(!n){res.inner
  const is=allIssues().filter(i=>all([i.baslik,i.belirti,(i.obd||[]).join(" ")].join(" "))).slice(0,12);
  const codes=Object.entries(OBD).filter(([k,d])=>all(k+" "+d)).slice(0,6);
  res.innerHTML=(ms.length?`<h2>Modeller</h2>`+ms.slice(0,12).map(([b,m])=>`<div class="row" onclick="AR.go('${modelHref(b,m)}')">${badge(b,40)}<div><div class="t">${esc(b.ad+" "+m.ad)}</div><div class="sub">${m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:m.tsb?`${m.tsb.length} alt model`:m.eskiK?`${m.eskiK.length} eski kuşak`:"Motor detayları hazırlanıyor"}</div></div>${chev}</div>`).join(""):"")+(vs.length?`<h2>Motor seçenekleri</h2>`+vs.map(v=>`<div class="row" onclick="AR.go('#/arac/${v.id}')">${badge(v.brand,40)}<div><div class="t">${esc(vname(v))}</div><div class="sub">${esc(v.kasa)}</div></div>${chev}</div>`).join(""):"")+(codes.length?`<h2>OBD kodları</h2>`+codes.map(([k,d])=>`<div class="row" onclick="AR.go('#/obd?q=${k}')"><div><div class="t">${k}</div><div class="sub">${esc(d)}</div></div>${chev}</div>`).join(""):"")+(is.length?`<h2>Arızalar</h2>`+is.map(i=>issueCard(i)).join(""):"")+(!ms.length&&!vs.length&&!is.length&&!codes.length?`<div class="empty">Sonuç bulunamadı.</div>`:"");a11y(res)}
-function Tools(){const T=[["shield","Yolda kaldım","Kaza, lastik, akü, hararet: adım adım","#/acil"],["code","Hesap makineleri","Yol yakıt parası, lastik ölçüsü","#/hesap"],["light","İkaz ışıkları","Hangi lamba yanarken sürülür?","#/ikaz"],["wand","Belirti sihirbazı","Belirtiyi seç, olası arızaları gör","#/belirti"],["list","Hakkında","Gizlilik, yedekleme, kurulum","#/hakkinda"]];
+function Tools(){const T=[["shield","Yolda kaldım","Kurtarıcı çağır, konum gönder, ne yapmalı","#/acil"],["code","Hesap makineleri","Yol yakıt parası, lastik ölçüsü","#/hesap"],["light","İkaz ışıkları","Hangi lamba yanarken sürülür?","#/ikaz"],["wand","Belirti sihirbazı","Belirtiyi seç, olası arızaları gör","#/belirti"],["list","Hakkında","Gizlilik, yedekleme, kurulum","#/hakkinda"]];
  app.innerHTML=`<header class="top"><h1>Araçlar</h1></header><div class="tiles">${T.map(([i,t,d,h])=>`<div class="tile" onclick="AR.go('${h}')"><div class="ic">${svg(i)}</div><b>${t}</b><div class="sub">${d}</div></div>`).join("")}</div>`}
 function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü (${Object.keys(OBD).length})</h1></header>`+obdBody(q0);bindObd()}
 const obdBody=q0=>`<div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
@@ -962,6 +963,12 @@ Object.assign(AR,{yolHesap,lastikHesap,
   else AR.copy(metin);
   clearFields("ymesaj");render()},
  talepSil(t){ask("Bu mesaj silinsin mi?","Sil",()=>{if(save("talepler",read("talepler",[]).filter(x=>x.t!==t)))render()})},
+ sorunSec(k){sorun=sorun===k?"":k;kurtarCiz()},
+ ozellik(k,v){const r=rehber();r.ozellik[k]=!!v;if(save("rehber",r))kurtarCiz()},
+ konumBul(){konumBul()},
+ kurtarKopya(){AR.copy(kurtariciMesaji())},
+ rehberKaydet(){const r=rehber();NUMARALAR.forEach(([k])=>r.numara[k]=val("n_"+k));r.plaka=val("n_plaka").toLocaleUpperCase("tr-TR");if(save("rehber",r)){toast("Kaydedildi");render()}},
+ ilYaz(){const a=document.querySelector("a.tarife");if(a)a.href=yakinTarife(val("il"))},
  tarihAc(gid){gTab="tarih";if(location.hash===`#/garaj/${gid}`)render();else go(`#/garaj/${gid}`)},
  tarihKaydet(gid){if(!garageIds().includes(gid))return;const all=read("tarihler",{});all[gid]=Object.fromEntries(TARIH_TUR.map(([k])=>[k,dateStr(val("t_"+k))]));if(save("tarihler",all)){toast("Tarihler kaydedildi");render()}},
  yakitEkle(gid){if(!garageIds().includes(gid))return;const d=dateStr(val("yd"))||bugun(),km=numStr(val("ykm")),lt=numStr(val("ylt")),t$=numStr(val("ytl"));

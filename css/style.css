@@ -226,3 +226,17 @@ label{display:block;margin:10px 0 4px}
 .adim{margin:0;padding:0 18px 14px 36px}.adim li{margin:8px 0;line-height:1.45}
 .sonuc{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--blue-soft);color:var(--blue-ink)}
 .takvim{display:inline-block;margin-top:8px;font-weight:800;color:var(--link)}
+
+.adimno{display:block;font-size:16px;margin-bottom:8px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px}
+.cip{border:2px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:10px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.cip.secili{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.mesaj{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;border:1px dashed var(--line);border-radius:12px;padding:12px;margin:0 0 10px}
+#mesaj .btn,#mesaj a.btn{display:block;box-sizing:border-box;width:100%;text-align:center;text-decoration:none;margin-top:8px}
+.btn.wa{background:#0f7a38;color:#fff;border-color:#0f7a38}
+a.tarife{display:block;text-align:center;text-decoration:none;margin-top:8px}
+.yakin{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ykn{display:block;text-align:center;padding:14px 8px;border:2px solid var(--line);border-radius:14px;font-weight:800;text-decoration:none;color:inherit}
+.ara{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;margin:0 0 8px;border:2px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.ara small{display:block;font-weight:400;opacity:.75}
+.ara>b{background:#0f7a38;color:#fff;border-radius:999px;padding:8px 18px}

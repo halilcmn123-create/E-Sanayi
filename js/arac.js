@@ -87,10 +87,71 @@ const ACIL=[["Kaza yaptım",["Önce can güvenliği: dörtlüleri yakın, konta�
 ["Yağ lambası yandı (kırmızı)",["Hemen güvenli yere çekip motoru durdurun.","Düz zeminde birkaç dakika bekleyip yağ çubuğundan seviyeye bakın.","Yağ eksikse uygun yağdan ekleyin.","Seviye normal olduğu hâlde lamba yanıyorsa motoru çalıştırmayın; çekici çağırın."]],
 ["Frenim tutmuyor",["Panik yapmayın; fren pedalına art arda güçlüce basın.","Vitesi kademe kademe küçülterek motor freni kullanın.","El frenini yavaş yavaş çekin; birden çekerseniz araç kayabilir.","Dörtlüleri yakın, korna ile uyarın; kaçış rampası ya da yokuş yukarı yola yönelin.","Araç durunca tekrar sürmeyin."]],
 ["Su basmış yol",["Derinliğini bilmediğiniz suya girmeyin.","Araç suda stop ettiyse tekrar çalıştırmayı denemeyin; motora su girmiş olabilir.","Su yükseliyorsa aracı bırakıp yüksek yere çıkın ve 112’yi arayın."]]];
-function Acil(){app.innerHTML=`<header class="top">${backBtn}<h1>Yolda kaldım</h1></header>
- <a class="acil112" href="tel:112">112 Acil Çağrı</a><p class="sub">Can tehlikesi varsa okumayı bırakın, hemen 112’yi arayın.</p>
+/* ===== Kurtarıcı çağırma =====
+   Konum yalnızca düğmeye basınca alınır, saklanmaz; mesajı kullanıcı kendisi gönderir. */
+const SORUNLAR=[["calismiyor","Motor çalışmıyor","Motor çalışmıyor"],["lastik","Lastik patladı","Lastik patladı"],["aku","Akü bitti","Akü bitti"],["yakit","Yakıt bitti","Yakıt bitti"],["kaza","Kaza yaptım","Kaza yaptım"],["hararet","Hararet yaptı","Motor hararet yaptı"],["anahtar","Anahtar sorunu","Anahtar sorunum var (içeride kaldı ya da çalışmıyor)"],["saplandi","Çamura / kara saplandım","Araç saplandı, kurtarma gerekiyor"]];
+const OZELLIK=[["oto","Otomatik vites"],["elektrik","Elektrikli / hibrit"],["cekis","4x4"],["alcak","Alçak (basık) araç"]];
+const NUMARALAR=[["sigorta","Sigorta / kasko yol yardım","Poliçenizin üstünde yazar"],["cekici","Güvendiğim çekici",""],["usta","Ustam",""],["yakin","Bir yakınım",""]];
+const YAKINDA=[["Oto kurtarıcı","oto kurtarıcı çekici"],["Lastikçi","lastikçi"],["Akücü","akücü"],["Oto elektrikçi","oto elektrikçi"],["Oto tamirci","oto tamirci"],["Benzinlik","benzin istasyonu"]];
+let sorun="",konum=null,konumDurum="";
+const rehber=()=>CLEAN.rehber(LS.get("rehber",null));
+const telNo=n=>String(n||"").replace(/[^\d+]/g,"");
+/* wa.me uluslararası biçim ister: 05xx… → 905xx… */
+function waNo(n){let d=telNo(n).replace(/\+/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d.startsWith("0"))d="9"+d;else if(d.length===10&&d[0]==="5")d="90"+d;return d.length>=11?d:""}
+const haritaLink=()=>konum?`https://maps.google.com/?q=${konum.lat},${konum.lng}`:"";
+const yakinLink=q=>konum?`https://www.google.com/maps/search/${encodeURIComponent(q)}/@${konum.lat},${konum.lng},13z`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q+" yakınımda")}`;
+function kurtariciMesaji(){const r=rehber(),g=garageIds()[0],s=SORUNLAR.find(x=>x[0]===sorun),oz=OZELLIK.filter(([k])=>r.ozellik[k]).map(x=>x[1]);
+ return ["Merhaba, yolda kaldım, yardıma ihtiyacım var.",s?"Sorun: "+s[2]:"",g&&VARS[g]?"Araç: "+vname(VARS[g]):"",r.plaka?"Plaka: "+r.plaka:"",oz.length?"Dikkat: "+oz.join(", "):"",
+ konum?`Konumum: ${haritaLink()} (yaklaşık ${konum.hata} m hata payı)`:"Konumum: (tarif edeceğim)"].filter(Boolean).join("\n")}
+const smsLink=(no,m)=>`sms:${no}${/iPhone|iPad/.test(navigator.userAgent)?"&":"?"}body=${encodeURIComponent(m)}`;
+const waLink=(no,m)=>`https://wa.me/${no}?text=${encodeURIComponent(m)}`;
+const disLink=(url,yazi,sinif)=>`<a class="${sinif}" href="${esc(url)}" target="_blank" rel="noopener">${yazi}</a>`;
+function konumKutu(){return konum?`<div class="note"><b>Konumunuz bulundu</b> (yaklaşık ${konum.hata} m hata payı).<br>${konum.lat}, ${konum.lng}<br>${disLink(haritaLink(),"Haritada gör ›","link")}</div>`:konumDurum?`<div class="dikkat">${konumDurum}</div>`:""}
+function mesajKutu(){const m=kurtariciMesaji(),c=waNo(rehber().numara.cekici);
+ return `<pre class="mesaj">${esc(m)}</pre>
+ ${disLink(waLink("",m),"WhatsApp ile gönder","btn wa")}
+ <a class="btn ghost" href="${esc(smsLink("",m))}">SMS ile gönder</a>
+ <button class="btn ghost" onclick="AR.kurtarKopya()">Mesajı kopyala</button>
+ ${c?disLink(waLink(c,m),"Güvendiğim çekiciye WhatsApp’tan yolla","btn wa"):""}`}
+function yakinKutu(){return `<div class="yakin">${YAKINDA.map(([ad,q])=>disLink(yakinLink(q),ad,"ykn")).join("")}</div>
+ <p class="sub">${konum?"Google Haritalar, bulunduğunuz yerin çevresini açar.":"Daha doğru sonuç için önce “Konumumu bul” düğmesine basın."} Çıkan işletmeleri uygulama seçmez ve denetlemez.</p>`}
+function numaraKutu(){const r=rehber(),dolu=NUMARALAR.filter(([k])=>telNo(r.numara[k]));
+ return `${dolu.map(([k,ad])=>`<a class="ara" href="tel:${telNo(r.numara[k])}"><span>${ad}<small>${esc(r.numara[k])}</small></span><b>Ara</b></a>`).join("")}
+ <details class="motor" ${dolu.length?"":"open"}><summary><b>${dolu.length?"Numaralarımı değiştir":"Numaralarımı kaydet (şimdi, yolda kalmadan)"}</b></summary>
+ ${NUMARALAR.map(([k,ad,not])=>`<label for="n_${k}">${ad}</label><input type="tel" id="n_${k}" value="${esc(r.numara[k])}" placeholder="${not||"05__ ___ __ __"}">`).join("")}
+ <label for="n_plaka">Plakam</label><input type="text" id="n_plaka" value="${esc(r.plaka)}" placeholder="34 ABC 123" maxlength="12">
+ <button class="btn" onclick="AR.rehberKaydet()">Kaydet</button></details>`}
+function Acil(){const r=rehber();app.innerHTML=`<header class="top">${backBtn}<h1>Yolda kaldım</h1></header>
+ <a class="acil112" href="tel:112">112 Acil Çağrı</a><p class="sub">Yaralı, yangın ya da can tehlikesi varsa okumayı bırakın, hemen 112’yi arayın.</p>
+ <div class="card"><b class="adimno">1 · Ne oldu?</b><div class="cipler">${SORUNLAR.map(([k,ad])=>`<button class="cip${sorun===k?" secili":""}" aria-pressed="${sorun===k}" data-s="${k}" onclick="AR.sorunSec('${k}')">${ad}</button>`).join("")}</div>
+ <p class="sub">Aracınızda bunlardan varsa işaretleyin (çekicinin bilmesi gerekir):</p>${OZELLIK.map(([k,ad])=>`<label class="onay"><input type="checkbox" ${r.ozellik[k]?"checked":""} onchange="AR.ozellik('${k}',this.checked)"> ${ad}</label>`).join("")}</div>
+ <div class="card"><b class="adimno">2 · Neredeyim?</b><button class="btn" id="konumbtn" onclick="AR.konumBul()">📍 Konumumu bul</button><div id="konum">${konumKutu()}</div></div>
+ <div class="card"><b class="adimno">3 · Yardım isteyin</b><div id="mesaj">${mesajKutu()}</div></div>
+ <h2>Numaralarım</h2><div class="card">${numaraKutu()}</div>
+ <h2>Yakınımda bul</h2><div class="card" id="yakin">${yakinKutu()}</div>
+ <h2>Çekici gelince</h2><div class="card"><ol class="adim">
+ <li><b>Önce fiyatı sorun</b>, aracı yükletmeden anlaşın. Nereye götüreceğini ve kaç km olduğunu da konuşun.</li>
+ <li>İçişleri Bakanlığı Kasım 2026’da valiliklerden çekici ücret tarifelerinin belirlenip duyurulmasını istedi. İlinizin tarifesini sorun; tarifeyi aşan ya da açıklanmamış ücreti valiliğe veya CİMER’e (Alo 150) şikâyet edebilirsiniz.</li>
+ <li>Çağırmadığınız bir çekici gelirse acele etmeyin; aracı ve anahtarı vermek zorunda değilsiniz.</li>
+ <li>Otomatik, 4x4 ve elektrikli araçlar tekerlekleri yerde çekilince zarar görebilir: <b>platform (düz kasa) çekici</b> isteyin.</li>
+ <li>Yüklemeden önce aracın dört yanının fotoğrafını çekin; değerli eşyanızı yanınıza alın.</li>
+ <li>Çekicinin plakasını not edin, ödeme için fiş ya da fatura isteyin.</li></ol>
+ <label for="il">İliniz</label><input type="text" id="il" placeholder="Örn. Konya" maxlength="20" oninput="AR.ilYaz()">
+ ${disLink(yakinTarife(""),"İlimin çekici tarifesini internette ara ›","btn ghost tarife")}</div>
+ <a class="ara" href="tel:159"><span>Yol durumu (Karayolları)<small>ALO 159 · çekici göndermez, yol bilgisi verir</small></span><b>Ara</b></a>
+ <h2>Ne yapmalıyım?</h2>
  ${ACIL.map(([t,l])=>`<details class="motor" style="margin:0 0 8px"><summary><b>${t}</b></summary><ol class="adim">${l.map(x=>`<li>${x}</li>`).join("")}</ol></details>`).join("")}
  <p class="foot">Genel güvenlik bilgisidir; aracınızın kullanım kılavuzu ve görevlilerin söyledikleri önceliklidir.</p>`}
+function yakinTarife(il){return "https://www.google.com/search?q="+encodeURIComponent((il+" çekici kurtarıcı ücret tarifesi "+new Date().getFullYear()).trim())}
+/* Yazılmakta olan alanlar silinmesin diye yalnızca ilgili kutular yenilenir */
+function kurtarCiz(){[["konum",konumKutu],["mesaj",mesajKutu],["yakin",yakinKutu]].forEach(([id,f])=>{const e=$("#"+id);if(e)e.innerHTML=f()});
+ document.querySelectorAll(".cip").forEach(b=>{const s=b.dataset.s===sorun;b.classList.toggle("secili",s);b.setAttribute("aria-pressed",s)})}
+function konumBul(){const hata=m=>{konumDurum=m;kurtarCiz()};
+ if(!navigator.geolocation)return hata("Bu cihaz konum veremiyor. Yerinizi tarif edin: yol adı, yön ve en yakın tabela ya da kilometre levhası.");
+ konumDurum="Konum aranıyor… İzin sorulursa “İzin ver” deyin.";kurtarCiz();let bitti=false;
+ const olmadi=()=>{if(bitti)return;bitti=true;hata("Konum alınamadı. Telefonun konumunu açıp uygulamaya izin verin, sonra tekrar deneyin. Olmazsa yol adını, yönü ve en yakın tabelayı tarif edin.")};
+ setTimeout(olmadi,30000);
+ navigator.geolocation.getCurrentPosition(p=>{bitti=true;konum={lat:p.coords.latitude.toFixed(5),lng:p.coords.longitude.toFixed(5),hata:Math.round(p.coords.accuracy)};konumDurum="";kurtarCiz()},olmadi,{enableHighAccuracy:true,timeout:20000,maximumAge:30000})}
 
 /* ===== Hesaplayıcılar ===== */
 const sayiAl=id=>{const n=parseFloat(String(val(id)).replace(",","."));return Number.isFinite(n)&&n>0?n:0};
