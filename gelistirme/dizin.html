@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Dizin dene</title></head>
+<body><p id="durum">BEKLE</p><div id="p" style="position:fixed;left:0;top:200px;width:320px;opacity:.01" aria-hidden="true"></div><p id="out"></p>
+<script>
+/* Geliştirme aracı: resmî YouTube IFrame API ile uzun listelerin kaçıncı videodan başladığını dener */
+const P=new URLSearchParams(location.hash.slice(1));const bekle=ms=>new Promise(r=>setTimeout(r,ms));const out=[];
+let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)}));
+let n=0;async function oyuncu(vars){await ytApi();const d=document.createElement("div");d.id="pl"+(++n);document.querySelector("#p").append(d);return new Promise(ok=>{const p=new YT.Player(d.id,{width:320,height:200,playerVars:{autoplay:0,controls:0,...vars},events:{onReady:e=>ok(e.target),onError:e=>{e.target.__h=e.data}}});setTimeout(()=>ok(p),12000)})}
+(async()=>{const id=P.get("l");for(const ix of (P.get("i")||"0,200,400").split(",").map(Number)){for(const kip of ["vars","cue"]){const p=await oyuncu(kip==="vars"?{listType:"playlist",list:id,index:ix}:{});if(kip==="cue")try{p.cuePlaylist({listType:"playlist",list:id,index:ix})}catch(e){}
+ let l=null;for(let i=0;i<30;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(150)}let k=-1;try{k=p.getPlaylistIndex()}catch(e){}
+ out.push(`${kip} ${ix}: n=${l?l.length:0} ilk=${l&&l[0]} son=${l&&l[l.length-1]} sıra=${k} hata=${p.__h||""}`);try{p.destroy()}catch(e){}}}
+ document.querySelector("#out").textContent=out.join(" ~ ");document.querySelector("#durum").textContent="BITTI"})();
+</script></body></html>
