@@ -2,7 +2,7 @@
   "id": "./",
   "name": "E-Sanayi",
   "short_name": "E-Sanayi",
-  "description": "Araçların genel sorunları, OBD kodları, ikinci el kontrol listesi ve bakım günlüğü.",
+  "description": "Ev, bahçe, araba ve motosiklet için tamir, kurulum ve kutu açılış videoları; araç arızaları, OBD kodları, garaj ve bakım günlüğü.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
@@ -17,8 +17,9 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "OBD kodu ara", "url": "./#/obd" },
-    { "name": "2. el kontrol", "url": "./#/kontrol" },
+    { "name": "Ev ve bahçe", "url": "./#/ev" },
+    { "name": "Araba", "url": "./#/araba" },
+    { "name": "Motosiklet ve ATV", "url": "./#/moto" },
     { "name": "Garajım", "url": "./#/garaj" }
   ]
 }
