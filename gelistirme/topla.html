@@ -1,30 +1,46 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Video kontrol</title></head>
-<body><p id="durum">BEKLE</p><div id="p" style="position:fixed;left:0;top:200px;width:320px;opacity:.01" aria-hidden="true"></div><pre id="out"></pre>
+<body><p id="durum">BEKLE</p><div id="p" style="position:fixed;left:0;top:200px;width:320px;opacity:.01" aria-hidden="true"></div><p id="out"></p>
 <script>
-/* Geliştirme aracı: resmî YouTube IFrame API, oEmbed ve açık API'lerle video listelerini kontrol eder. */
+/* Geliştirme aracı: resmî YouTube IFrame API, oEmbed ve açık API'lerle video listelerini toplar ve kontrol eder. */
 const $=s=>document.querySelector(s),out=[],log=t=>out.push(t);
-const son=()=>{$("#p").innerHTML="";$("#out").textContent=out.join(" ~ ");$("#durum").textContent="BITTI "+out.length};
 const P=new URLSearchParams(location.hash.slice(1));
-let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)}));
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const norm=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem("tp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("tp_"+k,JSON.stringify(v))}catch(e){}}};
+const durum=t=>{$("#durum").textContent=t};
+let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)}));
 let sira=0;
 async function oyuncu(vars,vid){await ytApi();const d=document.createElement("div");d.id="pl"+(++sira);$("#p").append(d);
  return new Promise(ok=>{const o={width:320,height:200,playerVars:{autoplay:0,controls:0,...vars},events:{onReady:e=>ok(e.target),onError:e=>{e.target.__h=e.data}}};if(vid)o.videoId=vid;const p=new YT.Player(d.id,o);setTimeout(()=>ok(p),12000)})}
-async function liste(id){const p=await oyuncu({listType:"playlist",list:id});let l=null;for(let i=0;i<40;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(200);if(i===8)try{p.cuePlaylist({listType:"playlist",list:id})}catch(e){}}
- try{p.destroy()}catch(e){}return l||[]}
-async function bilgi(p,id){p.__h=0;try{p.cueVideoById(id)}catch(e){return null}
- for(let i=0;i<30;i++){await bekle(120);if(p.__h)return{id,h:p.__h};let d;try{d=p.getVideoData()}catch(e){}if(d&&d.video_id===id&&d.title){let s=0;for(let k=0;k<6;k++){s=Math.round(p.getDuration()||0);if(s)break;await bekle(120)}return{id,s,t:d.title,a:d.author,o:d.isPlayable,e:d.errorCode}}}
+async function liste(id){const p=await oyuncu({listType:"playlist",list:id});let l=null;for(let i=0;i<30;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(150);if(i===8)try{p.cuePlaylist({listType:"playlist",list:id})}catch(e){}}
+ const r=l||[];try{p.destroy()}catch(e){}return r}
+async function bilgi(p,id){p.__h=0;try{p.cueVideoById(id)}catch(e){return{id,h:"x"}}
+ for(let i=0;i<50;i++){await bekle(60);if(p.__h)return{id,h:p.__h};let d;try{d=p.getVideoData()}catch(e){}if(d&&d.video_id===id&&d.title){let s=0;for(let k=0;k<10;k++){s=Math.round(p.getDuration()||0);if(s)break;await bekle(60)}return{id,s,o:d.isPlayable}}}
  return{id,h:"zaman"}}
-async function oembed(id){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(!r.ok)return{h:r.status};const j=await r.json();return{t:j.title,a:j.author_name,w:j.width,hh:j.height}}catch(e){return{h:"ag"}}}
-const havuz=async(l,n,f)=>{let i=0;const s=[];await Promise.all(Array.from({length:Math.min(n,l.length)},async(_,k)=>{while(i<l.length){const j=i++;s[j]=await f(l[j],k)}}));return s};
-(async()=>{try{
- const T=performance.now();
- if(P.get("pl"))for(const id of P.get("pl").split(",")){const l=await liste(id);log(`${id} [${l.length}] ${l.slice(0,+(P.get("n")||5)).join(" ")}`)}
- if(P.get("v")){const ids=P.get("v").split(","),n=+(P.get("k")||6),ps=[];for(let i=0;i<Math.min(n,ids.length);i++)ps.push(await oyuncu({},ids[0]));
-  const r=await havuz(ids,ps.length,(id,k)=>bilgi(ps[k],id));r.forEach(x=>log(x.h?`${x.id} HATA ${x.h}`:`${x.id} ${x.s} ${x.a} | ${x.t} | ${x.o} ${x.e||""}`))}
- if(P.get("oe"))(await havuz(P.get("oe").split(","),8,oembed)).forEach((x,i)=>log(JSON.stringify(x)));
- if(P.get("u"))for(const u of P.getAll("u")){try{const r=await fetch(u);const t=await r.text();log(`${u} → ${r.status} ${t.length} ${t.slice(0,+(P.get("n")||300))}`)}catch(e){log(`${u} → HATA ${e.message}`)}}
- log(Math.round(performance.now()-T)+" ms");
-}catch(e){log("HATA "+e.message)}son()})();
+async function oembed(id){for(let d=0;d<2;d++){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(!r.ok){if(r.status===429){await bekle(3000);continue}return{id,h:r.status}}const j=await r.json();return{id,t:j.title,a:j.author_name}}catch(e){await bekle(500)}}return{id,h:"ag"}}
+const havuz=async(l,n,f,ad)=>{let i=0,b=0;const s=[];await Promise.all(Array.from({length:Math.min(n,l.length)},async(_,k)=>{while(i<l.length){const j=i++;s[j]=await f(l[j],k);if(++b%10===0)durum(`BEKLE ${ad||""} ${b}/${l.length}`)}}));return s};
+/* Başlık temizliği: emoji, etiket, tekrar eden işaretler */
+const temiz=t=>String(t).replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200B}-\u{200F}\u{E0000}-\u{E007F}]/gu," ").replace(/#[^\s#]+/g," ").replace(/[|~]+/g," - ").replace(/([!?.])\1+/g,"$1").replace(/\s*-\s*(-\s*)+/g," - ").replace(/\s+/g," ").replace(/^[\s\-–:,.]+|[\s\-–:,]+$/g,"").slice(0,+(P.get("uz")||95));
+const YASAK=/\b(shorts?|canli yayin|cekilis|reklam filmi|reklami|haberleri|iptv|cardshar|sifre kirma|sifresiz izle|crack|bypass|icloud|frp|immo|dpf iptal|adblue iptal|km dusurme|montage|fragman|trailer|official video|sarki|karaoke)\b/;
+(async()=>{const T=performance.now();try{
+ if(P.get("sil"))localStorage.clear();
+ const min=+(P.get("min")||45),max=+(P.get("max")||1980),re=P.get("q")?new RegExp(P.get("q")):null,no=P.get("x")?new RegExp(P.get("x")):null,cap=+(P.get("cap")||200),yaz=P.get("a")==="1";
+ if(P.get("pl")){const gor=new Set(LS.get("gor",[])),basl=new Set();
+  for(const g of P.get("pl").split(",")){const [id,lim]=g.split("*");durum("BEKLE liste "+id);let l=await liste(id);const n=l.length;l=[...new Set(l)].filter(x=>!gor.has(x)).slice(0,+(lim||cap));
+   let r=(await havuz(l,10,oembed,"ad")).filter(x=>x.t);const ad=(r[0]||{}).a||"?";
+   r=r.filter(x=>{const k=norm(x.t);if(YASAK.test(k)||re&&!re.test(k)||no&&no.test(k))return false;const b=k.replace(/[^a-z0-9]/g,"");if(basl.has(b))return false;basl.add(b);return true});
+   if(r.length){const ps=[];for(let i=0;i<Math.min(6,r.length);i++)ps.push(oyuncu({},r[i].id));const pl=await Promise.all(ps);
+    const s=await havuz(r,pl.length,(x,k)=>bilgi(pl[k],x.id),"sure");s.forEach((x,i)=>{r[i].s=x.s||0;r[i].h=x.h});pl.forEach(p=>{try{p.destroy()}catch(e){}});$("#p").innerHTML=""}
+   const iyi=r.filter(x=>!x.h&&x.s>=min&&x.s<=max);iyi.forEach(x=>gor.add(x.id));
+   log(`## ${ad} [${n}>${iyi.length}] `+iyi.map(x=>`${x.id} ${x.s} ${yaz?x.a+": ":""}${temiz(x.t)}`).join(" ~ "))}
+  LS.set("gor",[...gor])}
+ if(P.get("v")){const ids=P.get("v").split(",");const r=await havuz(ids,8,oembed);const ps=[];for(let i=0;i<Math.min(6,ids.length);i++)ps.push(await oyuncu({},ids[0]));const s=await havuz(ids,ps.length,(id,k)=>bilgi(ps[k],id));
+  log(ids.map((id,i)=>`${id} ${s[i].h?"HATA"+s[i].h:s[i].s} ${r[i].a||""}: ${temiz(r[i].t||r[i].h)}`).join(" ~ "))}
+ if(P.get("dm")){const gor=new Set(LS.get("gord",[]));for(const q of P.get("dm").split(";;")){const [ara,inc]=q.split("::");const b=[];for(let s=1;s<=+(P.get("sayfa")||1);s++){try{const j=await(await fetch("https://api.dailymotion.com/videos?fields=id,title,duration,language,owner.screenname,allow_embed&limit=100&longer_than=0.75&shorter_than=33&page="+s+"&search="+encodeURIComponent(ara)+(P.get("dil")?"&languages="+P.get("dil"):""))).json();b.push(...(j.list||[]));if(!j.has_more)break}catch(e){log("dm hata "+e.message);break}}
+   const ir=inc?new RegExp(inc):null,g=new Set();const l=b.filter(x=>{const k=norm(x.title);if(gor.has(x.id)||x.allow_embed===false||x.duration<min||x.duration>max||YASAK.test(k)||ir&&!ir.test(k)||no&&no.test(k))return false;const z=k.replace(/[^a-z0-9]/g,"");if(g.has(z))return false;g.add(z);return true});
+   l.forEach(x=>gor.add(x.id));log(`## dm ${ara} [${b.length}>${l.length}] `+l.map(x=>`${x.id} ${x.duration} ${yaz?x["owner.screenname"]+": ":""}${temiz(x.title)}`).join(" ~ "))}LS.set("gord",[...gor])}
+ for(const u of P.getAll("u")){try{const r=await fetch(u);const t=await r.text();log(`${u} → ${r.status} ${t.length} ${t.slice(0,+(P.get("n")||300))}`)}catch(e){log(`${u} → HATA ${e.message}`)}}
+}catch(e){log("HATA "+e.message)}
+$("#p").innerHTML="";$("#out").textContent=out.join(" ");durum(`BITTI ${Math.round((performance.now()-T)/1000)} sn ${$("#out").textContent.length} harf`)})();
 </script></body></html>
