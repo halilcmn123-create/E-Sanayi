@@ -38,7 +38,14 @@ const YASAK2=/\b(iptal\w*|chip|stage ?\d|yazilim atma|km dusur\w*|satilik|satild
 const MOTOR="tdi|tsi|tfsi|dci|tce|e hdi|ehdi|blue ?hdi|hdi|vti|thp|puretech|multijet|multi jet|m ?jet|jtd|cdti|dtec|tdci|ecoblue|ecoboost|ecotec|i ?vtec|vtec|vvt ?i|d ?4 ?d|crdi|t ?gdi|gdi|mpi|fsi|sdi|cdi|kompressor|hybrid|hibrit|dizel|benzinli|benzin|turbo|16 ?v|8 ?v|di d|ddis|hdi 110|td|tdci|dig ?t|fire|e torq|etorq";
 const M1=new RegExp("(?:^|[^0-9.,])([0-6])[.,]([0-9])(?![0-9])\\s*("+MOTOR+")?(?![a-z])"),M2=new RegExp("(?:^|[^0-9.,])([0-6]) ([0-9])\\s*("+MOTOR+")(?![a-z])"),M3=new RegExp("(?:^| )("+MOTOR+")(?![a-z])");
 const NES=[/clio ?([1-5])(?![0-9.,])/,/megane? ?([1-4])(?![0-9.,])/,/golf ?([2-8])(?![0-9.,])/,/focus ?([1-4])(?![0-9.,])/,/astra ?([fghjkl])\b/,/corsa ?([bcdef])\b/,/vectra ?([abc])\b/,/passat ?b ?([3-8](?:[.,]5)?)\b/,/\b(e21|e28|e30|e34|e36|e38|e39|e46|e53|e60|e61|e65|e70|e8[1-8]|e9[0-3]|f10|f11|f15|f20|f21|f25|f30|f31|f45|g20|g30)\b/,/\b(w ?1[24]\d|w ?16[3489]|w ?17[67]|w ?20[1-5]|w ?21[0-3]|w ?22[0-3]|w ?24[5-7]|w447|w638|w639|w906)\b/,/polo ?([4-6])(?![0-9a-z.,])/,/\b(fd6|fc5|fb7|fe1|fk7)\b/,/\b(8l|8p|8v|b5|b6|b7|b8|c5|c6|c7)\b(?=.*audi)|audi.*\b(8l|8p|8v|b6|b7|b8|c6|c7)\b/];
-let KR=null;async function kural(){if(KR)return KR;const j=await(await fetch("arac-kural.json?"+Math.random())).json();return KR={k:j.konu.map(([c,r])=>[c,new RegExp(r)]),i:j.islem.map(([c,r])=>[c,new RegExp(r)]),m:Object.entries(j.m).map(([b,[r,l]])=>[b,new RegExp(r),l.map(([i,x,g])=>[i,new RegExp(x),g])])}}
+let KR=null;async function kural(){if(KR)return KR;const j=await(await fetch("arac-kural.json?"+Math.random())).json();return KR={y:new Set(j.yonlu),e:j.konuen.map(([c,r])=>[c,new RegExp(r)]),k:j.konu.map(([c,r])=>[c,new RegExp(r)]),i:j.islem.map(([c,r])=>[c,new RegExp(r)]),m:Object.entries(j.m).map(([b,[r,l]])=>[b,new RegExp(r),l.map(([i,x,g])=>[i,new RegExp(x),g])])}}
+const yon=(k,c,en)=>{if(!c.some(x=>KR.y.has(x)))return"";const o=(en?/(?:^| )front(?= |$)/:/(?:^| )(on|onde|ondeki)(?= |$)/).test(k),a=(en?/(?:^| )rear(?= |$)/:/(?:^| )arka/).test(k);return(o?"o":"")+(a?"a":"")};
+function cozEn(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ").replace(/tutorial autodoc|autodoc|tutorial/g,"").trim();const m=[];
+ for(const [b,r,l] of KR.m){const v=r.test(k)||b==="opel"&&/vauxhall/.test(k);for(const [i,x,g] of l)if((v||!g)&&x.test(k)&&!m.includes(b+"/"+i))m.push(b+"/"+i)}
+ const c=KR.e.filter(([,r])=>r.test(k)).map(x=>x[0]).slice(0,4);const d=[];for(const r of NES){const x=r.exec(k);if(x){d.push((x[1]||x[2]).replace(",",".").replace(/ /g,""));break}}
+ if(!d.length){const x=/\bmk ?([1-8])\b/.exec(k);if(x)d.push(x[1])}
+ const e=M1.exec(k)||M2.exec(k);if(e)d.push(e[1]+"."+e[2]+(e[3]||"").replace(/ /g,""));const y=/(?:^|[^0-9.,])(19[89]\d|20[0-2]\d)(?![0-9]|[.,]\d)/.exec(k);if(y)d.push(y[1]);
+ return{m,c,a:(x=>x?"/"+x:"")(yon(k,c,1)),d:d.join("_")}}
 function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ").replace(/fil[i]?t[i]?re/g,"filtre").trim();const m=[];
  for(const [b,r,l] of KR.m){const v=r.test(k);for(const [i,x,g] of l)if((v||!g)&&x.test(k)&&!m.includes(b+"/"+i))m.push(b+"/"+i)}
  let c=KR.k.filter(([,r])=>r.test(k)).map(x=>x[0]);const has=x=>c.includes(x),at=x=>{c=c.filter(y=>y!==x)};
@@ -48,7 +55,7 @@ function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ")
  const d=[];for(const r of NES){const x=r.exec(k);if(x){d.push((x[1]||x[2]).replace(",",".").replace(/ /g,""));break}}
  const e=M1.exec(k)||M2.exec(k);if(e)d.push(e[1]+"."+e[2]+(e[3]||"").replace(/ /g,""));else{const f=M3.exec(k);if(f&&!/turbo|16v|8v|fire/.test(f[1]))d.push(f[1].replace(/ /g,""))}
  const y=/(?:^|[^0-9.,])(19[89]\d|20[0-2]\d)(?![0-9]|[.,]\d)/.exec(k);if(y)d.push(y[1]);
- return{m,c:c.slice(0,4),a,d:d.join("_")}}
+ c=c.slice(0,4);const yn=yon(k,c);return{m,c,a:a+(yn?"/"+yn:""),d:d.join("_")}}
 (async()=>{const T=performance.now();try{await kural();
  if(P.get("sil"))["arac","aracg"].forEach(k=>localStorage.removeItem("tp_"+k));
  const D=LS.get("arac",{}),G=new Set(LS.get("aracg",[]));const VAR=new Set((await(await fetch("varolan.txt?"+Math.random())).text()).split("\n"));
@@ -56,13 +63,13 @@ function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ")
  if(P.get("f")){const [x,y]=P.get("f").split("-").map(Number),l=(await(await fetch((P.get("dosya")||"kanallar.txt")+"?"+Math.random())).text()).split("\n").map(z=>z.trim()).filter(Boolean).slice(x,y);P.set("pl",l.flatMap(z=>z.startsWith("UC")?(P.get("on")||"UULF,UULP").split(",").map(o=>o+z.slice(2)):[z]).join(","))}
  if(P.get("pl"))for(const id of P.get("pl").split(",")){durum("BEKLE liste "+id);let l=await liste(id);const n=l.length;l=[...new Set(l)].filter(x=>!G.has(x)).slice(0,cap);
   const r=await havuz(l,12,oembed,"ad");l.forEach(x=>G.add(x));const ad=(r.find(x=>x.a)||{}).a||"?";
-  let s=[];for(const x of r){if(!x.t||VAR.has(x.id)||D[x.id])continue;const k=norm(x.t);if(YASAK.test(k)||YASAK2.test(k)||!latin(x.t))continue;const z=coz(x.t);if(!z.m.length||z.m.length>5||!z.c.length)continue;if(!trMi(x.t)&&!P.get("yab"))continue;s.push([x.id,x.t,z])}
+  let s=[];for(const x of r){if(!x.t||VAR.has(x.id)||D[x.id])continue;const k=norm(x.t);if(YASAK.test(k)||YASAK2.test(k)||!latin(x.t))continue;const yb=P.get("yab")&&!trMi(x.t);if(!yb&&!trMi(x.t))continue;const z=yb?cozEn(x.t):coz(x.t);if(!z.m.length||z.m.length>5||!z.c.length)continue;s.push([x.id,x.t,z,yb?1:0])}
   if(s.length){const ps=[];for(let i=0;i<Math.min(8,s.length);i++)ps.push(oyuncu({},s[i][0]));const pl=await Promise.all(ps);const q=await havuz(s,pl.length,(x,k)=>bilgi(pl[k],x[0]),"sure");pl.forEach(p=>{try{p.destroy()}catch(e){}});$("#p").innerHTML="";
-   const iyi=[];q.forEach((x,i)=>{if(!x.h&&x.s>=min&&x.s<=max)iyi.push([...s[i],x.s])});const kk=await havuz(iyi,10,async x=>x[3]<=183?await dikMi(x[0]):false,"dik");
-   let e=0;iyi.forEach((x,i)=>{if(kk[i])return;D[x[0]]=[x[3],temiz(x[1]).slice(0,90),x[2].m,x[2].c,x[2].a,x[2].d];e++});log(`${ad} ${n}>${s.length}>${e}`)}else log(`${ad} ${n}>0`);
+   const iyi=[];q.forEach((x,i)=>{if(!x.h&&x.s>=min&&x.s<=max)iyi.push([s[i][0],s[i][1],s[i][2],x.s,s[i][3]])});const kk=await havuz(iyi,10,async x=>x[3]<=183?await dikMi(x[0]):false,"dik");
+   let e=0;iyi.forEach((x,i)=>{if(kk[i])return;D[x[0]]=[x[3],temiz(x[1]).slice(0,90),x[2].m,x[2].c,x[2].a,x[2].d,...(x[4]?[1]:[])];e++});log(`${ad} ${n}>${s.length}>${e}`)}else log(`${ad} ${n}>0`);
   LS.set("arac",D);LS.set("aracg",[...G])}
- if(P.get("yeniden")){for(const id in D){const z=coz(D[id][1]);D[id]=[D[id][0],D[id][1],z.m,z.c,z.a,z.d];if(!z.m.length||!z.c.length)delete D[id]}LS.set("arac",D)}
- const hep=Object.entries(D).filter(([i])=>!VAR.has(i));
+ if(P.get("yeniden")){for(const id in D){const yb=D[id][6],z=yb?cozEn(D[id][1]):coz(D[id][1]);D[id]=[D[id][0],D[id][1],z.m,z.c,z.a,z.d,...(yb?[1]:[])];if(!yb&&YASAK2.test(norm(D[id][1]))){delete D[id];continue}if(!z.m.length||!z.c.length)delete D[id]}LS.set("arac",D)}
+ const hep=Object.entries(D).filter(([i,x])=>!VAR.has(i)&&(!P.get("dil")||(P.get("dil")==="en")===!!x[6]));
  if(P.get("ozet")){const m={};hep.forEach(([,x])=>x[2].forEach(y=>m[y]=(m[y]||0)+1));log(`## toplam ${hep.length} taranan ${G.size} model ${Object.keys(m).length}: `+Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([a,n])=>a+":"+n).join(" "))}
  if(P.get("ornek")){const n=+P.get("ornek"),b=+(P.get("bas")||0);const l=hep.slice().sort((a,b)=>a[0]<b[0]?-1:1);log(l.filter((_,i)=>i%Math.max(1,Math.floor(l.length/n))===b%Math.max(1,Math.floor(l.length/n))).slice(0,n).map(([i,x])=>`${x[1]} => ${x[2].join("+")} [${x[5]}] ${x[3].join(",")}${x[4]?":"+x[4]:""}`).join(" ~ "))}
  if(P.get("yaz")){const sinir=+(P.get("sinir")||40),ayni=+(P.get("ayni")||4),mk=P.get("marka")?new Set(P.get("marka").split(",")):null;const say={},kon={},yz=new Set(LS.get("aracy",[])),g={};
