@@ -90,7 +90,10 @@ function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ")
   const sec=(l,sinirF,ayni)=>{const say={},kon={},g={};for(const [i,x] of l){const ka=x[3][0]+(x[6]?x[4]:"");const u=x[2].filter(m=>(say[m]||0)<sinirF(m)&&(kon[m+ka]||0)<ayni);if(!u.length)continue;x[2].forEach(m=>{say[m]=(say[m]||0)+1;kon[m+ka]=(kon[m+ka]||0)+1});(g[u[0]]=g[u[0]]||[]).push([i,x])}return{say,g}};
   const TR=sir(Object.entries(D).filter(([i,x])=>!VAR.has(i)&&!x[6])),EN=sir(Object.entries(D).filter(([i,x])=>!VAR.has(i)&&x[6]));
   const t=sec(TR,()=>sinir,ayni);let g=t.g;if(P.get("dil")==="en"){const hed=+(P.get("hedef")||15);g=sec(EN,m=>Math.max(+(P.get("enaz")||0),hed-(SAY[m]||0)-(t.say[m]||0)),1).g}
-  const satir=(m,l)=>`@${m} `+l.map(([i,x])=>{const d=(x[5]||"").split("_").filter((v,k,a)=>!(a.length>1&&/^(19|20)\d\d$/.test(v))).join("_");const br=m.split("/")[0];return`${i} ${x[0]} ${x[3].join(",")}${(x[4]||"").replace(/^r(?=\/|$)/,"r")?":"+x[4]:""}${d?" "+d:""}${x[2].length>1?" +"+x[2].filter(y=>y!==m).map(y=>y.startsWith(br+"/")?y.slice(br.length+1):y).join("+"):""}`}).join(";");
+  /* En sık ayrıntı (yıl, kuşak) başa bir kez yazılır: @model =ayrıntı ... ; ayrıntısı olmayan "-" alır */
+  const det=x=>(x[5]||"").split("_").filter((v,k,a)=>!(a.length>1&&/^(19|20)\d\d$/.test(v))).join("_");
+  const satir=(m,l)=>{const br=m.split("/")[0],n={};l.forEach(([,x])=>{const d=det(x);if(d)n[d]=(n[d]||0)+1});const en=Object.entries(n).sort((a,b)=>b[1]-a[1])[0],V=en&&en[1]>2?en[0]:"";
+   return`@${m} ${V?"="+V+" ":""}`+l.map(([i,x])=>{const d=det(x);return`${i} ${x[0]} ${x[3].join(",")}${(x[4]||"").replace(/^r(?=\/|$)/,"r")?":"+x[4]:""}${d===V?"":d?" "+d:" -"}${x[2].length>1?" +"+x[2].filter(y=>y!==m).map(y=>y.startsWith(br+"/")?y.slice(br.length+1):y).join("+"):""}`}).join(";")};
   const hepsi=Object.keys(g).sort().map(m=>satir(m,g[m]));const uz=+(P.get("boy")||15000);const par=[];let c="";for(const h of hepsi){if(c&&c.length+h.length>uz){par.push(c);c=""}c+=(c?"\n":"")+h}if(c)par.push(c);
   log(`## ${Object.values(g).reduce((n,l)=>n+l.length,0)} video ${hepsi.length} model ${par.length} parça`);if(P.get("par"))log(par[+P.get("par")]||"yok")}
 }catch(e){log("HATA "+e.message+" "+String(e.stack).slice(0,200))}
