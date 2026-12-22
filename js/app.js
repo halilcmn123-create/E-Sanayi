@@ -260,11 +260,15 @@ function famVideolar(code,h){const hs=h&&h!=="diger"?[h]:famHacim(code),f=FAM[co
  BRANDS.forEach(b=>b.modeller.forEach(m=>{const fs=bFams(m);if(fs.includes(code))(BV.m[b.id+"/"+m.id]||[]).forEach(x=>{if(uyar(x[2],fs.length===1&&famHacim(code).length<2))add(x)})}));
  return out.sort((x,y)=>x[2].localeCompare(y[2],"tr",{numeric:true}))}
 const famArizaVideolari=(code,issues)=>{const seen=new Set(),out=[];issues.forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push([x,i])}}));return out.sort((a,b)=>a[0][2].localeCompare(b[0][2],"tr",{numeric:true}))};
+let fTab="y",fPick=null;
 function FamVideo(code,tur,h){if(!FAM[code]||!(tur==="a"||tur==="b"))return NotFound();const ad=famBaslik(code,h&&h!=="diger"?h:"");
- const list=allIssues().filter(i=>(i.motor||[]).includes(code));
- const cards=tur==="a"?famArizaVideolari(code,list).map(([x,i])=>vcard(x,i,null)):famVideolar(code,h).map(x=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}`,""));
+ const all=tur==="a"?famArizaVideolari(code,allIssues().filter(i=>(i.motor||[]).includes(code))):famVideolar(code,h).map(x=>[x,null]);
+ const tr=([x])=>x[0]==="y"&&x[3]==="tr",T={y:all.filter(tr),d:all.filter(p=>!tr(p))};
+ const key=code+"/"+tur+"/"+(h||""),o=fTab==="y"?"d":"y",k=fPick===key||T[fTab].length||!T[o].length?fTab:o;
+ const cards=T[k].map(([x,i])=>i?vcard(x,i,null):vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}`,""));
  app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">${tur==="a"?"Tüm arıza videoları":"Tüm bakım videoları"} · A–Z</div><h1 style="font-size:20px">${esc(ad)} Ailesi</h1></div></header>
- ${cards.length?`<p class="sub">${cards.length} video</p><div class="vlist">${cards.join("")}</div>`:`<div class="empty">Bu motor ailesi için henüz video eklenmedi.</div>`}`;ytFill(app)}
+ <div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.ftab('${c}','${code}','${tur}','${h||""}')">${t} (${T[c].length})</button>`).join("")}</div>
+ ${cards.length?`<div class="vlist">${cards.join("")}</div>`:`<div class="empty">${k==="y"?"Bu motor ailesi için Türkçe video henüz eklenmedi.":"Bu motor ailesi için yabancı video henüz eklenmedi."}</div>`}`;a11y(app);ytFill(app)}
 const vname=v=>`${v.brand.ad} ${v.model.ad}${v.eski?" "+v.kisa:""}${v.motorAd?" "+v.motorAd:""}`;
 const MAX_ARAC=10;
 const garageIds=()=>read("garaj",[]).filter(id=>VARS[id]);
@@ -313,7 +317,7 @@ function homeBody(){
  let body="";
  if(filter==="ciddi")body=`<h2>Arızalar <span class="sub" id="gc"></span></h2><p class="sub">Tüm arızalar A–Z sıralı. Arıza, parça veya marka yazarak arayın.</p><div class="search"><input id="gq" type="search" placeholder="Arıza ara: örn. triger, turbo, yağ…" aria-label="Arıza ara"></div><div id="glist" class="list"></div>`
  else if(filter==="motor")body=`<h2>Motor Aileleri</h2>${famList()}`;
- else if(filter==="obd")body=`<h2>Arıza Kodları</h2>`+obdBody("");
+ else if(filter==="obd")body=`<h2>Arıza Kodları (${Object.keys(OBD).length})</h2>`+obdBody("");
  else if(filter==="kontrol")body=`<h2>2. El Kontrol</h2>${yearBar()}<p class="sub">Önce model yılını seçin (istemezseniz “Tüm yıllar” kalsın), sonra aracın markasını seçin.</p><div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/kontrol-sec/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;
  else if(filter==="bakim")body=bHome();
  else body=`<h2>Markalar <span class="sub">(${BRANDS.length})</span></h2><div class="grid">${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')">${badge(b)}<span>${esc(b.ad)}</span></div>`).join("")}</div>`;
@@ -451,7 +455,7 @@ function videoList(l,i,v,k){
  return `<div class="vlist">${o.map(x=>vcard(x,i,v)).join("")}</div>`}
 function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>x[0]==="y"&&x[3]==="tr"),d:all.filter(x=>!(x[0]==="y"&&x[3]==="tr"))};vctx={i,v};
  const o=vidTab==="y"?"d":"y",k=vpick===i.id||T[vidTab].length||!T[o].length?vidTab:o;
- return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
+ return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
 function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,20}$/.test(id||""))return NotFound();
  const i=sid?issueById(sid):null;let bm=bModel(bk),x=null;
  /* Bakım videosu: önce geldiği modelin listesinde, sonra arıza videolarında, en son tüm bakım videolarında aranır */
@@ -499,8 +503,6 @@ function bFind(p,id){for(const s of ["m","e"])for(const k in BV[s])for(const x o
 function bAyniMotor(b,m,f){const out=[];BRANDS.forEach(b2=>b2.modeller.forEach(m2=>{if(b2.id===b.id&&m2.id===m.id)return;if(!bFams(m2).includes(f))return;const n=bOwn(b2,m2);if(n)out.push([b2,m2,bCount(b2,m2),n])}));
  return out.sort((x,y)=>y[3]-x[3]||y[2]-x[2]||(x[0].ad+" "+x[1].ad).localeCompare(y[0].ad+" "+y[1].ad,"tr",{numeric:true}))}
 /* Diğer video sitelerinde bu model için arama bağlantıları */
-function disArama(ad){const q=encodeURIComponent(ad),s=encodeURIComponent(ad+" bakım");const L=[["YouTube",`https://www.youtube.com/results?search_query=${s}`],["1A Auto",`https://www.youtube.com/@1AAuto/search?query=${q}`],["CarCareKiosk",`https://www.google.com/search?q=${q}+site%3Acarcarekiosk.com`],["AUTODOC CLUB",`https://www.youtube.com/results?search_query=AUTODOC+${q}`],["Online Auto Repair Videos",`https://www.google.com/search?q=${q}+%22Online+Auto+Repair+Videos%22`]];
- return `<div class="dis"><span class="sub">Bu model için başka sitelerde ara:</span><div class="chips wrap">${L.map(([t,u])=>`<a class="chip" href="${u}" target="_blank" rel="noopener noreferrer">${t} ↗</a>`).join("")}</div></div>`}
 function bHome(){return `<h2>Bakım <span class="sub">(${BRANDS.length})</span></h2><p class="sub">Periyodik bakım, yağ ve filtre, fren, antifriz, buji gibi bakım videoları. Arıza videoları bu bölümde yer almaz.</p><div class="grid">${BRANDS.map(b=>{const n=bBrandCount(b);return `<div class="brand" onclick="AR.go('#/bmarka/${b.id}')">${badge(b)}<span>${esc(b.ad)}</span><small class="bn">${n?n+" video":"—"}</small></div>`}).join("")}</div>`}
 function BakimBrand(bid){const b=BRANDS.find(x=>x.id===bid);if(!b)return NotFound();
  const ms=b.modeller.map(m=>[m,bCount(b,m)]).sort(([x],[y])=>x.ad.localeCompare(y.ad,"tr",{numeric:true})),var_=ms.filter(([,n])=>n),yok=ms.filter(([,n])=>!n);
@@ -513,7 +515,7 @@ let bTab="y",bPick=null;
 function bBlock(b,m){const all=bVideos(b,m),T={y:all.filter(([x])=>x[0]==="y"&&x[3]==="tr"),d:all.filter(([x])=>!(x[0]==="y"&&x[3]==="tr"))};
  const o=bTab==="y"?"d":"y",k=bPick===b.id+"/"+m.id||T[bTab].length||!T[o].length?bTab:o;
  const l=k==="y"?T.y:T.d.slice().sort((a,c)=>DIL_SIRA.indexOf(a[0][3])-DIL_SIRA.indexOf(c[0][3])),bk=encodeURIComponent(b.id+"/"+m.id);
- return `<div id="bblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","YouTube Videoları"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.btab('${c}','${b.id}','${m.id}')">${t} (${T[c].length})</button>`).join("")}</div>${l.length?`<div class="vlist">${l.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${bk}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:`<div class="empty">${k==="y"?"Bu model için Türkçe bakım videosu henüz eklenmedi.":"Bu model için yabancı bakım videosu henüz eklenmedi."}</div>`}</div>`}
+ return `<div id="bblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.btab('${c}','${b.id}','${m.id}')">${t} (${T[c].length})</button>`).join("")}</div>${l.length?`<div class="vlist">${l.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${bk}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:`<div class="empty">${k==="y"?"Bu model için Türkçe bakım videosu henüz eklenmedi.":"Bu model için yabancı bakım videosu henüz eklenmedi."}</div>`}</div>`}
 function BakimModel(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.find(x=>x.id===mid);if(!m)return NotFound();
  const key=bKey(b,m),cm=comments(key),fams=bFams(m),n=bCount(b,m);
  const ayni=fams.map(f=>[f,bAyniMotor(b,m,f)]).filter(([,l])=>l.length);
@@ -521,8 +523,7 @@ function BakimModel(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.
  <p class="sub">Periyodik bakım, yağ ve filtre değişimi, fren balatası ve hidroliği, antifriz, buji gibi bakım işlemleri. Arıza videoları bu bölümde yer almaz; arızalar için <a href="${modelHref(b,m)}">model sayfasına</a> bakın.</p>
  ${fams.length?`<p class="sub" style="margin-top:-4px">Motor ailesi: ${fams.map(f=>`<a href="#/motor/${encodeURIComponent(f)}">${esc(famName(f))}</a>`).join(", ")}</p>`:""}
  ${fams.filter(f=>famVideolar(f).length).map(f=>`<a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a>`).join("")}
- ${n?bBlock(b,m):`<div class="dikkat"><b>Bu modelin kendi bakım videosu henüz yok.</b><br>${fams.some(f=>famVideolar(f).length)?"Aynı motoru kullanan araçların videoları var: yukarıdaki düğmeye dokunun.":"Aşağıdaki YouTube ve site aramalarını kullanabilirsiniz."}</div>`}
- ${disArama(b.ad+" "+m.ad)}
+ ${n?bBlock(b,m):`<div class="dikkat"><b>Bu modelin kendi bakım videosu henüz yok.</b><br>${fams.some(f=>famVideolar(f).length)?"Aynı motoru kullanan araçların videoları var: yukarıdaki düğmeye dokunun.":"Videolar ekledikçe burada görünecek."}</div>`}
  <h2>${n?"Aradığınızı bulamadınız mı?":"Aynı motoru kullanan araçlar"}</h2>
  ${ayni.length?`<p class="sub" style="margin:0 0 6px">Aynı motoru kullanan araçlarda yağ, filtre, buji ve triger gibi bakım işlemleri çoğu zaman aynı ya da çok benzerdir. Onların videolarına bakın:</p>${ayni.map(([f,l])=>`<div class="bfam"><span class="sub">Motor ailesi</span> <a href="#/motor/${encodeURIComponent(f)}">${esc(famName(f))}</a></div><a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a><div class="list">${l.map(([b2,m2,k])=>`<div class="row" onclick="AR.go('#/bakim/${b2.id}/${m2.id}')">${badge(b2,40)}<div><div class="t">${esc(b2.ad+" "+m2.ad)}</div><div class="sub">${k} bakım videosu</div></div>${chev}</div>`).join("")}</div>`).join("")}`
   :`<div class="note">${fams.length?"Aynı motoru kullanan diğer araçlar için de henüz bakım videosu eklenmedi.":"Bu model için motor bilgisi henüz yok."} Motorunuzu <a href="#/motorlar">Motor Aileleri</a> listesinden bulup aynı motoru kullanan araçlara bakabilirsiniz.</div>`}
@@ -610,7 +611,7 @@ function doSearch(s){const n=norm(s).trim();const res=$("#res");if(!n){res.inner
  res.innerHTML=(ms.length?`<h2>Modeller</h2>`+ms.slice(0,12).map(([b,m])=>`<div class="row" onclick="AR.go('${modelHref(b,m)}')">${badge(b,40)}<div><div class="t">${esc(b.ad+" "+m.ad)}</div><div class="sub">${m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:m.tsb?`${m.tsb.length} alt model`:m.eskiK?`${m.eskiK.length} eski kuşak`:"Motor detayları hazırlanıyor"}</div></div>${chev}</div>`).join(""):"")+(vs.length?`<h2>Motor seçenekleri</h2>`+vs.map(v=>`<div class="row" onclick="AR.go('#/arac/${v.id}')">${badge(v.brand,40)}<div><div class="t">${esc(vname(v))}</div><div class="sub">${esc(v.kasa)}</div></div>${chev}</div>`).join(""):"")+(codes.length?`<h2>OBD kodları</h2>`+codes.map(([k,d])=>`<div class="row" onclick="AR.go('#/obd?q=${k}')"><div><div class="t">${k}</div><div class="sub">${esc(d)}</div></div>${chev}</div>`).join(""):"")+(is.length?`<h2>Arızalar</h2>`+is.map(i=>issueCard(i)).join(""):"")+(!ms.length&&!vs.length&&!is.length&&!codes.length?`<div class="empty">Sonuç bulunamadı.</div>`:"");a11y(res)}
 function Tools(){const T=[["light","İkaz ışıkları","Hangi lamba yanarken sürülür?","#/ikaz"],["wand","Belirti sihirbazı","Belirtiyi seç, olası arızaları gör","#/belirti"],["shield","Hakkında","Gizlilik, yedekleme, kurulum","#/hakkinda"]];
  app.innerHTML=`<header class="top"><h1>Araçlar</h1></header><div class="tiles">${T.map(([i,t,d,h])=>`<div class="tile" onclick="AR.go('${h}')"><div class="ic">${svg(i)}</div><b>${t}</b><div class="sub">${d}</div></div>`).join("")}</div>`}
-function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü</h1></header>`+obdBody(q0);bindObd()}
+function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü (${Object.keys(OBD).length})</h1></header>`+obdBody(q0);bindObd()}
 const obdBody=q0=>`<div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
 function bindObd(){
  const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>!n||norm(k+" "+d).includes(n));
@@ -710,8 +711,8 @@ function GarageCar(gid){const v=VARS[gid];
  const gec=gecmisOf(gid);
  const ariza=(()=>{const seen=new Set(),out=[];issuesFor(v).sort(bySeverity).forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push(vcard(x,i,v))}}));return out})();
  const bak=bVideos(v.brand,v.model);
- const govde=gTab==="ariza"?`<p class="sub">Aracınızın arızalarıyla ilgili videolar. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz.</p>${ariza.length?`<div class="vlist">${ariza.join("")}</div>`:`<div class="empty">Bu araç için henüz arıza videosu yok.</div>`}${disArama(v.brand.ad+" "+v.model.ad)}`
- :gTab==="bakim"?`<p class="sub">Aracınızın bakım videoları. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz. <a href="#/bakim/${v.brand.id}/${v.model.id}">Tüm bakım sayfası ›</a></p>${bak.length?`<div class="vlist">${bak.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${encodeURIComponent(v.brand.id+"/"+v.model.id)}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:`<div class="dikkat"><b>Bu model için henüz bakım videosu yok.</b></div>`}${bFams(v.model).map(f=>`<a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a>`).join("")}${disArama(v.brand.ad+" "+v.model.ad)}`
+ const govde=gTab==="ariza"?`<p class="sub">Aracınızın arızalarıyla ilgili videolar. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz.</p>${ariza.length?`<div class="vlist">${ariza.join("")}</div>`:`<div class="empty">Bu araç için henüz arıza videosu yok.</div>`}`
+ :gTab==="bakim"?`<p class="sub">Aracınızın bakım videoları. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz. <a href="#/bakim/${v.brand.id}/${v.model.id}">Tüm bakım sayfası ›</a></p>${bak.length?`<div class="vlist">${bak.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${encodeURIComponent(v.brand.id+"/"+v.model.id)}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:`<div class="dikkat"><b>Bu model için henüz bakım videosu yok.</b></div>`}${bFams(v.model).map(f=>`<a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a>`).join("")}`
  :`${ns?`<div class="note" style="margin-top:0">${esc(ns)}</div>`:""}
  <div class="card"><label for="gkm" style="margin-top:0">Güncel km</label><input type="number" min="0" id="gkm" inputmode="numeric" value="${esc(g.km||"")}"><button class="btn ghost" style="margin-top:8px" onclick="AR.kmKaydet('${gid}')">Güncel km’yi kaydet</button></div>
  <p class="sub">Bakıma dokunun, bilgileri yazın, Kaydet’e basın. Her kayıt aşağıdaki geçmiş tablosuna eklenir.</p>
@@ -873,6 +874,7 @@ const AR={go,toast,
   const all=read("comments",{});(all[id]=all[id]||[]).unshift({m,img,t:Date.now()});if(!save("comments",all))return;
   clearFields("cm","cp");toast("Notunuz kaydedildi");render()},
  btab(k,bid,mid){if(!(k in {y:1,d:1}))return;const bm=bModel(bid+"/"+mid);if(!bm)return;bTab=k;bPick=bid+"/"+mid;const el=$("#bblock");if(el){el.outerHTML=bBlock(bm.b,bm.m);a11y($("#bblock"));ytFill($("#bblock"))}},
+ ftab(k,code,tur,h){if(!(k in {y:1,d:1}))return;fTab=k;fPick=code+"/"+tur+"/"+h;FamVideo(code,tur,h||undefined)},
  vtab(k){if(!(k in {y:1,d:1})||!vctx)return;vidTab=k;vpick=vctx.i.id;const b=$("#vblock");if(b){b.outerHTML=videoBlock(vctx.i,vctx.v);a11y($("#vblock"));ytFill($("#vblock"))}},
  vimg(im,err){const c=im.closest(".vcard");if(!c)return;
   /* Silinmiş YouTube videosu 120 piksellik gri resim döndürür: kart gizlenir. Bağlantı yoksa yer tutucu gösterilir. */

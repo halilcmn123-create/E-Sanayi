@@ -193,7 +193,6 @@ button,input,textarea,select{font-family:inherit}
 .fbtn.big{background:var(--blue);color:#fff;border-color:var(--blue);margin:6px 0;padding:10px 16px;font-size:14px}
 .dikkat{background:var(--amber-soft);color:var(--amber);border:2px solid currentColor;border-radius:18px;padding:14px 16px;margin:10px 0}
 .pill2{display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:800;border-radius:999px;padding:3px 10px;margin-top:3px}
-.dis{margin:10px 0}.dis a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .mm summary{display:flex;align-items:center;gap:10px}.mm summary .badge{margin:0}.mm summary b{flex:1}
 
 .gtabs{margin:16px 0 10px}
