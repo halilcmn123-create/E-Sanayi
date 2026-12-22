@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Video kontrol</title></head>
+<body><p id="durum">BEKLE</p><div id="p" style="position:fixed;left:0;top:200px;width:320px;opacity:.01" aria-hidden="true"></div><pre id="out"></pre>
+<script>
+/* Geliştirme aracı: resmî YouTube IFrame API, oEmbed ve açık API'lerle video listelerini kontrol eder. */
+const $=s=>document.querySelector(s),out=[],log=t=>out.push(t);
+const son=()=>{$("#p").innerHTML="";$("#out").textContent=out.join(" ~ ");$("#durum").textContent="BITTI "+out.length};
+const P=new URLSearchParams(location.hash.slice(1));
+let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)}));
+const bekle=ms=>new Promise(r=>setTimeout(r,ms));
+let sira=0;
+async function oyuncu(vars,vid){await ytApi();const d=document.createElement("div");d.id="pl"+(++sira);$("#p").append(d);
+ return new Promise(ok=>{const o={width:320,height:200,playerVars:{autoplay:0,controls:0,...vars},events:{onReady:e=>ok(e.target),onError:e=>{e.target.__h=e.data}}};if(vid)o.videoId=vid;const p=new YT.Player(d.id,o);setTimeout(()=>ok(p),12000)})}
+async function liste(id){const p=await oyuncu({listType:"playlist",list:id});let l=null;for(let i=0;i<40;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(200);if(i===8)try{p.cuePlaylist({listType:"playlist",list:id})}catch(e){}}
+ try{p.destroy()}catch(e){}return l||[]}
+async function bilgi(p,id){p.__h=0;try{p.cueVideoById(id)}catch(e){return null}
+ for(let i=0;i<30;i++){await bekle(120);if(p.__h)return{id,h:p.__h};let d;try{d=p.getVideoData()}catch(e){}if(d&&d.video_id===id&&d.title){let s=0;for(let k=0;k<6;k++){s=Math.round(p.getDuration()||0);if(s)break;await bekle(120)}return{id,s,t:d.title,a:d.author,o:d.isPlayable,e:d.errorCode}}}
+ return{id,h:"zaman"}}
+async function oembed(id){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(!r.ok)return{h:r.status};const j=await r.json();return{t:j.title,a:j.author_name,w:j.width,hh:j.height}}catch(e){return{h:"ag"}}}
+const havuz=async(l,n,f)=>{let i=0;const s=[];await Promise.all(Array.from({length:Math.min(n,l.length)},async(_,k)=>{while(i<l.length){const j=i++;s[j]=await f(l[j],k)}}));return s};
+(async()=>{try{
+ const T=performance.now();
+ if(P.get("pl"))for(const id of P.get("pl").split(",")){const l=await liste(id);log(`${id} [${l.length}] ${l.slice(0,+(P.get("n")||5)).join(" ")}`)}
+ if(P.get("v")){const ids=P.get("v").split(","),n=+(P.get("k")||6),ps=[];for(let i=0;i<Math.min(n,ids.length);i++)ps.push(await oyuncu({},ids[0]));
+  const r=await havuz(ids,ps.length,(id,k)=>bilgi(ps[k],id));r.forEach(x=>log(x.h?`${x.id} HATA ${x.h}`:`${x.id} ${x.s} ${x.a} | ${x.t} | ${x.o} ${x.e||""}`))}
+ if(P.get("oe"))(await havuz(P.get("oe").split(","),8,oembed)).forEach((x,i)=>log(JSON.stringify(x)));
+ if(P.get("u"))for(const u of P.getAll("u")){try{const r=await fetch(u);const t=await r.text();log(`${u} → ${r.status} ${t.length} ${t.slice(0,+(P.get("n")||300))}`)}catch(e){log(`${u} → HATA ${e.message}`)}}
+ log(Math.round(performance.now()-T)+" ms");
+}catch(e){log("HATA "+e.message)}son()})();
+</script></body></html>
