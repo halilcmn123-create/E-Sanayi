@@ -390,7 +390,7 @@ function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&F
  ${sib.length?`<div class="note">Aynı motor ailesi: ${esc(sib.slice(0,8).join(", "))}${sib.length>8?` ve ${sib.length-8} model daha`:""}. <a href="${motorHref(v)}">Motor sayfası ›</a></div>`:""}
  <h2>Sık Arızalar (${list.length})</h2>
  <div class="list">${list.length?list.map(i=>issueCard(i,v)).join(""):`<div class="empty">Bu araç için henüz arıza kaydı yok. Kayıtlı araçları görmek için Arızalar listesine ya da model sayfasındaki “Yalnızca arıza kaydı olanlar” seçeneğine bakın.</div>`}</div>
- <details class="motor" style="margin:14px 0"${list.length?"":" open"}><summary><b>Her araçta olabilen basit arızalar</b><span class="sub">${genelFor(v).length}</span></summary><div class="list">${genelFor(v).map(i=>issueCard(i,v)).join("")}</div></details>
+ <details class="motor basit" style="margin:14px 0"${list.length?"":" open"}><summary><b>Her araçta olabilen basit arızalar</b><span class="sub">${genelFor(v).length}</span></summary><div class="list">${genelFor(v).map(i=>issueCard(i,v)).join("")}</div></details>
  ${NMAP[`${v.brand.id}|${v.model.ad}`]&&v.motorAd&&!v.tsb?`<h2>ABD verisi (NHTSA)</h2><div class="card" id="nht"></div>`:""}
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;
  if($("#nht"))loadNHTSA(v)}
