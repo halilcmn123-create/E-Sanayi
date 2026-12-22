@@ -50,7 +50,7 @@ const CLEAN={
  gunlukler:v=>obj(v,l=>arr(l,x=>x&&{n:str(x.n,300),km:numStr(x.km),tl:numStr(x.tl),d:dateStr(x.d),t:num(x.t)})),
  bakim:v=>obj(v,o=>obj(o,x=>({km:numStr(x&&x.km),ar:numStr(x&&x.ar),d:dateStr(x&&x.d)}))),
  symScope:v=>okKey(v)?v:"",
- vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t)}:null)]))
+ vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
 };
 const cleanWeb=w=>w&&/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"'<>\s]+$/.test(w.src||"")&&/^https:\/\/commons\.wikimedia\.org\/[^"'<>\s]+$/.test(w.page||"")?{src:w.src,page:w.page,by:String(w.by||"").slice(0,120)}:null;
 const cleanCheck=v=>obj(v,b=>!!b);
@@ -430,9 +430,10 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,20}$/.test(
  <h2>Bu videonun yorumları (${cm.length})</h2>
  <div class="card">
   <label for="vcm" style="margin-top:0">Yorumunuz</label><textarea id="vcm" placeholder="${bm&&!i?"Video işinize yaradı mı? Bakımı nasıl yaptınız, neler kullandınız?":"Video işinize yaradı mı? Sorunu nasıl çözdünüz?"}"></textarea>
+  ${filePick("vcp","image/*","Fotoğraf Ekle")}
   <button class="btn" style="margin-top:12px" onclick="AR.addVComment('${key}')">Yorumu kaydet</button>
   <p class="sub" style="margin:8px 0 0">Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
-  ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${esc(c.m)}</div><button class="link" onclick="AR.delVComment('${key}',${k})">Sil</button></div>`).join("")}
+  ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${esc(c.m)}</div>${c.img?`<img src="${esc(c.img)}" alt="Eklediğiniz fotoğraf">`:""}<button class="link" onclick="AR.delVComment('${key}',${k})">Sil</button></div>`).join("")}
  </div>`;ytFill(app)}
 /* ================= Bakım videoları (arıza videosu değil) ================= */
 /* Yalnızca marka ve model düzeyinde tutulur. Motor ailesine yazılmış videolar o motoru kullanan tüm modellerde görünür. */
@@ -782,8 +783,9 @@ const AR={go,toast,
  vimg(im,err){const c=im.closest(".vcard");if(!c)return;
   /* Silinmiş YouTube videosu 120 piksellik gri resim döndürür: kart gizlenir. Bağlantı yoksa yer tutucu gösterilir. */
   if(err){const d=document.createElement("div");d.className="vph";d.textContent="▶";im.replaceWith(d)}else if(im.naturalWidth&&im.naturalWidth<=120)c.remove()},
- addVComment(key){if(!VKEY.test(key))return;const m=val("vcm");if(m.length<3)return toast("Biraz daha yazın");
-  const all=read("vcomments",{});(all[key]=all[key]||[]).unshift({m,t:Date.now()});if(!save("vcomments",all))return;clearFields("vcm");toast("Yorumunuz kaydedildi");render()},
+ async addVComment(key){if(!VKEY.test(key))return;const m=val("vcm");if(m.length<3)return toast("Biraz daha yazın");const f=$("#vcp").files[0];const img=f?await shrink(f):null;
+  if(f&&!img)return toast("Fotoğraf okunamadı");
+  const all=read("vcomments",{});(all[key]=all[key]||[]).unshift({m,img,t:Date.now()});if(!save("vcomments",all))return;clearFields("vcm","vcp");toast("Yorumunuz kaydedildi");render()},
  delVComment(key,k){ask("Bu yorum silinsin mi?","Sil",()=>{const all=read("vcomments",{});(all[key]||[]).splice(k,1);if(save("vcomments",all))render()})},
  delComment(id,k){ask("Bu not silinsin mi?","Sil",()=>{const all=read("comments",{});(all[id]||[]).splice(k,1);if(save("comments",all))render()})},
  costForm(id){modal(`<h2 style="margin-top:0">Masraf ekle</h2><p class="sub">Toplam ne ödediniz? (parça + işçilik)</p><label for="ctl">Tutar (₺)</label><input type="number" min="0" id="ctl" inputmode="numeric"><label for="cyer">Nerede yaptırdınız?</label><select id="cyer"><option>Özel servis / sanayi</option><option>Yetkili servis</option><option>Kendim yaptım</option></select><label for="csehir">Şehir</label><input type="text" id="csehir" maxlength="60" placeholder="Örn. Bursa"><div class="btns" style="margin-top:14px"><button class="btn ghost" onclick="AR.close()">Vazgeç</button><button class="btn" onclick="AR.saveCost('${id}')">Kaydet</button></div>`)},
