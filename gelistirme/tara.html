@@ -44,14 +44,14 @@ function coz(t,en){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g,"
  const vr=KR.b.filter(([,r])=>r.test(k));let b="",m="";const uy=(l,v)=>{for(const [d,x,g] of l){if(g&&!v)continue;const z=x.exec(k);if(z)return d.replace("#",(z.slice(1).find(q=>q)||"").trim().toUpperCase()).replace(/ +/g," ").replace(/ \*/,"*").trim()}return""};
  for(const [ad,,l] of vr){const u=uy(l,1);if(u){b=ad;m=u;break}}
  if(!b&&vr.length)b=vr[0][0];
- if(!b)for(const [ad,,l] of KR.b){const u=uy(l,0);if(u){b=ad;m=u;break}}
+ if(!b){const cok=[];for(const [ad,,l] of KR.b){const u=uy(l,0);if(u)cok.push([ad,u])}if(cok.length&&cok.length<3)[b,m]=cok[0]}
  const atv=/\b(atv|quad|utv|four ?wheeler|side by side|sxs)\b/.test(k)||m.endsWith("*");m=m.replace("*","");
  if(!b){if(!(KR.gen||/$^/).test(k)&&P.get("genel")!=="2")return null;b="genel";m=atv?"ATV":/scooter|skuter|moped|varyator/.test(k)?"Scooter":/cross|kros|enduro|dirt ?bike/.test(k)?"Kros":""}
  else if(KR.g.has(b)&&!m&&!P.get("genel")&&!(KR.gen||/$^/).test(k))return null;
  m=m.replace(/ ?(CC|ABS|CBS)$/,"");
  const h=KR.k.filter(([,a,e])=>{const r=en?e:a;return r&&r.test(k)});let c=h.filter(x=>!x[3]).map(x=>x[0]);if(!c.length&&b!=="genel")c=h.map(x=>x[0]).slice(0,1);
- if(c.includes("ka"))c=c.filter(x=>x!=="kt");if(c.includes("db")&&!/fren|brake/.test(k))c=c.filter(x=>x!=="fb");if(c.includes("ez"))c=c.filter(x=>x!=="vk"&&x!=="zi");if(c.includes("aa"))c=c.filter(x=>x!=="am");if(c.includes("ez"))c=c.filter(x=>x!=="zi");if(c.includes("sa"))c=c.filter(x=>x!=="si");if(c.includes("tr"))c=c.filter(x=>x!=="la");
- if(c.includes("vk")&&!/debriyaj|clutch (bell|shoe|pad)/.test(k))c=c.filter(x=>x!=="db");if(c.includes("ac")&&c.length>1)c=c.filter(x=>x!=="ac");if(c.includes("dy")||c.includes("fh")||c.includes("am"))c=c.filter(x=>x!=="yd");if(c.includes("rs")&&c.length>1)c=["rs"];
+ if(c.includes("ka"))c=c.filter(x=>x!=="kt");if(c.includes("vk")&&c.includes("fb")&&!/fren|brake/.test(k))c=c.map(x=>x==="fb"?"db":x);if(c.includes("db")&&!/fren|brake/.test(k))c=c.filter(x=>x!=="fb");if(c.includes("dy"))c=c.filter(x=>x!=="vi");if(c.includes("ez"))c=c.filter(x=>x!=="vk"&&x!=="zi");if(c.includes("aa"))c=c.filter(x=>x!=="am");if(c.includes("ez"))c=c.filter(x=>x!=="zi");if(c.includes("sa"))c=c.filter(x=>x!=="si");if(c.includes("tr"))c=c.filter(x=>x!=="la");
+ if(c.includes("vk")&&!/debriyaj|balata|clutch (bell|shoe|pad)/.test(k))c=c.filter(x=>x!=="db");if(c.includes("ac")&&c.length>1)c=c.filter(x=>x!=="ac");if(c.includes("dy")||c.includes("fh")||c.includes("am"))c=c.filter(x=>x!=="yd");if(c.includes("rs")&&c.length>1)c=["rs"];
  c=c.slice(0,3);if(!c.length)return null;return{b,m,c,y:yon(k,c,en),a:atv?1:0}}
 (async()=>{const T=performance.now();try{await kural();const KA="t_"+AN,KG="g_"+AN;
  if(P.get("sil"))[KA,KG].forEach(k=>localStorage.removeItem("tp_"+k));
