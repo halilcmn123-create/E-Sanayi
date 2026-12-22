@@ -13,7 +13,8 @@ let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAP
 let sira=0;
 async function oyuncu(vars,vid){await ytApi();const d=document.createElement("div");d.id="pl"+(++sira);$("#p").append(d);
  return new Promise(ok=>{const o={width:320,height:200,playerVars:{autoplay:0,controls:0,...vars},events:{onReady:e=>ok(e.target),onError:e=>{e.target.__h=e.data}}};if(vid)o.videoId=vid;const p=new YT.Player(d.id,o);setTimeout(()=>ok(p),12000)})}
-async function liste(id){const p=await oyuncu({listType:"playlist",list:id});let l=null;for(let i=0;i<30;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(150);if(i===8)try{p.cuePlaylist({listType:"playlist",list:id})}catch(e){}}
+async function liste(id){const m=id.match(/^(ara|kul):(.*)$/);if(m){const p=await oyuncu({listType:m[1]==="ara"?"search":"user_uploads",list:m[2]});let l=null;for(let i=0;i<20;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(150)}try{p.destroy()}catch(e){}return l||[]}
+ const p=await oyuncu({listType:"playlist",list:id});let l=null;for(let i=0;i<30;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length)break;await bekle(150);if(i===8)try{p.cuePlaylist({listType:"playlist",list:id})}catch(e){}}
  const r=l||[];try{p.destroy()}catch(e){}return r}
 async function bilgi(p,id){p.__h=0;try{p.cueVideoById(id)}catch(e){return{id,h:"x"}}
  for(let i=0;i<50;i++){await bekle(60);if(p.__h)return{id,h:p.__h};let d;try{d=p.getVideoData()}catch(e){}if(d&&d.video_id===id&&d.title){let s=0;for(let k=0;k<10;k++){s=Math.round(p.getDuration()||0);if(s)break;await bekle(60)}return{id,s,o:d.isPlayable}}}
