@@ -190,6 +190,9 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.65;font-wei
 button,input,textarea,select{font-family:inherit}
 .fbtns{display:grid;gap:8px;margin:6px 0 10px}
 .fbtn{display:block;background:var(--blue-soft);color:var(--blue-ink);border:1px solid var(--line);border-radius:18px;padding:13px 16px;font-weight:700;text-decoration:none}
+.vbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.vbtns a.fbtn{margin:0;padding:12px 14px;font-size:15px;border-radius:14px;line-height:1.3}
+.vbtns a.fbtn span{font-weight:600;white-space:nowrap}
 .fbtn.big{background:var(--blue);color:#fff;border-color:var(--blue);margin:6px 0;padding:10px 16px;font-size:14px}
 .dikkat{background:var(--amber-soft);color:var(--amber);border:2px solid currentColor;border-radius:18px;padding:14px 16px;margin:10px 0}
 .pill2{display:inline-block;background:var(--amber-soft);color:var(--amber);font-weight:800;border-radius:999px;padding:3px 10px;margin-top:3px}
