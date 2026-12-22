@@ -706,13 +706,18 @@ function gecmisTablo(gid){const g=gecmisOf(gid),log=read("gunlukler",{})[gid]||[
  <table class="tbl"><thead><tr><th>Bakım</th><th>Maliyet</th></tr></thead><tbody>${s.map(x=>`<tr><td><b>${esc(x.ad)}</b><span>${new Date(gun(x)+"T12:00:00").toLocaleDateString("tr-TR")}${x.km?" · "+(+x.km).toLocaleString("tr-TR")+" km":""}</span>${x.nx?`<span>Bir sonraki: ${(+x.nx).toLocaleString("tr-TR")} km</span>`:""}<span><button class="link" onclick="${x.g?`AR.gecmisDuzenle('${gid}',${x.t})`:`AR.editLog('${gid}',${x.i})`}">Düzenle</button> <button class="link" onclick="${x.g?`AR.gecmisSil('${gid}',${x.t})`:`AR.delLog('${gid}',${x.i})`}">Sil</button></span></td><td class="para">${paraUc(x)}</td></tr>`).join("")}<tr class="top3"><td><b>${y} toplamı</b></td><td class="para">${top(s)}</td></tr></tbody></table></details>`).join("")+
  `<div class="card kv3"><span>Aldığınız günden bugüne toplam</span><div class="para">${top(l)}</div></div>`}
 let gTab="yap";const acikBk=new Set();
+let gLang="y",gPick=null;
 function GarageCar(gid){const v=VARS[gid];
  const g=read("bilgi",{})[gid]||{};const log=read("gunlukler",{})[gid]||[];const ns=nextService(gid);const le=logEdit&&logEdit.gid===gid?log[logEdit.k]:null;
  const gec=gecmisOf(gid);
- const ariza=(()=>{const seen=new Set(),out=[];issuesFor(v).sort(bySeverity).forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push(vcard(x,i,v))}}));return out})();
+ const ariza=(()=>{const seen=new Set(),out=[];issuesFor(v).sort(bySeverity).forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push([x,vcard(x,i,v)])}}));return out})();
  const bak=bVideos(v.brand,v.model);
- const govde=gTab==="ariza"?`<p class="sub">Aracınızın arızalarıyla ilgili videolar. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz.</p>${ariza.length?`<div class="vlist">${ariza.join("")}</div>`:`<div class="empty">Bu araç için henüz arıza videosu yok.</div>`}`
- :gTab==="bakim"?`<p class="sub">Aracınızın bakım videoları. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz. <a href="#/bakim/${v.brand.id}/${v.model.id}">Tüm bakım sayfası ›</a></p>${bak.length?`<div class="vlist">${bak.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${encodeURIComponent(v.brand.id+"/"+v.model.id)}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:`<div class="dikkat"><b>Bu model için henüz bakım videosu yok.</b></div>`}${bFams(v.model).map(f=>`<a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a>`).join("")}`
+ const gAll=gTab==="ariza"?ariza:bak,trMi=p=>p[0][0]==="y"&&p[0][3]==="tr",gT={y:gAll.filter(trMi),d:gAll.filter(p=>!trMi(p))};
+ const gk=gPick===gid+"/"+gTab||gT[gLang].length||!gT[gLang==="y"?"d":"y"].length?gLang:(gLang==="y"?"d":"y");
+ const gSek=`<div class="chips" role="tablist" aria-label="Video dili">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${gk===c?"on":""}" role="tab" aria-selected="${gk===c}" onclick="AR.gdil('${c}','${gid}')">${t} (${gT[c].length})</button>`).join("")}</div>`;
+ const gBos=`<div class="empty">Bu sekmede henüz video yok.</div>`;
+ const govde=gTab==="ariza"?`<p class="sub">Aracınızın arızalarıyla ilgili videolar. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz.</p>${ariza.length?gSek+(gT[gk].length?`<div class="vlist">${gT[gk].map(p=>p[1]).join("")}</div>`:gBos):`<div class="empty">Bu araç için henüz arıza videosu yok.</div>`}`
+ :gTab==="bakim"?`<p class="sub">Aracınızın bakım videoları. Videoya dokunup yorum ve fotoğraf ekleyebilirsiniz. <a href="#/bakim/${v.brand.id}/${v.model.id}">Tüm bakım sayfası ›</a></p>${bak.length?gSek+(gT[gk].length?`<div class="vlist">${gT[gk].map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${encodeURIComponent(v.brand.id+"/"+v.model.id)}`,f?"Aynı motor ailesi: "+famName(f):"")).join("")}</div>`:gBos):`<div class="dikkat"><b>Bu model için henüz bakım videosu yok.</b></div>`}${bFams(v.model).map(f=>`<a class="fbtn big" href="#/fvideo/${encodeURIComponent(f)}/b">▶ ${esc(famName(f))} Ailesi Tüm Videolar (${famVideolar(f).length})</a>`).join("")}`
  :`${ns?`<div class="note" style="margin-top:0">${esc(ns)}</div>`:""}
  <div class="card"><label for="gkm" style="margin-top:0">Güncel km</label><input type="number" min="0" id="gkm" inputmode="numeric" value="${esc(g.km||"")}"><button class="btn ghost" style="margin-top:8px" onclick="AR.kmKaydet('${gid}')">Güncel km’yi kaydet</button></div>
  <p class="sub">Bakıma dokunun, bilgileri yazın, Kaydet’e basın. Her kayıt aşağıdaki geçmiş tablosuna eklenir.</p>
@@ -875,6 +880,7 @@ const AR={go,toast,
   clearFields("cm","cp");toast("Notunuz kaydedildi");render()},
  btab(k,bid,mid){if(!(k in {y:1,d:1}))return;const bm=bModel(bid+"/"+mid);if(!bm)return;bTab=k;bPick=bid+"/"+mid;const el=$("#bblock");if(el){el.outerHTML=bBlock(bm.b,bm.m);a11y($("#bblock"));ytFill($("#bblock"))}},
  ftab(k,code,tur,h){if(!(k in {y:1,d:1}))return;fTab=k;fPick=code+"/"+tur+"/"+h;FamVideo(code,tur,h||undefined)},
+ gdil(k,gid){if(!(k in {y:1,d:1}))return;gLang=k;gPick=gid+"/"+gTab;GarageCar(gid)},
  vtab(k){if(!(k in {y:1,d:1})||!vctx)return;vidTab=k;vpick=vctx.i.id;const b=$("#vblock");if(b){b.outerHTML=videoBlock(vctx.i,vctx.v);a11y($("#vblock"));ytFill($("#vblock"))}},
  vimg(im,err){const c=im.closest(".vcard");if(!c)return;
   /* Silinmiş YouTube videosu 120 piksellik gri resim döndürür: kart gizlenir. Bağlantı yoksa yer tutucu gösterilir. */
