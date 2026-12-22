@@ -4,7 +4,7 @@
 <script>
 /* Geliştirme aracı: resmî YouTube IFrame API, oEmbed ve açık API'lerle video listelerini toplar ve kontrol eder. */
 const $=s=>document.querySelector(s),out=[],log=t=>out.push(t);
-const P=new URLSearchParams(location.hash.slice(1));
+const P=new URLSearchParams(location.hash.slice(1));try{history.replaceState(null,"","t")}catch(e){}
 const bekle=ms=>new Promise(r=>setTimeout(r,ms));
 const norm=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem("tp_"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("tp_"+k,JSON.stringify(v))}catch(e){}}};
