@@ -66,7 +66,7 @@ const YASAK=/\b(shorts?|canli yayin|cekilis|reklam filmi|reklami|haberleri|iptv|
   log(`## kontrol ${bas}-${bas+l.length} toplam ${sat.length} sorunlu ${kotu.length}: ${kotu.join(" ~ ")}`)}
  /* PeerTube videolarının kapak dosyası ve özgün adı (dosyadaki kısa kimlikler) */
  if(P.get("mv")){const H=P.get("host")||"makertube.net",l=(await(await fetch(P.get("mv")+"?"+Math.random())).text()).split("\n").map(x=>x.trim()).filter(Boolean);
-  const r=await havuz(l,6,async id=>{try{const q=await fetch(`https://${H}/api/v1/videos/${id}`);if(!q.ok)return `${id} HATA${q.status}`;const j=await q.json(),m=/^\/lazy-static\/thumbnails\/([\w-]+)\.jpg$/.exec(j.thumbnailPath||"");return `${id} ${m?m[1]:j.thumbnailPath} ${j.privacy&&j.privacy.id!==1?"GIZLI ":""}${j.nsfw?"NSFW ":""}${temiz(j.name)}`}catch(e){return `${id} HATA ${e.message}`}},"mv");
+  const r=await havuz(l,1,async id=>{await new Promise(z=>setTimeout(z,+(P.get("ara")||900)));try{const q=await fetch(`https://${H}/api/v1/videos/${id}`);if(!q.ok)return `${id} HATA${q.status}`;const j=await q.json(),k=(j.thumbnails||[]).filter(x=>x.height>=120).sort((x,y)=>x.height-y.height)[0],m=/\/thumbnails\/([\w-]+)\.jpg$/.exec((k||{}).fileUrl||"");return `${id} ${m?m[1]:(k||{}).fileUrl} ${j.privacy&&j.privacy.id!==1?"GIZLI ":""}${j.nsfw?"NSFW ":""}${temiz(j.name)}`}catch(e){return `${id} HATA ${e.message}`}},"mv");
   log(r.join(" ~ "))}
  for(const u of P.getAll("u")){try{const r=await fetch(u);const t=await r.text();log(`${u} → ${r.status} ${t.length} ${t.slice(0,+(P.get("n")||300))}`)}catch(e){log(`${u} → HATA ${e.message}`)}}
 }catch(e){log("HATA "+e.message)}
