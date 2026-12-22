@@ -524,6 +524,15 @@ const KARDES=(()=>{const K={},ek=(h,k,g,r)=>(K[h]=K[h]||[]).push([k,g,r]),grup=(
  yon("mini/cooper",["mini/clubman","mini/mini-clubman","mini/mini-cabrio","mini/mini-cooper-one","mini/mini-coupe","mini/mini-roadster"]);yon("mini/countryman",["mini/mini-countryman","mini/paceman","mini/mini-paceman"]);
  ["2","3","5","6"].forEach(n=>yon("mazda/mazda"+n,["mazda/"+n]));grup(["ds/ds-3","citroen/ds3"]);grup(["ds/ds-4","citroen/ds4"]);grup(["ds/ds-5","citroen/ds5"]);yon("nissan/navara",["nissan/np300"]);yon("nissan/x-trail",["nissan/rogue"]);grup(["mg/hs","mg/ehs"]);
  grup(["seat/ateca","skoda/karoq","cupra/ateca"]);yon("skoda/kodiaq",["seat/tarraco"]);grup(["volkswagen/t-cross","seat/arona","skoda/kamiq"]);grup(["skoda/scala","skoda/kamiq"]);grup(["volkswagen/t-cross","volkswagen/taigo"]);yon("seat/arona",["volkswagen/taigo"]);
+ yon("alfa/147",["alfa/156"]);grup(["alfa/giulia","alfa/stelvio"],"g");yon("fiat/punto",["alfa/mito"],"g");yon("audi/a6",["audi/a7"],"",/C7/);yon("bmw/5-serisi",["bmw/6-serisi"],"",/E6[01]/);yon("bmw/x1",["bmw/x2"],"",/F48/);
+ grup(["volkswagen/up","skoda/citigo","seat/mii","volkswagen/e-up"]);yon("seat/ibiza",["seat/cordoba"]);yon("volkswagen/golf",["volkswagen/scirocco","volkswagen/eos"],"g",/Golf [56]\b/);yon("volkswagen/passat",["volkswagen/cc"],"g",/Passat B[67]/);yon("volkswagen/passat",["volkswagen/arteon"],"",/Passat B8/);
+ yon("kia/shuma",["kia/sephia"]);yon("kia/sportage",["hyundai/ix35"],"g");yon("hyundai/i20",["hyundai/bayon"],"",/\b202\d/);yon("kia/rio",["kia/stonic"],"",/\b(201[7-9]|202\d)/);yon("kia/ceed",["kia/xceed"],"",/\b(201[89]|202\d)/);grup(["kia/niro","hyundai/ioniq"]);grup(["kia/ev6","hyundai/ioniq-5","hyundai/ioniq-6"]);
+ yon("ford/fiesta",["ford/b-max"],"g");yon("ford/fiesta",["ford/puma"],"",/\b(201[7-9]|202\d)/);grup(["dacia/lodgy","dacia/dokker"]);yon("dacia/logan",["renault/taliant"],"",/\b202\d/);yon("nissan/x-trail",["renault/koleos"],"g");yon("nissan/qashqai",["renault/kadjar"],"g",/J11|\b(201[4-9]|202\d)/);yon("renault/clio",["renault/modus"],"g",/Clio 3\b/);
+ yon("peugeot/rifter",["toyota/proace-city"]);yon("suzuki/splash",["opel/agila"]);yon("suzuki/vitara",["suzuki/s-cross"],"",/\b(201[5-9]|202\d)/);grup(["toyota/gt86","subaru/brz"]);yon("toyota/yaris",["toyota/yaris-cross"],"",/\b202\d/);yon("toyota/corolla",["toyota/corolla-cross"],"",/hibrit|\b202\d/);
+ yon("volvo/v50",["volvo/c30","volvo/c70"],"g");yon("volvo/s60",["volvo/v60"],"",/\b(201\d|202\d)/);yon("mercedes/vito",["mercedes/v-serisi"],"",/W447/);yon("mercedes/gl-serisi",["mercedes/gls"]);yon("landrover/range-rover-evoque",["landrover/discovery-sport"],"g");yon("mercedes/gla",["infiniti/q30","infiniti/qx30"],"g");
+ /* Spor sürümler: gövde aynı, motor farklı */
+ [["audi/a3","s3 rs3"],["audi/a4","rs4"],["audi/a5","s5 rs5"],["audi/a6","s6 rs6"],["audi/a7","s7 rs7"],["audi/a8","s8"],["audi/q5","sq5"],["audi/q7","sq7"],["bmw/1-serisi","1m"],["bmw/2-serisi","m2"],["bmw/3-serisi","m3"],["bmw/4-serisi","m4"],["bmw/5-serisi","m5"],["bmw/6-serisi","m6"]].forEach(([k,l])=>yon(k,l.split(" ").map(x=>k.split("/")[0]+"/"+x),"g"));
+ yon("mitsubishi/canter",["mitsubishi/fuso"]);yon("lada/niva",["lada/4x4"]);grup(["chery/tiggo-7-pro","chery/tiggo-8-pro"],"g");
  grup(["togg/t10x","togg/t10f"]);grup(["tesla/model-3","tesla/model-y"]);grup(["subaru/xv","subaru/impreza","subaru/crosstrek"]);grup(["subaru/legacy","subaru/outback"]);grup(["mercedes/sprinter","volkswagen/crafter"],"g");return K})();
 const GOVDE=/fren|balata|silecek|polen|ampul|far |lamba|akü|sinyal|brake|pollen|cabin|wiper|bulb|battery/i,vAdi=x=>(typeof VTR==="object"&&VTR[x[0]+":"+x[1]])||x[2]||"";
 const kAd=k=>{const bm=bModel(k);return bm?bm.b.ad+" "+bm.m.ad:""};
@@ -605,7 +614,7 @@ function TamirModel(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.
  app.innerHTML=`<header class="top">${backBtn}${badge(b,42)}<div><div class="sub">Tamir videoları</div><h1 style="font-size:22px">${esc(b.ad+" "+m.ad)}</h1></div></header>
  <p class="sub">Parça değişimi, söküm ve onarım videoları.${bCount(b,m)?` Yağ, filtre, balata, buji gibi işler <a href="#/bakim/${b.id}/${m.id}">bakım videolarında (${bin(bCount(b,m))})</a>.`:""}</p>
  ${l.some(o=>o.kr)?`<p class="sub" style="margin-top:-2px"><b>Kardeş model:</b> aynı gövdeyi ya da altyapıyı kullanan araç. İşlem çok benzer, ama parçayı kendi aracınızın numarasıyla isteyin.</p>`:""}
- ${l.some(o=>/\((Buick|Dodge|Escape|Forte|Frontier|Rogue|Outlander Sport|Crosstrek|Fit|Sonic|Liberty)\b/.test(vAdi(o.x)))?`<p class="sub" style="margin-top:-2px">Parantezdeki ad, bu arabanın Amerika’da satıldığı addır.</p>`:""}
+ ${l.some(o=>/\((Buick|Dodge|Escape|Forte|Frontier|Rogue|Outlander Sport|Crosstrek|Fit|Sonic|Liberty|Montero|Mirage|LR[234]|Rondo|Sedona|WRX)\b/.test(vAdi(o.x)))?`<p class="sub" style="margin-top:-2px">Parantezdeki ad, bu arabanın Amerika’da satıldığı addır.</p>`:""}
  ${l.length?`<div id="tblok"></div>`:`<div class="empty">Bu model için henüz tamir videosu eklenmedi.</div>`}
  <div class="note">Aracınızın sık arızaları <a href="${modelHref(b,m)}">model sayfasında</a>, her arabada işe yarayan genel videolar <a href="#/araba/diger">Diğer</a> bölümünde.</div>`;tCiz()}
 function tCiz(){const e=$("#tblok"),bm=bModel(tT.m);if(!e||!bm)return;const h=tVideos(bm.b,bm.m),T=[h.filter(o=>!yabanci(o.x)),h.filter(o=>yabanci(o.x))],s=T[tT.dil],bk=encodeURIComponent(tT.m);
@@ -872,7 +881,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="83";
+const SURUM="84";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
