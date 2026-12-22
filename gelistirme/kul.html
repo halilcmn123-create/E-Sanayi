@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ad dene</title></head>
+<body><p id="durum">BEKLE</p><div id="p" style="position:fixed;left:0;top:200px;width:320px;opacity:.01" aria-hidden="true"></div><p id="out"></p>
+<script>
+/* Geliştirme aracı: resmî YouTube IFrame API ile kanal adından video listesi açılıyor mu */
+const P=new URLSearchParams(location.hash.slice(1));const bekle=ms=>new Promise(r=>setTimeout(r,ms));const out=[];
+let api=null;const ytApi=()=>api||(api=new Promise(ok=>{window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)}));
+let n=0;async function oyuncu(vars){await ytApi();const d=document.createElement("div");d.id="pl"+(++n);document.querySelector("#p").append(d);return new Promise(ok=>{const p=new YT.Player(d.id,{width:320,height:200,playerVars:{autoplay:0,controls:0,...vars},events:{onReady:e=>ok(e.target),onError:e=>{e.target.__h=e.data}}});setTimeout(()=>ok(p),9000)})}
+(async()=>{for(const ad of P.get("l").split(",")){for(const v of [{listType:"user_uploads",list:ad},{listType:"user_uploads",list:"@"+ad}]){const p=await oyuncu(v);let l=null;for(let i=0;i<20;i++){try{l=p.getPlaylist()}catch(e){}if(l&&l.length||p.__h)break;await bekle(150)}let u="";try{u=p.getPlaylistId&&p.getPlaylistId()}catch(e){}
+ out.push(`${v.list}: n=${l?l.length:0} id=${u} hata=${p.__h||""}`);try{p.destroy()}catch(e){}}}
+ document.querySelector("#out").textContent=out.join(" ~ ");document.querySelector("#durum").textContent="BITTI"})();
+</script></body></html>
