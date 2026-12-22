@@ -225,12 +225,20 @@ function hedefte(h,v){
 function eskide(s,v){if(!v.eski||!s.b.includes(v.brand.id))return false;
  if(s.m&&!s.m.includes(v.model.id)||s.k&&!s.k.includes(v.kusak)||s.e&&!s.e.includes(v.motorAd))return false;
  return !s.y||v.y0<=s.y[1]&&v.y1>=s.y[0]}
+/* Model geneli kayıt: model, yakıt ve yıl uyuyorsa */
+function modelUyar(i,v){if(!v.brand||!i.modeller.includes(v.brand.id+"/"+v.model.id))return false;
+ const y=norm((v.yakit||"")+" "+(v.motorAd||"")+" "+((FAM[v.motor]||{}).yakit||"")),d=/dizel|diesel|tdi|dci|hdi|crdi|cdti|tdci|multijet|d-4d|bluedci|\d\.\dd\b/.test(y),b=!d&&/benzin|lpg|tsi|tfsi|t-gdi|ecoboost|hybrid|hibrit/.test(y);
+ if(i.yakit==="B"&&d||i.yakit==="D"&&b)return false;
+ if(i.yil){const n=(String(v.kasa||"").match(/\d{4}/g)||[]).map(Number);if(n.length&&(n[0]>i.yil[1]||n[n.length-1]<i.yil[0]))return false}
+ return true}
 function issuesFor(v,pool){
  /* Bir kayıt tek bir hedefe (hedef) ya da birden çok marka/model/motora (hedefler) bağlanabilir */
- const l=(pool||allIssues()).filter(i=>(v.eski&&(i.eski||[]).some(s=>eskide(s,v)))||(i.hedef&&hedefte(i.hedef,v))||(i.hedefler||[]).some(h=>hedefte(h,v))||(v.motor&&(i.motor||[]).includes(v.motor))||(i.sanziman||[]).some(g=>(v.sanziman||[]).includes(g))||i.varyant===v.id);
+ const l=(pool||allIssues()).filter(i=>(v.eski&&(i.eski||[]).some(s=>eskide(s,v)))||(i.hedef&&hedefte(i.hedef,v))||(i.hedefler||[]).some(h=>hedefte(h,v))||(v.motor&&(i.motor||[]).includes(v.motor))||(i.sanziman||[]).some(g=>(v.sanziman||[]).includes(g))||i.varyant===v.id||(i.modeller&&modelUyar(i,v)));
  /* Aynı sorunu anlatan (ayni anahtarlı) kayıtlardan yalnızca kaynağı en çok olanı göster */
  const en=new Map();l.forEach(i=>{if(!i.ayni)return;const b=en.get(i.ayni);if(!b||(i.kaynak||[]).length>(b.kaynak||[]).length)en.set(i.ayni,i)});
- return l.filter(i=>!i.ayni||en.get(i.ayni)===i)}
+ /* Araca özel kayıt varsa aynı konudaki model geneli kaydı gizle */
+ const ozel=new Set(l.filter(i=>!i.modeller&&i.ara).map(i=>i.ara[1]).filter(k=>/^(egr|dpf|turbo|zincir|enjektor|mekatronik)$/.test(k)));
+ return l.filter(i=>(!i.ayni||en.get(i.ayni)===i)&&!(i.modeller&&i.ara&&ozel.has(i.ara[1])))}
 const SEVRANK={guvenlik:3,maliyetli:2,kozmetik:1};
 const genelFor=v=>{const y=v?norm((v.yakit||"")+" "+(v.motorAd||"")+" "+((FAM[v.motor]||{}).yakit||"")):"";const d=/dizel|diesel|tdi|dci|hdi|crdi|cdti|tdci|multijet|d-4d/.test(y),b=!d&&/benzin|lpg/.test(y);
  return(typeof GENEL==="undefined"?[]:GENEL).filter(i=>!(d&&i.yakit==="B")&&!(b&&i.yakit==="D"))};
@@ -351,7 +359,8 @@ function fillList(el,items,empty){const tok=++_fillTok;if(!items.length){el.inne
 function bindG(){const draw=()=>{const l=gList($("#gq").value);fillList($("#glist"),l.map(i=>issueCard(i,null,true)),`<div class="empty">Sonuç yok.</div>`);$("#gc").textContent=`(${l.length})`};$("#gq").oninput=draw;draw()}
 const _ic=new Map();
 const issueCount=id=>{if(!_ic.has(id)){const v=VARS[id];_ic.set(id,v?issuesFor(v).length:0)}return _ic.get(id)};
-const modelCount=m=>(m.tsb||[]).concat(m.varyant.map(v=>v.id),eskiIds(m)).filter(id=>issueCount(id)>0).length;
+/* Modelde görülen farklı arıza sayısı */
+const _mc=new Map();const modelCount=m=>{if(!_mc.has(m)){const u=new Set();new Set((m.tsb||[]).concat(m.varyant.map(v=>v.id),eskiIds(m))).forEach(id=>{const v=VARS[id];if(v)issuesFor(v).forEach(i=>u.add(i.id))});_mc.set(m,u.size)}return _mc.get(m)};
 function Brand(id){const b=BRANDS.find(x=>x.id===id);if(!b)return NotFound();
  app.innerHTML=`<header class="top">${backBtn}${badge(b,42)}<h1>${esc(b.ad)}</h1></header><p class="sub">Modelinizi seçin (${b.modeller.length} model)</p><div class="list">${[...b.modeller].map(m=>[m,modelCount(m)]).sort(([x,cx],[y,cy])=>x.ad.localeCompare(y.ad,"tr",{numeric:true})).map(([m,mc])=>bakimMod?`<div class="row" onclick="AR.go('#/arac/${m.varyant[0].id}')"><div><div class="t">${esc(m.ad)}</div></div>${chev}</div>`:`<div class="row" onclick="AR.go('${modelHref(b,m)}')"><div><div class="t">${esc(m.ad)}</div><div class="sub"><b>Arıza: ${mc||"-"}</b></div><div class="sub">${m.tsb?`${m.tsb.length} alt model${m.detay?" · arıza kayıtlı motorlar":""}`:m.detay?`${m.nesiller.length} kuşak · ${m.varyant.length} motor seçeneği`:m.eskiK?"":"Motor bilgisi henüz yok"}${m.eskiK?`${m.tsb||m.detay?" · ":""}${m.eskiK.length} eski kuşak (${Math.min(...m.eskiK.map(k=>k.y0))}–${Math.max(...m.eskiK.map(k=>k.y1))})`:""}${m.tip==="hafif-ticari"?" · Hafif ticari":""}</div></div>${chev}</div>`).join("")}</div>`}
 function Model(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.find(x=>x.id===mid);if(!m)return NotFound();
