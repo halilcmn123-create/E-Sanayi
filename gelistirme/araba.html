@@ -45,8 +45,13 @@ function cozEn(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," 
  if(m.some(y=>vr.has(y.split("/")[0])))for(let i=m.length-1;i>=0;i--)if(!vr.has(m[i].split("/")[0])&&m[i]!=="dacia/duster"&&m[i]!=="dacia/logan"&&m[i]!=="dacia/sandero")m.splice(i,1);
  const c=KR.e.filter(([,r])=>r.test(k)).map(x=>x[0]).slice(0,4);const d=[];for(const r of NES){const x=r.exec(k);if(x){d.push((x[1]||x[2]).replace(",",".").replace(/ /g,""));break}}
  if(!d.length){const x=/\bmk ?([1-8])\b/.exec(k);if(x)d.push(x[1])}
- const e=M1.exec(k)||M2.exec(k);if(e)d.push(e[1]+"."+e[2]+(e[3]||"").replace(/ /g,""));const y=/(?:^|[^0-9.,])(19[89]\d|20[0-2]\d)(?![0-9]|[.,]\d)/.exec(k);if(y)d.push(y[1]);
+ const e=M1.exec(k)||M2.exec(k);if(e)d.push(e[1]+"."+e[2]+(e[3]||"").replace(/ /g,""));const yr=/((?:19|20)\d\d)\s*[-–]\s*((?:19|20)?\d\d)(?!\d)/.exec(t);if(yr)d.push(yr[1]+"-"+(yr[2].length===4?yr[2]:yr[1].slice(0,2)+yr[2]));else{const y=/(?:^|[^0-9.,])(19[89]\d|20[0-2]\d)(?![0-9]|[.,]\d)/.exec(k);if(y)d.push(y[1])}
+ if(P.get("ad")){for(const [r,ad] of USAD){const u=r.exec(k);if(u){d.unshift(ad==="Lexus"?u[1].replace(" ","").toUpperCase():ad);break}}
+  const y0=yr?+yr[1]:0;if(m.includes("ford/escape")&&y0>=2012)m[m.indexOf("ford/escape")]="ford/kuga";if(m.includes("nissan/rogue")&&y0>=2014)m.push("nissan/x-trail");if(m.includes("hyundai/accent")&&y0>=2011)m[m.indexOf("hyundai/accent")]="hyundai/accent-blue";if(m.includes("volkswagen/jetta")&&y0&&y0<=2005&&y0>=1998)m.push("volkswagen/bora");if(m.includes("ford/fusion")||m.includes("ford/ranger")||m.includes("volkswagen/passat")&&y0===2012)return{m:[],c:[],a:"",d:""}}
  return{m,c,a:(x=>x?"/"+x:"")(yon(k,c,1)),d:d.join("_")}}
+/* ABD'de başka adla satılan araçlar: başlıkta gerçek adı da yazılır */
+const USAD=[[/escape/,"Escape"],[/sonic/,"Sonic"],[/dodge journey/,"Dodge.Journey"],[/honda fit/,"Fit"],[/jeep liberty/,"Liberty"],[/kia forte/,"Forte"],[/sedona/,"Sedona"],[/rondo/,"Rondo"],[/frontier/,"Frontier"],[/outlander sport/,"Outlander.Sport"],[/buick encore/,"Buick.Encore"],[/crosstrek/,"Crosstrek"],[/\bwrx\b/,"WRX"],[/volkswagen gti/,"GTI"],[/volkswagen rabbit/,"Rabbit"],[/\brogue\b/,"Rogue"],[/lexus ([a-z]+ ?\d+)/,"Lexus"]];
+const YASAK3=/\b(performance|upgrade\w*|tonneau|floor mats?|seat covers?|lift kit|lowering|cold air intake|install led|led headlight\w*|running board\w*|nerf bar\w*|step bar\w*|mud flap\w*|bug (shield|deflector)|vent visor\w*|bed (cover|liner)|roof rack|hitch|sirius|radio|gift|sale|giveaway|review|walk ?around|test drive|unbox\w*)\b/;
 function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ").replace(/fil[i]?t[i]?re/g,"filtre").trim();const m=[];
  const vr=new Set();for(const [b,r,l] of KR.m){const v=r.test(k);if(v)vr.add(b);for(const [i,x,g] of l)if((v||!g)&&x.test(k)&&!m.includes(b+"/"+i))m.push(b+"/"+i)}
  if(m.some(y=>vr.has(y.split("/")[0])))for(let i=m.length-1;i>=0;i--)if(!vr.has(m[i].split("/")[0]))m.splice(i,1);
@@ -61,12 +66,15 @@ function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ")
 (async()=>{const T=performance.now();try{await kural();
  if(P.get("sil"))["arac","aracg"].forEach(k=>localStorage.removeItem("tp_"+k));
  const D=LS.get("arac",{}),G=new Set(LS.get("aracg",[]));const VAR=new Set((await(await fetch("varolan.txt?"+Math.random())).text()).split("\n"));
- const min=40,max=1980,cap=+(P.get("cap")||200);
- if(P.get("f")){const [x,y]=P.get("f").split("-").map(Number),l=(await(await fetch((P.get("dosya")||"kanallar.txt")+"?"+Math.random())).text()).split("\n").map(z=>z.trim()).filter(Boolean).slice(x,y);P.set("pl",l.flatMap(z=>z.startsWith("UC")?(P.get("on")||"UULF,UULP").split(",").map(o=>o+z.slice(2)):[z]).join(","))}
+ const min=40,max=1980,cap=+(P.get("cap")||200);let ONS=null;
+ if(P.get("ons")){ONS={say:await(await fetch("say.json?"+Math.random())).json(),hedef:+P.get("ons"),cok:+(P.get("cok")||30),n:{},kon:{}};for(const id in D){const x=D[id];if(x[6]&&!VAR.has(id))x[2].forEach(m=>{ONS.n[m]=(ONS.n[m]||0)+1;ONS.kon[m+x[3][0]+x[4]]=1})}}
+ if(P.get("f")){const [x,y]=P.get("f").split("-").map(Number),l=(await(await fetch((P.get("dosya")||"kanallar.txt")+"?"+Math.random())).text()).split("\n").map(z=>z.trim().split(" ")[0]).filter(Boolean).slice(x,y);P.set("pl",l.flatMap(z=>z.startsWith("UC")?(P.get("on")||"UULF,UULP").split(",").map(o=>o+z.slice(2)):[z]).join(","))}
  if(P.get("vid")){P.set("pl","vid")}
  if(P.get("pl"))for(const id of P.get("pl").split(",")){durum("BEKLE liste "+id);let l=id==="vid"?(await(await fetch(P.get("vid")+"?"+Math.random())).text()).split(/\s+/).filter(x=>/^[\w-]{11}$/.test(x)):await liste(id);const n=l.length;l=[...new Set(l)].filter(x=>!G.has(x)).slice(0,cap);
   const r=await havuz(l,12,oembed,"ad");l.forEach(x=>G.add(x));const ad=(r.find(x=>x.a)||{}).a||"?";
-  let s=[];for(const x of r){if(!x.t||VAR.has(x.id)||D[x.id])continue;const k=norm(x.t);if(YASAK.test(k)||YASAK2.test(k)||!latin(x.t))continue;const yb=P.get("yab")&&!trMi(x.t);if(!yb&&!trMi(x.t))continue;const z=yb?cozEn(x.t):coz(x.t);if(!z.m.length||z.m.length>5||!z.c.length)continue;s.push([x.id,x.t,z,yb?1:0])}
+  let s=[];for(const x of r){if(!x.t||VAR.has(x.id)||D[x.id])continue;const k=norm(x.t);if(YASAK.test(k)||YASAK2.test(k)||P.get("ad")&&YASAK3.test(k)||!latin(x.t))continue;const yb=P.get("yab")&&!trMi(x.t);if(!yb&&!trMi(x.t))continue;const z=yb?cozEn(x.t):coz(x.t);if(!z.m.length||z.m.length>5||!z.c.length)continue;
+   if(ONS){const e=z.m.filter(m=>(ONS.say[m]||0)<ONS.hedef&&(ONS.n[m]||0)<ONS.cok&&(ONS.kon[m+z.c[0]+z.a]||0)<1);if(!e.length)continue;z.m.forEach(m=>{ONS.n[m]=(ONS.n[m]||0)+1;ONS.kon[m+z.c[0]+z.a]=1})}
+   s.push([x.id,x.t,z,yb?1:0])}
   if(s.length){const ps=[];for(let i=0;i<Math.min(8,s.length);i++)ps.push(oyuncu({},s[i][0]));const pl=await Promise.all(ps);const q=await havuz(s,pl.length,(x,k)=>bilgi(pl[k],x[0]),"sure");pl.forEach(p=>{try{p.destroy()}catch(e){}});$("#p").innerHTML="";
    const iyi=[];q.forEach((x,i)=>{if(!x.h&&x.s>=min&&x.s<=max)iyi.push([s[i][0],s[i][1],s[i][2],x.s,s[i][3]])});const kk=await havuz(iyi,10,async x=>x[3]<=183?await dikMi(x[0]):false,"dik");
    let e=0;iyi.forEach((x,i)=>{if(kk[i])return;D[x[0]]=[x[3],temiz(x[1]).slice(0,90),x[2].m,x[2].c,x[2].a,x[2].d,...(x[4]?[1]:[])];e++});log(`${ad} ${n}>${s.length}>${e}`)}else log(`${ad} ${n}>0`);
