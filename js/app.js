@@ -52,6 +52,7 @@ const CLEAN={
  bakim:v=>obj(v,o=>obj(o,x=>({km:numStr(x&&x.km),ar:numStr(x&&x.ar),d:dateStr(x&&x.d)}))),
  gecmis:v=>obj(v,l=>(Array.isArray(l)?l:[]).map(x=>x&&{k:str(x.k,20),km:numStr(x.km),nx:numStr(x.nx),d:dateStr(x.d),tl:numStr(x.tl),usd:numStr(x.usd),alt:numStr(x.alt),t:num(x.t)}).filter(Boolean)),
  symScope:v=>okKey(v)?v:"",
+ talepler:v=>arr(v,x=>x&&str(x.m,1500)?{tur:str(x.tur,40),m:str(x.m,1500),t:num(x.t)}:null),
  tarihler:v=>obj(v,o=>Object.fromEntries(["muayene","egzoz","sigorta","kasko","ruhsat"].map(k=>[k,dateStr(o&&o[k])]))),
  yakit:v=>obj(v,l=>arr(l,x=>x&&dateStr(x.d)&&num(x.lt)>0?{d:x.d,km:numStr(x.km),lt:numStr(x.lt),tl:numStr(x.tl),tur:["Benzin","Motorin","LPG","Elektrik"].includes(x.tur)?x.tur:"Benzin",dolu:!!x.dolu,t:num(x.t)}:null)),
  vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
@@ -285,7 +286,7 @@ function badge(b,size){const st=size?`width:${size}px;height:${size}px;font-size
 const money=n=>"₺".repeat(n||1);
 const backBtn=`<button class="back" onclick="AR.back()" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
 const chev=`<span class="chev" aria-hidden="true">›</span>`;
-const ico={news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',car:'<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',code:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',light:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',engine:'<path d="M4 10h3l2-3h6v3h3l2 2v5h-2v-2h-2v3H8l-2-3H4z"/>'};
+const ico={mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',car:'<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',code:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',light:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',engine:'<path d="M4 10h3l2-3h6v3h3l2 2v5h-2v-2h-2v3H8l-2-3H4z"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ico[n]}</svg>`;
 const isStandalone=()=>ANDROID_APP||PREVIEW||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -953,6 +954,14 @@ const AR={go,toast,
 };
 AR.lq=v=>{lightQ=v;const e=$("#lbody");if(e)e.innerHTML=lightsBody()};
 Object.assign(AR,{yolHesap,lastikHesap,
+ talep(yol){const m=val("ymesaj"),tur=val("ytur2");if(m.length<5)return toast("Biraz daha yazın");
+  const l=read("talepler",[]);l.unshift({tur,m,t:Date.now()});if(!save("talepler",l))return;
+  const metin=`E-Sanayi · ${tur}\n${m}`;
+  if(yol==="whatsapp"&&YONETICI.whatsapp)window.open(`https://wa.me/${YONETICI.whatsapp}?text=${encodeURIComponent(metin)}`,"_blank");
+  else if(yol==="eposta"&&YONETICI.eposta)location.href=`mailto:${YONETICI.eposta}?subject=${encodeURIComponent("E-Sanayi: "+tur)}&body=${encodeURIComponent(m)}`;
+  else AR.copy(metin);
+  clearFields("ymesaj");render()},
+ talepSil(t){ask("Bu mesaj silinsin mi?","Sil",()=>{if(save("talepler",read("talepler",[]).filter(x=>x.t!==t)))render()})},
  tarihAc(gid){gTab="tarih";if(location.hash===`#/garaj/${gid}`)render();else go(`#/garaj/${gid}`)},
  tarihKaydet(gid){if(!garageIds().includes(gid))return;const all=read("tarihler",{});all[gid]=Object.fromEntries(TARIH_TUR.map(([k])=>[k,dateStr(val("t_"+k))]));if(save("tarihler",all)){toast("Tarihler kaydedildi");render()}},
  yakitEkle(gid){if(!garageIds().includes(gid))return;const d=dateStr(val("yd"))||bugun(),km=numStr(val("ykm")),lt=numStr(val("ylt")),t$=numStr(val("ytl"));
@@ -970,7 +979,7 @@ function a11y(root){root.querySelectorAll(".row[onclick],.issue,.brand,.tile,.ga
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")return closeModal();
  if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
-function tabs(cur){const T=[["#/","home","Keşfet"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"],["#/haberler","news","Haberler"]];$("#tabs").innerHTML=`<div>${T.map(([h,i,t])=>`<a href="${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${svg(i)}${t}</a>`).join("")}</div>`}
+function tabs(cur){const T=[["#/","home","Keşfet"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"],["#/haberler","news","Haberler"],["#/yonetici","mail","Yönetici"]];$("#tabs").innerHTML=`<div>${T.map(([h,i,t])=>`<a href="${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${svg(i)}${t}</a>`).join("")}</div>`}
 const dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
 let lastRoute=null,depth=0;
 function render(){
@@ -984,8 +993,8 @@ function render(){
  closeModal();
  if(r==="arac-ekle"&&!p[1])pickBase=depth;
  $("#tabs").style.display=r==="arac-ekle"?"none":"";
- tabs(!r?"#/":r==="garaj"?"#/garaj":r==="haberler"?"#/haberler":["araclar","acil","hesap","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","hakkinda"].includes(r)?"#/araclar":"#/");
- if(!r)Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="haberler")News();else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
+ tabs(!r?"#/":r==="garaj"?"#/garaj":r==="haberler"?"#/haberler":r==="yonetici"?"#/yonetici":["araclar","acil","hesap","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","hakkinda"].includes(r)?"#/araclar":"#/");
+ if(!r)Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="haberler")News();else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="yonetici")Yonetici();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
  keep.forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
  a11y(app);lastRoute=h;bildirimGonder()}
 /* Geri düğmesi için uygulama içi derinlik: doğrudan bağlantıyla gelen kullanıcı uygulamadan atılmaz */

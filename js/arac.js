@@ -63,6 +63,21 @@ function yakitGovde(gid){const l=yakitOf(gid).slice().sort((a,b)=>b.d.localeComp
  ${ay.length?`<h2>Aylık masraf</h2><div class="card">${ay.map(([a,v])=>`<div class="ay"><div class="ay-bas"><span>${ayAdi(a)}</span><b>${tl(v.y+v.b)}</b></div><div class="cubuk"><i class="y" style="width:${v.y/mx*100}%"></i><i class="b" style="width:${v.b/mx*100}%"></i></div></div>`).join("")}<p class="sub"><span class="nokta y"></span> Yakıt <span class="nokta b"></span> Bakım ve diğer</p></div>`:""}
  ${l.length?`<h2>Yakıt kayıtları (${l.length})</h2><div class="card">${l.slice(0,50).map(x=>`<div class="row2"><div><div class="t">${trTarih(x.d)} · ${tl(+x.tl)}</div><div class="sub">${(+x.km).toLocaleString("tr-TR")} km · ${sayi(+x.lt,2)} ${x.tur==="Elektrik"?"kWh":"lt "+esc(x.tur)}${x.dolu?" · depo doldu":""}</div></div><button class="link" onclick="AR.yakitSil('${gid}',${x.t})">Sil</button></div>`).join("")}</div>`:""}`}
 
+/* ===== Yöneticiye yaz =====
+   Mesajların ulaşacağı adres. Depo herkese açık olduğu için yönetici onaylamadan yazılmaz. */
+const YONETICI={eposta:"",whatsapp:""};
+const MESAJ_TUR=["Geliştirilsin","Düzeltilsin","Yanlış bilgi var","Video ekleyin","Diğer"];
+function Yonetici(){const l=read("talepler",[]),hazir=YONETICI.eposta||YONETICI.whatsapp;
+ app.innerHTML=`<header class="top"><h1>Yönetici</h1></header>
+ <p class="sub">Uygulamada neyin geliştirilmesini ya da düzeltilmesini istiyorsanız yazın.</p>
+ ${hazir?"":`<div class="dikkat"><b>Gönderme henüz açık değil.</b><br>Yöneticinin adresi ayarlanmadı. Mesajınızı yazıp bu telefonda saklayabilir ya da kopyalayıp kendiniz iletebilirsiniz.</div>`}
+ <div class="card"><label for="ytur2" style="margin-top:0">Konu</label><select id="ytur2">${MESAJ_TUR.map(t=>`<option>${t}</option>`).join("")}</select>
+ <label for="ymesaj">Mesajınız</label><textarea id="ymesaj" maxlength="1500" placeholder="Örn. Fiat Linea için triger videosu eklensin."></textarea>
+ ${YONETICI.whatsapp?`<button class="btn" onclick="AR.talep('whatsapp')">WhatsApp ile gönder</button>`:""}
+ ${YONETICI.eposta?`<button class="btn" style="margin-top:8px" onclick="AR.talep('eposta')">E-posta ile gönder</button>`:""}
+ <button class="btn ${hazir?"ghost":""}" style="margin-top:8px" onclick="AR.talep('kopya')">${hazir?"Kopyala":"Kaydet ve kopyala"}</button></div>
+ ${l.length?`<h2>Yazdıklarım (${l.length})</h2><div class="card">${l.map(x=>`<div class="row2"><div><div class="t">${esc(x.tur)}</div><div class="sub">${esc(x.m)}</div><div class="sub">${day(x.t)}</div></div><button class="link" onclick="AR.talepSil(${x.t})">Sil</button></div>`).join("")}</div>`:""}`}
+
 /* ===== Acil durum rehberi ===== */
 const ACIL=[["Kaza yaptım",["Önce can güvenliği: dörtlüleri yakın, kontağı kapatın, güvenli yere geçin.","Yaralı varsa hemen 112’yi arayın. Bilmiyorsanız yaralıyı yerinden oynatmayın; yaralanmalı kazada araçları kaldırmayın, polisi ya da jandarmayı bekleyin.","Sadece maddi hasar varsa ve taraflar anlaşıyorsa: araçları oynatmadan önce her yönden, plakalar görünecek şekilde fotoğraf çekin.","Maddi Hasarlı Kaza Tespit Tutanağını birlikte doldurun; herkes imzalasın, birer nüsha alın.","Karşı tarafın ehliyet, ruhsat ve sigorta bilgilerini fotoğraflayın.","Anlaşamıyorsanız, karşı taraf alkollü görünüyorsa, ehliyeti ya da sigortası yoksa polisi ya da jandarmayı arayın."]],
 ["Arabam yolda kaldı",["Dörtlüleri yakın; mümkünse en sağa, banket ya da emniyet şeridine çekin.","Reflektif yelek varsa inmeden giyin. Yolcuları trafikten uzağa, bariyerin arkasına alın.","Reflektörü aracın en az 30 metre gerisine koyun; hızlı yolda daha uzağa.","Trafik sigortanızda ya da kaskonuzda yol yardımı olup olmadığına bakın; poliçedeki numarayı arayın.","Gece araç içinde, trafik tarafında beklemeyin."]],
