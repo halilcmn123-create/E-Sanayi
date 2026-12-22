@@ -16,10 +16,12 @@ const markaYap=(k,l)=>l.map(m=>`${k}/${m[0]}`).concat(`${k}/diger`);
 /* Bir kategorinin altındaki bütün listeler */
 function yapraklari(d){if(d.c==="m")return markaYap(d.id,MARKALIST[d.id]);if(!d.c)return[d.id];return d.c.flatMap(c=>yapraklari(DUGUM[c[0]])).concat(d.g?[d.g[0]]:[])}
 const ustAdi=d=>d.ust?DUGUM[d.ust].ad:BOLUM.ev.ad;
+/* Alt bölümü olan iki kategoride hiçbir alt bölüme girmeyen genel videolar: liste -> [üst kategori, ad, simge] */
+const GENELLISTE={elektrik:["elektriktes","Priz, anahtar, sigorta","plug-connected"],insaatgenel:["insaat","Kaba inşaat ve proje","shovel"]};
 /* Liste adresinden ("kombi", "tv/samsung", "moto/honda") okunur ad */
-function listeAd(l){const [a,m]=l.split("/");if(!m)return DUGUM[a]?DUGUM[a].ad:a==="elektrik"?"Ev Elektrik Tesisatı":a;
+function listeAd(l){const [a,m]=l.split("/");if(!m)return DUGUM[a]?DUGUM[a].ad:GENELLISTE[a]?DUGUM[GENELLISTE[a][0]].ad:a;
  const k=m==="atv"?"ATV’ler":m==="diger"?"Diğer":(MARKALIST[a].find(x=>x[0]===m)||[])[1]||m;return a==="moto"?(m==="diger"?"Motosiklet":k):`${DUGUM[a].ad}: ${k}`}
-function listeHref(l){const [a,m]=l.split("/");return a==="moto"?`#/moto/${m}`:a==="elektrik"?"#/ev/elektriktes/genel":`#/ev/${l}`}
+function listeHref(l){const [a,m]=l.split("/");return a==="moto"?`#/moto/${m}`:GENELLISTE[a]?`#/ev/${GENELLISTE[a][0]}/genel`:`#/ev/${l}`}
 /* ---------- video verisi: bölüme ilk girişte yüklenir ---------- */
 /* MakerTube videolarının kapak resmi ve özgün adı (js/ev-veri.js ile gelir) */
 let MTEK={};
@@ -68,7 +70,7 @@ function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.of
 const dBas=(d,alt)=>`<header class="top">${backBtn}<span class="ks kucuk r-${d.r}" aria-hidden="true">${ikn(d.s,24)}</span><div>${alt?`<div class="sub">${esc(alt)}</div>`:""}<h1 class="orta">${esc(d.ad)}</h1></div></header>`;
 /* Alt başlıkların da alt başlığı varsa hepsi tek sayfada, gruplar hâlinde gösterilir */
 function altIzgara(d){const t=secTur,s=n=>n[t]||n[0];
- return `<div class="izgara">${kutu(`#/ev/${d.id}/tumu`,"tumu","mavi","Tümü",s(d.n))}${d.g?kutu(`#/ev/${d.id}/genel`,"plug-connected","gri","Priz, anahtar, sigorta",s(d.g[1])):""}${d.c.map(([id,ad,sm,r,n])=>kutu(`#/ev/${id}`,sm,r,ad,s(n))).join("")}</div>`}
+ return `<div class="izgara">${kutu(`#/ev/${d.id}/tumu`,"tumu","mavi","Tümü",s(d.n))}${d.g?kutu(`#/ev/${d.id}/genel`,GENELLISTE[d.g[0]][2],"gri",GENELLISTE[d.g[0]][1],s(d.g[1])):""}${d.c.map(([id,ad,sm,r,n])=>kutu(`#/ev/${id}`,sm,r,ad,s(n))).join("")}</div>`}
 function AltSec(d){const grup=d.c.every(c=>Array.isArray(c[5]));
  app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}${grup?`<a class="row" href="#/ev/${d.id}/tumu"><span class="ks kucuk r-mavi" aria-hidden="true">${ikn("tumu",24)}</span><div class="t">Tümü (${bin(d.n[0])})</div>${chev}</a>${d.c.map(c=>`<h2>${esc(c[1])}</h2>${altIzgara(DUGUM[c[0]])}`).join("")}`:altIzgara(d)}`}
 function MarkaSec(d){const cok=MARKALIST[d.id].length>30;
@@ -135,7 +137,7 @@ function EvSayfa(p){const [a,m]=p;if(!a)return BolumAna("ev");if(a==="ara")retur
  if(!m){if(d.c==="m")return MarkaSec(d);if(d.c)return AltSec(d);return yListe({b:"ev",yol:"ev/"+a,ad:d.ad,ls:[a],bas:dBas(d,ustAdi(d)),uy:uyariKart(a)})}
  const g=(ls,ad,yol=`ev/${a}/${m}`)=>yListe({b:"ev",yol,ad,ls,bas:dBas({...d,ad},d.ad),uy:uyariKart(a)});
  if(m==="tumu"&&d.c)return g(yapraklari(d),"Tümü");
- if(m==="genel"&&d.g)return g([d.g[0]],"Priz, anahtar, sigorta");
+ if(m==="genel"&&d.g)return g([d.g[0]],GENELLISTE[d.g[0]][1]);
  if(d.c==="m"){if(m==="diger")return g([`${a}/diger`],"Diğer");const k=MARKALIST[a].find(x=>x[0]===m);if(k)return yListe({b:"ev",yol:`ev/${a}/${m}`,ad:k[1],ls:[`${a}/${m}`],bas:mBas(k,d.ad),uy:uyariKart(a),son:markaEk(k,a,"ev",`#/ev/${a}/diger`)})}
  NotFound()}
 const mBas=(k,ust)=>`<header class="top">${backBtn}<div class="badge" aria-hidden="true" style="background:${mrenk(k[0])};width:42px;height:42px;font-size:14px;margin:0">${esc(mkisa(k[1]))}</div><div><div class="sub">${esc(ust)}</div><h1 class="orta">${esc(k[1])}</h1></div></header>`;
@@ -175,7 +177,7 @@ function yAraYaz(b){const e=$("#yres"),s=norm(yQ[b]).trim();if(!e)return;if(s.le
   h+=r.length?`<h2>Videolar (${bin(r.length)})</h2><div class="vlist">${r.slice(0,n).map(x=>yKart(x,listeYol(x.l[0]),listeAd(x.l[0]))).join("")}</div>${r.length>n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.yAraCok('${b}')">Daha fazla göster (kalan ${bin(r.length-n)})</button>`:""}`:kat.length?"":`<div class="empty">“${esc(yQ[b])}” için sonuç bulunamadı. Daha kısa yazmayı deneyin.</div>`}
  e.innerHTML=h;ozDoldur(e)}
 let yAn=YSAYFA;
-const listeYol=l=>l.startsWith("moto/")?l:l==="elektrik"?"ev/elektriktes/genel":"ev/"+l;
+const listeYol=l=>l.startsWith("moto/")?l:GENELLISTE[l]?`ev/${GENELLISTE[l][0]}/genel`:"ev/"+l;
 /* ---------- video sayfası ---------- */
 function Izle(k,yol){k=String(k||"");const m=/^([ydm])([\w-]{5,24})$/.exec(k);if(!m||!VPL[m[1]].re.test(m[2]))return NotFound();
  const b=String(yol||"").startsWith("moto")?"moto":"ev";if(yBekle(b,"Video"))return;let V=YVERI[b],i=V.kim.get(k);
