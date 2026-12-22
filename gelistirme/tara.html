@@ -46,8 +46,9 @@ function coz(t,en){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g,"
  if(!b&&vr.length)b=vr[0][0];
  if(!b)for(const [ad,,l] of KR.b){const u=uy(l,0);if(u){b=ad;m=u;break}}
  const atv=/\b(atv|quad|utv|four ?wheeler|side by side|sxs)\b/.test(k)||m.endsWith("*");m=m.replace("*","");
- if(!b){if(!P.get("genel")&&!/\b(motosiklet\w*|motorsiklet\w*|motorcycle|motorbike|scooter|skuter|dirt ?bike|moped|atv|quad)\b/.test(k))return null;b="genel";m=atv?"ATV":/scooter|skuter|moped/.test(k)?"Scooter":/cross|enduro|dirt ?bike/.test(k)?"Kros":""}
- else if(KR.g.has(b)&&!m&&!P.get("genel")&&!/\b(motosiklet\w*|motorsiklet\w*|motorcycle|motorbike|scooter|dirt ?bike|moped|atv|quad)\b/.test(k))return null;
+ if(!b){if(!(KR.gen||/$^/).test(k)&&P.get("genel")!=="2")return null;b="genel";m=atv?"ATV":/scooter|skuter|moped|varyator/.test(k)?"Scooter":/cross|kros|enduro|dirt ?bike/.test(k)?"Kros":""}
+ else if(KR.g.has(b)&&!m&&!P.get("genel")&&!(KR.gen||/$^/).test(k))return null;
+ m=m.replace(/ ?(CC|ABS|CBS)$/,"");
  const h=KR.k.filter(([,a,e])=>{const r=en?e:a;return r&&r.test(k)});let c=h.filter(x=>!x[3]).map(x=>x[0]);if(!c.length&&b!=="genel")c=h.map(x=>x[0]).slice(0,1);
  if(c.includes("ka"))c=c.filter(x=>x!=="kt");if(c.includes("db")&&!/fren|brake/.test(k))c=c.filter(x=>x!=="fb");if(c.includes("ez"))c=c.filter(x=>x!=="vk"&&x!=="zi");if(c.includes("aa"))c=c.filter(x=>x!=="am");if(c.includes("ez"))c=c.filter(x=>x!=="zi");if(c.includes("sa"))c=c.filter(x=>x!=="si");if(c.includes("tr"))c=c.filter(x=>x!=="la");
  if(c.includes("vk")&&!/debriyaj|clutch (bell|shoe|pad)/.test(k))c=c.filter(x=>x!=="db");if(c.includes("ac")&&c.length>1)c=c.filter(x=>x!=="ac");if(c.includes("dy")||c.includes("fh")||c.includes("am"))c=c.filter(x=>x!=="yd");if(c.includes("rs")&&c.length>1)c=["rs"];
