@@ -207,3 +207,4 @@ label{display:block;margin:10px 0 4px}
 .tbl tr.top3 td{background:var(--soft)}
 .kv3{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700}.kv3 .para{text-align:right;font-weight:400}
 .motor.basit{border:2px solid var(--blue)}.motor.basit summary{min-height:76px;padding:20px 16px}.motor.basit summary b{font-size:20px;line-height:1.3}.motor.basit summary .sub{font-size:18px;font-weight:800}
+.sub.oz{opacity:.65;font-size:13px;line-height:1.35;font-weight:400;margin:2px 0}
