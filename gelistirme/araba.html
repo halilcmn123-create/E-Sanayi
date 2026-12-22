@@ -72,10 +72,14 @@ function coz(t){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g," ")
  const hep=Object.entries(D).filter(([i,x])=>!VAR.has(i)&&(!P.get("dil")||(P.get("dil")==="en")===!!x[6]));
  if(P.get("ozet")){const m={};hep.forEach(([,x])=>x[2].forEach(y=>m[y]=(m[y]||0)+1));log(`## toplam ${hep.length} taranan ${G.size} model ${Object.keys(m).length}: `+Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([a,n])=>a+":"+n).join(" "))}
  if(P.get("ornek")){const n=+P.get("ornek"),b=+(P.get("bas")||0);const l=hep.slice().sort((a,b)=>a[0]<b[0]?-1:1);log(l.filter((_,i)=>i%Math.max(1,Math.floor(l.length/n))===b%Math.max(1,Math.floor(l.length/n))).slice(0,n).map(([i,x])=>`${x[1]} => ${x[2].join("+")} [${x[5]}] ${x[3].join(",")}${x[4]?":"+x[4]:""}`).join(" ~ "))}
- if(P.get("yaz")){const sinir=+(P.get("sinir")||40),ayni=+(P.get("ayni")||4),mk=P.get("marka")?new Set(P.get("marka").split(",")):null;const say={},kon={},yz=new Set(LS.get("aracy",[])),g={};
-  const l=hep.filter(([i])=>!yz.has(i)).sort((a,b)=>(b[1][5]?1:0)-(a[1][5]?1:0));
-  for(const [i,x] of l){const ms=x[2].filter(m=>!mk||mk.has(m.split("/")[0]));if(!ms.length)continue;const u=ms.filter(m=>(say[m]||0)<sinir&&(kon[m+x[3][0]]||0)<ayni);if(!u.length)continue;x[2].forEach(m=>{say[m]=(say[m]||0)+1;kon[m+x[3][0]]=(kon[m+x[3][0]]||0)+1});(g[u[0]]=g[u[0]]||[]).push(`${i} ${x[0]} ${x[5]||"-"} ${x[3].join(",")}${x[4]?":"+x[4]:""}${x[2].length>1?" +"+x[2].filter(m=>m!==u[0]).join("+"):""}`);if(P.get("yaz")==="2")yz.add(i)}
-  LS.set("aracy",[...yz]);log(Object.keys(g).sort().map(m=>`@${m} ${g[m].join(" ~ ")}`).join(" "))}
+ if(P.get("yaz")){const sinir=+(P.get("sinir")||40),ayni=+(P.get("ayni")||2),SAY=await(await fetch("say.json?"+Math.random())).json();const EK=new Set(P.get("ekler")?P.get("ekler").split(","):[]);
+  const sir=l=>l.sort((a,b)=>(b[1][5]?1:0)-(a[1][5]?1:0)||(a[1][3].length-b[1][3].length)||(a[0]<b[0]?-1:1));
+  const sec=(l,sinirF,ayni)=>{const say={},kon={},g={};for(const [i,x] of l){const u=x[2].filter(m=>(say[m]||0)<sinirF(m)&&(kon[m+x[3][0]]||0)<ayni);if(!u.length)continue;x[2].forEach(m=>{say[m]=(say[m]||0)+1;kon[m+x[3][0]]=(kon[m+x[3][0]]||0)+1});(g[u[0]]=g[u[0]]||[]).push([i,x])}return{say,g}};
+  const TR=sir(Object.entries(D).filter(([i,x])=>!VAR.has(i)&&!x[6])),EN=sir(Object.entries(D).filter(([i,x])=>!VAR.has(i)&&x[6]));
+  const t=sec(TR,()=>sinir,ayni);let g=t.g;if(P.get("dil")==="en"){const hed=+(P.get("hedef")||15);g=sec(EN,m=>Math.max(0,hed-(SAY[m]||0)-(t.say[m]||0)),1).g}
+  const satir=(m,l)=>`@${m} `+l.map(([i,x])=>{const d=(x[5]||"").split("_").filter((v,k,a)=>!(a.length>1&&/^(19|20)\d\d$/.test(v))).join("_");const br=m.split("/")[0];return`${i} ${x[0]} ${x[3].join(",")}${(x[4]||"").replace(/^r(?=\/|$)/,"r")?":"+x[4]:""}${d?" "+d:""}${x[2].length>1?" +"+x[2].filter(y=>y!==m).map(y=>y.startsWith(br+"/")?y.slice(br.length+1):y).join("+"):""}`}).join(";");
+  const hepsi=Object.keys(g).sort().map(m=>satir(m,g[m]));const uz=+(P.get("boy")||15000);const par=[];let c="";for(const h of hepsi){if(c&&c.length+h.length>uz){par.push(c);c=""}c+=(c?"\n":"")+h}if(c)par.push(c);
+  log(`## ${Object.values(g).reduce((n,l)=>n+l.length,0)} video ${hepsi.length} model ${par.length} parça`);if(P.get("par"))log(par[+P.get("par")]||"yok")}
 }catch(e){log("HATA "+e.message+" "+String(e.stack).slice(0,200))}
 $("#out").textContent=out.join("\n");durum(`BITTI ${Math.round((performance.now()-T)/1000)} sn ${$("#out").textContent.length} harf`)})();
 </script></body></html>
