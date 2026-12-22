@@ -64,6 +64,10 @@ const YASAK=/\b(shorts?|canli yayin|cekilis|reklam filmi|reklami|haberleri|iptv|
   const r=await havuz(l,12,x=>oembed(x[0]),"ad");let kal=l.filter((x,i)=>r[i].t);const kotu=l.map((x,i)=>r[i].t?null:`${x[0]} o${r[i].h}`).filter(Boolean);
   if(P.get("sure")!=="0"){const ps=[];for(let i=0;i<Math.min(8,kal.length);i++)ps.push(oyuncu({},kal[i][0]));const pl=await Promise.all(ps);const s=await havuz(kal,pl.length,(x,k)=>bilgi(pl[k],x[0]),"sure");s.forEach((x,i)=>{if(x.h)kotu.push(`${kal[i][0]} p${x.h}`);else if(x.s&&Math.abs(x.s-+kal[i][1])>3)kotu.push(`${kal[i][0]} ${kal[i][1]}→${x.s}`)})}
   log(`## kontrol ${bas}-${bas+l.length} toplam ${sat.length} sorunlu ${kotu.length}: ${kotu.join(" ~ ")}`)}
+ /* PeerTube videolarının kapak dosyası ve özgün adı (dosyadaki kısa kimlikler) */
+ if(P.get("mv")){const H=P.get("host")||"makertube.net",l=(await(await fetch(P.get("mv")+"?"+Math.random())).text()).split("\n").map(x=>x.trim()).filter(Boolean);
+  const r=await havuz(l,6,async id=>{try{const q=await fetch(`https://${H}/api/v1/videos/${id}`);if(!q.ok)return `${id} HATA${q.status}`;const j=await q.json(),m=/^\/lazy-static\/thumbnails\/([\w-]+)\.jpg$/.exec(j.thumbnailPath||"");return `${id} ${m?m[1]:j.thumbnailPath} ${j.privacy&&j.privacy.id!==1?"GIZLI ":""}${j.nsfw?"NSFW ":""}${temiz(j.name)}`}catch(e){return `${id} HATA ${e.message}`}},"mv");
+  log(r.join(" ~ "))}
  for(const u of P.getAll("u")){try{const r=await fetch(u);const t=await r.text();log(`${u} → ${r.status} ${t.length} ${t.slice(0,+(P.get("n")||300))}`)}catch(e){log(`${u} → HATA ${e.message}`)}}
 }catch(e){log("HATA "+e.message)}
 if(Object.keys(KAN).length)log("## KANALLAR "+Object.entries(KAN).map(x=>x.join("=")).join(" "));
