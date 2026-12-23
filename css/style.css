@@ -312,3 +312,4 @@ a.search{text-decoration:none}
 .vcard .oz:empty{display:none}
 @media(prefers-reduced-motion:no-preference){.kutu,.dukkan,.chip,.cipt{transition:background-color .12s,filter .12s}}
 .kysat .link,.comment .link{min-width:44px;min-height:44px}
+.ysuz{cursor:text;padding:10px 16px;margin:10px 0 12px;box-shadow:none}
