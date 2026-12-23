@@ -1,3 +1,15 @@
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/roboto-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/roboto-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/roboto-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/roboto-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/roboto-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/roboto-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/source-sans-3-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/source-sans-3-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/source-sans-3-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
 /* light-dark() eski telefonlarda desteklenmediği için renkler iki ayrı blokta tanımlanır */
 :root{color-scheme:light;--bg:#f3f3f3;--card:#fff;--ink:#1d1d1f;--muted:#666a70;--line:#e4e4e4;--soft:#efefef;--blue:#2563eb;--blue-soft:#eff4ff;--blue-ink:#1e3a8a;--link:#1d4ed8;--dark:#0f172a;--red:#c81e1e;--red-soft:#fef2f2;--amber:#a34a07;--amber-soft:#fffbeb;--green:#157038;--green-soft:#f0fdf4}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101011;--card:#1a1a1c;--ink:#ececee;--muted:#a2a4a9;--line:#2e2e32;--soft:#252528;--blue-soft:#172554;--blue-ink:#bfdbfe;--link:#93c5fd;--red:#f87171;--red-soft:#3a1515;--amber:#fbbf24;--amber-soft:#3a2a0d;--green:#4ade80;--green-soft:#0f2e1c}}
@@ -400,3 +412,13 @@ body[data-bolum=parca] a.fbtn{background:#ff8a00;border-color:#ff8a00;color:#111
 #app>.hizli{padding-bottom:8px}
 #bres>[onclick]+[onclick]{margin-top:8px}
 a[href="gizlilik.html"]{display:inline-block;padding:10px 0;min-height:44px}
+
+/* Video bölümleri YouTube'daki gibi Roboto; yedek parça Trendyol'daki gibi Source Sans */
+body[data-bolum=videolar],body[data-bolum=ev],body[data-bolum=araba],body[data-bolum=moto]{font-family:Roboto,Arial,sans-serif;letter-spacing:0}
+body[data-bolum=videolar] :is(h1,h2,h3,b),body[data-bolum=ev] :is(h1,h2,h3,b),body[data-bolum=araba] :is(h1,h2,h3,b),body[data-bolum=moto] :is(h1,h2,h3,b){letter-spacing:0;font-weight:700}
+.vcard .t{font-family:Roboto,Arial,sans-serif;font-size:15px;font-weight:500;line-height:1.35;letter-spacing:0}
+.vcard .sub{font-family:Roboto,Arial,sans-serif;font-size:12px;font-weight:400}
+body[data-bolum=parca]{font-family:"Source Sans 3",Arial,sans-serif}
+body[data-bolum=parca] :is(h1,h2,h3,b,.s-ad){letter-spacing:0;font-weight:600}
+body[data-bolum=parca] .satir .s-ad{font-size:17px}
+body[data-bolum=parca] .satir .s-ad small{font-size:14px;font-weight:400}
