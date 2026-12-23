@@ -30,7 +30,7 @@ const uz=+(P.get("uz")||60),n=+(P.get("n")||400),bas=+(P.get("bas")||0),al=P.get
   
   if(P.get("kon")){/* bizdeki kayıtla karşılaştır; bulunanlar tarayıcıda birikir */
    const KN=new Map((await fetch("odkont.txt?"+Date.now()).then(r=>r.text())).split("\n").filter(Boolean).map(x=>x.split("\t")).map(x=>[x[0],x])),B=new Set(JSON.parse(localStorage.getItem("odk")||"[]")),FK=[];
-   for(const v of M.values()){const x=KN.get(v.claimId.slice(0,8));if(!x)continue;const f=[];if(x[3]!==v.name)f.push("ad:"+v.name);if(x[2]!==kap(v.thumbnail_url))f.push("kapak:"+kap(v.thumbnail_url));if(+x[1]!==v.duration)f.push("sn:"+v.duration);if(f.length)FK.push(x[0]+" "+f.join(" "));else B.add(x[0])}
+   for(const v of M.values()){const x=KN.get(v.claimId.slice(0,8));if(!x)continue;const f=[];if(x[3]!==v.name)f.push(x[3].normalize("NFD")===v.name?"NFD":"ad:"+encodeURIComponent(v.name));if(x[2]!==kap(v.thumbnail_url))f.push("kapak:"+kap(v.thumbnail_url));if(+x[1]!==v.duration)f.push("sn:"+v.duration);if(f.length)FK.push(x[0]+" "+f.join(" "));else B.add(x[0])}
    localStorage.setItem("odk",JSON.stringify([...B]));const K=[...KN.keys()].filter(k=>!B.has(k));
    txt=`[${JSON.stringify(DR)}] kayıt ${KN.size}, doğru ${[...KN.keys()].filter(k=>B.has(k)).length}, kalan ${K.length}; yok: ${HK.join(",")||"-"} || FARKLI ${FK.length}: ${FK.join(" ~ ")} || KALAN: ${K.slice(0,+(P.get("klan")||0)).join(" ")}`}else{const gor=new Set(),A0=[...M.values()].filter(v=>!OV.has(v.claimId.slice(0,8))&&(!al||al.test(v.title))&&(!at||!at.test(v.title))&&!gor.has(v.on+slug(v.title))&&gor.add(v.on+slug(v.title))),VAR=A0.filter(varMi),A=P.get("hep")?A0:A0.filter(v=>!varMi(v));
   if(P.get("var")){txt=`${A0.length} süzülen, bizde olan ${VAR.length}: `+VAR.map(v=>v.claimId.slice(0,8)).join(" ")}else{
