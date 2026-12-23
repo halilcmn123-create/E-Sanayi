@@ -7,6 +7,11 @@ const BOLUM={
  moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["motorbike","car-suv","helmet","moped","tool","filter"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
  hakkinda:{ad:"Hakkında",sim:"bilgi",alt:"Bu uygulama nedir, gizlilik, yedek alma"}};
 const YTUR=["Hepsi","Tamir ve bakım","Kurulum","Kutu açılışı","Yapım","Tanıtım ve bilgi"];
+/* Menü yazılarında her kelime büyük harfle başlar ("ve" hariç). Rakamlı ya da içinde büyük harf olan adlara (i20, iPhone, dCi) dokunulmaz. */
+const BASLIK="h1,h2,h3,.ka,.brand>span,.chip,.cipt,.tabs a,.tabs button,.dk>b,.ust-sim";
+const basYap=t=>t.replace(/(^|[\s(\/\-–])([a-zçğıöşü][a-zçğıöşü’']*)(?=$|[\s),.:\/?!\-–])/g,(m,o,k)=>k==="ve"||k==="km"||o==="-"&&k.length<3?m:o+k[0].toLocaleUpperCase("tr")+k.slice(1));
+function basliklar(){document.querySelectorAll(BASLIK).forEach(e=>e.childNodes.forEach(c=>{if(c.nodeType===3){const y=basYap(c.data);if(y!==c.data)c.data=y}}))}
+if(typeof MutationObserver!=="undefined")new MutationObserver(basliklar).observe(document.body,{childList:true,subtree:true});
 const ikn=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IKON[SIMGE[n]||n]||""}</svg>`;
 const bin=n=>(+n||0).toLocaleString("tr-TR");
 /* ---------- kategori ağacı ---------- */
@@ -17,7 +22,7 @@ const markaYap=(k,l)=>l.map(m=>`${k}/${m[0]}`).concat(`${k}/diger`);
 function yapraklari(d){if(d.c==="m")return markaYap(d.id,MARKALIST[d.id]);if(!d.c)return[d.id];return d.c.flatMap(c=>yapraklari(DUGUM[c[0]])).concat(d.g?[d.g[0]]:[])}
 const ustAdi=d=>d.ust?DUGUM[d.ust].ad:BOLUM.ev.ad;
 /* Alt bölümü olan iki kategoride hiçbir alt bölüme girmeyen genel videolar: liste -> [üst kategori, ad, simge] */
-const GENELLISTE={elektrik:["elektriktes","Priz, anahtar, sigorta","plug-connected"],insaatgenel:["insaat","Kaba inşaat ve proje","shovel"]};
+const GENELLISTE={elektrik:["elektriktes","Priz, Anahtar, Sigorta","plug-connected"],insaatgenel:["insaat","Kaba İnşaat ve Proje","shovel"]};
 /* Liste adresinden ("kombi", "tv/samsung", "moto/honda") okunur ad */
 function listeAd(l){const [a,m]=l.split("/");if(!m)return DUGUM[a]?DUGUM[a].ad:GENELLISTE[a]?DUGUM[GENELLISTE[a][0]].ad:a;
  const k=m==="atv"?"ATV’ler":m==="diger"?"Diğer":(MARKALIST[a].find(x=>x[0]===m)||[])[1]||m;return a==="moto"?(m==="diger"?"Motosiklet":k):`${DUGUM[a].ad}: ${k}`}
@@ -68,7 +73,7 @@ function BolumAna(b){const S=BOLUMSAYI[b],t=secTur,B=BOLUM[b];
  <a class="search" href="#/${b}/ara">${svg("search")}<span class="ph">${esc(B.ara)}</span></a>
  <div class="chips" id="tchips">${[0,1,2,3,4].map(i=>`<button class="chip ${t===i?"on":""}" onclick="AR.sTur(${i})">${i?YTUR[i]+` (${bin(S[i])})`:B.liste}</button>`).join("")}</div>
  <h2>${t?YTUR[t]+" videoları":B.liste}</h2>
- <div class="izgara">${b==="moto"?markaIzgara("moto","#/moto",S,t):kutu("#/ev/tumu","tumu","mavi","Tümü",S[t])+AGAC.filter(d=>!t||d[4][t]).map(([id,ad,s,r,n])=>kutu(`#/ev/${id}`,s,r,ad,n[t])).join("")}</div>
+ <div class="izgara">${b==="moto"?markaIzgara("moto","#/moto",S,t):kutu("#/ev/tumu","tumu","mavi","Tümü",S[t])+AGAC.filter(d=>!t||d[4][t]).sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(([id,ad,s,r,n])=>kutu(`#/ev/${id}`,s,r,ad,n[t])).join("")}</div>
  <p class="foot">Sayılar video sayısıdır. Videolar sahiplerinin sayfalarından oynatılır; 33 dakikadan uzun ve canlı videolar alınmaz.</p>`;cipKay($("#tchips"))}
 /* Seçili çip görünür kalsın */
 function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.offsetWidth>c.clientWidth+c.scrollLeft)c.scrollLeft=on.offsetLeft-16}
@@ -76,7 +81,7 @@ function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.of
 const dBas=(d,alt)=>`<header class="top">${backBtn}<span class="ks kucuk r-${d.r}" aria-hidden="true">${ikn(d.s,24)}</span><div>${alt?`<div class="sub">${esc(alt)}</div>`:""}<h1 class="orta">${esc(d.ad)}</h1></div></header>`;
 /* Alt başlıkların da alt başlığı varsa hepsi tek sayfada, gruplar hâlinde gösterilir */
 function altIzgara(d){const t=secTur,s=n=>n[t]||n[0];
- return `<div class="izgara">${kutu(`#/ev/${d.id}/tumu`,"tumu","mavi","Tümü",s(d.n))}${d.g?kutu(`#/ev/${d.id}/genel`,GENELLISTE[d.g[0]][2],"gri",GENELLISTE[d.g[0]][1],s(d.g[1])):""}${d.c.map(([id,ad,sm,r,n])=>kutu(`#/ev/${id}`,sm,r,ad,s(n))).join("")}</div>`}
+ return `<div class="izgara">${kutu(`#/ev/${d.id}/tumu`,"tumu","mavi","Tümü",s(d.n))}${d.c.filter(c=>/^Diğer/.test(c[1])).map(([id,ad,sm,r,n])=>kutu(`#/ev/${id}`,sm,r,ad,s(n))).join("")}${d.g?kutu(`#/ev/${d.id}/genel`,GENELLISTE[d.g[0]][2],"gri",GENELLISTE[d.g[0]][1],s(d.g[1])):""}${d.c.filter(c=>!/^Diğer/.test(c[1])).map(([id,ad,sm,r,n])=>kutu(`#/ev/${id}`,sm,r,ad,s(n))).join("")}</div>`}
 function AltSec(d){const grup=d.c.every(c=>Array.isArray(c[5]));
  app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}${grup?`<a class="row" href="#/ev/${d.id}/tumu"><span class="ks kucuk r-mavi" aria-hidden="true">${ikn("tumu",24)}</span><div class="t">Tümü (${bin(d.n[0])})</div>${chev}</a>${d.c.map(c=>`<h2>${esc(c[1])}</h2>${altIzgara(DUGUM[c[0]])}`).join("")}`:altIzgara(d)}`}
 function MarkaSec(d){const cok=MARKALIST[d.id].length>30;
@@ -150,7 +155,7 @@ const ySade=s=>s.replace(/[\s.-]+/g,"");
 function yUyar(x,q){const s=norm(q||"").trim();if(!s)return true;const t=x.nq||(x.nq=norm(x.ad));return s.split(/\s+/).every(w=>t.includes(w))||ySade(t).includes(ySade(s))}
 function yListe(o){if(yBekle(o.b,o.ad))return;
  let D=YDUR.get(o.yol);if(!D){D={dil:null,tur:secTur,n:YSAYFA,m:"",q:""};YDUR.set(o.yol,D)}
- const V=YVERI[o.b],ix=ySira(o.b,o.ls),T=[[],[],[]];ix.forEach(i=>{const x=V.v[i];T[x.dis?2:x.yab?1:0].push(x)});T[2].sort((x,y)=>x.yab-y.yab);yL={o,T,D,M:o.kok?yModeller(T.flat(),o):null};
+ const V=YVERI[o.b],ix=ySira(o.b,o.ls),T=[[],[],[]];ix.forEach(i=>{const x=V.v[i];if(!o.suz||o.suz(x))T[x.dis?2:x.yab?1:0].push(x)});T[2].sort((x,y)=>x.yab-y.yab);yL={o,T,D,M:o.kok?yModeller(T.flat(),o):null};
  if(D.dil===null||!T[D.dil].length)D.dil=Math.max(0,T.findIndex(l=>l.length));
  app.innerHTML=`${o.bas}${o.uy||""}<div id="yblok">${yBlok()}</div>${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;ozDoldur(app);["#ydilc","#yturc","#ymodc"].forEach(c=>cipKay($(c)))}
 /* Seçili dil, tür, model ve arama sözcüğüne uyan videolar */
@@ -178,13 +183,29 @@ function yorumKart(key,ad){const cm=comments(key);
   <button class="btn" style="margin-top:12px" onclick="AR.addComment('${esc(key)}')">Yorumu kaydet</button>
   <p class="sub" style="margin:8px 0 0">Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
   ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${linkify(c.m)}</div>${c.img?`<img src="${esc(c.img)}" alt="Eklediğiniz fotoğraf">`:""}<button class="link" onclick="AR.delComment('${esc(key)}',${k})">Sil</button></div>`).join("")}</div>`}
+/* ---------- bir bölümün marka, arıza kodu ve sık arıza sayfaları ---------- */
+function AltMarka(d){if(yBekle("ev",d.ad))return;const a=d.id,V=YVERI.ev,l=ySira("ev",[a]).map(i=>V.v[i]),t=secTur,v=l.filter(x=>!t||x.tur===t),B=ALTM[a]||[],K=KODLAR[a];
+ const say=B.map(m=>[m,v.filter(x=>altUyar(x,m)).length]),diger=v.filter(x=>!B.some(m=>altUyar(x,m))).length;
+ const kodN=K?Object.values(K.markalar||{}).reduce((n,x)=>n+x.kodlar.length,0):0;
+ app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(a)}<div class="izgara">${kutu(`#/ev/${a}/tumu`,"tumu","mavi","Tümü",v.length)}${B.length?kutu(`#/ev/${a}/m-diger`,"digerm","gri","Diğer",diger):""}${kodN?kutu(`#/ev/${a}/kodlar`,"kalkan","turuncu","Arıza Kodları",kodN):""}${K&&K.sik.length?kutu(`#/ev/${a}/sik`,"anahtar","turuncu","Sık Arızalar",K.sik.length):""}${say.map(([m,n])=>`<a class="kutu${n?"":" bos"}" href="#/ev/${a}/m-${altSlug(m)}"><span class="badge" aria-hidden="true" style="background:${mrenk(altSlug(m))}">${esc(mkisa(m))}</span><span class="ka">${esc(m)}</span><small>(${bin(n)})</small></a>`).join("")}</div>`}
+function KodSayfa(d){const K=KODLAR[d.id],M=Object.entries(K.markalar).sort((a,b)=>a[0].localeCompare(b[0],"tr"));
+ app.innerHTML=`${dBas({...d,ad:"Arıza Kodları"},d.ad)}${uyariKart(d.id)}<p class="sub">Markanıza dokunun. Kodlar seriye göre değişebilir; emin olmak için cihazınızın kılavuzuna bakın.</p>
+ <div class="search"><input type="search" placeholder="Kod yazın, örnek: E18" aria-label="Kod ara" oninput="AR.kodAra(this.value)"></div>
+ ${M.map(([m,x])=>`<details class="motor kodm"><summary><b>${esc(m)}</b><span class="sub">${x.kodlar.length} kod</span></summary>${x.not?`<p class="sub">${esc(x.not)}</p>`:""}${x.kodlar.map(([k,a,c])=>`<div class="kodsat" data-k="${esc(k.toLowerCase().replace(/\s/g,""))}"><b>${esc(k)}: ${esc(a)}</b><p>${esc(c)}</p><a class="link" href="#/ev/${d.id}/${(ALTM[d.id]||[]).some(b=>m.includes(b))?"m-"+altSlug(ALTM[d.id].find(b=>m.includes(b))):"tumu"}">Videoları gör</a></div>`).join("")}</details>`).join("")}`}
+function kodAra(q){q=q.toLowerCase().replace(/\s/g,"");document.querySelectorAll(".kodm").forEach(d=>{let n=0;d.querySelectorAll(".kodsat").forEach(s=>{const u=!q||s.dataset.k.includes(q);s.hidden=!u;if(u)n++});d.hidden=!n;d.open=!!q&&n>0})}
+function SikSayfa(d){const K=KODLAR[d.id];
+ app.innerHTML=`${dBas({...d,ad:"Sık Arızalar"},d.ad)}${uyariKart(d.id)}<p class="sub">Genel bilgidir. Gaz, kart ya da yüksek elektrik gerektiren işte yetkili servis çağırın.</p>${K.sik.map(([b,be,ne,ya])=>`<details class="motor"><summary><b>${esc(b)}</b></summary><p><b>Belirti:</b> ${esc(be)}</p><p><b>Olası neden:</b> ${esc(ne)}</p><p><b>Ne yapılır:</b> ${esc(ya)}</p></details>`).join("")}<a class="btn ghost" href="#/ev/${d.id}/tumu">Çözüm videolarını gör</a>`}
 /* ---------- adresler ---------- */
 function EvSayfa(p){const [a,m]=p;if(!a)return BolumAna("ev");if(a==="ara")return yAra("ev");if(a==="kayit")return Kayitlar("ev");
  const tum={id:"tumu",ad:"Tüm videolar",s:"tumu",r:"mavi"};
  if(a==="tumu")return yListe({b:"ev",yol:"ev/tumu",ad:"Tüm videolar",ls:AGAC.flatMap(d=>yapraklari(DUGUM[d[0]])),bas:dBas(tum,BOLUM.ev.ad)});
  const d=DUGUM[a];if(!d)return NotFound();
- if(!m){if(d.c==="m")return MarkaSec(d);if(d.c)return AltSec(d);return yListe({b:"ev",kok:"urun",yol:"ev/"+a,ad:d.ad,ls:[a],bas:dBas(d,ustAdi(d)),uy:uyariKart(a)})}
+ if(!m){if(d.c==="m")return MarkaSec(d);if(d.c)return AltSec(d);if(ALTM[a]||KODLAR[a])return AltMarka(d);return yListe({b:"ev",kok:"urun",yol:"ev/"+a,ad:d.ad,ls:[a],bas:dBas(d,ustAdi(d)),uy:uyariKart(a)})}
  const g=(ls,ad,yol=`ev/${a}/${m}`,ek)=>yListe({b:"ev",...ek,yol,ad,ls,bas:dBas({...d,ad},d.ad),uy:uyariKart(a)});
+ if(!d.c&&(ALTM[a]||KODLAR[a])){if(m==="kodlar"&&KODLAR[a])return KodSayfa(d);if(m==="sik"&&KODLAR[a])return SikSayfa(d);
+  if(m==="tumu")return yListe({b:"ev",kok:"urun",yol:`ev/${a}/tumu`,ad:d.ad,ls:[a],bas:dBas({...d,ad:"Tümü"},d.ad),uy:uyariKart(a)});
+  const mk=(ALTM[a]||[]).find(k=>m==="m-"+altSlug(k));
+  if(mk||m==="m-diger"){const ad=mk||"Diğer";return yListe({b:"ev",kok:"urun",yol:`ev/${a}/${m}`,ad,ls:[a],suz:x=>mk?altUyar(x,mk):!ALTM[a].some(k=>altUyar(x,k)),bas:dBas({...d,ad},d.ad),uy:uyariKart(a)})}}
  if(m==="tumu"&&d.c)return g(yapraklari(d),"Tümü");
  if(m==="genel"&&d.g)return g([d.g[0]],GENELLISTE[d.g[0]][1]);
  if(d.c==="m"){if(m==="diger")return g([`${a}/diger`],"Diğer",undefined,{kok:a,diger:1});const k=MARKALIST[a].find(x=>x[0]===m);if(k)return yListe({b:"ev",kok:a,marka:k[1],yol:`ev/${a}/${m}`,ad:k[1],ls:[`${a}/${m}`],bas:mBas(k,d.ad),uy:uyariKart(a),son:markaEk(k,a,"ev",`#/ev/${a}/diger`)})}

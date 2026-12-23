@@ -597,7 +597,7 @@ function ArabaTum(k,alt){
  const K=k==="diger"&&alt&&alt!=="tumu"?GENELKONU.find(x=>x[0]===alt):null;if(alt&&!(k==="diger"&&(alt==="tumu"||K)))return NotFound();
  const bas=(ad,sm,rk,ust)=>`<header class="top">${backBtn}<span class="ks kucuk r-${rk}" aria-hidden="true">${ikn(sm,24)}</span><div><div class="sub">${ust}</div><h1 class="orta">${esc(ad)}</h1></div></header>`;
  if(k==="diger"&&!alt){app.innerHTML=`${bas("Diğer","digerm","gri","Araba")}<p class="sub">Tek bir markaya bağlı olmayan, her arabada işe yarayan videolar. Bir konu seçin.</p>
- <div class="izgara">${kutu("#/araba/diger/tumu","tumu","mavi","Tümü",arabaVideolari().filter(o=>o.gen).length)}${GENELKONU.map(x=>kutu(`#/araba/diger/${x[0]}`,x[2],x[3],x[1],konuVid(x).length)).join("")}</div>`;return}
+ <div class="izgara">${kutu("#/araba/diger/tumu","tumu","mavi","Tümü",arabaVideolari().filter(o=>o.gen).length)}${[...GENELKONU].sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(x=>kutu(`#/araba/diger/${x[0]}`,x[2],x[3],x[1],konuVid(x).length)).join("")}</div>`;return}
  const yol=k+(alt?"/"+alt:"");if(aT.yol!==yol)Object.assign(aT,{yol,k:K,b:null,dil:0,tur:0,n:40});
  const ar=K?K[4].map(issueById).filter(Boolean):[];
  app.innerHTML=`${k==="tumu"?bas("Tüm videolar","tumu","mavi","Araba"):K?bas(K[1],K[2],K[3],"Diğer"):bas("Tümü","tumu","mavi","Diğer")}<div id="ablok"></div>
@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="91";
+const SURUM="92";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1089,7 +1089,7 @@ const AR={go,toast,
  async install(){if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;render()}
 };
 AR.lq=v=>{lightQ=v;const e=$("#lbody");if(e)e.innerHTML=lightsBody()};
-Object.assign(AR,{yolHesap,lastikHesap,
+Object.assign(AR,{kodAra,yolHesap,lastikHesap,
  talep(yol){const m=val("ymesaj"),tur=val("ytur2");if(m.length<5)return toast("Biraz daha yazın");
   const l=read("talepler",[]);l.unshift({tur,m,t:Date.now()});if(!save("talepler",l))return;
   const metin=`E-Sanayi · ${tur}\n${m}`;
