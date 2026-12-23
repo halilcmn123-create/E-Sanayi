@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Adlar</title></head>
+<body><p id="d">BEKLE</p><p id="o"></p>
+<script>
+/* Geliştirme aracı: videoların özgün adlarını okur, yanlış bölüme düşenleri bulmak için süzer. */
+const $=s=>document.querySelector(s),P=new URLSearchParams(location.hash.slice(1));try{history.replaceState(null,"","a")}catch(e){}
+const bekle=ms=>new Promise(r=>setTimeout(r,ms)),norm=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+(async()=>{const T=performance.now();let txt="";try{
+ const L=(await(await fetch((P.get("dosya")||"adlar.txt")+"?"+Math.random())).text()).trim().split("\n").map(x=>x.split(" ")),D=JSON.parse(localStorage.getItem("adl")||"{}"),ek=L.filter(x=>!D[x[0]]);let i=0,b=0;
+ const is=async()=>{while(i<ek.length){const id=ek[i++][0];for(let d=0;d<4;d++){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(r.status===429){await bekle(4000);continue}if(!r.ok){D[id]=["!"+r.status,""];break}const j=await r.json();D[id]=[j.title,j.author_name];break}catch(e){await bekle(500)}}if(++b%100===0){$("#d").textContent="BEKLE "+b+"/"+ek.length;localStorage.setItem("adl",JSON.stringify(D))}}};
+ await Promise.all(Array.from({length:14},is));localStorage.setItem("adl",JSON.stringify(D));
+ const al=P.get("al")&&new RegExp(P.get("al")),at=P.get("at")&&new RegExp(P.get("at")),yp=P.get("yaprak")&&new RegExp("^("+P.get("yaprak")+")$"),uz=+(P.get("uz")||70),bas=+(P.get("bas")||0),n=+(P.get("n")||700),G={};
+ const S=L.filter(([id,lf])=>{const x=D[id];if(!x)return true;const k=norm(x[0]);return(!yp||yp.test(lf))&&(!al||al.test(k))&&(!at||!at.test(k))});
+ S.slice(bas,bas+n).forEach(([id,lf])=>(G[lf]=G[lf]||[]).push(id+" "+((D[id]||["?"])[0]).slice(0,uz)));
+ txt=`${L.length} video, süzülen ${S.length}, yok ${L.filter(([id])=>!D[id]||/^!/.test(D[id][0])).length} || `+Object.entries(G).map(([l,a])=>"## "+l+": "+a.join(" ~ ")).join(" ");
+}catch(e){txt="HATA "+e.message}$("#o").textContent=txt;$("#d").textContent=`BITTI ${Math.round((performance.now()-T)/1000)} sn ${txt.length} harf`})();
+</script></body></html>
