@@ -420,7 +420,7 @@ const filePick=(id,accept,text)=>`<label class="file btn ghost"><span>${text}</s
 /* ================= Videolar: YouTube ve diğer siteler ================= */
 /* Her video: [site, kimlik, sitedeki adı, dil]. Kapak resmi ve oynatıcı ilgili siteden gelir. */
 const VPL={
- y:{ad:"YouTube",re:/^[\w-]{11}$/,img:id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,emb:id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=tr`,url:id=>`https://www.youtube.com/watch?v=${id}`},
+ y:{ad:"YouTube",re:/^[\w-]{11}$/,img:id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`,emb:id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=tr`,url:id=>`https://www.youtube.com/watch?v=${id}`},
  /* Dailymotion, oynatıcısını başka uygulamalarda yalnızca ücretli üyelere açıyor; videoları kendi sitesinde açılır (dis) */
  d:{ad:"Dailymotion",dis:1,re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:null,url:id=>`https://www.dailymotion.com/video/${id}`},
  /* Odysee: kimliğin ilk 8 harfi; sayfa adı, kapağı ve özgün adı videoyla birlikte gelir (MTEK) */
@@ -894,7 +894,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="113";
+const SURUM="114";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>

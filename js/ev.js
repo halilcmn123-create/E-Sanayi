@@ -124,8 +124,20 @@ function BolumAna(b){const S=BOLUMSAYI[b],t=secTur,B=BOLUM[b];
  <a class="search" href="#/${b}/ara">${svg("search")}<span class="ph">${esc(B.ara)}</span></a>
  <div class="chips" id="tchips">${[0,1,2,3,4].map(i=>`<button class="chip ${t===i?"on":""}" onclick="AR.sTur(${i})">${i?YTUR[i]+` (${bin(S[i])})`:B.liste}</button>`).join("")}</div>
  <h2>${t?YTUR[t]+" videoları":B.liste}</h2>
- <div class="izgara">${b==="moto"?markaIzgara("moto","#/moto",S,t):kutu("#/ev/tumu","tumu","mavi","Tümü",S[t])+AGAC.filter(d=>!t||d[4][t]).sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(([id,ad,s,r,n])=>kutu(`#/ev/${id}`,s,r,ad,n[t])).join("")}</div>
+ ${b==="moto"?`<div class="izgara">${markaIzgara("moto","#/moto",S,t)}</div>`:evGruplu(S,t)}
  <p class="foot">Sayılar video sayısıdır. Videolar sahiplerinin sayfalarından oynatılır; 33 dakikadan uzun ve canlı videolar alınmaz.</p>`;cipKay($("#tchips"))}
+/* Ev ana sayfası: uzun liste yerine anlaşılır gruplar */
+const EVGRUP=[["Ev Aletleri ve Televizyon","evaletleri tv ses kulaklik projeksiyon uydu radyo kisiselbakim"],
+ ["Telefon, Bilgisayar ve Elektronik","telefon bilgisayar elektronik yazici yazici3d teknoloji sarj akilliev guvenlik fotograf kamera drone gamer"],
+ ["Evin Tamiri ve Tadilatı","tesisat elektriktes insaat cati gunesel gunessu bahceinsaat dekor mobilya koltuk baza fermuar"],
+ ["Aletler ve Atölye","alet elaletleri hizar kaynak kompresor jenerator supompasi basincli ahsap"],
+ ["Bahçe, Tarım ve Akvaryum","bahce capa traktor akvaryum"],
+ ["Bisiklet, Scooter, Spor ve Gezi","bisiklet scooter akuluaraba kaykay paten karavan spor"],
+ ["Bebek, Oyuncak ve Hobi","besik puset ahsapoyuncak kompozitoyuncak metaloyuncak plastikoyuncak muzik sanat taki saat koleksiyon antika"]];
+function evGruplu(S,t){const M=new Map(AGAC.filter(d=>!t||d[4][t]).map(d=>[d[0],d])),k=([id,ad,s,r,n])=>kutu(`#/ev/${id}`,s,r,ad,n[t]),
+ G=EVGRUP.map(([ad,ids])=>[ad,ids.split(" ").map(id=>{const d=M.get(id);M.delete(id);return d}).filter(Boolean)]);
+ G.push(["Diğer",[...M.values()]]);
+ return `<div class="izgara">${kutu("#/ev/tumu","tumu","mavi","Tümü",S[t])}</div>${G.filter(g=>g[1].length).map(([ad,l])=>`<h2>${ad}</h2><div class="izgara">${l.map(k).join("")}</div>`).join("")}`}
 /* Seçili çip görünür kalsın */
 function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.offsetWidth>c.clientWidth+c.scrollLeft)c.scrollLeft=on.offsetLeft-16}
 /* ---------- alt kategori ve marka seçimi ---------- */
@@ -248,8 +260,8 @@ function yorumKart(key,ad){const cm=comments(key);
 function AltMarka(d){if(yBekle("ev",d.ad))return;const a=d.id,V=YVERI.ev,l=ySira("ev",[a]).map(i=>V.v[i]),t=secTur,v=l.filter(x=>!t||x.tur===t),B=ALTM[a]||[],K=KODLAR[a];
  const say=B.map(m=>[m,v.filter(x=>altUyar(x,m)).length]),diger=v.filter(x=>!B.some(m=>altUyar(x,m))).length;
  const kodN=K?Object.values(K.markalar||{}).reduce((n,x)=>n+x.kodlar.length,0):0;
- app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(a)}${konuKutu(d,v)}<div class="izgara">${kutu(`#/ev/${a}/tumu`,"tumu","mavi","Tümü",v.length)}${B.length?kutu(`#/ev/${a}/m-diger`,"digerm","gri","Diğer",diger):""}${kodN?kutu(`#/ev/${a}/kodlar`,"kalkan","turuncu","Arıza Kodları",kodN):""}${K&&K.sik.length?kutu(`#/ev/${a}/sik`,"anahtar","turuncu","Sık Arızalar",K.sik.length):""}${say.map(([m,n])=>`<a class="kutu${n?"":" bos"}" href="#/ev/${a}/m-${altSlug(m)}"><span class="badge" aria-hidden="true" style="background:${mrenk(altSlug(m))}">${esc(mkisa(m))}</span><span class="ka">${esc(m)}</span><small>(${bin(n)})</small></a>`).join("")}</div>`}
-function konuKutu(d,v){const K=EVKONU[d.id];if(!K)return "";const s=K.map(([ad],i)=>[ad,i,v.filter(x=>konuRe(d.id,i).test(norm(x.ad))).length]).filter(x=>x[2]);if(!s.length)return "";
+ app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(a)}${konuKutu(d,v)}<div class="izgara">${kutu(`#/ev/${a}/tumu`,"tumu","mavi","Tümü",v.length)}${B.length?kutu(`#/ev/${a}/m-diger`,"digerm","gri","Diğer",diger):""}${kodN?kutu(`#/ev/${a}/kodlar`,"kalkan","turuncu","Arıza Kodları",kodN):""}${K&&K.sik.length?kutu(`#/ev/${a}/sik`,"anahtar","turuncu","Sık Arızalar",K.sik.length):""}${say.filter(x=>x[1]).map(([m,n])=>`<a class="kutu" href="#/ev/${a}/m-${altSlug(m)}"><span class="badge" aria-hidden="true" style="background:${mrenk(altSlug(m))}">${esc(mkisa(m))}</span><span class="ka">${esc(m)}</span><small>(${bin(n)})</small></a>`).join("")}</div>`}
+function konuKutu(d,v){const K=EVKONU[d.id];if(!K)return "";const s=K.map(([ad],i)=>[ad,i,v.filter(x=>konuRe(d.id,i).test(norm(x.ad))).length]).filter(x=>x[2]>2);if(!s.length)return "";
  return `<h2>Konular</h2><div class="konular">${s.map(([ad,i,n])=>`<a href="#/ev/${d.id}/k-${i}"><b>${esc(ad)}</b><small>${bin(n)} video</small></a>`).join("")}</div><h2>Markalar</h2>`}
 function KodSayfa(d){const K=KODLAR[d.id],M=Object.entries(K.markalar).sort((a,b)=>a[0].localeCompare(b[0],"tr"));
  app.innerHTML=`${dBas({...d,ad:"Arıza Kodları"},d.ad)}${uyariKart(d.id)}<p class="sub">Markanıza dokunun. Kodlar seriye göre değişebilir; emin olmak için cihazınızın kılavuzuna bakın.</p>
