@@ -1,8 +1,10 @@
 /* Yedek Parça ve Malzemeler. Şimdilik yalnız geliştiricinin telefonunda görünür (açılışta logoya 7 kez dokunulur).
    Bu bir güvenlik kilidi değildir: yalnızca bölümü gizler. */
-const gelistirici=()=>{try{return localStorage.getItem("ar_gel")==="1"}catch(e){return false}};
+/* Yedek Parça şimdilik herkese açık. Yeniden gizlemek için HERKESE=false yapın (logoya 7 dokunuş açar). */
+const HERKESE=true;
+const gelistirici=()=>{if(HERKESE)return true;try{return localStorage.getItem("ar_gel")==="1"}catch(e){return false}};
 let logoSay=0,logoT=0;
-function logoDokun(){const s=Date.now();logoSay=s-logoT<1500?logoSay+1:1;logoT=s;if(logoSay<7)return;logoSay=0;
+function logoDokun(){if(HERKESE)return;const s=Date.now();logoSay=s-logoT<1500?logoSay+1:1;logoT=s;if(logoSay<7)return;logoSay=0;
  try{localStorage.setItem("ar_gel",gelistirici()?"0":"1")}catch(e){}toast(gelistirici()?"Yedek Parça bölümü açıldı":"Yedek Parça bölümü gizlendi");render()}
 /* [anahtar, ad, simge, renk] */
 const PGRUP=[
