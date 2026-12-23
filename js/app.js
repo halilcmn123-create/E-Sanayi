@@ -269,7 +269,7 @@ const famArizaVideolari=(code,issues)=>{const seen=new Set(),out=[];issues.forEa
 let fTab="y",fPick=null;
 function FamVideo(code,tur,h){if(!FAM[code]||!(tur==="a"||tur==="b"))return NotFound();const ad=famBaslik(code,h&&h!=="diger"?h:"");
  const all=tur==="a"?famArizaVideolari(code,allIssues().filter(i=>(i.motor||[]).includes(code))):famVideolar(code,h).map(x=>[x,null]);
- const tr=([x])=>x[0]==="y"&&x[3]==="tr",T={y:all.filter(tr),d:all.filter(p=>!tr(p))};
+ const tr=([x])=>!yabanci(x),T={y:all.filter(tr),d:all.filter(p=>!tr(p))};
  const key=code+"/"+tur+"/"+(h||""),o=fTab==="y"?"d":"y",k=fPick===key||T[fTab].length||!T[o].length?fTab:o;
  if(k==="d")T.d.sort((a,b)=>(trAd(a[0])||a[0][2]).localeCompare(trAd(b[0])||b[0][2],"tr",{numeric:true}));
  const cards=T[k].map(([x,i])=>i?vcard(x,i,null):vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}`,""));
@@ -432,7 +432,7 @@ const VPL={
 const VIS={"coolant_antifreeze/check_coolant_level":"Soğutma suyu seviyesi nasıl kontrol edilir","oil/check_oil_level":"Motor yağı seviyesi nasıl kontrol edilir","oil/add_oil":"Motora yağ nasıl eklenir","battery/replace_battery":"Akü nasıl değiştirilir","brake_fluid/check_fluid_level":"Fren hidroliği seviyesi nasıl kontrol edilir",
  "oil/change_oil_and_oil_filter":"Motor yağı ve yağ filtresi nasıl değiştirilir","coolant_antifreeze/flush_coolant":"Antifriz (soğutma suyu) nasıl yenilenir","air_filter_engine/replace":"Motor hava filtresi nasıl değiştirilir","air_filter_cabin/replace":"Polen (kabin) filtresi nasıl değiştirilir","windshield_wiper_blade_front/replace_wiper_blades":"Ön silecek lastikleri nasıl değiştirilir","air_conditioner/recharge_freon":"Klima gazı nasıl doldurulur","power_steering_fluid/check_fluid_level":"Direksiyon hidroliği seviyesi nasıl kontrol edilir","transmission_fluid/check_fluid_level":"Şanzıman yağı seviyesi nasıl kontrol edilir","spark_plugs/replace":"Bujiler nasıl değiştirilir","tires_and_wheels/check_tire_pressure":"Lastik basıncı nasıl kontrol edilir"};
 const VAD=[[/_Ford_Escape_/,"Ford Escape, Kuga’nın ABD’deki adıdır"],[/_Golf_SportWagen_/,"Golf SportWagen, Golf Variant’ın ABD’deki adıdır"],[/_Ford_Fusion_/,"Ford Fusion, Mondeo’nun ABD’deki adıdır"],[/_Nissan_Rogue_Sport_/,"Rogue Sport, Qashqai’nin ABD’deki adıdır"],[/_Nissan_Rogue_(?!Sport)/,"Rogue, X-Trail’in ABD’deki adıdır"],[/_Kia_Forte_/,"Forte, Cerato’nun ABD’deki adıdır"],[/_Hyundai_Elantra_GT_/,"Elantra GT, i30’un ABD’deki adıdır"],[/_Honda_Fit_/,"Fit, Jazz’ın ABD’deki adıdır"],[/_Nissan_Versa_Note_/,"Versa Note, Note’un ABD’deki adıdır"],[/_Volkswagen_Atlas_/,"Atlas, Teramont’un ABD’deki adıdır"],[/_Nissan_Frontier_/,"Frontier, Navara’nın ABD’deki adıdır"],[/_Mercedes-Benz_C300_/,"C300, C Serisi’nin bir motor seçeneğidir"]];
-const DIL_AD=Object.fromEntries([["tr","Türkçe"]].concat(DILLER));
+const DIL_AD=Object.fromEntries([["tr","Türkçe"],["uk","Ukraynaca"],["nl","Felemenkçe"],["zh","Çince"]].concat(DILLER));
 const DIL_SIRA=["tr"].concat(DILLER.map(d=>d[0]));
 const VLIST=typeof VIDEOS==="object"&&VIDEOS?VIDEOS:{};
 /* 33 dakikadan uzun videolar ve canlı yayınlar gösterilmez */
@@ -466,7 +466,7 @@ function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach
  if(m.t&&!yb&&!el.dataset.sb){const t=el.querySelector(".t,h1");if(t)t.textContent=trTemiz(m.t)}
  if(m.kapali){const n=el.querySelector(".vnot");if(n)n.textContent="Video sahibi başka sitelerde oynatılmasına izin vermiyor; aşağıdaki düğmeyle YouTube’da izleyebilirsiniz."}}))}
 /* Yabancı videolar: kalın yazıda Türkçe başlık, altında sönük özgün ad; kanal adı yazılmaz */
-const yabanci=x=>!(x[0]==="y"&&x[3]==="tr");
+const yabanci=x=>x[3]!=="tr";
 const trAd=x=>yabanci(x)&&typeof VTR==="object"&&VTR[x[0]+":"+x[1]]||"";
 const ozAd=t=>t.replace(/\[TUTORIAL AUTODOC\]|\(Andy[’']s Garage:[^)]*\)|\s*(\|\s*|-\s*)(AUTODOC|GRAMPZQUAD|Snap-on Training Solutions®?|eEuroparts|CarMAN|Girlie Garage|Dodgy Garage|The Car Edition|At The Wheel|MAMBA)\b|\s+at (Schmiedmann|www\.\S+)|@\w+|#\S+/gi,"").replace(/\s+/g," ").trim();
 /* Türkçe başlığın içine yazılmış kanal/işletme adları da gösterilmez */
@@ -476,13 +476,13 @@ function vcardH(x,href,ek){const [p,id,ad,dil,t]=x,P=VPL[p],n=vcomments(vkey(x))
  /* Her video kendi sayfasına açılır; yorum oradan yapılır. Dış siteli videolarda sayfa "siteye git" düğmesi verir. */
  const is=P.dis&&VIS[id.split("/").slice(1).join("/")],ad2=P.dis&&(VAD.find(([re])=>re.test(id))||[])[1];
  const tr=trAd(x),yb=yabanci(x);
- return `<a class="vcard${yb?" yab":""}"${p==="y"?` data-yt="${id}"${x[5]?` data-sb="1"`:""}`:""} href="${href}"><div class="vt"><div class="t">${esc(tr||trTemiz(ad))}</div>${tr?`<div class="sub oz">${esc(ozAd(ad))}</div>`:is?`<div class="sub w">${esc(is)}</div>`:""}<div class="sub">${esc(DIL_AD[dil]||"")}${n?` · ${n} yorum`:""}</div>${ad2?`<div class="sub w">${esc(ad2)}</div>`:""}${ek?`<div class="sub w">${esc(ek)}</div>`:""}</div><div class="vth">${P.img?`<img src="${P.img(id)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
+ return `<a class="vcard${yb?" yab":""}"${p==="y"?` data-yt="${id}"${x[5]?` data-sb="1"`:""}`:""} href="${href}"><div class="vt"><div class="t">${esc(tr||trTemiz(ad))}</div>${tr?`<div class="sub oz">${esc(ozAd(ad))}</div>`:is?`<div class="sub w">${esc(is)}</div>`:""}<div class="sub">${esc(DIL_AD[dil]||"")}${n?` · ${n} yorum`:""}</div>${ad2?`<div class="sub w">${esc(ad2)}</div>`:""}${ek?`<div class="sub w">${esc(ek)}</div>`:""}</div><div class="vth">${yKapak({p,id})}${t>0?`<span class="vsure">${sure(t)}</span>`:""}</div></a>`}
 function vcard(x,i,v){return vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?s=${encodeURIComponent(i.id)}${v?`&v=${encodeURIComponent(v.id)}`:""}`)}
 function videoList(l,i,v,k){
  if(!l.length)return `<div class="empty">${k==="y"?"Bu arıza için Türkçe video henüz eklenmedi.":"Bu arıza için yabancı video henüz eklenmedi."}</div>`;
  const o=k==="y"?l:l.slice().sort((a,b)=>DIL_SIRA.indexOf(a[3])-DIL_SIRA.indexOf(b[3]));
  return `<div class="vlist">${o.map(x=>vcard(x,i,v)).join("")}</div>`}
-function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>x[0]==="y"&&x[3]==="tr"),d:all.filter(x=>!(x[0]==="y"&&x[3]==="tr"))};vctx={i,v};
+function videoBlock(i,v){const all=videosOf(i),T={y:all.filter(x=>!yabanci(x)),d:all.filter(yabanci)};vctx={i,v};
  const o=vidTab==="y"?"d":"y",k=vpick===i.id||T[vidTab].length||!T[o].length?vidTab:o;
  return `<div id="vblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.vtab('${c}')">${t} (${T[c].length})</button>`).join("")}</div>${videoList(T[k],i,v,k)}</div>`}
 function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,24}$/.test(id||""))return NotFound();
@@ -501,7 +501,7 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,24}$/.test(
  ${P.dis?`<div class="vframe vdis"><img src="${P.img(rid)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>${is?`<p style="margin:0 0 4px"><b>${esc(is)}</b></p>`:""}${ad2?`<p class="sub" style="margin:0 0 6px">${esc(ad2)}</p>`:""}<p class="sub vnot" style="margin:0 0 8px">${esc(DIL_AD[dil]||"")} · Bu video ${esc(P.ad)} sitesindedir ve burada oynatılamaz. Aşağıdaki düğmeyle sitesinde açılır.</p>`
  :`<div class="vframe"><iframe src="${P.emb(rid)}" title="${esc(tr||trTemiz(ad))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="sub vnot" style="margin:0 0 8px"${p==="y"?` data-yt="${rid}"`:""}>${esc(DIL_AD[dil]||"")} · Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa aşağıdaki düğmeyle açın.</p>`}
- <div class="btns"><button class="btn${kayitli(p+id)?"":" ghost"}" id="kybtn" aria-pressed="${kayitli(p+id)}" onclick="AR.kaydet('${p+id}')">${kayitli(p+id)?"Kaydedildi ✓":"Kaydet"}</button><a class="btn ghost" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}’da aç</a></div>
+ <div class="btns"><button class="btn${kayitli(p+id)?"":" ghost"}" id="kybtn" aria-pressed="${kayitli(p+id)}" onclick="AR.kaydet('${p+id}')">${kayitli(p+id)?"Kaydedildi ✓":"Kaydet"}</button><a class="btn ghost" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}${P.da||"’da"} aç</a></div>
  ${i?`<div class="note" style="margin-top:12px">İlgili arıza: <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">${esc(i.baslik)}</a>${gc?` · <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">Arızanın genel yorumları (${gc})</a>`:""}</div>`:""}
  ${bm?`<div class="note" style="margin-top:12px">İlgili model: <a href="#/${tm?"tamir":"bakim"}/${bm.b.id}/${bm.m.id}">${esc(bm.b.ad+" "+bm.m.ad)} ${tm?"tamir":"bakım"} videoları</a>${bc&&!tm?` · <a href="#/bakim/${bm.b.id}/${bm.m.id}">Modelin bakım yorumları (${bc})</a>`:""}</div>`:""}
  <h2>Bu videonun yorumları (${cm.length})</h2>
@@ -518,8 +518,10 @@ const BV=typeof BVIDEO==="object"&&BVIDEO&&BVIDEO.m&&BVIDEO.e?BVIDEO:{m:{},e:{}}
 const bOk=x=>Array.isArray(x)&&!!VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&typeof x[2]==="string"&&!(x[4]>VMAX||x[4]<0);
 /* Modele göre tamir ve bakım videoları (js/araba-video.js). Bakım olanlar bakım sayfalarına, kalanlar modelin "Tamir videoları" sayfasına gider. */
 const TV={};
-if(typeof MVV==="string")(()=>{const v=MVV.split("\n").map((s,i)=>{const a=s.indexOf(" "),b=s.indexOf(" ",a+1),c=s.indexOf(" ",b+1),en=i>=MVT,id=s.slice(0,a),ad=s.slice(c+1);if(en&&typeof VTR==="object")VTR["y:"+id]=ad;return{k:+s.slice(b+1,c),x:["y",id,en?"":ad,en?"en":"tr",+s.slice(a+1,b)]}});
- Object.entries(MVM).forEach(([m,l])=>l.split(",").forEach(n=>{const o=v[+n];if(!o)return;if(o.k)(TV[m]=TV[m]||[]).push(o);else(BV.m[m]=BV.m[m]||[]).push(o.x)}))})();
+if(typeof MVV==="string")(()=>{if(typeof MVO==="object")mtekEkle(MVO);const v=MVV.split("\n").map((s,i)=>{const a=s.indexOf(" "),b=s.indexOf(" ",a+1),c=s.indexOf(" ",b+1),en=i>=MVT,o=s[1]===":",p=o?s[0]:"y",id=s.slice(o?2:0,a),ad=s.slice(c+1);if(en&&typeof VTR==="object")VTR[p+":"+id]=ad;return{k:+s.slice(b+1,c),x:[p,id,en?o&&(MTEK[id]||[])[1]||"":ad,en?o&&(MTEK[id]||[])[3]||"en":"tr",+s.slice(a+1,b)]}});
+ Object.entries(MVM).forEach(([m,l])=>l.split(",").forEach(n=>{const o=v[+n];if(!o)return;if(o.k)(TV[m]=TV[m]||[]).push(o);else(BV.m[m]=BV.m[m]||[]).push(o.x)}));
+ /* Her araçta görülen arızaların ve "Diğer" sayfasının Odysee videoları */
+ if(typeof MVG==="object")for(const g in MVG){const l=VLIST[g]=VLIST[g]||[];MVG[g].forEach(([id,sn,en,ad])=>{if(en&&typeof VTR==="object")VTR["o:"+id]=ad;l.push(["o",id,en?(MTEK[id]||[])[1]||"":ad,en?(MTEK[id]||[])[3]||"en":"tr",sn])})}})();
 /* Kardeş modeller: aynı gövdeyi ya da altyapıyı kullanan araçlar. hedef: [kaynak model, kapsam ("g": motor dışındaki işler), başlıkta aranan kuşak] */
 const KARDES=(()=>{const K={},ek=(h,k,g,r)=>(K[h]=K[h]||[]).push([k,g,r]),grup=(l,g)=>l.forEach(h=>l.forEach(k=>{if(h!==k)ek(h,k,g)})),yon=(k,l,g,r)=>l.forEach(h=>ek(h,k,g,r));
  yon("volkswagen/transporter",["volkswagen/caravelle","volkswagen/multivan","volkswagen/california"]);yon("volkswagen/sharan",["seat/alhambra"]);yon("dacia/duster",["renault/duster"]);
@@ -630,7 +632,7 @@ function tCiz(){const e=$("#tblok"),bm=bModel(tT.m);if(!e||!bm)return;const h=tV
  ${K.length>1?`<div class="chips ince">${[[0,"Tümü",s.length],...K].map(([k,ad,n])=>`<button class="cipt ${tT.k===k?"on":""}" onclick="AR.tamir('k',${k})">${esc(ad)} (${bin(n)})</button>`).join("")}</div>`:""}
  ${g.length?`<div class="vlist">${g.slice(0,tT.n).map(({x,kr})=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${bk}`,kr?"Kardeş model: "+kr:"")).join("")}</div>${g.length>tT.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.tamirCok()">Daha fazla göster (kalan ${bin(g.length-tT.n)})</button>`:""}`:`<div class="empty">${tT.dil?"Bu model için yabancı tamir videosu henüz eklenmedi.":"Bu model için Türkçe tamir videosu henüz eklenmedi. Yabancı videolara bakabilirsiniz."}</div>`}`;ytFill(e)}
 let bTab="y",bPick=null;
-function bBlock(b,m){const all=bVideos(b,m),T={y:all.filter(([x])=>x[0]==="y"&&x[3]==="tr"),d:all.filter(([x])=>!(x[0]==="y"&&x[3]==="tr"))};
+function bBlock(b,m){const all=bVideos(b,m),T={y:all.filter(([x])=>!yabanci(x)),d:all.filter(([x])=>yabanci(x))};
  const o=bTab==="y"?"d":"y",k=bPick===b.id+"/"+m.id||T[bTab].length||!T[o].length?bTab:o;
  const l=k==="y"?T.y:T.d.slice().sort((a,c)=>DIL_SIRA.indexOf(a[0][3])-DIL_SIRA.indexOf(c[0][3])),bk=encodeURIComponent(b.id+"/"+m.id);
  return `<div id="bblock"><div class="chips" role="tablist" aria-label="Video sekmeleri">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.btab('${c}','${b.id}','${m.id}')">${t} (${T[c].length})</button>`).join("")}</div>${l.length?`<div class="vlist">${l.map(([x,f])=>vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${bk}`,ortakAd(f))).join("")}</div>`:`<div class="empty">${k==="y"?"Bu model için Türkçe bakım videosu henüz eklenmedi.":"Bu model için yabancı bakım videosu henüz eklenmedi."}</div>`}</div>`}
@@ -827,7 +829,7 @@ function GarageCar(gid){const v=VARS[gid];
  const gec=gecmisOf(gid);
  const ariza=(()=>{const seen=new Set(),out=[];issuesFor(v).sort(bySeverity).forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push([x,vcard(x,i,v)])}}));tVideos(v.brand,v.model).forEach(({x})=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push([x,vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?b=${encodeURIComponent(v.brand.id+"/"+v.model.id)}`,"")])}});return out})();
  const bak=bVideos(v.brand,v.model);
- const gAll=gTab==="ariza"?ariza:bak,trMi=p=>p[0][0]==="y"&&p[0][3]==="tr",gT={y:gAll.filter(trMi),d:gAll.filter(p=>!trMi(p))};
+ const gAll=gTab==="ariza"?ariza:bak,trMi=p=>!yabanci(p[0]),gT={y:gAll.filter(trMi),d:gAll.filter(p=>!trMi(p))};
  const gk=gPick===gid+"/"+gTab||gT[gLang].length||!gT[gLang==="y"?"d":"y"].length?gLang:(gLang==="y"?"d":"y");
  const gSek=`<div class="chips" role="tablist" aria-label="Video dili">${[["y","Türkçe Videolar"],["d","Yabancı Videolar"]].map(([c,t])=>`<button class="chip ${gk===c?"on":""}" role="tab" aria-selected="${gk===c}" onclick="AR.gdil('${c}','${gid}')">${t} (${gT[c].length})</button>`).join("")}</div>`;
  const gBos=`<div class="empty">Bu sekmede henüz video yok.</div>`;
@@ -888,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="90";
+const SURUM="91";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1024,6 +1026,8 @@ const AR={go,toast,
  gdil(k,gid){if(!(k in {y:1,d:1}))return;gLang=k;gPick=gid+"/"+gTab;GarageCar(gid)},
  vtab(k){if(!(k in {y:1,d:1})||!vctx)return;vidTab=k;vpick=vctx.i.id;const b=$("#vblock");if(b){b.outerHTML=videoBlock(vctx.i,vctx.v);a11y($("#vblock"));ytFill($("#vblock"))}},
  vimg(im,err){const c=im.closest(".vcard");if(!c)return;
+  /* Odysee kapağı ilk istekte hazırlanırken gecikebilir: bir kez daha denenir */
+  if(err&&!im.dataset.yn&&im.src.includes(".odycdn.com/")){im.dataset.yn="1";const u=im.src;setTimeout(()=>{if(im.isConnected)im.src=u},1800);return}
   /* Silinmiş YouTube videosu 120 piksellik gri resim döndürür: kart gizlenir. Bağlantı yoksa yer tutucu gösterilir. */
   if(err){const d=document.createElement("div");d.className="vph";d.textContent="▶";im.replaceWith(d)}else if(im.naturalWidth&&im.naturalWidth<=120)c.remove()},
  async addVComment(key){if(!VKEY.test(key))return;const m=val("vcm");if(m.length<3)return toast("Biraz daha yazın");const f=$("#vcp").files[0];const img=f?await shrink(f):null;

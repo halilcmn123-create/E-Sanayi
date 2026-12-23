@@ -25,6 +25,8 @@ function listeHref(l){const [a,m]=l.split("/");return a==="moto"?`#/moto/${m}`:G
 /* ---------- video verisi: bölüme ilk girişte yüklenir ---------- */
 /* PeerTube ve Odysee videolarının kapak resmi, özgün adı (ve Odysee sayfa adı): js/ev-veri.js ile gelir */
 let MTEK={};
+/* Odysee sayfa adı "~37" ise özgün adın sadeleştirilmiş hâlinin ilk 37 harfidir */
+function mtekEkle(V){for(const i in V){const m=V[i];if(m[2]&&m[2][0]==="~"){const s=m[1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");m[2]=m[2].length>1?s.slice(0,+m[2].slice(1)):s}}MTEK={...MTEK,...V}}
 /* Kapak adreslerinin başı (dosya adı veride tutulur). Odysee: l = YouTube'dan aktarılmış kapak, c = Odysee kapağı */
 const PKAP={m:"https://media.makertube.net/thumbnails/",z:"https://diode.zone/lazy-static/thumbnails/",t:"https://tube.tchncs.de/lazy-static/thumbnails/",l:"https://tilvids.com/lazy-static/thumbnails/",s:"https://spectra.video/lazy-static/thumbnails/",o:"https://thumbnails.odycdn.com/optimize/s:390:220/quality:85/plain/"};
 const kapakAd=(p,t)=>p!=="o"?t:t[0]==="l"?"https://thumbnails.lbry.com/"+t.slice(1):t[0]==="c"?"https://thumbs.odycdn.com/"+t.slice(1)+".webp":t.slice(1);
@@ -33,8 +35,7 @@ function yCoz(b,V){const v=V.v.split("\n").map(s=>{const [k,sn,dt,ad]=s.split("\
  const say=new Map();v.forEach(x=>{if(!x.yab)say.set(x.ad,(say.get(x.ad)||0)+1)});v.forEach(x=>{x.cf=!x.yab&&(x.p==="y"||x.p==="d")&&say.get(x.ad)>1});
  v.forEach((x,i)=>{x.b=b;x.l=[];x.dis=VPL[x.p]&&VPL[x.p].dis?1:0;if(VPL[x.p]&&VPL[x.p].re.test(x.id)&&!(x.sn>VMAX))kim.set(x.k,i);else x.yok=1});
  Object.entries(V.l).forEach(([l,a])=>a.forEach(i=>v[i].l.push(l)));
- /* Odysee sayfa adı "~37" ise özgün adın sadeleştirilmiş hâlinin ilk 37 harfidir */
- if(V.m){for(const i in V.m){const m=V.m[i];if(m[2]&&m[2][0]==="~"){const s=m[1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");m[2]=m[2].length>1?s.slice(0,+m[2].slice(1)):s}}MTEK={...MTEK,...V.m}}
+ if(V.m)mtekEkle(V.m);
  return YVERI[b]={v,l:V.l,kim}}
 function yVeri(b){if(YVERI[b])return Promise.resolve(YVERI[b]);const g=b==="ev"?"EV_VERI":"MOTO_VERI";if(window[g])return Promise.resolve(yCoz(b,window[g]));
  return _yuk[b]||(_yuk[b]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=`js/${b}-veri.js`;
