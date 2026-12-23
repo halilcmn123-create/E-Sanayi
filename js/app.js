@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="102";
+const SURUM="103";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1134,8 +1134,8 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
 addEventListener("scroll",()=>{if(kayHedef===null)KAY[depth]=window.scrollY},{passive:true});
 function kaydirGeri(){if(kayHedef!==null){window.scrollTo(0,kayHedef);kayHedef=null}}
 /* Araç kataloğu gerekmeyen sayfalar beklemeden açılır */
-const KATALOGSUZ=new Set(["ev","moto","izle","hakkinda","yonetici","videolar","haberler","kayit","araclar"]);
-const bolumu=(r,q)=>!r?"":r==="ev"||r==="moto"||r==="hakkinda"||r==="videolar"||r==="parca"||r==="yonetici"?r:r==="izle"?(String(q.get("y")||"").startsWith("moto")?"moto":"ev"):"araba";
+const KATALOGSUZ=new Set(["ev","moto","izle","hakkinda","yonetici","videolar","kurallar","haberler","kayit","araclar"]);
+const bolumu=(r,q)=>!r?"":r==="ev"||r==="moto"||r==="hakkinda"||r==="videolar"||r==="parca"||r==="yonetici"?r:r==="kurallar"?"videolar":r==="izle"?(String(q.get("y")||"").startsWith("moto")?"moto":"ev"):"araba";
 function render(){
  const h=location.hash.slice(1)||"/";const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean).map(dec);const q=new URLSearchParams(qs||"");
  const r=p[0];
@@ -1149,7 +1149,7 @@ function render(){
  const bl=r==="haberler"&&NBOL[p[1]]?p[1]:bolumu(r,q);if(MENU[bl])sonBolum=bl;document.body.dataset.bolum=bl;document.body.classList.toggle("bana",r===bl&&!p[1]&&!!MENU[bl]);YOLLAR[depth]=path;
  tabs(r==="arac-ekle"||bl==="parca"&&!gelistirici()?"":bl,bl==="araba"?(!r||r==="araba"?"#/araba":r==="garaj"?"#/garaj":r==="haberler"?"#/haberler":r==="yonetici"?"#/yonetici":["araclar","acil","hesap","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","kayit"].includes(r)?"#/araclar":"#/araba"):r==="yonetici"?"#/yonetici":r==="haberler"?`#/haberler/${bl}`:p[1]==="ara"||p[1]==="kayit"?`#/${bl}/${p[1]}`:"#/"+bl);
  if(r&&!hazir&&!KATALOGSUZ.has(r)){app.innerHTML=`<header class="top"><h1>E-Sanayi</h1></header><div class="empty">Katalog yükleniyor…</div>`;return}
- ytBosalt();if(!r)Giris();else if(r==="videolar")Videolar();else if(r==="parca")ParcaSayfa(p.slice(1));else if(r==="ev")EvSayfa(p.slice(1));else if(r==="moto")MotoSayfa(p.slice(1));else if(r==="izle")Izle(p[1],q.get("y"));else if(r==="kayit")Kayitlar("");else if(r==="araba")p[1]?ArabaTum(p[1],p[2]):Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="tamir")TamirModel(p[1],p[2]);else if(r==="haberler")News(p[1]);else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="yonetici")Yonetici();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
+ ytBosalt();if(!r)Giris();else if(r==="videolar")Videolar();else if(r==="parca")ParcaSayfa(p.slice(1));else if(r==="ev")EvSayfa(p.slice(1));else if(r==="moto")MotoSayfa(p.slice(1));else if(r==="izle")Izle(p[1],q.get("y"));else if(r==="kayit")Kayitlar("");else if(r==="araba")p[1]?ArabaTum(p[1],p[2]):Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="tamir")TamirModel(p[1],p[2]);else if(r==="haberler")News(p[1]);else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="yonetici")Yonetici();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else if(r==="kurallar")Kurallar();else NotFound();
  keep.forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
  a11y(app);lastRoute=h;if(hazir)bildirimGonder()}
 /* Geri düğmesi için uygulama içi derinlik: doğrudan bağlantıyla gelen kullanıcı uygulamadan atılmaz */

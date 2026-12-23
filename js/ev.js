@@ -64,7 +64,14 @@ function Giris(){
  <nav class="carsi kareler${gelistirici()?"":" uc"}" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>${installCard()}`}
 function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small><span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span></span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
- app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","moto"].map(d).join("")}</nav>`}
+ app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","moto"].map(d).join("")}</nav><a class="fbtn big" style="margin-top:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>`}
+/* Henüz çalışmayan üyelik ve puan sisteminin planlanan kuralları (sunucu gerektirir) */
+function Kurallar(){const b=(t,a)=>`<h2>${t}</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ app.innerHTML=`<header class="top">${backBtn}<h1>Puan kuralları</h1></header>
+ <div class="note"><b>Yakında.</b> Üyelik, video yükleme, puan ve satış henüz açık değildir. Aşağıdakiler planlanan kurallardır, açılıştan önce değişebilir.</div>
+ ${b("Video yükleyenler için",["Ekranda görünen izlenme sayısı her tıklamayı sayar.","Puan yalnız üyelerin, ileri sarmadan baştan sona izlemesiyle kazanılır.","Her tam izlenme 0,25 puandır. 1 puan 1 TL’dir.","Puanı videoyu yükleyen alır.","Bir üye bir videodan yalnız bir kez puan kazandırır. Kendi izlemeniz sayılmaz.","Bir video en fazla 100 puan kazandırır.","Başkasının videosuna puan verilmez.","Sahte izlenme tespit edilirse puanlar silinir, hesap kapatılabilir."])}
+ ${b("Üyelik",["Telefon ve e-posta zorunludur, ikisi de onaylanır.","Bir telefon, tablet veya bilgisayardan günde en fazla 1 hesapla giriş kabul edilir."])}
+ ${b("Alışveriş güvenliği",["Ödeme, lisanslı bir ödeme şirketinin korumalı sistemiyle yapılır. E-Sanayi paranızı tutmaz.","Para, ürün teslim edildikten sonra satıcıya geçer.","İade, ödemede kullandığınız karta yapılır."])}`}
 /* ---------- bölüm ana sayfası ---------- */
 const anaBtn=`<button class="back" onclick="AR.ana()" aria-label="Bölümlere dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
 const bBas=(b)=>`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn(BOLUM[b].sim,24)}</span><h1>${esc(BOLUM[b].ad)}</h1></header>`;
