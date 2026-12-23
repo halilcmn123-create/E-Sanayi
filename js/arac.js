@@ -68,7 +68,9 @@ function yakitGovde(gid){const l=yakitOf(gid).slice().sort((a,b)=>b.d.localeComp
 const YONETICI={eposta:"",whatsapp:""};
 const MESAJ_TUR=["Geliştirilsin","Düzeltilsin","Yanlış bilgi var","Video ekleyin","Diğer"];
 function Yonetici(){const l=read("talepler",[]),hazir=YONETICI.eposta||YONETICI.whatsapp;
- app.innerHTML=`<header class="top"><h1>Yönetici</h1></header>
+ app.innerHTML=`<header class="top">${anaBtn}<h1>Yönetim</h1></header>
+ <div class="card"><b>Mağaza Girişi</b><p class="sub" style="margin:4px 0 0">Mağazalar için giriş henüz açık değil.</p></div>
+ <h2>Bize Yazın</h2>
  <p class="sub">Uygulamada neyin geliştirilmesini ya da düzeltilmesini istiyorsanız yazın.</p>
  ${hazir?"":`<div class="dikkat"><b>Gönderme henüz açık değil.</b><br>Yöneticinin adresi ayarlanmadı. Mesajınızı yazıp bu telefonda saklayabilir ya da kopyalayıp kendiniz iletebilirsiniz.</div>`}
  <div class="card"><label for="ytur2" style="margin-top:0">Konu</label><select id="ytur2">${MESAJ_TUR.map(t=>`<option>${t}</option>`).join("")}</select>

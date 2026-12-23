@@ -315,3 +315,22 @@ a.search{text-decoration:none}
 .ysuz{cursor:text;padding:10px 16px;margin:10px 0 12px;box-shadow:none}
 
 .kodm,#app details.motor{padding:12px 14px;margin:0 0 8px}.kodsat{border-top:1px solid var(--line);padding:10px 0}.kodsat p{margin:4px 0}
+
+/* Başlıklar satır satır: simge ya da marka harfi solda */
+.izgara,.grid{grid-template-columns:minmax(0,1fr)!important;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.izgara .kutu,.grid .brand{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px;min-height:60px;background:var(--card)}
+.izgara>:last-child,.grid>:last-child{border-bottom:0}
+.izgara .kutu .ks,.izgara .kutu .badge,.grid .brand .badge{width:40px;height:40px;margin:0;flex:none;font-size:13px}
+.izgara .kutu .ka,.grid .brand>span{flex:1;text-align:left;font-size:15.5px;font-weight:600;white-space:normal}
+.izgara .kutu small,.grid .brand small{margin:0;flex:none}
+.izgara .kutu::after,.grid .brand::after{content:"›";color:var(--muted);font-size:20px;flex:none}
+.satirlar{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.satir{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:58px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.satir[hidden],.seri[hidden]{display:none}
+.satir .badge,.satir .ks{width:38px;height:38px;margin:0;flex:none;font-size:13px}
+.satir .s-ad{flex:1;font-weight:600}.satir .s-ad small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.seri summary{padding:16px 14px;font-weight:700;border-bottom:1px solid var(--line);cursor:pointer}
+.fsatir{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.fbtn2{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px;font-weight:700;color:var(--ink);font:inherit}
+.d-parca{--c:#b91c1c;--ta:#fca5a5}.d-videolar{--c:#0d7a52;--ta:#7fd3ae}.d-yonetici{--c:#334155;--ta:#cbd5e1}
+.logo{cursor:pointer}

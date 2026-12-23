@@ -5,7 +5,10 @@ const BOLUM={
  ev:{ad:"Ev & Bahçe & Yaşam",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["wash-machine","flame","lamp","plant-2","sofa","tools"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
  araba:{ad:"Araba",sim:"araba",alt:"Arızalar, arıza kodları, bakım, ikinci el kontrol, garaj",vit:["car","engine","battery-automotive","car-garage","steering-wheel","wheel"]},
  moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["motorbike","car-suv","helmet","moped","tool","filter"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
- hakkinda:{ad:"Hakkında",sim:"bilgi",alt:"Bu uygulama nedir, gizlilik, yedek alma"}};
+ hakkinda:{ad:"Hakkında",sim:"bilgi",alt:"Bu uygulama nedir, gizlilik, yedek alma"},
+ parca:{ad:"Yedek Parça ve Malzemeler",sim:"anahtar",alt:"Marka ve modeli seçin, parçayı bulun",vit:["car","engine","wash-machine","cpu","tool","wheel"]},
+ videolar:{ad:"Videolar",sim:"ev",alt:"Ev, araba ve motosiklet için tamir ve kurulum videoları",vit:["wash-machine","flame","car","motorbike","plant-2","tools"]},
+ yonetici:{ad:"Yönetim",sim:"kalkan",alt:"Mağaza girişi ve bize yazın"}};
 const YTUR=["Hepsi","Tamir ve bakım","Kurulum","Kutu açılışı","Yapım","Tanıtım ve bilgi"];
 /* Menü yazılarında her kelime büyük harfle başlar ("ve" hariç). Rakamlı ya da içinde büyük harf olan adlara (i20, iPhone, dCi) dokunulmaz. */
 const BASLIK="h1,h2,h3,.ka,.brand>span,.chip,.cipt,.tabs a,.tabs button,.dk>b,.ust-sim";
@@ -52,11 +55,13 @@ function yBekle(b,ad){if(YVERI[b])return false;const h=location.hash;
  return true}
 /* ---------- açılış ekranı: sanayi sokağındaki dükkânlar ---------- */
 function Giris(){
- const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
- const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small>${b.vit?`<span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span>`:""}</span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
- app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40"><h1>E-Sanayi</h1></header>
- <p class="giris-soru">Hangi dükkâna girelim?</p>
- <nav class="carsi" aria-label="Bölümler">${["ev","araba","moto","hakkinda"].map(d).join("")}</nav>${installCard()}`}
+ const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
+ const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small>${b.vit?`<span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span>${say[k]?`<span class="dk-say">${bin(say[k])} video</span>`:""}</span>`:""}</span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
+ app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40" onclick="AR.logo()"><h1>E-Sanayi</h1></header>
+ <nav class="carsi" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>${installCard()}`}
+function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
+ const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small><span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span></span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
+ app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","moto"].map(d).join("")}</nav>`}
 /* ---------- bölüm ana sayfası ---------- */
 const anaBtn=`<button class="back" onclick="AR.ana()" aria-label="Bölümlere dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
 const bBas=(b)=>`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn(BOLUM[b].sim,24)}</span><h1>${esc(BOLUM[b].ad)}</h1></header>`;
