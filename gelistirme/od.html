@@ -50,6 +50,13 @@ const uz=+(P.get("uz")||60),n=+(P.get("n")||400),bas=+(P.get("bas")||0),al=P.get
    for(const w of ["how to","repair","the","and","fix","build","with","part","review","install","replace","for","what","is"]){const o=B.size+Object.keys(F).length;(await G(L+`s=${encodeURIComponent(w)}&channel_id=${ch}&size=50&from=0`)).forEach(bak);ist++;const y=B.size+Object.keys(F).length-o;$("#d").textContent=`BEKLE ${i}/${IS.length} istek ${ist} ${JSON.stringify(DR)} doğru ${B.size} farklı ${Object.keys(F).length} kanal ${KNL.size} ${w} +${y}`;yaz();bos=y?0:bos+1;if(bos>=2)break}}}));yaz();
   const K=[...KN.keys()].filter(k=>!B.has(k)&&!F[k]);
   txt=`[${JSON.stringify(DR)}] kayıt ${KN.size}, doğru ${[...KN.keys()].filter(k=>B.has(k)).length}, bulunamayan ${K.length} || FARKLI ${Object.keys(F).length}: ${Object.entries(F).map(([k,f])=>k+" "+f).join(" ~ ")} || BULUNAMAYAN: ${K.join(" ")}`}
+ else if(mod==="kap"){/* bütün Odysee kapakları açılıyor mu; açılmayanın YouTube kapağı var mı */
+  const PX="https://thumbnails.odycdn.com/optimize/s:390:220/quality:85/plain/",kap=t=>t[0]==="l"?"https://thumbnails.lbry.com/"+t.slice(1):t[0]==="c"?"https://thumbs.odycdn.com/"+t.slice(1)+".webp":t.slice(1);
+  const yuk=u=>new Promise(ok=>{const i=new Image();let b=0;const z=setTimeout(()=>{if(!b){b=1;ok(-1)}},20000);i.referrerPolicy="no-referrer";i.onload=()=>{if(!b){b=1;clearTimeout(z);ok(i.naturalWidth)}};i.onerror=()=>{if(!b){b=1;clearTimeout(z);ok(0)}};i.src=u});
+  const K=(await fetch("odkont.txt?"+Date.now()).then(r=>r.text())).split("\n").filter(Boolean).map(x=>x.split("\t"));let i=0,ta=0;const kotu=[];
+  await Promise.all(Array.from({length:12},async()=>{while(i<K.length){const x=K[i++];if(i%25===0)$("#d").textContent=`BEKLE ${i}/${K.length} açılmayan ${kotu.length}`;if(!x[2]||x[2]==="-"){kotu.push(x[0]+" yok");continue}let w=await yuk(PX+kap(x[2]));if(w<=0){await new Promise(z=>setTimeout(z,1500));w=await yuk(PX+kap(x[2]))}if(w>0){ta++;continue}
+   const o=await yuk(kap(x[2])),y=x[2][0]==="l"?await yuk("https://i.ytimg.com/vi/"+x[2].slice(1)+"/mqdefault.jpg"):0;kotu.push(x[0]+" "+x[2].slice(0,46)+" asıl:"+o+" yt:"+y)}}));
+  txt=`${K.length} kapak, açılan ${ta}, açılmayan ${kotu.length}: ${kotu.join(" ~ ")}`}
  else if(mod==="bul"){const r=await rpc("resolve",{urls:P.getAll("u")});txt=Object.entries(r).map(([u,c])=>`${u} ${c.claim_id||"YOK"} ${(c.value||{}).title||""} ${((c.meta||{}).claims_in_channel)||""}`).join(" ~ ")}
 }catch(e){txt="HATA "+e.message}$("#o").textContent=txt;$("#d").textContent=`BITTI ${Math.round((performance.now()-T)/1000)} sn ${txt.length} harf`})();
 </script></body></html>
