@@ -33,7 +33,8 @@ function yCoz(b,V){const v=V.v.split("\n").map(s=>{const [k,sn,dt,ad]=s.split("\
  const say=new Map();v.forEach(x=>{if(!x.yab)say.set(x.ad,(say.get(x.ad)||0)+1)});v.forEach(x=>{x.cf=!x.yab&&(x.p==="y"||x.p==="d")&&say.get(x.ad)>1});
  v.forEach((x,i)=>{x.b=b;x.l=[];x.dis=VPL[x.p]&&VPL[x.p].dis?1:0;if(VPL[x.p]&&VPL[x.p].re.test(x.id)&&!(x.sn>VMAX))kim.set(x.k,i);else x.yok=1});
  Object.entries(V.l).forEach(([l,a])=>a.forEach(i=>v[i].l.push(l)));
- if(V.m)MTEK={...MTEK,...V.m};
+ /* Odysee sayfa adı "~37" ise özgün adın sadeleştirilmiş hâlinin ilk 37 harfidir */
+ if(V.m){for(const i in V.m){const m=V.m[i];if(m[2]&&m[2][0]==="~"){const s=m[1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");m[2]=m[2].length>1?s.slice(0,+m[2].slice(1)):s}}MTEK={...MTEK,...V.m}}
  return YVERI[b]={v,l:V.l,kim}}
 function yVeri(b){if(YVERI[b])return Promise.resolve(YVERI[b]);const g=b==="ev"?"EV_VERI":"MOTO_VERI";if(window[g])return Promise.resolve(yCoz(b,window[g]));
  return _yuk[b]||(_yuk[b]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=`js/${b}-veri.js`;
@@ -234,11 +235,11 @@ function Izle(k,yol){k=String(k||"");const m=/^([ydmztlso])([\w-]{5,24})$/.exec(
  /* Benzerler: adı en çok benzeyen (aynı model, aynı iş) videolar önce */
  soz=t=>new Set(norm(t).split(/[^\p{L}\d]+/u).filter(w=>w.length>2||/\d/.test(w))),xs=soz(x.ad),benzer=es.map((y,j)=>{let n=0;soz(y.ad).forEach(w=>{if(xs.has(w))n++});return[n,j,y]}).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).slice(0,6).map(p=>p[2]);
  app.innerHTML=`<header class="top${x.yab?" yab":""}"${ozVar(x)?` data-oz="${x.k}"`:""}>${backBtn}<div><div class="sub">${x.yab?"Yabancı video":"Türkçe video"}, ${YTUR[x.tur].toLocaleLowerCase("tr")}</div><h1 style="font-size:18px">${esc(x.ad)}</h1>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}</div></header>
- ${P.dis?`<a class="vframe vdis" href="${esc(P.url(x.id))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(P.ad)}’da izle">${P.img?`<img src="${P.img(x.id)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="oyn" aria-hidden="true"></span></a>
+ ${P.dis?`<a class="vframe vdis" href="${esc(P.url(x.id))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(P.ad)}${P.da||"’da"} izle">${P.img?`<img src="${P.img(x.id)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="oyn" aria-hidden="true"></span></a>
  <p class="sub vnot" style="margin:0 0 8px">Bu video uygulamanın içinde oynamaz. Resme dokununca ${esc(P.ad)} sitesinde açılır.</p>`
  :`<div class="vframe"><iframe src="${P.emb(x.id)}" title="${esc(x.ad)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}
- <div class="btns"><button class="btn${kay?"":" ghost"}" id="kybtn" aria-pressed="${kay}" onclick="AR.kaydet('${k}')">${kay?"Kaydedildi ✓":"Kaydet"}</button><a class="btn ghost" href="${esc(P.url(x.id))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}’da aç</a></div>
- ${P.dis?"":`<p class="sub vnot"${x.p==="y"?` data-yk="${x.id}"`:""} style="margin:8px 0">Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa “${esc(P.ad)}’da aç” düğmesine basın.</p>`}
+ <div class="btns"><button class="btn${kay?"":" ghost"}" id="kybtn" aria-pressed="${kay}" onclick="AR.kaydet('${k}')">${kay?"Kaydedildi ✓":"Kaydet"}</button><a class="btn ghost" href="${esc(P.url(x.id))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}${P.da||"’da"} aç</a></div>
+ ${P.dis?"":`<p class="sub vnot"${x.p==="y"?` data-yk="${x.id}"`:""} style="margin:8px 0">Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa “${esc(P.ad)}${P.da||"’da"} aç” düğmesine basın.</p>`}
  ${uyariKart(l)}
  ${benzer.length?`<h2>${esc(listeAd(l))} videoları</h2><div class="vlist">${benzer.map(y=>yKart(y,listeYol(l),"")).join("")}</div><a class="btn ghost" style="margin-top:10px" href="${listeHref(l)}">Hepsini gör (${bin((V.l[l]||[]).length)})</a>`:""}
  <h2>Bu videonun yorumları (${cm.length})</h2>

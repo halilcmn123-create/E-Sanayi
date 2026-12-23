@@ -424,8 +424,8 @@ const VPL={
  /* Dailymotion, oynatıcısını başka uygulamalarda yalnızca ücretli üyelere açıyor; videoları kendi sitesinde açılır (dis) */
  d:{ad:"Dailymotion",dis:1,re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:null,url:id=>`https://www.dailymotion.com/video/${id}`},
  /* Odysee: kimliğin ilk 8 harfi; sayfa adı, kapağı ve özgün adı videoyla birlikte gelir (MTEK) */
- o:{ad:"Odysee",re:/^[0-9a-f]{8}$/,img:null,emb:id=>`https://odysee.com/$/embed/${encodeURIComponent((MTEK[id]||[])[2]||"v")}/${id}`,url:id=>`https://odysee.com/${encodeURIComponent((MTEK[id]||[])[2]||"v")}:${id}`},
- ...Object.fromEntries([["m","MakerTube","makertube.net"],["z","diode.zone","diode.zone"],["t","tchncs","tube.tchncs.de"],["l","TILvids","tilvids.com"],["s","spectra.video","spectra.video"]].map(([k,ad,h])=>[k,{ad,re:/^[A-Za-z0-9]{20,24}$/,img:null,emb:id=>`https://${h}/videos/embed/${id}?title=0&warningTitle=0&peertubeLink=0&p2p=0`,url:id=>`https://${h}/w/${id}`}])),
+ o:{ad:"Odysee",da:"’de",re:/^[0-9a-f]{8}$/,img:null,emb:id=>`https://odysee.com/$/embed/${encodeURIComponent((MTEK[id]||[])[2]||"v")}/${id}`,url:id=>`https://odysee.com/${encodeURIComponent((MTEK[id]||[])[2]||"v")}:${id}`},
+ ...Object.fromEntries([["m","MakerTube","makertube.net"],["z","diode.zone","diode.zone"],["t","tchncs","tube.tchncs.de","’te"],["l","TILvids","tilvids.com","’te"],["s","spectra.video","spectra.video"]].map(([k,ad,h,da])=>[k,{ad,da,re:/^[A-Za-z0-9]{20,24}$/,img:null,emb:id=>`https://${h}/videos/embed/${id}?title=0&warningTitle=0&peertubeLink=0&p2p=0`,url:id=>`https://${h}/w/${id}`}])),
  v:{ad:"Vimeo",re:/^\d{5,12}$/,img:null,emb:id=>`https://player.vimeo.com/video/${id}`,url:id=>`https://vimeo.com/${id}`},
  c:{ad:"CarCareKiosk",dis:1,re:/^\d{4}_[\w.\-]+\/[a-z_]+\/[a-z_]+$/,img:id=>`https://d2n97g4vasjwsk.cloudfront.net/${id.split("/")[0].replace(/_/g,"+")}%2FOpen+Hood%20-%20480p.webp`,emb:null,url:id=>`https://www.carcarekiosk.com/video/${id}`}};
 /* Dış sitedeki videonun ne gösterdiği (Türkçe) ve ABD'de başka adla satılan araçlar */
@@ -888,7 +888,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="89";
+const SURUM="90";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
