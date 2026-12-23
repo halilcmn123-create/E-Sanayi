@@ -112,7 +112,14 @@ const ozVar=x=>(x.yab||x.cf)&&!(PKAP[x.p]&&MTEK[x.id]);
 const YOZ=x=>PKAP[x.p]&&MTEK[x.id]?MTEK[x.id][1]:"";
 /* Yabancı videonun özgün adı YouTube'dan okunur; kanal adı içinden çıkarılır */
 const duz=s=>norm(s).replace(/[^a-z0-9]/g,"");
-function kanalsiz(t,a){let s=String(t||"").replace(/(?:%[0-9A-F]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch(e){return m}}).replace(/#\S+|@\w+/g," ");if(a){const n=duz(a);s=s.replace(/\s*[(\[]([^()[\]]{3,60})[)\]]/g,(m,i)=>{const d=duz(i);return n&&d.length>3&&(n.includes(d)||d.includes(n))?"":m});s=s.split(/\s+[|•–—]\s+|\s+-\s+|\s*\|\s*/).filter(p=>{const d=duz(p);return d&&!(n&&(d===n||d.includes(n)&&d.length<n.length+14||n.includes(d)&&d.length>3))}).join(" | ")||s;s=s.replace(new RegExp("\\s*(with|by|from)?\\s*"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"")}return ozAd(s).replace(/^\W+|\s*[|\-–—:,]+\s*$/g,"").trim()}
+function kanalsiz(t,a){let s=String(t||"").replace(/(?:%[0-9A-F]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch(e){return m}}).replace(/#\S+|@\w+/g," ");
+ const n=duz(a||""),uz=n.length>5;
+ if(n){s=s.replace(/\s*[(\[]([^()[\]]{3,60})[)\]]/g,(m,i)=>{const d=duz(i);return d.length>3&&(n.includes(d)||uz&&d.includes(n))?"":m});
+  s=s.split(/\s+[|•–—]\s+|\s+-\s+|\s*\|\s*/).filter(p=>{const d=duz(p);return d&&!(d===n||uz&&(d.includes(n)&&d.length<n.length+14||n.includes(d)&&d.length>3))}).join(" | ")||s}
+ if(uz){const A=a.trim().replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
+  s=s.replace(new RegExp("(^|[^\\p{L}\\p{N}])(?:with|by|from)\\s+"+A+"(?![\\p{L}\\p{N}])","giu"),"$1").replace(new RegExp("^\\s*"+A+"\\s*[:|–—-]+\\s*","iu"),"");
+  const k=s.replace(new RegExp("[\\s|:,–—-]+"+A+"\\s*[.!]*\\s*$","iu"),"");if(k.trim().length>11)s=k}
+ return ozAd(s).replace(/^[^\p{L}\p{N}"'“‘(\[]+/u,"").replace(/\s*[|\-–—:,]+\s*$/,"").trim()}
 /* Aynı başlıklı Türkçe videolar ayırt edilsin diye altlarına sönük özgün ad yazılır: telefon ve emoji çıkarılır, bağıran büyük harfler küçültülür */
 function trOz(s){s=s.replace(/\p{Extended_Pictographic}|[\u200d\ufe0f]/gu," ").replace(/\+?9?0?[\s(]*5\d\d[\s).-]*\d{3}[\s.-]*\d\d[\s.-]*\d\d/g," ").replace(/([!?.])[!?.]+/g,"$1").replace(/\s+/g," ").trim();
  const h=s.replace(/[^\p{L}]/gu,""),b=h.replace(/[^\p{Lu}]/gu,"");
