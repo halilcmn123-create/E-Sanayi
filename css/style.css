@@ -429,3 +429,10 @@ body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=mot
 body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) :is(.uyari,.dikkat){background:var(--soft);color:var(--muted);border-color:var(--line)}
 .vt-ic,.dk-say{color:var(--muted)}
 body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) header.top:not(.giris) .b-ic{color:var(--ink)}
+
+/* Tamir ve bakım videoları düğmeleri büyük */
+.vbtns a.fbtn{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:18px;font-weight:700;padding:14px 10px}
+
+/* "YouTube'da aç": küçük, sönük bağlantı */
+.btns{align-items:center}
+.btns a.disac{flex:none;min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:var(--muted);text-decoration:underline}
