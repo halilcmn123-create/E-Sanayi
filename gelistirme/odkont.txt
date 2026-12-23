@@ -56,7 +56,7 @@ ef850831	603	ljSZeHgj-iZ8	tekno-spark-8-pro-.-ekran-değişimi
 cbbf7ae0	227	lV0JsTgrxr0s	telefon-logoda-kalıyor
 e37faa78	196	lklWCL3tXHVw	telefonun-dokunmatiği-basmıyor
 feaf63dc	658	ly3CaBJIkJAw	xiaomi-redmi-5-plus-ekran-değişimi
-56877f9a	444	l1DwjnypgNfk	grand-prime-plus-g532-ekran-değişimi
+56877f9a	444	l1DwjnypgNfk	grand-prime-plus-g532-ekran-değişimi
 0b572537	810	lm0Wd6XIzSqw	huawei-mate-10-lite-ekran-değişimi-ve
 06f63d24	450	lvrOpz77dvLk	huawei-mate-20-lite-ekran-değişimi-.
 87f9c9df	627	lbpWkQch76gM	huawei-mate-20-lite-özellikleri-huawei
@@ -90,7 +90,7 @@ ed664426	545	llZi4jEaxTZ4	samsung-a7-2016-ekran-değişimi-nasıl
 6e0cd9e2	425	lqKEzrL-qG_Q	samsung-a8-2015-a800-ekran-değişimi
 e24b8b0e	377	le82Im91A48Y	samsung-c7-ekran-değişimi-samsung
 d9a93b2d	700	lFf5--FWUvEY	samsung-c7-ekran-değişimi-nasıl
-eb53e406	318	lc6IS0wgd9A0	samsung-e5-ekran-değişimi-nasıl
+eb53e406	318	lc6IS0wgd9A0	samsung-e5-ekran-değişimi-nasıl
 833888b0	452	lRoDvtQ9yoFU	samsung-e7-ekran-değişimi-ve-telefon
 dbe6655e	633	lp0U9lijOq1M	samsung-g710-grand-2-ekran-değişimi
 e40064f9	270	lXrojW1C3qI0	samsung-grand-prime-g531-ekran
@@ -150,7 +150,7 @@ f6e24266	237	lAmbzI1EpNqQ	begonya-çiçeği-bakımı-ve
 5bd90a81	452	lW-laPnhqsTc	bonsai-ağacı-nasıl-canlandırılır
 0f5d4d8f	447	lqlU080dUDDo	bonsai-ağacı-yaprakları
 565a9327	560	l0IWjAKATLDE	buz-çiçeği-(kazayağı)-bakımı,
-cd64607a	360	lXWq8sGBvt9Y	cam-güzeli-çiçeği-bakım-rehberi
+cd64607a	360	lXWq8sGBvt9Y	cam-güzeli-çiçeği-bakım-rehberi
 295de359	478	lk4L7LpujTQA	depreme-duyarlı-küstüm-çiçeği
 2fb77e02	1109	lZyqr4FFpuyk	difenbahya-bakımı-nasıl-yapılır
 a17e0b8e	265	lqbkFRgykVMk	dikenler-tacı-(euphorbia-milii)
@@ -172,7 +172,7 @@ a6abd906	988	lHfmpYfyPmkw	kauçuk-bitkisi-bakımı-nasıl
 f0560f22	452	leZd8mVkKhO8	kolay-difenbahya-çoğaltımı
 ca577a88	400	ljk_ISIEUkDY	kolayca-menekşe-çoğaltın!-(menekşe
 36274570	779	lmv7AJqpIYSw	kurdele-çiçeği-bakımı-ve
-dc3427f7	550	lH-tyZi2V8wo	küpeli-çiçeği-bakımı-nasıl
+dc3427f7	550	lH-tyZi2V8wo	küpeli-çiçeği-bakımı-nasıl
 92f1cf9c	801	lA5JVX30v_68	küpe-çiçeği-hakkında-bilmeniz
 de4c13c1	772	lkc11yc-kp7g	kılıç-çiçeği-(peygamber-kılıcı)
 a6080030	434	l2zPi643PycE	kılıç-çiçeği-çoğaltılması-ve
@@ -204,7 +204,7 @@ eda14be0	490	lvZc9NPGlW1E	petunya-çiçeği-nasıl-bakılır
 516714ba	1076	lMYJ-0Beu888	pothos-bitkisi-bakım-rehberi-sulama-ve
 936aa0e9	443	l_Rq8H5dZ0-k	potos-sarmaşığı-bakımı,
 ec0795e8	715	lI3DS0AbopTY	rex-begonya-menekşe-yapraktan-nasıl
-c77142cc	358	lpesS3ksDmX8	ruj-çiçeği-bakımı-nasıl
+c77142cc	358	lpesS3ksDmX8	ruj-çiçeği-bakımı-nasıl
 b0ff9b06	513	lnT-1EDS96u0	sardunya-bakımı-nasıl-yapılır
 0762fd45	421	llwp4CBz2CGg	sardunya-bakımı-don-❄️-sonrasında
 77556a8c	1200	lqV9JrCShuwQ	sağlıklı-bitki-bakımı-için-neler
@@ -439,7 +439,7 @@ e0b84fdd	145	lbPXER3QqGQc	kalem-pil-ve-miknatis-ile-basit-motor
 8e13dee5	1935	lVPN-5vK6neI	2.-el-karavan-alinir-mi-2.el-karavan
 ce8595b7	605	ljybNTsMph0U	ambulanstan-karavan-yapıyoruz-sprinter
 e65ce59a	835	l5ux9GWB_JWs	ambulanstan-karavan-yapmak-2.-bölüm
-6be8c1e3	367	l4lt_w_tLQQs	ambulanstan-karavan-yapimi-3-bölüm
+6be8c1e3	367	l4lt_w_tLQQs	ambulanstan-karavan-yapimi-3-bölüm
 a03cd91c	468	laTqT8lgdhgc	eski-ambulans-nasıl-karavana
 1a127093	1059	l1lnD2XCeW3c	arabam-karavan-çeker-mi-karavanda-hangi
 924ab5ba	1829	lcA6s3uUhNpE	karavan-alirken-kandirilmayin-!-karavan
@@ -454,7 +454,7 @@ be401529	915	lWJkjK7faiMU	karavaniniz-çalinmasin-!!-çekme
 0befe67c	759	lw7y-krH1ALg	çekme-karavan-muayenesi-nedir-karavan
 bd156d97	1001	lEaVTedVLeYY	bozcaada-kamp-karavan-rehberi-ücretsiz
 d72932bb	1561	l4G0cH158vRg	istanbul-içinde-ücretsiz-kamp-alani
-07f82c9e	1449	lwwX3NrJRI7Y	istanbul'a-yakın-ücretsiz-kamp-alani
+07f82c9e	1449	lwwX3NrJRI7Y	istanbul'a-yakın-ücretsiz-kamp-alanı
 44808098	671	lWpj2F02K3hY	a95x-max-android-tv-box-inceleme-kurulum
 5d15a86e	750	lsKL_RUMTm4c	amazon-fire-tv-stick-4k-inceleme-oyun
 98926607	393	lGoCIddTEgok	amazon-fire-tv-stick-olmazsa-olmaz
