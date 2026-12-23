@@ -53,6 +53,9 @@ function yBekle(b,ad){if(YVERI[b])return false;const h=location.hash;
  app.innerHTML=`<header class="top">${backBtn}<h1>${esc(ad||BOLUM[b].ad)}</h1></header><div class="empty" id="ybek">Videolar yükleniyor…</div>`;
  yVeri(b).then(()=>{if(location.hash===h){render();kaydirGeri()}},()=>{const e=$("#ybek");if(e)e.innerHTML=`Videolar yüklenemedi. İnternet bağlantınızı kontrol edin.<br><button class="btn ghost" style="margin-top:12px" onclick="AR.yTekrar()">Tekrar dene</button>`});
  return true}
+/* Geçişler hızlı olsun: video listeleri açılıştan biraz sonra, ekran boşken hazırlanır */
+setTimeout(()=>{const bos=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,200);
+ bos(()=>yVeri("ev").catch(()=>{}).then(()=>setTimeout(()=>bos(()=>yVeri("moto").catch(()=>{})),600)))},1200);
 /* ---------- açılış ekranı: sanayi sokağındaki dükkânlar ---------- */
 function Giris(){
  const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;

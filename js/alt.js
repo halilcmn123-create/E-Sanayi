@@ -33,5 +33,5 @@ const trSira=new Intl.Collator("tr").compare,o={};for(const k in M)o[k]=M[k].spl
 const ALTOZEL={ECA:"e\\.?c\\.?a",DemirDöküm:"demir ?döküm",Hikoki:"hikoki|hitachi","Black+Decker":"black ?(\\+|&|and)? ?decker",Kärcher:"k[aä]rcher",HP:"hp",LG:"lg",SEG:"seg",İzeltaş:"[iİ]zeltaş",Apple:"apple|iphone|ipad|macbook|airpods",PlayStation:"playstation|ps[345]",Ninebot:"ninebot",Mitsubishi:"mitsubishi",Delonghi:"de ?'?longhi",King:"king(?! tony)",Uğur:"uğur (derin|dondurucu|soğutma)"};
 const ALTRE=new Map();
 function altDesen(m){let r=ALTRE.get(m);if(!r){r=new RegExp("(^|[^\\p{L}\\p{N}])("+(ALTOZEL[m]||m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))+")(?![\\p{L}\\p{N}])","iu");ALTRE.set(m,r)}return r}
-const altUyar=(x,m)=>{const t=x.ad+" "+x.ad.replace(/I/g,"ı").replace(/İ/g,"i");return altDesen(m).test(t)};
+const altUyar=(x,m)=>{const c=x._au||(x._au=new Map());let r=c.get(m);if(r===undefined){r=altDesen(m).test(x.ad+" "+x.ad.replace(/I/g,"ı").replace(/İ/g,"i"));c.set(m,r)}return r};
 const altSlug=m=>m.toLocaleLowerCase("tr").replace(/[çğıöşüä]/g,c=>({ç:"c",ğ:"g",ı:"i",ö:"o",ş:"s",ü:"u",ä:"a"})[c]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

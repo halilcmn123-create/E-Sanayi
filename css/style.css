@@ -349,3 +349,6 @@ a.search{text-decoration:none}
 .kareler.uc .d-videolar{grid-column:1/-1;aspect-ratio:2/1}
 .kareler .dukkan .vt-ic svg{width:30px;height:30px;max-width:none}
 .kareler .d-hakkinda .vt-ic svg,.kareler .d-yonetici .vt-ic svg{width:44px;height:44px}
+
+/* Uzun listelerde yalnız ekranda görünen satırlar çizilir */
+.vcard{content-visibility:auto;contain-intrinsic-size:auto 96px}
