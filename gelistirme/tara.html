@@ -66,7 +66,7 @@ function coz(t,en){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g,"
   LS.set(KA,D);LS.set(KG,[...G])}
  if(P.get("kanal")){const EK=LS.get("kan_"+AN,{});log("KANAL "+Object.entries(KAN2).filter(([k])=>!EK[k]).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>k+"="+v[0]+(v.length>1?"x"+v.length:"")).join(" | "));Object.keys(KAN2).forEach(k=>EK[k]=1);LS.set("kan_"+AN,EK)}
  if(P.get("yeniden")){for(const id in D){const x=D[id],z=coz(x[1],x[7]);if(!z){delete D[id];continue}D[id]=[x[0],x[1],z.b,z.m,z.c,z.y,z.a,x[7]]}LS.set(KA,D)}
- const dil=P.get("dil"),hep=Object.entries(D).filter(([i,x])=>!VAR.has(i)&&(!dil||(dil==="en")===!!x[7]));
+ const dil=P.get("dil"),hep=Object.entries(D).filter(([i,x])=>!VAR.has(i)&&(!dil||(dil==="en")===!!x[7])&&(!P.get("marka")||x[2]===P.get("marka")));
  if(P.get("ozet")){const m={};hep.forEach(([,x])=>m[x[2]]=(m[x[2]]||0)+1);log(`## toplam ${hep.length} taranan ${G.size}: `+Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([a,n])=>a+":"+n).join(" "))}
  if(P.get("ornek")){const n=+P.get("ornek"),b=+(P.get("bas")||0),h=hep.filter(([,x])=>!P.get("marka")||x[2]===P.get("marka")).sort((a,b)=>a[0]<b[0]?-1:1),a=Math.max(1,Math.floor(h.length/n));log(h.filter((_,i)=>i%a===b%a).slice(0,n).map(([i,x])=>`${x[1]} => ${x[2]}/${x[3]} ${x[4].join(",")}${x[5]?"/"+x[5]:""}${x[6]?" ATV":""}`).join(" ~ "))}
  if(P.get("yaz")){const ayni=+(P.get("ayni")||3),sinir=+(P.get("sinir")||150),say={},kon={},g={};
