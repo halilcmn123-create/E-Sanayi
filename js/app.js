@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="97";
+const SURUM="98";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1181,7 +1181,7 @@ const NBOL={araba:{alt:"Sıfır araç kampanyası, elektrikli araç, sanayi ve p
 const nAd=n=>n.k==="kampanya"&&n.bol?"İndirim ve Kampanyalar":NKAT[n.k];
 const NGUN=31*864e5;
 /* Yalnızca son 1 ayın, tarihi belli ve kaynağı olan haberleri; en yeni başta */
-const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5&&!(n.son&&Date.now()>Date.parse(n.son)+864e5)).map(n=>({...n,t:n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
+const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5&&!(n.son&&Date.now()>Date.parse(n.son)+864e5)).map(n=>({...n,t:n.g||n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
 /* Haber resmi kaynak sayfanın kapak resmidir (r); yoksa ya da açılmazsa çizilmiş simge görünür */
 const NIMG={haber:'<path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-2 0M7 9h7M7 13h7"/>',kampanya:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
 const NBG={haber:"linear-gradient(135deg,#1f2a44,#3b4f7d)",kampanya:"linear-gradient(135deg,#7a1d5a,#c23b7a)",ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(135deg,#2a3b55,#4b6a9a)",ariza:"linear-gradient(135deg,#7a3b12,#c0662a)"};
