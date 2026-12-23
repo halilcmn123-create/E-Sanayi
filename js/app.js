@@ -38,7 +38,7 @@ function cleanIssue(x){if(!x||!/^u\d+$/.test(x.id)||!str(x.baslik,200))return nu
  const it={id:x.id,baslik:str(x.baslik,200),belirti:str(x.belirti,2000),km:str(x.km,60),obd:arr(x.obd,o=>OBD_RE.test(o)?o:null),sev:Object.keys(SEV).includes(x.sev)?x.sev:"maliyetli",maliyet:Math.min(3,Math.max(1,Math.round(num(x.maliyet))||1)),cozum:arr(x.cozum,c=>str(c,2000)||null),yt:str(x.yt||x.baslik,200),kullanici:true,etiket:[]};
  if(Array.isArray(x.motor))it.motor=x.motor.filter(okKey);else if(okKey(x.varyant))it.varyant=x.varyant;else return null;
  return it}
-const VKEY=/^[ydvcmztls]:[\w-]{1,24}$/;
+const VKEY=/^[ydvcmztlso]:[\w-]{1,24}$/;
 const CLEAN={
  garaj:v=>[...new Set((Array.isArray(v)?v:[v]).filter(okKey))].slice(0,10),
  aracEklendi:v=>!!v,
@@ -56,7 +56,7 @@ const CLEAN={
  rehber:v=>{const o=v&&typeof v==="object"?v:{},n=o.numara||{},z=o.ozellik||{};return{plaka:str(o.plaka,12),numara:Object.fromEntries(["sigorta","cekici","usta","yakin"].map(k=>[k,str(n[k],24)])),ozellik:Object.fromEntries(["oto","elektrik","cekis","alcak"].map(k=>[k,!!z[k]]))}},
  tarihler:v=>obj(v,o=>Object.fromEntries(["muayene","egzoz","sigorta","kasko","ruhsat"].map(k=>[k,dateStr(o&&o[k])]))),
  yakit:v=>obj(v,l=>arr(l,x=>x&&dateStr(x.d)&&num(x.lt)>0?{d:x.d,km:numStr(x.km),lt:numStr(x.lt),tl:numStr(x.tl),tur:["Benzin","Motorin","LPG","Elektrik"].includes(x.tur)?x.tur:"Benzin",dolu:!!x.dolu,t:num(x.t)}:null)),
- kayit:v=>arr(v,x=>x&&/^[ydvcmztls][\w-]{1,24}$/.test(x.k||"")&&["ev","araba","moto"].includes(x.b)&&/^#\/(izle|video)\/[\w\/%.?=&~-]{1,240}$/.test(x.h||"")?{k:x.k,b:x.b,ad:str(x.ad,240),s:num(x.s),h:x.h,t:num(x.t)}:null),
+ kayit:v=>arr(v,x=>x&&/^[ydvcmztlso][\w-]{1,24}$/.test(x.k||"")&&["ev","araba","moto"].includes(x.b)&&/^#\/(izle|video)\/[\w\/%.?=&~-]{1,240}$/.test(x.h||"")?{k:x.k,b:x.b,ad:str(x.ad,240),s:num(x.s),h:x.h,t:num(x.t)}:null),
  vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
 };
 const cleanWeb=w=>w&&/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"'<>\s]+$/.test(w.src||"")&&/^https:\/\/commons\.wikimedia\.org\/[^"'<>\s]+$/.test(w.page||"")?{src:w.src,page:w.page,by:String(w.by||"").slice(0,120)}:null;
@@ -421,7 +421,10 @@ const filePick=(id,accept,text)=>`<label class="file btn ghost"><span>${text}</s
 /* Her video: [site, kimlik, sitedeki adı, dil]. Kapak resmi ve oynatıcı ilgili siteden gelir. */
 const VPL={
  y:{ad:"YouTube",re:/^[\w-]{11}$/,img:id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,emb:id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=tr`,url:id=>`https://www.youtube.com/watch?v=${id}`},
- d:{ad:"Dailymotion",re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:id=>`https://geo.dailymotion.com/player.html?video=${id}`,url:id=>`https://www.dailymotion.com/video/${id}`},
+ /* Dailymotion, oynatıcısını başka uygulamalarda yalnızca ücretli üyelere açıyor; videoları kendi sitesinde açılır (dis) */
+ d:{ad:"Dailymotion",dis:1,re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:null,url:id=>`https://www.dailymotion.com/video/${id}`},
+ /* Odysee: kimliğin ilk 12 harfi; sayfa adı, kapağı ve özgün adı videoyla birlikte gelir (MTEK) */
+ o:{ad:"Odysee",re:/^[0-9a-f]{12}$/,img:null,emb:id=>`https://odysee.com/$/embed/${encodeURIComponent((MTEK[id]||[])[2]||"v")}/${id}`,url:id=>`https://odysee.com/${encodeURIComponent((MTEK[id]||[])[2]||"v")}:${id}`},
  ...Object.fromEntries([["m","MakerTube","makertube.net"],["z","diode.zone","diode.zone"],["t","tchncs","tube.tchncs.de"],["l","TILvids","tilvids.com"],["s","spectra.video","spectra.video"]].map(([k,ad,h])=>[k,{ad,re:/^[A-Za-z0-9]{20,24}$/,img:null,emb:id=>`https://${h}/videos/embed/${id}?title=0&warningTitle=0&peertubeLink=0&p2p=0`,url:id=>`https://${h}/w/${id}`}])),
  v:{ad:"Vimeo",re:/^\d{5,12}$/,img:null,emb:id=>`https://player.vimeo.com/video/${id}`,url:id=>`https://vimeo.com/${id}`},
  c:{ad:"CarCareKiosk",dis:1,re:/^\d{4}_[\w.\-]+\/[a-z_]+\/[a-z_]+$/,img:id=>`https://d2n97g4vasjwsk.cloudfront.net/${id.split("/")[0].replace(/_/g,"+")}%2FOpen+Hood%20-%20480p.webp`,emb:null,url:id=>`https://www.carcarekiosk.com/video/${id}`}};
@@ -885,13 +888,13 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="87";
+const SURUM="88";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
  <div class="card"><b>E-Sanayi nedir?</b><p class="sub">Evdeki cihazınızı, arabanızı ya da motosikletinizi tanımanız, kurmanız ve onarmanız için hazırlanmış bir video ve bilgi rehberidir. Hesap açmanız gerekmez, reklam yoktur.</p>
  <div class="ozet" style="margin-top:12px"><div><small>Ev ve yaşam</small><b>${bin(E)}</b></div><div><small>Araba</small><b>${bin(A.t)}</b></div><div><small>Motosiklet</small><b>${bin(M)}</b></div></div><p class="sub" style="text-align:center;margin-top:8px">bölümlerdeki video sayısı</p></div>
- <h2>Videolar nereden geliyor?</h2><div class="card"><p class="sub">Videolar yedi siteden gelir: YouTube, Dailymotion, MakerTube, diode.zone, tchncs, TILvids ve spectra.video. Her video, sahibinin o sitedeki sayfasından oynatılır; uygulamaya kopyalanmaz. 33 dakikadan uzun videolar, canlı yayınlar ve kısa dikey videolar alınmaz. Araba bölümünde bazı videolar CarCareKiosk sitesinde açılır.</p><p class="sub">Yabancı videolarda kalın yazı bizim Türkçe açıklamamız, soluk yazı videonun kendi adıdır.</p></div>
+ <h2>Videolar nereden geliyor?</h2><div class="card"><p class="sub">Videolar burada oynar ve yedi siteden gelir: YouTube, Odysee, MakerTube, diode.zone, tchncs, TILvids ve spectra.video. Her video, sahibinin o sitedeki sayfasından oynatılır; uygulamaya kopyalanmaz. Dailymotion, videolarının başka uygulamaların içinde oynamasına izin vermiyor; o videolar ayrı “Dailymotion” sekmesindedir ve kendi sitesinde açılır. 33 dakikadan uzun videolar, canlı yayınlar ve kısa dikey videolar alınmaz. Araba bölümünde bazı videolar CarCareKiosk sitesinde açılır.</p><p class="sub">Yabancı videolarda kalın yazı bizim Türkçe açıklamamız, soluk yazı videonun kendi adıdır.</p></div>
  <h2>Bilmeniz gerekenler</h2><div class="card"><p class="sub">Bağımsız bir uygulamadır; hiçbir markanın resmi uygulaması değildir, marka adları sahiplerine aittir. Araba arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir ve sizin aracınızda görüleceği anlamına gelmez.</p><p class="sub">Gaz, elektrik ve fren gibi tehlikeli işlerde emin değilseniz yetkili servise başvurun.</p><p class="sub">Araba alt model listesi: Türkiye Sigorta Birliği kasko değer listesi, Aralık 2026 (model yılı 2012–2026).</p></div>
  <h2>Gizlilik</h2><div class="card"><p class="sub">Garajınız, notlarınız, kaydettiğiniz videolar ve masraf kayıtlarınız yalnızca bu cihazda saklanır. Hesap yoktur, reklam veya analiz aracı kullanılmaz. Video kapak resimleri ve oynatıcılar YouTube gibi ilgili sitelerden yüklenir; resmi kayıt bağlantıları ilgili siteyi açar.</p><a href="gizlilik.html">Gizlilik metnini oku ›</a></div>
  ${standalone?"":`<h2>Uygulamayı kur</h2><div class="card">${installPrompt?`<button class="btn" onclick="AR.install()">Cihazıma kur</button>`:`<p class="sub"><b>iPhone/iPad:</b> Safari’de Paylaş → “Ana Ekrana Ekle”.<br><b>Android / bilgisayar:</b> Tarayıcı menüsünden “Uygulamayı yükle” veya “Ana ekrana ekle”.</p>`}</div>`}
@@ -963,7 +966,7 @@ const AR={go,toast,
  /* Bölüm ana sayfasından açılış ekranına: geçmişte varsa oraya geri gider, yoksa yeni açar */
  ana(){for(let d=depth-1;d>=0;d--)if(YOLLAR[d]==="/")return history.go(d-depth);go("#/")},
  sTur(i){secTur=i;const y=$("#tchips"),s=y?y.scrollLeft:0;render();const c=$("#tchips");if(c){c.scrollLeft=s;cipKay(c)}},
- yDil(i){if(!yL)return;yL.D.dil=i?1:0;yL.D.n=YSAYFA;yCiz()},
+ yDil(i){if(!yL)return;yL.D.dil=i>1?2:i?1:0;yL.D.n=YSAYFA;yCiz()},
  yTur(i){if(!yL)return;yL.D.tur=+i||0;yL.D.n=YSAYFA;yCiz()},
  yMod(m){if(!yL)return;yL.D.m=String(m||"");yL.D.n=YSAYFA;yCiz()},
  ySuz(q){if(!yL)return;yL.D.q=String(q||"").slice(0,60);yL.D.n=YSAYFA;const e=$("#ylst");if(e){e.innerHTML=yLst();ozDoldur(e)}},
