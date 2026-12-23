@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="103";
+const SURUM="104";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1135,7 +1135,7 @@ addEventListener("scroll",()=>{if(kayHedef===null)KAY[depth]=window.scrollY},{pa
 function kaydirGeri(){if(kayHedef!==null){window.scrollTo(0,kayHedef);kayHedef=null}}
 /* Araç kataloğu gerekmeyen sayfalar beklemeden açılır */
 const KATALOGSUZ=new Set(["ev","moto","izle","hakkinda","yonetici","videolar","kurallar","haberler","kayit","araclar"]);
-const bolumu=(r,q)=>!r?"":r==="ev"||r==="moto"||r==="hakkinda"||r==="videolar"||r==="parca"||r==="yonetici"?r:r==="kurallar"?"videolar":r==="izle"?(String(q.get("y")||"").startsWith("moto")?"moto":"ev"):"araba";
+const bolumu=(r,q)=>!r?"":r==="ev"||r==="moto"||r==="hakkinda"||r==="videolar"||r==="parca"||r==="yonetici"?r:r==="kurallar"?"parca":r==="izle"?(String(q.get("y")||"").startsWith("moto")?"moto":"ev"):"araba";
 function render(){
  const h=location.hash.slice(1)||"/";const [path,qs]=h.split("?");const p=path.split("/").filter(Boolean).map(dec);const q=new URLSearchParams(qs||"");
  const r=p[0];

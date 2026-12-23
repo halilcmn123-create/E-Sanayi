@@ -35,7 +35,7 @@ function ParcaSayfa(p){
  if(!PAD[a])return NotFound();
  if(a==="elektronik"||a==="aletler"||a==="tesisat")return pParca(a,[],r,PAD[a]);
  pUrun(a,r)}
-function pAna(){app.innerHTML=pBas("Yedek Parça ve Malzemeler")+pListe(
+function pAna(){app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>'+pListe(
  pSat(pYol("araba"),pSim("car","mavi"),"Araba")+pSat(pYol("moto"),pSim("motorbike","turuncu"),"Motosiklet ve ATV")+PGRUP.map(g=>pSat(pYol(g[0]),pSim(g[2],g[3]),g[1])).join(""))}
 /* Cihaz: marka → model → parça */
 const DIGER_MARKA={camasir:"camasir",bulasik:"bulasik",buzdolabi:"buzdolabi",kurutma:"kurutma",ankastre:"ankastre",aspirator:"aspirator",dondurucu:"dondurucu",firin:"firin",mikrodalga:"mikrodalga",ocak:"ocak",klima:"klima",kombi:"kombi",sofben:"sofben",isitici:"isitici",supurge:"supurge",dikey:"dikey",robotsupurge:"robotsupurge",haliyikama:"haliyikama",utu:"utu",kahve:"kahve",airfryer:"airfryer",robot:"robot",sackurutma:"",bakim:"",tv:"",telefon:""};
