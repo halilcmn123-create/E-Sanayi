@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="105";
+const SURUM="106";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -904,7 +904,7 @@ function About(){
  <h2>Verilerim</h2><div class="card"><p class="sub">Tarayıcı verisi silinirse kayıtlarınız da silinir. Ara sıra yedek alın.</p>
  <div class="btns" style="margin-top:8px"><button class="btn ghost" onclick="AR.backup()">Yedek al</button><button class="btn ghost" onclick="AR.restoreForm()">Geri yükle</button></div>
  <button class="btn ghost" style="margin-top:8px;color:var(--red)" onclick="AR.wipe()">Tüm verilerimi sil</button></div>
- <p class="foot">Sürüm ${SURUM}. Çizgi simgeler: Tabler Icons (MIT lisansı). Yazı tipi: Nunito (SIL Open Font License).</p>`}
+ <p class="foot">Sürüm ${SURUM}. Çizgi simgeler: Tabler Icons (MIT lisansı).</p>`}
 function NotFound(){app.innerHTML=`<header class="top">${backBtn}<h1>Bulunamadı</h1></header><div class="empty">Bu sayfa yok.</div>`}
 
 /* ================= NHTSA (ABD) — data/nhtsa-map.json varsa görünür ================= */

@@ -57,9 +57,10 @@ function yBekle(b,ad){if(YVERI[b])return false;const h=location.hash;
 setTimeout(()=>{const bos=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,200);
  bos(()=>yVeri("ev").catch(()=>{}).then(()=>setTimeout(()=>bos(()=>yVeri("moto").catch(()=>{})),600)))},1200);
 /* ---------- açılış ekranı: sanayi sokağındaki dükkânlar ---------- */
+const PLAY=`<svg class="play" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 9L94 50L16 91Z" fill="#cc1122" stroke="#cc1122" stroke-width="8" stroke-linejoin="round"/><text x="42" y="56" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">PLAY</text></svg>`;
 function Giris(){
  const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
- const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small>${b.vit?`<span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span>${say[k]?`<span class="dk-say">${bin(say[k])} video</span>`:""}</span>`:""}</span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
+ const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><b>${esc(b.ad)}</b><span class="ko">${k==="videolar"?PLAY:`<span class="ik" aria-hidden="true">${b.vit.slice(0,3).map(i=>ikn(i,30)).join("")}</span>`}${say[k]?`<small>${bin(say[k])} video</small>`:""}</span></a>`};
  app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40" onclick="AR.logo()"><h1>E-Sanayi</h1></header>
  <nav class="carsi kareler${gelistirici()?"":" uc"}" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>${installCard()}`}
 function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
