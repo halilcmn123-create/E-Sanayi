@@ -25,9 +25,11 @@ function listeHref(l){const [a,m]=l.split("/");return a==="moto"?`#/moto/${m}`:G
 /* ---------- video verisi: bölüme ilk girişte yüklenir ---------- */
 /* MakerTube videolarının kapak resmi ve özgün adı (js/ev-veri.js ile gelir) */
 let MTEK={};
+/* PeerTube sitelerinde kapak adresleri (dosya adı veride tutulur) */
+const PKAP={m:"https://media.makertube.net/thumbnails/",z:"https://diode.zone/lazy-static/thumbnails/",t:"https://tube.tchncs.de/lazy-static/thumbnails/",l:"https://tilvids.com/lazy-static/thumbnails/",s:"https://spectra.video/lazy-static/thumbnails/"};
 const YVERI={},_yuk={};
 function yCoz(b,V){const v=V.v.split("\n").map(s=>{const [k,sn,dt,ad]=s.split("\t");return{k,p:k[0],id:k.slice(1),sn:+sn,yab:dt[0]==="1",tur:+dt[1],ad}}),kim=new Map();
- const say=new Map();v.forEach(x=>{if(!x.yab)say.set(x.ad,(say.get(x.ad)||0)+1)});v.forEach(x=>{x.cf=!x.yab&&x.p==="y"&&say.get(x.ad)>1});
+ const say=new Map();v.forEach(x=>{if(!x.yab)say.set(x.ad,(say.get(x.ad)||0)+1)});v.forEach(x=>{x.cf=!x.yab&&(x.p==="y"||x.p==="d")&&say.get(x.ad)>1});
  v.forEach((x,i)=>{x.b=b;x.l=[];if(VPL[x.p]&&VPL[x.p].re.test(x.id)&&!(x.sn>VMAX))kim.set(x.k,i);else x.yok=1});
  Object.entries(V.l).forEach(([l,a])=>a.forEach(i=>v[i].l.push(l)));
  if(V.m)MTEK={...MTEK,...V.m};
@@ -103,17 +105,19 @@ let yL=null;
 function ySira(b,ls){const V=YVERI[b],a=ls.map(l=>V.l[l]||[]).filter(x=>x.length),gor=new Set(),out=[];if(a.length===1)return a[0].filter(i=>!V.v[i].yok);
  for(let j=0,var_=true;var_;j++){var_=false;for(const l of a)if(j<l.length){var_=true;const i=l[j];if(!gor.has(i)){gor.add(i);if(!V.v[i].yok)out.push(i)}}}return out}
 function yKart(x,yol,ek){const P=VPL[x.p],n=vcomments(x.p+":"+x.id).length;
- return `<a class="vcard${x.yab?" yab":""}"${(x.yab||x.cf)&&x.p==="y"?` data-oz="${x.id}"`:""} href="#/izle/${x.k}?y=${encodeURIComponent(yol)}"><div class="vt"><div class="t">${esc(x.ad)}</div>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}<div class="sub">${YTUR[x.tur]}${ek?` · ${esc(ek)}`:""}${n?` · ${n} yorum`:""}</div></div><div class="vth">${yKapak(x)}<span class="vsure">${sure(x.sn)}</span></div></a>`}
-const yKapak=x=>{const P=VPL[x.p],s=x.p==="m"?MTEK[x.id]&&`https://media.makertube.net/thumbnails/${MTEK[x.id][0]}`:P.img&&P.img(x.id);return s?`<img src="${s}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`};
-const YOZ=x=>x.p==="m"&&MTEK[x.id]?MTEK[x.id][1]:"";
+ return `<a class="vcard${x.yab?" yab":""}"${ozVar(x)?` data-oz="${x.k}"`:""} href="#/izle/${x.k}?y=${encodeURIComponent(yol)}"><div class="vt"><div class="t">${esc(x.ad)}</div>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}<div class="sub">${YTUR[x.tur]}${ek?` · ${esc(ek)}`:""}${n?` · ${n} yorum`:""}</div></div><div class="vth">${yKapak(x)}<span class="vsure">${sure(x.sn)}</span></div></a>`}
+const yKapak=x=>{const P=VPL[x.p],s=PKAP[x.p]?MTEK[x.id]&&PKAP[x.p]+MTEK[x.id][0]:P.img&&P.img(x.id);return s?`<img src="${s}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`};
+/* Özgün adı (ve PeerTube kapağı) açılınca okunacak videolar */
+const ozVar=x=>(x.yab||x.cf)&&!(PKAP[x.p]&&MTEK[x.id]);
+const YOZ=x=>PKAP[x.p]&&MTEK[x.id]?MTEK[x.id][1]:"";
 /* Yabancı videonun özgün adı YouTube'dan okunur; kanal adı içinden çıkarılır */
 const duz=s=>norm(s).replace(/[^a-z0-9]/g,"");
-function kanalsiz(t,a){let s=String(t||"").replace(/#\S+|@\w+/g," ");if(a){const n=duz(a);s=s.split(/\s+[|•–—]\s+|\s+-\s+|\s*\|\s*/).filter(p=>{const d=duz(p);return d&&!(n&&(d===n||d.includes(n)&&d.length<n.length+14||n.includes(d)&&d.length>3))}).join(" | ")||s;s=s.replace(new RegExp("\\s*(with|by|from)?\\s*"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"")}return ozAd(s).replace(/^\W+|\s*[|\-–—:,]+\s*$/g,"").trim()}
+function kanalsiz(t,a){let s=String(t||"").replace(/(?:%[0-9A-F]{2})+/gi,m=>{try{return decodeURIComponent(m)}catch(e){return m}}).replace(/#\S+|@\w+/g," ");if(a){const n=duz(a);s=s.replace(/\s*[(\[]([^()[\]]{3,60})[)\]]/g,(m,i)=>{const d=duz(i);return n&&d.length>3&&(n.includes(d)||d.includes(n))?"":m});s=s.split(/\s+[|•–—]\s+|\s+-\s+|\s*\|\s*/).filter(p=>{const d=duz(p);return d&&!(n&&(d===n||d.includes(n)&&d.length<n.length+14||n.includes(d)&&d.length>3))}).join(" | ")||s;s=s.replace(new RegExp("\\s*(with|by|from)?\\s*"+a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"")}return ozAd(s).replace(/^\W+|\s*[|\-–—:,]+\s*$/g,"").trim()}
 /* Aynı başlıklı Türkçe videolar ayırt edilsin diye altlarına sönük özgün ad yazılır: telefon ve emoji çıkarılır, bağıran büyük harfler küçültülür */
 function trOz(s){s=s.replace(/\p{Extended_Pictographic}|[\u200d\ufe0f]/gu," ").replace(/\+?9?0?[\s(]*5\d\d[\s).-]*\d{3}[\s.-]*\d\d[\s.-]*\d\d/g," ").replace(/([!?.])[!?.]+/g,"$1").replace(/\s+/g," ").trim();
  const h=s.replace(/[^\p{L}]/gu,""),b=h.replace(/[^\p{Lu}]/gu,"");
  return h.length>8&&b.length>h.length*.6?s.split(" ").map((w,i)=>/\d/.test(w)||!/[AEIİOÖUÜ]/.test(w)||/^(LED|ABS|ATV|USB|ECU|BIOS)$/.test(w)?w:i?w.toLocaleLowerCase("tr"):w[0]+w.slice(1).toLocaleLowerCase("tr")).join(" "):s}
-function ozDoldur(root){if(root)root.querySelectorAll("[data-oz]").forEach(el=>ytMeta(el.dataset.oz).then(m=>{if(!el.isConnected)return;if(m.yok&&el.classList.contains("vcard"))return el.remove();const o=el.querySelector(".oz");if(o&&m.t){const k=kanalsiz(m.t,m.a);o.textContent=el.classList.contains("yab")?k:trOz(trTemiz(k))}}))}
+function ozDoldur(root){if(root)root.querySelectorAll("[data-oz]").forEach(el=>vMeta(el.dataset.oz[0],el.dataset.oz.slice(1)).then(m=>{if(!el.isConnected)return;if(m.yok&&el.classList.contains("vcard"))return el.remove();const bos=m.r&&el.querySelector(".vth .vph");if(bos)bos.outerHTML=`<img src="${esc(m.r)}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`;const o=el.querySelector(".oz");if(o&&m.t){const k=kanalsiz(m.t,m.a);o.textContent=el.classList.contains("yab")?k:trOz(trTemiz(k))}}))}
 /* Marka sayfasında model seçimi: "Honda PCX 125: varyatör…" başlığının iki nokta öncesinden model ailesi çıkarılır */
 const YGENEL=/^(Motosiklet|Scooter|ATV|Kros|Elektrikli|Akü|Marş|Cep|Android|LED|LCD|TV|Televizyon|Panel|Tüplü|Evde|Geç|Açılmayan|Bekleme)$/;
 function yModelAd(ad,o){
@@ -214,14 +218,14 @@ function yAraYaz(b){const e=$("#yres"),s=norm(yQ[b]).trim();if(!e)return;if(s.le
 let yAn=YSAYFA;
 const listeYol=l=>l.startsWith("moto/")?l:GENELLISTE[l]?`ev/${GENELLISTE[l][0]}/genel`:"ev/"+l;
 /* ---------- video sayfası ---------- */
-function Izle(k,yol){k=String(k||"");const m=/^([ydm])([\w-]{5,24})$/.exec(k);if(!m||!VPL[m[1]].re.test(m[2]))return NotFound();
+function Izle(k,yol){k=String(k||"");const m=/^([ydmztls])([\w-]{5,24})$/.exec(k);if(!m||!VPL[m[1]].re.test(m[2]))return NotFound();
  const b=String(yol||"").startsWith("moto")?"moto":"ev";if(yBekle(b,"Video"))return;let V=YVERI[b],i=V.kim.get(k);
  if(i===undefined){const d=b==="ev"?"moto":"ev";if(yBekle(d,"Video"))return;V=YVERI[d];i=V.kim.get(k);if(i===undefined)return NotFound()}
  const x=V.v[i],P=VPL[x.p],key=x.p+":"+x.id,cm=vcomments(key),l=x.l.find(y=>listeYol(y)===yol)||x.l[0],kay=kayitli(k),
  es=(V.l[l]||[]).map(j=>V.v[j]).filter(y=>!y.yok&&y!==x&&y.yab===x.yab),
  /* Benzerler: adı en çok benzeyen (aynı model, aynı iş) videolar önce */
  soz=t=>new Set(norm(t).split(/[^\p{L}\d]+/u).filter(w=>w.length>2||/\d/.test(w))),xs=soz(x.ad),benzer=es.map((y,j)=>{let n=0;soz(y.ad).forEach(w=>{if(xs.has(w))n++});return[n,j,y]}).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).slice(0,6).map(p=>p[2]);
- app.innerHTML=`<header class="top${x.yab?" yab":""}"${(x.yab||x.cf)&&x.p==="y"?` data-oz="${x.id}"`:""}>${backBtn}<div><div class="sub">${x.yab?"Yabancı video":"Türkçe video"}, ${YTUR[x.tur].toLocaleLowerCase("tr")}</div><h1 style="font-size:18px">${esc(x.ad)}</h1>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}</div></header>
+ app.innerHTML=`<header class="top${x.yab?" yab":""}"${ozVar(x)?` data-oz="${x.k}"`:""}>${backBtn}<div><div class="sub">${x.yab?"Yabancı video":"Türkçe video"}, ${YTUR[x.tur].toLocaleLowerCase("tr")}</div><h1 style="font-size:18px">${esc(x.ad)}</h1>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}</div></header>
  <div class="vframe"><iframe src="${P.emb(x.id)}" title="${esc(x.ad)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <div class="btns"><button class="btn${kay?"":" ghost"}" id="kybtn" aria-pressed="${kay}" onclick="AR.kaydet('${k}')">${kay?"Kaydedildi ✓":"Kaydet"}</button><a class="btn ghost" href="${esc(P.url(x.id))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}’da aç</a></div>
  <p class="sub vnot"${x.p==="y"?` data-yk="${x.id}"`:""} style="margin:8px 0">Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa “${esc(P.ad)}’da aç” düğmesine basın.</p>

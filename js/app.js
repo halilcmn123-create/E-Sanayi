@@ -38,7 +38,7 @@ function cleanIssue(x){if(!x||!/^u\d+$/.test(x.id)||!str(x.baslik,200))return nu
  const it={id:x.id,baslik:str(x.baslik,200),belirti:str(x.belirti,2000),km:str(x.km,60),obd:arr(x.obd,o=>OBD_RE.test(o)?o:null),sev:Object.keys(SEV).includes(x.sev)?x.sev:"maliyetli",maliyet:Math.min(3,Math.max(1,Math.round(num(x.maliyet))||1)),cozum:arr(x.cozum,c=>str(c,2000)||null),yt:str(x.yt||x.baslik,200),kullanici:true,etiket:[]};
  if(Array.isArray(x.motor))it.motor=x.motor.filter(okKey);else if(okKey(x.varyant))it.varyant=x.varyant;else return null;
  return it}
-const VKEY=/^[ydvcm]:[\w-]{1,24}$/;
+const VKEY=/^[ydvcmztls]:[\w-]{1,24}$/;
 const CLEAN={
  garaj:v=>[...new Set((Array.isArray(v)?v:[v]).filter(okKey))].slice(0,10),
  aracEklendi:v=>!!v,
@@ -56,7 +56,7 @@ const CLEAN={
  rehber:v=>{const o=v&&typeof v==="object"?v:{},n=o.numara||{},z=o.ozellik||{};return{plaka:str(o.plaka,12),numara:Object.fromEntries(["sigorta","cekici","usta","yakin"].map(k=>[k,str(n[k],24)])),ozellik:Object.fromEntries(["oto","elektrik","cekis","alcak"].map(k=>[k,!!z[k]]))}},
  tarihler:v=>obj(v,o=>Object.fromEntries(["muayene","egzoz","sigorta","kasko","ruhsat"].map(k=>[k,dateStr(o&&o[k])]))),
  yakit:v=>obj(v,l=>arr(l,x=>x&&dateStr(x.d)&&num(x.lt)>0?{d:x.d,km:numStr(x.km),lt:numStr(x.lt),tl:numStr(x.tl),tur:["Benzin","Motorin","LPG","Elektrik"].includes(x.tur)?x.tur:"Benzin",dolu:!!x.dolu,t:num(x.t)}:null)),
- kayit:v=>arr(v,x=>x&&/^[ydvcm][\w-]{1,24}$/.test(x.k||"")&&["ev","araba","moto"].includes(x.b)&&/^#\/(izle|video)\/[\w\/%.?=&~-]{1,240}$/.test(x.h||"")?{k:x.k,b:x.b,ad:str(x.ad,240),s:num(x.s),h:x.h,t:num(x.t)}:null),
+ kayit:v=>arr(v,x=>x&&/^[ydvcmztls][\w-]{1,24}$/.test(x.k||"")&&["ev","araba","moto"].includes(x.b)&&/^#\/(izle|video)\/[\w\/%.?=&~-]{1,240}$/.test(x.h||"")?{k:x.k,b:x.b,ad:str(x.ad,240),s:num(x.s),h:x.h,t:num(x.t)}:null),
  vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
 };
 const cleanWeb=w=>w&&/^https:\/\/(upload|thumb)\.wikimedia\.org\/[^"'<>\s]+$/.test(w.src||"")&&/^https:\/\/commons\.wikimedia\.org\/[^"'<>\s]+$/.test(w.page||"")?{src:w.src,page:w.page,by:String(w.by||"").slice(0,120)}:null;
@@ -422,7 +422,7 @@ const filePick=(id,accept,text)=>`<label class="file btn ghost"><span>${text}</s
 const VPL={
  y:{ad:"YouTube",re:/^[\w-]{11}$/,img:id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`,emb:id=>`https://www.youtube-nocookie.com/embed/${id}?rel=0&hl=tr`,url:id=>`https://www.youtube.com/watch?v=${id}`},
  d:{ad:"Dailymotion",re:/^x[0-9a-z]{4,12}$/i,img:id=>`https://www.dailymotion.com/thumbnail/video/${id}`,emb:id=>`https://geo.dailymotion.com/player.html?video=${id}`,url:id=>`https://www.dailymotion.com/video/${id}`},
- m:{ad:"MakerTube",re:/^[A-Za-z0-9]{20,24}$/,img:null,emb:id=>`https://makertube.net/videos/embed/${id}`,url:id=>`https://makertube.net/w/${id}`},
+ ...Object.fromEntries([["m","MakerTube","makertube.net"],["z","diode.zone","diode.zone"],["t","tchncs","tube.tchncs.de"],["l","TILvids","tilvids.com"],["s","spectra.video","spectra.video"]].map(([k,ad,h])=>[k,{ad,re:/^[A-Za-z0-9]{20,24}$/,img:null,emb:id=>`https://${h}/videos/embed/${id}?title=0&warningTitle=0&peertubeLink=0&p2p=0`,url:id=>`https://${h}/w/${id}`}])),
  v:{ad:"Vimeo",re:/^\d{5,12}$/,img:null,emb:id=>`https://player.vimeo.com/video/${id}`,url:id=>`https://vimeo.com/${id}`},
  c:{ad:"CarCareKiosk",dis:1,re:/^\d{4}_[\w.\-]+\/[a-z_]+\/[a-z_]+$/,img:id=>`https://d2n97g4vasjwsk.cloudfront.net/${id.split("/")[0].replace(/_/g,"+")}%2FOpen+Hood%20-%20480p.webp`,emb:null,url:id=>`https://www.carcarekiosk.com/video/${id}`}};
 /* Dış sitedeki videonun ne gösterdiği (Türkçe) ve ABD'de başka adla satılan araçlar */
@@ -452,6 +452,10 @@ let YTQ=[],YTN=0;function ytLimit(f,id){return new Promise(ok=>{const run=()=>{Y
 /* Sayfa değişince sırada bekleyen sorgular bırakılır; yeni sayfanın başlıkları beklemeden gelir */
 const ytBosalt=()=>{YTQ.forEach(r=>YTMETA.delete(r.id));YTQ=[]};
 function ytMeta(id){if(!YTMETA.has(id))YTMETA.set(id,ytLimit(()=>fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent("https://www.youtube.com/watch?v="+id)}`,{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json().then(j=>({t:str(j.title,300),a:str(j.author_name,120)})):{yok:r.status===404||r.status===400,kapali:r.status===401||r.status===403}).catch(()=>({})),id));return YTMETA.get(id)}
+/* Dailymotion ve PeerTube sitelerindeki yabancı videoların özgün adı, PeerTube'da küçük kapağı da, sitenin herkese açık bilgisinden okunur */
+const PTH={m:"makertube.net",z:"diode.zone",t:"tube.tchncs.de",l:"tilvids.com",s:"spectra.video"};
+function ptKapak(p,j){const h=PTH[p],ok=u=>new RegExp("^https://(media\\.)?"+h.replace(/\./g,"\\.")+"/[\\w\\-/.]+$").test(u),l=(Array.isArray(j.thumbnails)?j.thumbnails:[]).filter(x=>x&&x.width>199&&x.height<x.width&&ok(x.fileUrl)).sort((a,b)=>a.width-b.width)[0],u=l?l.fileUrl:j.thumbnailPath?"https://"+h+j.thumbnailPath:"";return ok(u)?u:""}
+function vMeta(p,id){if(p==="y")return ytMeta(id);const k=p+id;if(!YTMETA.has(k))YTMETA.set(k,ytLimit(()=>fetch(p==="d"?`https://api.dailymotion.com/video/${id}?fields=title,owner.screenname`:`https://${PTH[p]}/api/v1/videos/${id}`,{credentials:"omit",referrerPolicy:"no-referrer"}).then(r=>r.ok?r.json().then(j=>p==="d"?{t:str(j.title,300),a:str(j["owner.screenname"],120)}:{t:str(j.name,300),a:str((j.channel||{}).displayName,120),r:ptKapak(p,j)}):{yok:r.status===404}).catch(()=>({})),k));return YTMETA.get(k)}
 function ytFill(root){if(!root)return;root.querySelectorAll("[data-yt]").forEach(el=>ytMeta(el.dataset.yt).then(m=>{if(!el.isConnected)return;
  if(m.yok&&el.classList.contains("vcard"))return el.remove();
  const yb=el.classList.contains("yab");
@@ -881,13 +885,13 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="85";
+const SURUM="86";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
  <div class="card"><b>E-Sanayi nedir?</b><p class="sub">Evdeki cihazınızı, arabanızı ya da motosikletinizi tanımanız, kurmanız ve onarmanız için hazırlanmış bir video ve bilgi rehberidir. Hesap açmanız gerekmez, reklam yoktur.</p>
  <div class="ozet" style="margin-top:12px"><div><small>Ev ve yaşam</small><b>${bin(E)}</b></div><div><small>Araba</small><b>${bin(A.t)}</b></div><div><small>Motosiklet</small><b>${bin(M)}</b></div></div><p class="sub" style="text-align:center;margin-top:8px">bölümlerdeki video sayısı</p></div>
- <h2>Videolar nereden geliyor?</h2><div class="card"><p class="sub">Videolar YouTube, Dailymotion ve MakerTube’daki sahiplerinin sayfalarından oynatılır; uygulamaya kopyalanmaz. 33 dakikadan uzun videolar, canlı yayınlar ve kısa dikey videolar alınmaz. Araba bölümünde bazı videolar CarCareKiosk sitesinde açılır.</p><p class="sub">Yabancı videolarda kalın yazı bizim Türkçe açıklamamız, soluk yazı videonun kendi adıdır.</p></div>
+ <h2>Videolar nereden geliyor?</h2><div class="card"><p class="sub">Videolar yedi siteden gelir: YouTube, Dailymotion, MakerTube, diode.zone, tchncs, TILvids ve spectra.video. Her video, sahibinin o sitedeki sayfasından oynatılır; uygulamaya kopyalanmaz. 33 dakikadan uzun videolar, canlı yayınlar ve kısa dikey videolar alınmaz. Araba bölümünde bazı videolar CarCareKiosk sitesinde açılır.</p><p class="sub">Yabancı videolarda kalın yazı bizim Türkçe açıklamamız, soluk yazı videonun kendi adıdır.</p></div>
  <h2>Bilmeniz gerekenler</h2><div class="card"><p class="sub">Bağımsız bir uygulamadır; hiçbir markanın resmi uygulaması değildir, marka adları sahiplerine aittir. Araba arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir ve sizin aracınızda görüleceği anlamına gelmez.</p><p class="sub">Gaz, elektrik ve fren gibi tehlikeli işlerde emin değilseniz yetkili servise başvurun.</p><p class="sub">Araba alt model listesi: Türkiye Sigorta Birliği kasko değer listesi, Aralık 2026 (model yılı 2012–2026).</p></div>
  <h2>Gizlilik</h2><div class="card"><p class="sub">Garajınız, notlarınız, kaydettiğiniz videolar ve masraf kayıtlarınız yalnızca bu cihazda saklanır. Hesap yoktur, reklam veya analiz aracı kullanılmaz. Video kapak resimleri ve oynatıcılar YouTube gibi ilgili sitelerden yüklenir; resmi kayıt bağlantıları ilgili siteyi açar.</p><a href="gizlilik.html">Gizlilik metnini oku ›</a></div>
  ${standalone?"":`<h2>Uygulamayı kur</h2><div class="card">${installPrompt?`<button class="btn" onclick="AR.install()">Cihazıma kur</button>`:`<p class="sub"><b>iPhone/iPad:</b> Safari’de Paylaş → “Ana Ekrana Ekle”.<br><b>Android / bilgisayar:</b> Tarayıcı menüsünden “Uygulamayı yükle” veya “Ana ekrana ekle”.</p>`}</div>`}
