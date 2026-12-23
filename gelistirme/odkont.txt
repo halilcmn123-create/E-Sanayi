@@ -7775,6 +7775,97 @@ aded6aca	1345	lwsjrKmYRWGI	nintendo-famiclone-repair	Nintendo Famiclone Repair
 75d8a352	1066	lo-y5SxYVMtc	snk-neo-geo-pocket-color-fix	SNK Neo Geo Pocket Color Fix
 3ae9e457	777	luonc41YNX30	atari-st-drive-repair-cumana	Atari ST Drive Repair Cumana
 d11eb6a6	634	ld0LuFPc9t0w	logitech-g29-wheel-wobble-repair-guide	Logitech G29 Wheel Wobble Repair Guide
+2f89421e	1583	lmZb8A2jPDAc	como-usar-o-multímetro-mustool-mt108t	Como usar o multímetro: Mustool MT108T na oficina
+c98feae6	215	l5RQDcSwmH1I	qual-escolher-e-como-comprar-o	Qual escolher e como comprar o endoscópio P40
+08c03bf2	1274	lNTiL_RW1clE	como-usar-uma-caneta-de-polaridade-•	Como usar uma caneta de polaridade
+75c80332	772	l1WRem25aQrQ	scanner-obd-no-fiat-conector-3-vias	Scanner OBD no Fiat conector 3 vias: Usando a linha K do ELM-327
+59d71fbb	607	lDRn4qEkVoOI	rastrear-é-só-código-de-falhas	Rastrear é só código de falhas? Verificação dos parâmetros Injeção
+60179b9c	742	lTusjKA8BYSE	review-da-ferramenta-bf200-ediag-para	Review da ferramenta BF200 Ediag para teste de fluído de freio
+4eba8001	652	l2P_uKtNnFCw	review-chave-impacto-elétrica-deko	Review chave impacto elétrica Deko Brushless
+9a450689	545	lESBXAbietJs	facil-cómo-limpiar-un-aire	Facil cómo limpiar un aire acondicionado Mini Split sin hidrolavadora
+b2940849	651	lkK1LGUNzLiU	asi-puedes-conectar-tu-celular-a	ASI PUEDES CONECTAR TU CELULAR A CUALQUIER TELEVISOR SIN CABLES!
+2d63b79e	492	l31wwb3MhhH0	como-hacer-molino-de-carne-y-granos	Como Hacer molino de CARNE Y GRANOS CASERO
+784b4799	904	lUum39gpgdKQ	come-usare-una-moletta-senza-finire-in	COME USARE UNA MOLETTA SENZA FINIRE IN OSPEDALE.
+630f9f8f	1208	lZFZMhIwX_Uo	guida-seghetto-alternativo-il-2-utensile	GUIDA SEGHETTO ALTERNATIVO il 2° utensile per il FAI DA TE
+42285172	622	lZhEPnzlctug	perforare-metallo-guida-e-nozioni-base	PERFORARE METALLO Guida e Nozioni Base con punta HSS
+53598ecf	676	l6hdgVRF50To	prova-test-sega-circolare-duro-pro-aldi	PROVA TEST SEGA CIRCOLARE DURO PRO ALDI
+2badcb93	760	l9mircWlYAaA	unboxing-binario-guida-con-bloccaggio-e	UNBOXING: Binario Guida con bloccaggio e taglio DRITTO / OBLIQUO PARKSIDE
+315859b6	596	lT1PzGlHCIBk	unboxing-e-recensione-compressore-3	Unboxing e Recensione Compressore PARKSIDE PKO 500 A1 LIDL 50 LT part. 2/6
+7822e837	454	l8EU7qvMhH04	unboxing-e-recensione-compressore-4	Unboxing e Recensione Compressore PARKSIDE PKO 500 A1 LIDL 50 LT part. 3/6
+110e4db8	677	lvzq44sBNwcc	unboxing-e-recensione-compressore-5	Unboxing e Recensione Compressore PARKSIDE PKO 500 A1 LIDL 50 LT part. 5/6
+747b0ae6	540	l63apun-7oiE	unboxing-e-recensione-compressore-6	Unboxing e Recensione Compressore PARKSIDE PKO 500 A1 LIDL 50 LT part. 6/6
+b397fc48	1648	la27RVCI1J3A	parkside,-la-dura-verità.-(contenuti	Parkside, La dura verità.
+bf8d659f	1100	l2siBcYHi20U	batavia-vs-vessel-chi-vincerà	Batavia vs Vessel; chi vincerà?
+263c9b87	753	lD_XnyPgoEbM	tutorial-guida-per-realizzare	TUTORIAL GUIDA PER REALIZZARE FILETTATURA IN TRE PASSAGGI a MANO
+84cd712a	926	ljTJGN6IRbAE	come-riconoscere-l'affilatura-perfetta	come riconoscere l'affilatura perfetta
+9e28273f	1143	ltaFIY1Qpe2Y	viti-universali-non-esattamente.-inserto	Viti "universali" ? non esattamente. Inserto plus minus PHSL
+e74cb1cb	964	lal1XLB6WZ1o	comment-entretenir-sa-clé-à-chocs	Comment Entretenir sa Clé à CHOCS Pneumatique Monster KSTools
+36f58b9b	1155	lGP2Vom7w_BQ	astuces-et-erreurs-à-ne-pas-faire	ASTUCES et ERREURS à ne pas faire: MONTAGE et TEST d'une CABINE de SABLAGE
+d722ed31	1229	lgQrEzKsAGlk	💥¡unboxing-autool-dm303-multímetro	¡Unboxing Autool DM303: Multímetro con osciloscopio increíble!
+b556129f	637	lLIHi6uraHOs	test-regolatore-di-giri-220-volt-2000	test regolatore di giri 220 volt 2000 watt
+aee72871	524	lye407bKyavA	lenovo-p2-speaker-replacement	Lenovo p2 Speaker Replacement
+f9e9caf1	641	ll3rSvEOClbw	restauro-antica-lampada-a-petrolio-feuer	RESTAURO ANTICA LAMPADA A PETROLIO FEUER HAND
+7fac0024	854	loOgBzpjxOls	restauro-antico-orologio-a-cartellini	RESTAURO ANTICO OROLOGIO A CARTELLINI
+836f82e1	254	l_4NjbHlqxHU	how-repair-broken-glass-watch,-come	how repair broken glass watch, come riparare il vetro rotto di un orologio
+1ccea099	1423	l3r1Sg8L5oto	disassembly-and-modding-suunto-x6m-2	Disassembly and modding Suunto x6m
+1565db3e	1427	lXt5VGuB70FY	come-colorare-e-decorare-tessuti-guida	Come Colorare e Decorare Tessuti guida tutorial
+7d3f5f3a	888	lBTr7L1rtmjQ	cambiar-radio-de-coche-por-una-con	CAMBIAR RADIO de COCHE por una con PANTALLA ANDROID
+e72bb0d5	948	lKQnmj1q3YAU	conversi-n-de-radio-1-din-a-radio-2-din	CONVERSIÓN de RADIO 1 DIN a RADIO 2 DIN con PANTALLA
+653a98e3	347	l3wNMA8pe3is	c-mo-cambiar-una-radio-en-nuestro-coche	Cómo CAMBIAR una RADIO en nuestro coche 1 DIN
+4acdf46a	170	lzjWD3FZxCRM	✅cómo-👉sacar-radios-👈de	Cómo SACAR RADIOS de Vehículos FORD. Útiles Para Desmontar Radios Ford.
+e2cfd4da	662	ll7GpzF4kbr4	c-mo-instalar-una-c-mara-de-marcha-atr-s	Cómo INSTALAR una CÁMARA de MARCHA ATRÁS en el COCHE
+6ffade96	460	l4lqAtjfmxNk	como-poner-una-dashcam-en-el-coche	COMO PONER una DASHCAM en el COCHE
+870fd211	739	lqw4EyMNnD8E	c-mo-instalar-un-hud-en-el-coche-head-up	Cómo INSTALAR un HUD en el COCHE (HEAD UP DISPLAY) OBD2
+832cbf54	573	lOo-gkgVXdkc	leer-codigos-de-averia-y-borrarlos	LEER CODIGOS de AVERIA y BORRARLOS VAGCOM (VW, Audi, Skoda, Seat...)
+c1e4934b	353	lSru1r1y5ATE	ajuste-amortiguador-trasero-de-moto-akt	Ajuste AMORTIGUADOR trasero de moto AKT adventour 250 (corven 250 zongshen 250)
+a981e440	639	lUgC9TrnO0pk	antipinchazos-para-moto-slime-para	Antipinchazos para moto (slime para neumaticos) (akt adventour 250 - zongshen rx3)
+8df8c5e6	428	l8hXJJvXnDlI	bateria-de-moto-akt-adventour-250	BATERIA de MOTO akt ADVENTOUR 250 - capacitación - AREA81
+4a563f19	777	lKf9WG-OhgCI	frenos-de-moto-akt-adventour-250	FRENOS de MOTO akt ADVENTOUR 250 - capacitación -Area 81
+a4dd15b5	894	llM08odAgnOY	aceite-para-moto-akt-adventour-250	ACEITE para MOTO AKT adventour 250 (zongshen rx3 - CORVEN touring)
+dd56c49e	644	lIQTRnGPtgX4	ruedas-de-moto-akt-adventour-250	RUEDAS de MOTO akt ADVENTOUR 250 - capacitación - Area 81
+679dd9d5	455	lo53R5wovG1g	ajuste-pedal-de-freno-trasero-de-moto	ajuste PEDAL de FRENO TRASERO de MOTO akt ADVENTOUR 250
+a17f5fb0	510	lR1ZkTx0-v3o	como-cargar-una-bateria-de-moto-en-casa	como CARGAR una BATERIA de MOTO en casa
+95e7e969	853	lUT99idYaE4k	como-hacer-un-porta-herrmientas-toolbox	como hacer un PORTA HERRMIENTAS *TOOLBOX* para MOTO
+8668d56d	441	l-Sg8UIJYJX0	como-arreglar-cadena-de-moto-rota	como arreglar CADENA de MOTO rota
+70fd20c2	1079	lvVLS-pOzA4U	como-instalar-exploradoras-a-moto-tvs	como INSTALAR EXPLORADORAS a moto TVS APACHE rtr 160
+4c5df6c1	800	lZoHSbu_JeFM	limpieza-y-restauracion-de-exosto-escape	limpieza y RESTAURACION de exosto / ESCAPE de moto (capitulo 1)
+5ea05dcf	706	lfD-hUR1Toxw	pintura-y-restauracion-de-exosoto-de	pintura y RESTAURACION de exosoto de MOTO (capitulo 2)
+e5356ca7	1005	lsru8bBzggDY	puños-calefactables-para-moto	puños CALEFACTABLES para MOTO
+ed85c36b	858	lwlUVl993rE0	pedal-de-cambios-akt-adventour-250	pedal de cambios akt adventour 250 (zongshen rx3)
+4bc905c3	654	l7CJMv9nqaow	como-reparar-una-fuga-de-radiador-rapido	como reparar una fuga de radiador rapido
+96048b5a	1026	lZN_JW8CSCkg	primera-falla-mecanica-en-moto-de-bogota	PRIMERA FALLA MECANICA - en MOTO de BOGOTA a USHUAIA - dia 45
+888f60fc	655	l0gdaj4JWPKs	4.5坪萬元有找-diy安裝教學全記錄	4.5坪萬元有找｜DIY安裝教學全記錄｜木地板損壞原因｜瘋伍金SPC卡扣地板
+7ac96b86	605	l5psxE0yW8vw	【廚房水槽排水管阻塞】真相大公開	【廚房水槽排水管阻塞】真相大公開 - 買房送管塞
+d1a4ed8a	767	lq5vodQY-XK4	廚房排水皂化通破管	廚房排水皂化通破管｜內視鏡全紀錄｜地基掏空風險
+80ab010e	499	lpSo-vtu4uTw	水龍頭裝到掛彩	水龍頭裝到掛彩｜IKEA恆溫蓮蓬頭DIY安裝
+0b907c42	726	loz0cr8U2VMs	雨水灌進屋內-原來是樹根惹禍	雨水灌進屋內｜原來是樹根惹禍
+3e096595	481	l3k-w-ufouzI	浴室潮濕密不通風	浴室潮濕密不通風｜廁所排風機分段簡易diy
+e6e2e40d	972	lNDBmsTMHHe0	cc字幕-頂樓積水diy處理	CC字幕 - 頂樓積水DIY處理 - 積水處局部整平 - 高壓噴槍清洗
+e013b32c	774	lVXJROVB7TjE	【超硬抖頂樓防水diy	【超硬抖頂樓防水DIY ep2】高壓噴槍全面清洗
+2183516b	644	lhOu5pvKuvCA	【超硬抖頂樓防水diy-2	【超硬抖頂樓防水DIY ep3】底漆、中間塗層施工
+7c2a3fcb	480	lpjS1kwY8Oto	【超硬抖頂樓防水diy-3	【超硬抖頂樓防水DIY ep4】頂樓洩水坡驗收
+407b03b9	425	lzG6awTxYe0c	diy-6	你認為的壁癌？【免打牆 防水壁癌diy】
+21b58ad5	205	l1EH9a708UhE	使用油性底漆要注意	使用油性底漆要注意｜高壓噴槍全面清洗
+f2ff8de0	727	lzy8cl9kwWz4	教你翻新頂樓防水漆	教你翻新頂樓防水漆｜嚴重塊狀剝落防水層
+d31da44c	862	lYEd7glqhpMU	翻新頂樓防水漆2	翻新頂樓防水漆2｜嚴重塊狀剝落防水層
+0d2ae580	607	lrV1XMH1tgvo	防水塗層功能介紹	防水塗層功能介紹｜基本六層防水漆DIY示範
+c23d2b42	55	l3bLvAnBLrSg	超強附著力-簡單diy補土整平	超強附著力｜簡單diy補土整平｜裂痕孔洞修補
+8741648a	411	lwKZr9hcoI9M	diy-4	『低預算』頂樓防水漆DIY
+3da53fe5	240	lS12rxFlvVDQ	木地板泡水修復	木地板泡水修復｜瘋伍金SPC石晶卡扣地板
+dd2ef5da	59	lTY67N2nwnNA	泡水木地板diy修復	泡水木地板DIY修復｜浴室漏水分享
+cd9540dc	630	lBqkRV1FbRQ4	房間木門變形關不起來	房間木門變形關不起來 - 簡易DIY修繕
+636d65f6	174	l7UmBkNPo8KE	diy-3	木門變形關不起來 Diy修繕
+f08c1ffc	786	la1dZWQViBSU	三種bb嵌燈汰換方式	三種BB嵌燈汰換方式｜快速接頭超快速
+93435a02	303	l8j4M4wFIceg	庭園燈太暗解析	庭園燈太暗解析｜IKEA燈具越級打怪｜庭園燈跳電
+f3f33140	480	lAi6MNj0uytw	電源線增設-diy完整教學	電源線增設｜diy完整教學｜wifi監視器畫質好棒
+4532b299	272	lMT7VSmVDFyY	0-diy	0元diy輕鬆解決 洗衣機 髒污 污垢 海帶
+0b674217	265	lgX45iuf7EBA	電燈壞光光不用找技師	電燈壞光光不用找技師｜學會DIY自行車照明系統維修技巧
+e6d33d0d	846	l39d1UxuLpgQ	dyson-hd01-diy	卡一堆毛的 Dyson HD01吹風機 Diy維修
+e4730578	59	lhBYcWQP0J6A	高壓沖洗機漏水維修	高壓沖洗機漏水維修｜內管磨耗DIY更換
+7b538e0d	492	ls6-Byo6xVcA	gogoro-2代遙控器電池更換教學	GOGORO 2代遙控器電池更換教學
+69ab2df3	1150	loeHBJGY1JkY	iphone-後玻璃拆除教學	iPhone 後玻璃拆除教學
+bd2f9bf1	258	lYSq_SbI0Gws	iphonex螢幕拆卸下集	iphoneX螢幕拆卸下集
+acba25df	709	lbdyXdpU08hc	✅👉llaves-combinadas-cortas👈,	LLAVES COMBINADAS CORTAS, como son, para que sirven y como se usan.
 a1d96448	482	lKQf_HpKz3A0	3.stop-lambası-nasıl-değiştirilir	
 5d9b53d4	643	ltOfsnCLiW_o	arka-silecek-nasıl-sökülür-peugeot	
 bcf8e7a5	1011	lA8vKbIuwffo	gaz-kelebek-temizliği-ve-tps-temizliği	
@@ -11574,6 +11665,399 @@ a17addc8	206	lSvSgxLaRmTU	extraction-autoradio-becker-be-2010-sur	Extraction Aut
 aed8f27d	575	lwr6a7jE9CU0	mercedes-w210-e290-dépose-repose	Mercedes W210 E290 Dépose repose injecteur
 27a0081f	291	l_P4c6SaqC20	fr-mb-w210-e290-changement-filtre-a-air	[FR] [MB W210 E290] Changement filtre a air
 f5585ce5	323	l8INNpnck4IU	fr-mb-w210-e290-changement-filtre	[FR] [MB W210 E290] Changement filtre carburant
+2f908e43	173	lzEVVcO55YkY	barulho-de-grilo-na-suspensao-do-corolla	BARULHO DE GRILO NA SUSPENSAO DO COROLLA
+7f617cb7	103	lj4QOQSH3rpc	barulho-na-suspensão-do-corolla-pode-3	BARULHO NA SUSPENSÃO DO COROLLA PODE SE ARTICULAÇÃO DA CAIXA?
+90210320	230	lsC2_Gto8RZ8	barulho-no-freio-do-corolla-3-dicas-de	BARULHO NO FREIO DO COROLLA 3 DICAS DE DEFEITOS QUE PARECE PASTILHA DE FREIO
+7354bdee	517	l0_xhhASMj3s	como-tirar-barulho-de-batido-no-freio-do	COMO TIRAR BARULHO DE BATIDO NO FREIO DO COROLLA
+60ea4cec	275	lalFHv80KUys	como-resolver-barulho-batendo-e-f	Como resolver barulho batendo e fazendo ruído na pastilha de freio do Corolla
+59a92dbe	184	lgCLtHrpoUMY	como-limpar-bico-injetor-de-4-pinos-do	COMO LIMPAR BICO INJETOR DE 4 PINOS DO COROLLA NOVO?
+6e315150	146	lyfOFYbji3ZI	barulho-na-supensao-do-corsa-e-celta	BARULHO NA SUPENSAO DO CORSA E CELTA PODE SER SUPORTE DA BARRA ESTABILIZADORA
+41d2ee6a	711	lC1hhJQvrBiA	barulho-no-cabeçote-do-motor-corsa-pode	Barulho No Cabeçote Do Motor Corsa Pode Ser Tucho Hidráulico
+d7934edf	240	lq1JaqnMF8uY	barulho-do-chiado-na-correia-do	Barulho do chiado na correia do alternador do Corsa
+6769732f	1050	l0PB90SaJPjQ	corsa-celta-nao-passa-marcha-como	CORSA CELTA NAO PASSA MARCHA COMO RESOLVER DE FORMA SIMPLES?
+41e96786	995	l2fn8fBEy9qE	corsa-nao-engatar-a-marcha,-como-resolve	Corsa Nao Engatar A Marcha, Como Resolve De Forma Facil?
+31f70852	262	luEhQeJ4z5pE	como-resolver-alavanca-marcha-do-corsa	Como resolver alavanca marcha do Corsa não passa a 1ª nem 2ª sistema de cabo
+c2cd070d	519	lN9LdDXRiz8c	corsa-não-pega.-pode-ser-defeito	CORSA NÃO PEGA. PODE SER DEFEITO SIMPLES DE RESOLVER!!
+0324a06e	197	lFxEbmTzCAy0	corsa-sumindo-água-pode-ser-o-selo-do	Corsa sumindo água pode ser o selo do bloco
+a4464b30	1289	leCMvDyfoU24	como-colocar-a-bucha-do-agregado-vectra	COMO COLOCAR A BUCHA DO AGREGADO VECTRA ZAFIRA AO VIVO!!
+7ade7191	470	l5z6NpbiEZfM	como-resolver-motor-acelerado-do-vectra	COMO RESOLVER MOTOR ACELERADO DO VECTRA ZAFIRA?
+1e03b88b	120	lLbluJH-wsIs	barulho-na-suspensão-do-corsa-vectra	BARULHO NA SUSPENSÃO DO CORSA VECTRA ZAFIRA!
+148bbdb6	320	lFnCrHYqfJSA	barulho-na-suspensão-do-logan-pode-ser	Barulho na suspensão do Logan Pode ser a ponteira de direção
+e3009e54	230	lNyAIbJvKzy8	como-fazer-diagnóstico-de-ignição	COMO FAZER DIAGNÓSTICO DE IGNIÇÃO VELA BOBINAS E BICO INJETOR NO MOTOR H4M DO LOGAN 2017?
+481b42a4	1226	l2mhsB2tFA6k	barrulho-na-caixa-de-marcha-do-sandeiro	BARRULHO NA CAIXA DE MARCHA DO SANDEIRO ?
+7c8d1408	1969	l8-8FQ3ot7Eo	sandeiro-com-barulho-muito-alto-ta-sem	SANDEIRO COM BARULHO MUITO ALTO TA SEM ÓLEO!
+827fe37a	870	lAkpUTfo2ono	sandero-carbonizado-com-borra-como	SANDERO CARBONIZADO COM BORRA COMO ACONTECE ISSO?
+5845d1d4	385	lLPWM45tk7mk	sandeiro-nao-pega-,-chicote-queimado-da	SANDEIRO NAO PEGA , CHICOTE QUEIMADO DA BOMBA DE COMBUSTIVEL
+5a934041	1015	lRKrleWnojRc	simulação-temperatura-com-década	Simulação temperatura com década resistiva • Teste resistor arrefecimento Sandero 1.6 2016
+b527d18f	585	lbfKmgdIjVsg	como-colocar-correia-dentada-do-motor	COMO COLOCAR CORREIA DENTADA DO MOTOR K4M DE FORMA FÁCIL?
+ab8c1338	652	lnJUUNqVdhDY	após-a-troca-de-velas-e-injetores-o	Após a troca de velas e injetores o motor volta a falhar: Teste vedação Clio
+9d6477af	518	lzk11U-TU5V4	localização-e-funcionamento-cânister	Localização e funcionamento cânister Renault Clio
+265e49be	1045	lAydk2PNMEHc	kangoo-com-dificuldade-de-pegar-como	Kangoo Com Dificuldade De Pegar Como Saber Defeito Na Bomba
+041a7ff5	156	lPVs-njgYdek	barulho-na-suspensao-batendo-do-fluence	barulho na suspensao batendo do fluence quando passa no buraco
+f55b82da	1512	l3_xy2E09n0s	bravo-não-pega,-chegou-no-guincho	Bravo não pega, Chegou No Guincho Diagnóstico ao vivo, parte 1
+f51baec1	999	lYComgcP24OI	bravo-não-pega-pode-ser-arranque-live	Bravo Não Pega Pode Ser Arranque Segunda Parte
+ec35f806	264	ljKNEc0qYZZs	posição-do-coxim-do-amortecedor-do	Posição do coxim do amortecedor do Bravo veja como montar
+711b12f3	1285	lCiE8yQIzT8Y	como-resolver-marcha-lenta-irregular-do	COMO RESOLVER MARCHA LENTA IRREGULAR DO SIENA FORMA SIMPLES
+f126f5f6	390	lt3W1KSDcAHE	siena-falhando-consumindo-resetando-o	Siena Falhando Consumindo Resetando O Código Defeito P0300
+6d43651c	584	lBLsumxAutYk	palio-não-pega-pressão-da-bomba	Palio Não Pega Pressão Da Bomba Combustível Parte Dois
+182687fd	1160	l1v52aOAdwI0	palio-não-pega,-não-funciona-há-8	Palio Não Pega, Não Funciona Há 8 Meses
+7d1ef20e	145	lA-EqVcHnNC0	barulho-no-eixo-traseira-do-palio-2	BARULHO NO EIXO TRASEIRA DO PALIO WEEKEND!!
+79c338bb	234	lcEdUlXgRDrQ	falha-cânister-e-aquecimento-sonda-no	Falha cânister e aquecimento sonda no Palio - Cuidado com aterramento!
+c9ef74ab	219	l_G7G3ItNzWc	eletro-ventilador-liga-mas-não-esfria	Eletro-ventilador liga mas não esfria • Fiat Fiasa
+e456f1c8	874	l5Rz2JTSOdtk	correia-dentada-e-bomba-d'água-fiat	Correia dentada e bomba d'água Fiat Fire 1.0
+f178c97b	254	lCDL-UEYedso	quando-o-uno-perde-a-força,-o-que-pode	Quando o Uno perde a força, o que pode ser?
+434b12c0	1000	lYqHDcnEPP6M	uno-fire-perdendo-potencia-ou-fraco-pode	uno fire perdendo potencia ou fraco pode se sonda lambda
+138f9367	165	lVJtQzs81xNw	cabo-de-embreagem-novo-uno-quebrando	cabo de embreagem novo Uno quebrando direto defeito recorrente
+753e8e7f	693	lynmVNIdsqXI	bomba-uno-mille-•-tem-pressão-mas-o	Bomba Uno Mille • Tem pressão mas o carro não anda!
+7917158e	767	l2bPVdhPfTus	consumo-alto-no-uno-fire-flex-•-teste	Consumo alto no Uno Fire Flex • Teste de vedação e cânister
+2fe43592	336	lbgk88RlKxEg	teste-corrente-e-rotação-da-bomba	Teste corrente e rotação da bomba combustível com pinça CC65 no Uno
+295c098c	394	ln3i7z-Q6eIY	não-marca-combustível-no-uno-way	Não marca combustível no Uno Way - Diagnose de sensor de nível e painel
+d18b1473	728	lGoq4z6e4sYI	uno-mille-ex-com-rotação-alta-e-não	Uno Mille EX com rotação alta e não achavam a falha
+7a8a3334	445	lFSUkuBC_O4c	como-testar-a-primeira-velocidade-do	Como testar a primeira velocidade do eletro ventilador da linha Fiat • Novo Uno
+8da80db6	1420	l2GCpcp8U_jU	como-resolver-ford-ka-paea-de-acelerar,	COMO RESOLVER FORD KA PARA DE ACELERAR, PODE SER O TBI??
+63db7c12	351	lURxzGFrPCM4	teste-sensor-nível-ford-ka-sel-1.5-•	Teste sensor nível Ford KA SEL 1.5 • Década resistiva
+b19d6846	268	lcK5W-dKWzE0	fiesta-marcha-lenta-irregular-e-morrend	FIESTA MARCHA LENTA IRREGULAR E MORRENDO FAZENDO BARULHO NO CORPO DA BORBOLETA
+828f07ac	646	lD4J4BIuCbuY	fiesta-não-desenvolvem-velocidade-veja	Fiesta Não Desenvolve Velocidade Veja O Defeito Diferente
+6d5d90ca	1909	lw7Nwkvka4Og	ford-fiesta-defeito-no-atuador-de	Ford Fiesta - Defeito no atuador de embreagem
+cf93bb9b	334	lmzE0J9PH_KE	como-resolver-marcha-lenta-irregular-2	COMO RESOLVER MARCHA LENTA IRREGULAR DO MOTOR ZETEC?
+8584c9cb	662	lQVG9UWb1I48	como-testar-atuadores-lenta-ford-zetec	Como testar atuadores lenta Ford Zetec Rocam
+9331a28d	411	lvp8eBceIX2Y	aquecimento-•-fiesta-sigma	Aquecimento • Fiesta Sigma
+829ce60d	301	lzjS3TX1qB3w	pontos-da-correia-dentada-sigma-1.6-•	Pontos da correia dentada Sigma 1.6 • Com variador de fase
+838cf381	299	lo7E5VzxX4FI	como-regular-pedal-embreagem-do-escort	Como regular pedal embreagem do Escort quando ela baixa
+2405dd25	1308	l-iY4EeqsuZk	cruze-falhando-saindo-fumaça-na-2	CRUZE FALHANDO SAINDO FUMAÇA NA DESCARGA COMO RESOLVER
+58e7c837	207	lOCOgZRA_10E	motor-ecotec-do-cruze-defeito	MOTOR ECOTEC DO CRUZE DEFEITO INTERMITENTE DESLIGA NO SINAL, LENTA IRREGULAR
+1c3cd5e8	149	lY_1f-E417RU	barrulho-toc-toc-na-suspensão-honda-crv	BARULHO TOC TOC NA SUSPENSÃO HONDA CRV PODE SER AMORTECEDOR?
+f2e416d2	239	lXAnhB3Y8W3E	honda-civic-2013-superaquecimento	Honda Civic 2013 - Superaquecimento causado pela bomba d'água
+cf0c1d87	265	lHvzuP7hO_Yc	defeito-bomba-dágua-honda-civic	Defeito bomba dágua Honda Civic
+10ee4925	1669	lNfOncOBy1BM	ligações-e-teste-ventilador	Ligações e teste ventilador arrefecimento Honda • New Civic
+56523071	229	l3HLfFwIoHZE	teste-vazão-bicos-injetores-v127-bass	Teste vazão bicos injetores V127 BASS ● New Civic
+3539895f	123	lghYS_3TQu-Q	como-tira-a-bucha-dianteira-da-balan-a-d	Como tira a bucha dianteira da balança do sonata?
+814ecd42	325	lH0yNhXCETc4	como-saber-se-a-junta-está-queimada	Como saber se a junta está queimada: Endoscopia Kia Cerato
+a8d7450a	257	lWwtc_jmSoQo	coxins-motor-suportes-motor-•-jeep	Coxins Motor - Suportes Motor • Jeep Compass
+c99210a2	355	l7OwQ3LdysBs	localização-resistor-ventilador	Localização resistor ventilador interno - C4 Pallas
+2e09af79	251	l5STdjXbutts	ligações-eletro-ventilador-up-mpi-•	Ligações eletro-ventilador UP MPI • Falso negativo
+e1cde2ad	361	lsfGaufRQ84c	como-tensionar-a-correia-da-bomba	Como tensionar a correia da bomba d'água do VW EA-211
+f47e3b7f	443	lo55mwvI27K8	como-saber-descobrir-defeito-na	COMO SABER DESCOBRIR DEFEITO NA SUSPENSÃO COM UMA ESPÁTULA DE QUALQUER CARRO?
+85aa13de	442	lmXrDYtBP4RA	como-saber-se-seu-amortecedor-do-seu	COMO SABER SE SEU AMORTECEDOR DO SEU CARRO TA COM PROBLEMA
+39dd4006	248	lvtMPyAAd_Mw	como-saber-identificar-um-barulho-na	Como saber identificar um barulho na Suspensão que Parece Pivô mas é Amortecedor
+55d18f81	162	lUKLY8pKhujc	como-evitar-que-o-amortecedor-do-carro	COMO EVITAR QUE O AMORTECEDOR DO CARRO DANIFICAR E ESTRAGAR RÁPIDO?
+83320e4f	152	lua1GewAcTtM	barulho-na-suspensão-do-carro,-rangido	BARULHO NA SUSPENSÃO DO CARRO, RANGIDO FAZ QUANDO ANDA BARULHO, DEPOIS PARA
+766d4ac8	123	lCKoe8vMRR88	barulho-na-suspensão-buraco-está	Barulho na suspensão buraco pode ser batente do amortecedor ou Coxim
+eb076682	987	lLFbhu2K4OaQ	barulho-no-freio-quando-pisa-pode-ser	Barulho No Freio Quando Pisa Pode Ser
+2b4804e3	169	l6Jznh9eN2hY	barulho-no-freio-após-chuva	Barulho no freio após chuva
+17c14b6b	182	lNjd72hEHY9E	barulho-que-faz-a-pastilha-quando-ta-no	BARULHO QUE FAZ A PASTILHA QUANDO TA NO FERRO? EVITE DESGASTE NO DISCO!!
+3f599853	141	lg_u0qkRsg6c	como-sabe-o-tamanho-do-disco-de-freio	COMO SABE O TAMANHO DO DISCO DE FREIO SEM TIRAR DO LUGAR?
+52a09291	194	lUCvJauSGLp4	como-evitar-estragar-o-freio-abs	COMO EVITAR ESTRAGAR O FREIO ABS?
+953a5f19	1500	l-Vd6HVl8QhE	como-fazer-sangria-de-oleo-freio-celta	COMO FAZER SANGRIA DE OLEO FREIO CELTA?
+0bd7f18c	419	lqOpjgEjaWWE	piso-no-freio-o-carro-acelera-ou-morre	Piso No Freio O Carro Acelera Ou Morre Pode Ser Hidrovácuo
+d5ae40e4	810	lPDjO7qlY4fg	barulho-na-roda-nas-manobras-defeito	Barulho Na Roda Nas Manobras Defeito Difícil De Descobrir
+26888fd8	198	l_XPZZfnnpOk	barulho-na-correia-dentada-e-saind	BARULHO NA CORREIA DENTADA E SAINDO FUMAÇA TENSOR DA CORREIA NOVO COM DEFEITO
+603c8401	200	lS63EMaB6OGI	como-saber-que-o-tensor-automatico-da	COMO SABER QUE O TENSOR AUTOMATICO DA CORREIA DENTADA TA COM DEFEITO
+5ab3a5b8	346	l_B_Z171IZfs	barulho-na-bomba-d'água-do-gol-quase	Barulho Na Bomba D'água Do Gol Quase Arrebentou A Correia
+15b95b06	396	l_5Y76X8qWFI	bateria-com-defeito-corre-risco-de	Bateria com defeito corre risco de danificar o motor e a injeção do carro
+1bf128a8	368	lZ84ZKIt29JQ	teste-bateria-lancol-micro-200	Teste Bateria - Lancol Micro 200
+be462277	336	lTmx27CFpKDU	teste-de-bateria,-partida,-carga-e	Teste de bateria, partida, carga e aterramento
+bed7bb6d	613	lX1aOp1Qters	teste-de-bateria-digital-barato-•	Teste de bateria digital barato • BM550 Kingbolen
+0e58a66e	1166	lv_3Exbcul00	o-que-é-cca,-c20,-rc25,-din,-60ah-•	O que é CCA, C20, RC25, DIN, 60Ah
+be953c42	655	lRx_KbSSkZKg	como-descobri-barulho-vindo-da-correia	COMO DESCOBRI BARULHO VINDO DA CORREIA DO ALTERNADOR ?
+e60fcac0	628	lqDJdSbUv-VI	teste-de-alternador-e-consumidores	Teste de alternador e consumidores
+e71039f1	792	lDimEHKWNnog	teste-de-alternador-fora-do-carro-•	Teste de alternador fora do carro
+b2d5193c	1880	lAx7wrIpmeqo	carro-com-motor-fervendo-sumindo-água	CARRO COM MOTOR FERVENDO SUMINDO ÁGUA JOGANDO ÁGUA PARA FORA DO RESERVATÓRIO
+4dff26d9	217	lkBKOZovrpgA	carro-sumindo-água-no-motor-em-uma	Carro sumindo água no motor em uma subida
+53560fb3	246	lRyZecfmUsvM	como-saber-que-o-cabeçote-do-motor-ta	COMO SABER QUE O CABEÇOTE DO MOTOR TA COM DEFEITO?/ 2 DICAS DE TESTE!!
+0dc32be6	266	lfd4dc3ppHOw	como-saber-se-o-cabeçote-ta-com-defeito	COMO SABER SE O CABEÇOTE TA COM DEFEITO POS RETIFICAR
+099a547a	214	lxst3iUkO4Qc	motor-ap-falhando-pode-ser-junta-d	MOTOR AP FALHANDO PODE SER JUNTA DO CABEÇOTE QUEIMADA!!
+2645cfbb	570	lwp9Kpo2FTsM	vapor-de-água-na-tampa-do-óleo-•	Vapor de água na tampa do óleo • Junta queimada?
+f3fa9d78	1202	lmr8Q8zTLUdc	água-no-anti-chamas-é-defeito	Água no anti-chamas é defeito?
+96f8f867	574	lcsXSIYB1Wh4	verificação-planicidade-bloco-motor	Verificação planicidade bloco motor • Tracker
+30deec28	376	lytgmr8hZEFE	como-fazer-a-limpeza-da-agua-do	COMO FAZER A LIMPEZA DA AGUA DO ARREFECIMENTO DO MOTOR DO CARRO
+45820eac	177	loCjyjozyZrk	como-fazer-limpeza-da-agua-do-radiador	COMO FAZER LIMPEZA DA AGUA DO RADIADOR?
+e3603e5e	254	lFeo1IAS6i0Q	como-limpar-o-radiador-do-carro-de-forma	COMO LIMPAR O RADIADOR DO CARRO DE FORMA FACIL?
+5297be9c	163	lOdFSw44-YWg	como-tava-sujo-radiador-do-motor-ca	COMO TAVA SUJO RADIADOR DO MOTOR CARRO?
+8ed77170	835	laZRhxEGx5Gk	cuidado-com-aditivos-de-radiador	Cuidado com aditivos de radiador falsificados! Desconfie de preço baixo.
+7e5c7f1c	1549	ldQh4SEvNy0g	produtos-veda-radiador,-limpeza-de	Produtos veda radiador, limpeza de arrefecimento e manutenção
+2011602d	1549	lOaEIu3lgwXE	erosão-arrefecimento-motores-•-vw	Erosão arrefecimento motores • VW EA111
+7673c4da	126	lR1ilK-sVeic	como-descobrir-vazamento-de-oleo-no	COMO DESCOBRIR VAZAMENTO DE OLEO NO MOTOR E MUITO MAIS COM CÂMERA?
+97855ac7	185	lkYSyP3vuQ9Y	só-vaza-na-garagem-óleo-do-motor	Só vaza na garagem - Óleo do motor?
+5fe33772	274	lyAI8cy1G6fI	antichama-do-motor-os-defeito-que-causa	ANTICHAMA DO MOTOR OS DEFEITO QUE CAUSA ESTA PEÇA
+10c053cb	1133	lCYhMfgFY0h4	antichama-qual-os-defeito-que-causa-n	antichama qual os defeito que causa no motor do carro
+f0262c87	493	l3JmE21T9AEM	como-tira-fumaça-do-motor-que-ta	COMO TIRA FUMAÇA DO MOTOR QUE TA BAIXANDO ÓLEO DE FORMA ECONÔMICA
+6958749d	399	l-OiYNvGgKW0	como-saber-que-o-defeito-ta-no-bico	Como saber que o defeito ta no bico falhando Motor do carro
+15cb0ab4	845	luJUq_hrbhyo	honda-falhando-defeito-no-bico-vamos-ver	Honda Falhando Defeito No Bico Vamos Ver Se Vai Resolver
+05f59e22	664	l3IWTFdvTBis	limpar-injetor-•-gotas-homeopáticas	Limpar Injetor
+3bb737cb	347	lxX00Lct5Xgg	pwm-no-injetor-•-destravando-injetor	PWM no injetor • Destravando injetor (asiático)
+2c5d9d02	943	lK-E7E64lr_A	teste-de-vazão-injetores-com-lb25000-x4	Teste de vazão injetores com LB25000/x4
+133e01ea	292	l-s8de56v6Zk	como-saber-se-o-catalizador-do-carro-ta	Como Saber Se O Catalizador Do Carro Ta Com Defeito Atraves Das Sondas
+0b302cf5	157	lXukritsKe8Q	teste-sonda-lambda-•-caneta-digital	Teste sonda lambda • Caneta Digital
+515787c9	480	lnkHH6vFHQhs	sobe-giro-carro-não-anda-pode-ser	Sobe Giro Carro Não Anda Pode Ser Embreagem Dicas De Defeito
+014a38e8	119	lKHAMkTPmN1w	como-saber-que-homocinetica-do-seu-carro	COMO SABER QUE HOMOCINETICA DO SEU CARRO TA COM BARULHO DEFEITO?
+939a98fc	550	lfm0mUIHS924	como-descobrir-chicote-quebrado-de-forma	Como descobrir chicote quebrado De forma fácil?
+2611c55c	1214	lnDIX0bZBVHE	diferença-do-relé-injeção-para-relé	Diferença do relé injeção para relé comum • Testes de relés
+4c3a3672	850	lNYVp-zFhe8g	luz-de-óleo-de-motor-acesa-do-carro-o	Luz De Óleo De Motor Acesa Do Carro O Que Fazer Dica
+e93ef614	117	lMd8gZgXSW_w	como-sabe-que-o-termostato-do-ar	COMO SABE QUE O TERMOSTATO DO AR-CONDICIONADO DO CARRO TA COM DEFEITO?
+db156418	209	lAk3gqlg8WcU	como-fazer-conexão-de-mangueira-de-ar	COMO FAZER CONEXÃO DE MANGUEIRA DE AR-CONDICIONADO?
+2a2f9431	498	lZmxp4PyULow	renault-com-ar-digital-só-fica-quente!	Renault com ar digital só fica quente! Como forçar o direcionador para o frio.
+ded5deea	580	l8rA3B4rGI_E	alinhamento-com-linha-teste-de-rodagem	Alinhamento Com Linha Teste De Rodagem Ao Vivo Parte 3
+879921f0	308	lKyIRvBb34r0	como-testar-solenoide-do-câmbio	COMO TESTAR SOLENOIDE DO CÂMBIO AUTOMÁTICO?
+651abd99	290	lLCevG1sfuzk	como-limpar-motor-do-carro-em-casa	COMO LIMPAR MOTOR DO CARRO EM CASA?
+f357ae77	179	lQw6CVbvYl2s	como-tira-de-forma-fácil-a-ferramenta	COMO TIRA DE FORMA FÁCIL A FERRAMENTA QUE CAI DENTRO DO MOTOR?
+442eacca	194	lteCMOkGDCy0	como-tira-parafuso-e-porca-espanada-de	COMO TIRA PARAFUSO E PORCA ESPANADA DE FORMA FACIL?
+ce0c07db	276	lQypUMXXlChU	endoscopia-de-cilindro-•-defeito-grave	Endoscopia de cilindro • Defeito grave nas válvulas
+ed17b8e9	171	lNCOFPv17z-A	cheiro-de-combustível-como-encontrar-a	Cheiro de combustível? Como encontrar a origem!
+0e4167c5	889	lzANfX3dl19I	função-e-funcionamento-do-cânister	Função e funcionamento do cânister • Citroën
+8960ee61	245	lj-b-jjScDjU	aplicação-de-lâmpadas-automotivas	Aplicação de lâmpadas automotivas
+9e0b9522	1217	lyjjHCajrtTM	como-assim-o-motor-aqueceu-sem-a	Como assim o motor aqueceu sem a válvula termostática?
+00d91bbd	226	lpURFsxhK6I0	como-saber-se-o-motor-possui-válvula	Como saber se o motor possui válvula termostática e se ela veda
+f6ecec07	725	lpZHHpdVUtwE	como-testar-o-resistor-de-primeira	Como testar o resistor de primeira velocidade do radiador
+40995b1c	1040	lBVAzoMPDoWo	teste-do-resistor-do-eletro-ventilador	Teste do resistor do eletro-ventilador de arrefecimento
+1b87d560	800	l0R16hDnzZFI	bomba-de-combustível-teste-de-corrente	Bomba de Combustível: Teste de corrente e rotação no osciloscópio, pressão e vazão
+48b61605	1808	l-aLNfU3NE9A	teste-de-bomba-de-combustível-e-relés	Teste de bomba de combustível e relés auxiliares
+7f88ab7f	871	lgdIZkC5z7u4	não-marca-combustível-como-trocar-o	Não marca combustível? Como trocar o sensor de nível
+0033cf9b	141	l5l7FVzWM2nA	código-de-falha-de-sensor-de-rotação	Código de falha de sensor de rotação e o defeito era no motor de partida!
+f349b521	365	lex28GyY3Bv0	vw-não-dá-partida-•-cilindro	VW não dá partida • Cilindro Ignição não leva comutador à linha 50
+5e92afda	1323	lfMKCnLhWCTE	vw-fox-com-defeito-intermitente-de	VW Fox com defeito intermitente de partida - Testes de aterramento, bateria e motor de arranque
+679b5ee4	1186	lkYeV4NMtr4M	teste-de-bobinas-vw-usando-pulso-pwm-com	Teste de Bobinas VW usando pulso PWM com ZK-PP2K
+afe828f3	367	lvLcKsCuVbc4	falta-de-positivo-na-bobina-vw-•	Falta de positivo na bobina VW • Voyage, Saveiro, Gol GV
+41e0cc28	224	lOwiER3F6Swg	teste-de-corpo-de-borboleta-com	Teste de corpo de borboleta com multímetro
+bab5b02e	1433	lsJ0nv72KziQ	teste-de-corpo-borboleta-na-lb40000-gdi	Teste de Corpo Borboleta na LB40000/GDI-LCD
+2841008f	533	l9oiYs8cbpo0	teste-limpador-traseiro-linha-vw-gvi-na	Teste limpador traseiro linha VW GVI na bancada
+1cc98d1b	506	lHyHdM0gYAx0	retrovisor-elétrico-não-funciona-um	Retrovisor elétrico não funciona um sentido: Como resolver - VW Fox
+b5966b6e	326	lQsLMP8oaAJ4	ruído-ao-virar-o-volante-•-linha-vw	Ruído ao virar o volante • Linha VW
+ad9e2d32	1109	cf89281728bb117db9d74b69bd498d2dd	Como-Alinear-Tu-Coche-En-Casa-Bien-Explicado-!	Como Alinear Tu Coche En Casa Bien Explicado !
+ecd72dc7	1061	l8RdqFy4F4AQ	como-cambiar-amortiguadores-y-espirales	Como Cambiar Amortiguadores y Espirales Suspensión
+81f19f50	664	lh9U5wBgJEO4	como-solucionar-consumo-de-agua-del	Como solucionar consumo de AGUA Del vehículo coche carro
+255edb6a	998	c9af228431799d4833e6094f04bc4682b	555	COMO LIMPIAR EL DEPOSITO DE GASOLINA DEL COCHE MUY FACIL!
+67588a30	332	lHuBz-vJHLR0	rodius-🚙-changement-du-filtre-à-air	Rodius Changement du Filtre à air Moteur
+68a5fa58	448	l-hr21lp6huM	rodius-🚙-remplacement-du-filtre-à	Rodius Remplacement du Filtre à Gasoil
+b8434df4	1020	ljYTfxNaZyXM	vidange-avec-nettoyant-prévidange	Vidange avec Nettoyant Prévidange - Rodius entretien des 180000 km
+c9a31fe4	917	l2jp2SLSGwR0	rodius-🚙-recherche-d'un-bruit-👻	Rodius Recherche d'un Bruit Fantôme
+a7190447	434	l5Ebbv2p1DnU	rodius-🚙-démontage-du-tableau-de	Rodius Démontage du Tableau de Bord
+24caef26	451	ly-Pseu7XEKk	rodius-🚙-graissage-des-arbres-de	Rodius Graissage des Arbres de Transmission
+0033284f	767	lSd-GKfkSIYc	rodius-🚙-vibrations-freins-2	Rodius Vibrations Freins Arrière Tentative de Résolution 2/3
+427f20e1	1220	ligimC3_dQjE	rodius-🚙-vibrations-freins-3	Rodius Vibrations Freins Arrière Résolution ?? 3/3
+11349d6d	1256	lRU-syxTrRws	rodius-🚙-vidange-boite-de-vitesses	Rodius Vidange Boite de Vitesses Automatique
+11fe929a	1516	lVtYwkpilVWk	☠️-rodius-bva-morte-☠️	Rodius BVA Morte ? Vérification TCU & Vidange P0700 P2203 P2300 partie 1/2
+72959985	342	l6PdH_Q4-8Ls	rodius-🚙-vidange-boîte-de-transfer	Rodius Vidange boîte de Transfer
+a107ea6f	677	lzjJUUx5DyIw	rodius-🚙-vidange-des-ponts-🌉	Rodius Vidange des Ponts (Différentiels)
+ae08d054	442	lAWfzAviuUJA	✅-nettoyage-de-l'intercooler-🌡-du	Nettoyage de l'INTERCOOLER du Rodius
+6dcfa109	949	loLOJEfUXNuw	❄️-réparation-climatisation-3	Réparation CLIMATISATION Rodius 1/4
+541cbe70	1409	lar2rYRZz5JY	❄️-réparation-climatisation-❄️	Réparation CLIMATISATION Rodius 2/4
+66c8a9af	1420	l2d960YvsZuo	❄️-réparation-climatisation-2	Réparation CLIMATISATION Rodius 3/4
+800ad52f	867	llIcwSJHTn4E	❄️-réparation-climatisation-4	Réparation CLIMATISATION Rodius 4/4
+bdce907b	1067	lhSOkyQCHO-k	🚙-rodius-🚙-train-arrière-ep.-2	Rodius Train Arrière Ep. 2
+ab2e376c	1915	ljqMsoCTcs6M	🚙-rodius-🚙-train-arrière-ep.-3	Rodius Train Arrière Ep. 3
+a296c3e8	1280	ljOJAuaXFoko	🚙rodius-🚙je-descends-tout-!-😜	Rodius JE DESCENDS TOUT ! Train Arrière Ep.4
+07fafcc3	1628	lA3FdlNhOHdo	🚙rodius-🚙-explosion-💥de-moyeu	Rodius Explosion de moyeu Train Arrière Ep.5
+fe5ae2f6	1757	ltp8h1hp9-0I	🚙rodius-🚙coupage-de-têtes-🔪et	Rodius Coupage de Têtes et traitement de la rouille du châssis Train Arrière Ep.6
+f2cabe85	938	lSTqZU3KMhKw	🚙rodius-🚙moyeu-cassé-réparation	Rodius Moyeu cassé: réparation ou remplacement Train Arrière Ep.9
+36179e01	1152	lg_-LHLtBPO8	🚙rodius-🚙faire-un-parallélisme	Rodius Faire un parallélisme chez soi, possible Train Arrière Ep. 11
+66087f98	1653	ludviaWB4p34	🔊-rodius-autoradio-📻-android	Rodius Autoradio Android Double DIN + Caméra de Recul partie 1 / 3
+04875761	1788	lzbflCGxWbsI	🔊-rodius-autoradio-📻-ecran	Rodius Autoradio Ecran plafonnier + Caméra de Recul partie 2 / 3
+9c1e0997	1129	l2dTGZj3xRp4	🔊-rodius-autoradio-📻-multiprise	Rodius Autoradio multiprise allume-cigare + USB + Ecran partie 3 / 3
+f2452410	1711	lQhLG7SYQnIQ	ssangyong-rexton-2004-fallo-motor-4x4	SSANGYONG REXTON 2004 FALLO MOTOR 4X4 MUSICA
+869072ee	195	l_TsgXhpQDQU	comment-soulever-sans-danger-une-tesla	Comment SOULEVER SANS DANGER une TESLA MODEL 3
+fc8ac4c5	174	lSqA6TXWvI6U	comment-entretenir-les-freins-avant-sur	Comment entretenir les FREINS AVANT sur Tesla Model 3
+351b45b9	205	lgwaOpdC6ixM	comment-entretenir-les-freins-arrière	Comment entretenir les FREINS ARRIÈRE sur Tesla Model 3
+fbf834b4	1907	lnO71zdXCA3w	4-ans-déjà-!-c'est-le-moment-du-bilan	4 ANS DÉJÀ ! C'est le moment du BILAN: C.T. Tesla Model 3 ( 110 000 km )
+7c57eeca	1827	lKzt4_UxLvEQ	traiter-les-bas-de-caisse-contre-la	Traiter les Bas de Caisse contre la Rouille
+383fb136	719	lXAKcTrtOH6M	tesla-model-3-y-un-problème-de	Tesla Model 3/Y: un PROBLÈME DE CONCEPTION du train avant ?
+4faac0c0	1076	lrbps18g_UDI	fin-de-la-saga-🙄-sur-les-freins-à	? FIN ? de la saga sur les freins à tambour de la Mustang ?
+89c91c0e	714	l_94wMcaje98	😡-ford-mustang-🐎-probleme-freins	Ford Mustang PROBLEME: Freins Arrières qui CHAUFFENT !
+fd3c8dd5	841	lf4h-aPep_UQ	🐴-mustang-🖌-peinture-des-freins	Mustang Peinture des Freins: Etriers et Tambours
+ec7afcbc	1171	ljMnu253j-Ng	encore-un-échappement-💨-pour-la-ford	Encore un Échappement pour la Ford Mustang
+1f4d335f	1796	l7goqBpPlzbY	✅-ford-mustang-🐎-changement-du	Ford Mustang Changement du Tuyau d'Echappement
+bf706b1a	1140	l2mEvMtEvzTQ	♨️-ford-mustang-1988-🐎-joint-de	Ford Mustang 1988 Joint de Cache Culbuteurs
+a4f0d69c	762	lU8nN13zk7h8	🐴-mustang-🐴-test-pression-essence	Mustang Test Pression Essence Rail d'Injection
+ecf6c5a4	867	l5JH1R6HxPMs	🐴-mustang-🦄-changement-de-la-pompe	Mustang Changement de la Pompe à Essence 2/3
+f5e65ead	1196	lUpCxQuS6BBs	🐴-mustang-🦄-changement-de-la-3	Mustang Changement de la Pompe à Essence 3/3
+026ac916	1245	lfLhL5gfp_uw	je-descend-le-réservoir-d'essence-💥	Je descend le RÉSERVOIR d'ESSENCE projet Ford Moistang
+d447d553	1633	lKWpJxFIC7zQ	⚙-ford-mustang-🐴-vidange-boite-de	Ford Mustang Vidange BOITE de VITESSES et Différentiel
+97641f0d	1745	lxylW2f-3GW8	🐎-embrayage-mustang-1-3-🛠	Embrayage Mustang 1/3 démontage
+4c7c6f8a	485	liPgsxkcF9y8	🐎-embrayage-mustang-2-3-🛠	Embrayage Mustang 2/3 nettoyage
+46c242c3	146	ltH446iP55Sg	✅-changement-engrenages-du	Changement Engrenages du Différentiel 7.5" Ford Mustang ⏩ version courte
+7e61b9f9	1344	lo2QVwu3oiww	la-mustang-ne-répond-plus-!-jeu-de	La Mustang ne répond plus ! Jeu de malade dans la direction...
+b448c9d5	937	ll4C5Kpip0E8	🦄-ceci-n'est-pas-un-tuto-😛	Installation de Verins de Capot pour la Mustang
+ac82134f	1943	lea5M1SNup4Y	je-corrige-mes-erreurs-🤦🏻-sur-le	JE CORRIGE MES ERREURS sur le moteur de la Twingo
+6cc3536e	1530	lFBYGK2-tTyo	✅parallélisme-de-sa-voiture-chez-soi	PARALLÉLISME de sa Voiture chez soi avec l'outil TRAKRITE Twingo
+69c85ce9	650	lu8D-quoQRAQ	réparation-carrosserie-twingo-aile	Réparation carrosserie Twingo aile arrière rouillée
+5fd3f00a	551	lep2fc5OaknM	twingo-aile-arrière-rouillée	twingo aile arrière rouillée
+5f5a8535	413	lQBMeLvdH9pw	réparation-bas-de-caisse-twingo	réparation bas de caisse twingo
+fee6cc3c	856	l4i6MfAY2F5U	tuto-vidange-et-purge-liquide	TUTO vidange et purge liquide refroidissement twingo C3G
+300a294e	1005	lGJT4-sOStpw	💥💥-tuto-changement-pompe-a-eau	[TUTO] changement pompe a eau twingo C3G 1/2
+33017bc1	1043	lWt9RWGVr92o	✌✌-tuto-changement-pompe-a-eau-et	{TUTO} changement pompe a eau et calorstat twingo C3G 2/2
+cff56859	355	lklP_m5ud6-U	tuto-diagnostic-allumage-twingo-1-moteur	[ TUTO ] diagnostic allumage twingo 1 moteur D7F
+719440bf	934	lXt0fDrF9U0Y	réglage-soucis-allumage-twingo-1	réglage soucis allumage twingo 1
+a5f534ad	551	lQ52dYq9pyHQ	twingo-1-qui-broute-a-toutes-les	twingo 1 qui broute a toutes les vitesses ( soucis resolu )
+ed68044f	1895	loVzGiwulm5Q	tuto-changement-plaquettes-et-disque-de	[tuto] changement plaquettes et disque de frein twingo
+5e53514d	215	lVXUg-Fg47cA	comment-démonter-un-volant-sans-airbag	comment démonter un volant sans airbag sur une twingo
+84237fe7	1088	lQB8Quc60BDA	changement-filtre-a-gazoil-jeep-cherokee	changement filtre a gazoil jeep cherokee 2.5 td
+e376f4fe	619	lk8o840r1P7o	comment-faire-les-niveaux-sur-un-jeep	comment faire les niveaux sur un jeep cherokee 2.5 td
+b3a8cba2	1634	lCsoMYMXQ6lU	tuto-changement-pompe-a-eau-jeep	tuto changement pompe a eau jeep cherokee 2.5 td 1996
+039fcfe8	1695	lP3MAibZtHlM	remontage-culasse-jeep-cherokee-2.5-td	remontage culasse jeep cherokee 2.5 td
+eab03f53	506	lgJZVUFFEwwo	resserrage-culasse-jeep-cherokee-2-5-td	resserrage culasse jeep cherokee 2 5 td
+a15c184c	972	ldQ1EBGp1VGU	préparation-culasses-d'occassion-avant	préparation culasses d'occassion avant remontage 2.5 td VM
+cc1de366	444	lQoeles3bezk	tuto-changement-cps-pmh-jeep-cherokee	tuto changement CPS PMH jeep cherokee 4.0L
+60d12676	696	lYh-66ev6UXA	tuto-vidange-boite-a-vitesse-ax15-jeep	tuto vidange boite a vitesse AX15 jeep cherokee
+c58557f8	697	l74qg8O6KIQ0	tuto-vidange-boite-de-transfert-np231	tuto vidange boite de transfert NP231 sur jeep cherokee
+475da74b	1082	lc7sNjHb0stk	🚨tuto-changement-chaine-boite-de	tuto changement chaine boite de transfert NP242
+a5362dc3	978	lKWibk8mRZ_o	tuto-changement-de-lames-arriére-sur	[tuto] changement de lames arriére sur jeep cherokee XJ
+1f92b920	937	lnlTJ05ZuYfM	complément-astuce-tuto-changement-lame	[complément astuce] tuto changement lame arriere jeep cherokee XJ
+af0ca782	672	leg7eDEipIr0	changement-ressort-av-amorto-biellette	changement ressort AV amorto biellette barre stab XJ 4 0L 2001
+1441a9f6	520	lLFb0x82Z_7Y	🚨🚨-tuto-changement-de-ressort	[tuto] changement de ressort avant sur jeep cherokee
+d1ce7bf2	673	lsXXQn0n-i90	tuto-branchement-kit-centralisation-sur	tuto branchement kit centralisation sur jeep cherokee XJ
+2f76a6af	630	lPGSSNW65G14	lecteur-code-erreur-sur-jeep-grand	LECTEUR CODE ERREUR SUR JEEP GRAND CHEROKEE DE 1998
+c6364f0f	596	lHEebldBmPvU	toit-ouvrant-ne-fonctionne-pas-jeep	toit ouvrant ne fonctionne pas jeep grand cherokee
+398818fe	541	lBeZiVvmNvZk	défi-c.t.-hyundai-accent-🚕-frein-à	Défi C.T. Hyundai Accent frein à main bloqué et retour au garage
+8fb0adb1	1870	l185nRFiOLLU	🤦🏻-mon-fils-est-encore-en-panne-!	Mon FILS est ENCORE en PANNE ! ALTERNATEUR OKAZ Peugeot 207
+da1fa5cd	754	l2V-0opTJIeg	✅⚠️peugeot-206-cc-2003⚠️.fallo	PEUGEOT 206 CC 2003 .FALLO DE INYECTOR. Código Motor EW10J4 (RFN).
+0a51a6b3	414	lr0q0NF8DZN8	scatola-fusibili-renault-trafic-2a-serie	SCATOLA FUSIBILI RENAULT TRAFIC 2a SERIE fino 2014 MANUTENZIONE OPEL VIVARO
+eb15074b	253	lrRco7ev_G9Q	spiegazione-e-guida-montaggio-facile	Spiegazione e Guida Montaggio Facile Filtro Antipolline Abitacolo Renault Opel
+7bb922e7	590	lpOZq_IpIUEA	blocco-comandi-volante-renault-trafic	BLOCCO COMANDI VOLANTE RENAULT TRAFIC LUCI CLACSON TERGICRISTALLI
+c49cf0ae	635	l6pSeiO2cX6g	c-mara-trasera-en-un-coche-de-27-a-os-c	CÁMARA TRASERA en un COCHE de 27 AÑOS! - Cómo PONERLE una CÁMARA de MARCHA ATRÁS
+29399a41	223	lVfkU9atisnM	revisão-no-renault-sandero-1.6-8v-2016	Revisão no Renault Sandero 1.6 8v 2016 com problema na sonda Lambda travada
+8ec64482	114	lpvliklJdX4c	festa-1.6-8v-zetec-rocan-com-falha-na	Festa 1.6 8v Zetec Rocan com falha na retomada
+644e7069	1820	l8En-DQ0zAfc	boite-auto-(bva)-bloquée-sur-p-😡	Boite Auto (BVA) Bloquée sur P position Parking
+64505963	1641	lrXDYlpRPlhA	3-outils-de-torture-différents-pour-1	3 OUTILS de TORTURE différents pour 1 SOUFFLET de CARDAN
+5b583b8c	1011	l3Wcx7F5c-tg	comment-réparer-un-echappement-🤔-+	Comment Réparer un Echappement + Balade en Mustang
+d0a2a8a9	209	lK_PqGTGcYxo	c'est-fait-comment-🤔-un-echappement	C'est fait Comment un Echappement
+64c2514b	1643	lhEa2LGrB9sM	fuites-d'huile-les-localiser-(avec	FUITES D'HUILE : les LOCALISER (avec poudre bébé) et les RÉPARER (presque)
+a624dc2a	229	ljBTit_pbKGg	joint-de-bouchon-de-vidange-qui-fuit-la	Joint de Bouchon de Vidange qui fuit ? LA SOLUTION !
+476acbd5	864	lQRsbd9be1BI	fonctionnement-injecteur-direct-et	Fonctionnement Injecteur Direct et Indirect LA VÉRITÉ
+fad5cdea	825	liiq47kA5W54	tester-des-injecteurs-diesel-et-établir	Tester des Injecteurs Diesel et établir un Diagnostic
+4b5fdb9c	1474	lUk70tTRwrYg	il-remplace-des-bougies-d'allumage-+	Il remplace des bougies d'allumage + câbles pour la première fois !
+53de14d1	1434	lxyBdX2wwdz0	nettoyer-sa-vanne-egr-quand-tout-est	Nettoyer sa VANNE EGR quand tout est rouillé
+ecb449f6	1427	lFlpkSZNtUOo	nouveaux-capteurs-pmh-et-position-aac	Nouveaux capteurs PMH et position AAC
+87b86566	702	lKgQwQ_vwi88	parallélisme-clochard-(méthode-au-fil)	PARALLÉLISME CLOCHARD (méthode au fil)
+6c094566	1136	lOAFmR6z9yt0	capteur-tpms-📶-comment-ça-marche	Capteur TPMS Comment Ça MARCHE ?
+13d9d6c6	1912	lWZWveGPE6xc	panne-d'essuie-glace-sous-la-pluie	Panne d'ESSUIE GLACE sous la pluie battante !!
+8bca0cd8	1259	lWUvlV9i1Sdg	voyant-batterie-rouge-🪫-le-problème	Voyant BATTERIE ROUGE le problème peut être plus facile à résoudre que vous le pensez
+3d3e23f2	470	la1VEgHWJG-U	tuto-comment-lever-une-vitre-(oui,-j'ai	TUTO: COMMENT LEVER UNE VITRE
+83d47c07	1257	lN7XCAS-Ogh8	tuto-comment-rater-un-débosselage-(et	TUTO: COMMENT RATER UN DÉBOSSELAGE (et le rattraper)
+2c8a381f	1339	lqgt4MYxZy68	insonoriser-une-voiture-🔊-(c'est	INSONORISER une VOITURE
+06491425	693	lHj5J_XjJUys	ressouder-un-bas-de-caisse-complet	ressouder un bas de caisse complet
+cd340304	604	lc25tUPH1ndY	attention-quand-on-soude-en-carrosserie	attention quand on soude en carrosserie a coté d'un réservoir essence
+c868307b	381	lgHSdw7Y70_0	comment-enlever-un-film-teinté-voiture	comment enlever un film teinté voiture
+8d2ff5e9	263	lh6SVpykVZSo	🤔-comment-fonctionne-un-embrayage-✅	Comment Fonctionne un EMBRAYAGE ?
+b4275183	320	lSH_pOyx1vJE	🚙-système-de-clim-auto-❄️-auto	Système de Clim Auto auto-test, codes d'erreur et Réparation
+52734142	1005	lPJAbd1VDyKY	⚡️-chargeur-booster-⚡️-de	Chargeur Booster de Batterie 12V: ça MARCHE ou PAS ?
+5fd1b684	1159	lYIk5ePB4vzY	📢📢comment-reconnaitre-une-batterie	comment reconnaitre une batterie HS
+384a2ced	1138	lJWNnTiBogXs	survivre-à-l'outil-atomique-🤯	SURVIVRE à l'OUTIL ATOMIQUE Nouveau Compresseur de Ressort de Suspension
+b6f4188a	1279	lsrsz6mnPyBg	si-ça-sort-pas-on-continue-de-taper-!	Remplacement des triangles de suspension sur Peugeot
+d19fc05b	1117	ll8hd_29M9Vs	tuto-mesurer-la-pression-essence-sur	TUTO mesurer la pression essence sur rampe injection
+f68a9902	739	lQ4WNXJHTh68	actuateur-de-ralenti-comment-les-testé	actuateur de ralenti comment les testé
+692b0fa9	747	lxt796hIxFME	comment-testé-les-bougies-de	comment testé les bougies de préchauffage
+8ab83dfa	1844	lB5UWenpSago	diagnostic-crucial-économisez-de	DIAGNOSTIC CRUCIAL: Économisez de l'argent en évitant le remplacement de pièces inutile
+dc0bb01a	736	lNtJde3ySiiY	parabrezza-rigato-lucidiamolo-facilmente	PARABREZZA RIGATO? LUCIDIAMOLO FACILMENTE A CASA!
+be7a9a68	513	l_XIVckeXY7w	perdita-olio-nel-giorno-della-partenza,	perdita olio nel giorno della partenza, e ora?
+cd79631f	1219	lOwvRgtZxQuc	pulizia-interna-motore🚽	pulizia interna motore
+06a02bbc	467	lkrp2h4KF-x8	c-mo-alinear-los-faros-del-coche-reglaje	CÓMO ALINEAR los FAROS del COCHE - REGLAJE de FAROS SENCILLO
+a1d2e275	1109	lo9ODQJ9fkjA	c-mo-comprobar-el-estado-de-la-bater-a	Cómo COMPROBAR el ESTADO de la BATERÍA del COCHE PROFESIONALMENTE y del ALTERNADOR
+016d4965	190	lCCIypu7aLyE	🔥🔝cómo-limpiar-correctamente-los	Cómo limpiar correctamente los bornes de tu batería
+c0730477	980	l6sQFoTh5q84	c-mo-ponerle-m-dulo-y-mando-al-cierre	Cómo PONERLE MÓDULO y MANDO al CIERRE CENTRALIZADO del COCHE
+2a598e97	343	lWNJzVBsrxkc	c-mo-pintar-las-pinzas-de-freno-del	Cómo PINTAR las PINZAS de FRENO del COCHE ESTILO RACING
+56f1f83f	244	lFLzmcLasOkk	c-mo-pintar-los-tambores-de-freno-del	Cómo PINTAR los TAMBORES de FRENO del coche
+c5147b2a	257	lNdwZiaCvolM	c-mo-restaurar-los-limpiaparabrisas-del	CÓMO RESTAURAR los LIMPIAPARABRISAS del COCHE
+e15ebfa1	437	lmLKWazGF0Qo	como-limpiar-la-valvula-egr-del-coche	Como LIMPIAR la VALVULA EGR del COCHE
+854a4b91	686	lnY5F52WoBZ0	c-mo-montar-un-reloj-de-presi-n-del	CÓMO MONTAR un RELOJ de PRESIÓN del ACEITE en el COCHE
+24329e3e	344	l0jwPJi8qfNY	como-poner-un-voltimetro-racing-en-el	COMO PONER un VOLTIMETRO RACING en el COCHE
+4a0ee917	493	lM_8Se9JqE5U	como-poner-un-puerto-usb-en-tu-coche	COMO PONER un PUERTO USB en tu COCHE para CARGA
+99beeb1c	170	lN3AkfS7v3ts	¿cómo-apagar-la-luz-de-fallo-de-motor	¿Cómo apagar la luz de fallo de motor?
+51f22132	466	lXyQIPXa-O2w	ajustar-holgura-o-juego-del-diferencial	Ajustar HOLGURA o JUEGO del DIFERENCIAL - BACKLASH
+51b9754b	590	lYGEmWwY7TEk	como-hacer-un-test-de-compresi-n-al	Como hacer un TEST de COMPRESIÓN al MOTOR de GASOLINA del COCHE
+95e431b6	603	ler5dgovG5g4	c-mo-instalar-un-radiador-de-aceite	Cómo INSTALAR un RADIADOR de ACEITE TERMOSTÁTICO en el COCHE
+cc5259f7	720	loyN-TJZ68TQ	c-mo-aplicar-vinilo-a-piezas-de-coche-en	Cómo APLICAR VINILO a PIEZAS de COCHE en CARBONO
+ad9f0747	890	lTvOw9MLAZgk	démontage-et-calage-pompe-injection-6	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 1/6
+0c7cb1b9	915	lba9gAoaKU4Q	démontage-et-calage-pompe-injection-5	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 2/6
+d983d2ce	1235	lAy2NY1NN28w	démontage-et-calage-pompe-injection-4	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 3/6
+fb457d55	955	lTd67tg2R9o4	démontage-et-calage-pompe-injection-3	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 4/6
+09179464	662	lWExvwQFomF8	démontage-et-calage-pompe-injection-2	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 5/6
+cdef121a	1020	l6-wkEOxP5sE	démontage-et-calage-pompe-injection-sur	Démontage et calage Pompe injection sur Mercedes W210 E290 Partie 6/6
+0e92bd2f	1469	l0cWWfyRl4FM	mercedes-w210-e290-valeurs-injection	Mercedes W210 E290 Valeurs injection Hiver
+aef949f4	423	lKRcWh1ekVco	calibrar-relojes-de-audi-tt-1800cc-180cv	Calibrar relojes de Audi TT 1800cc 180cv , con ayuda del Vagcom
+300cc9ad	235	lRUC0iFS5Amg	desmonte-bomba-de-gasolina-de-audi-tt	Desmonte bomba de gasolina de Audi TT Roadster 1800 180cv
+9739f1b7	435	luWn3ZjwHqfM	montar-sensor-de-picado-g28-en-audi-tt	Montar sensor de picado G28 en Audi TT 1800cc 180cv
+ac193048	93	lQnxqwHc2Aqk	pegado-de-cristal-trasero-de-audi-tt	Pegado de cristal trasero de Audi TT Roadster 1800 180cv
+918411a1	544	lMdfF0PIUKfA	pegar-luna-trasera-de-audi-tt-roadster	Pegar luna trasera de Audi TT Roadster 1800 180cv ( parte 2)
+eeeeea32	725	lo5ja6dKpag8	pegar-tapizado-del-panel-de-una-puerta	Pegar tapizado del panel de una puerta audi tt 1800cc 180 cv
+f5652548	161	lzWckuS1-Kqk	pulido-de-pomo-de-audi-tt-1800cc-180cv	Pulido de pomo de Audi TT 1800cc 180cv
+7d083a8c	539	ljbP8kJb2jTE	restauraci-n-de-asiento-recaro-de-audi	Restauración de asiento Recaro de Audi TT 1800cc 180cv
+51a10594	489	l6BtwF395Nu8	✅✅cambiar-brida-audi-tt	CAMBIAR brida AUDI TT mk1
+d9b96317	332	lBsoqzIpSTmo	👌👌audi-tt-mki,-ajustar	AUDI TT MKI, ajustar CAPOTA
+c0d05dcc	69	l-OTeOcNWFMA	reseteo-de-oil-service-en-audi-tt-mki	Reseteo de oil service en Audi TT mkI 1800cc
+2b57ee13	368	lsFQJ78lJy78	cambiar-panel-de-la-puerta-de-audi-tt	Cambiar panel de la puerta de Audi TT 1800cc por uno inglés
+1cf4e3ed	164	lGr06PUOKAF4	🛠️🛠️-audi-tt,-cambio-de-llave	AUDI TT, cambio de llave de luces
+712e06bf	879	lXeHRMAEddf8	limpieza-de-cuerpo-de-la-mariposa-de	Limpieza de cuerpo de la mariposa de inyección de Audi TT 180cv
+5188ea7d	445	ltIVD7_utMHo	♦️♦️bmw-z3,-restauración-de	BMW Z3, restauración de CAPOTA (parte 2)
+e042822b	698	lc0hMa_TxNFk	✅✅-bmw-z3,-reparación-de-paneles-de	BMW Z3, reparación de PANELES de PUERta
+5c9835fb	712	lwme1TOBZa2c	✅✅bmw-z3,-desmontaje-completo-de-la	BMW Z3, desmontaje COMPLETO de la CAPOTA
+053df2fa	676	lrIAAsEPUU44	✅✅bmw-z3,-ajustar-gomas-de-la	BMW Z3, ajustar GOMAS de la CAPOTA
+60c56ebe	740	lFEEPJdDoNUw	✅✅bmw-z3,-cambiar-radiador-🔷🔷	BMW Z3, cambiar Radiador
+65b4a67c	212	l487Ncfust1c	✅✅✅bmw-z3,-cambiar-luna-trasera	BMW Z3, cambiar luna trasera por POCO
+7f309c66	974	l81Y8rtBjO5I	👌👌bmw-z3,-cambio-de-junta-de-tapa	BMW Z3, cambio de JUNTA de TAPA de BALANCINES Y bujías
+470b38ae	939	llxrt5izlolw	🛠️🛠️-bmw-z3,-cambiar-consola	BMW Z3, cambiar CONSOLA CENTRAL
+d8e29329	576	lXviLOtgST-8	🛠️🛠️-bmw-z3,-montar-ordenador	BMW Z3, montar ORDENADOR de abordo
+496c3d98	993	lW55oOPN-ico	🛠️🛠️-bmw-z3,-remozado-de	BMW Z3, remozado de ASIENTOS
+f26cf616	454	lULBqLY1r4g4	🛠️🛠️-cambiar-fuelle-de-la	Cambiar FUELLE de la DIRECCIÓN DEL BMW Z3
+0f70aae7	177	llnI5z7XOgj0	🛠️🛠️-desmontar-espejo-bmw-z3	DESMONTAR espejo BMW Z3
+6b98c180	470	lbuqDR5tfJeM	🛠️🛠️-montamos-capota-del	MONTAMOS CAPOTA DEL ALIEXPRESS EN EL BMW Z3
+97ca75a6	251	lk3v5pS_vyvI	🛠️🛠️bmw-z3-,-pulir-plástico	BMW Z3 , pulir PLÁSTICO de la CAPOTA
+1d86918d	1011	loMBH3Xtj3SQ	🛠️🛠️bmw-z3,-restaurar-faros-de	BMW Z3, restaurar FAROS de PoliCARBONATO
+fbd0479b	401	lQJ0N5v3tHo4	🛠️🛠️cambiar-amortiguadores-de	CAMBIAR amortiguadores de BMW Z3
+45fa47ae	404	lXTB-bABe9HA	🛠️🛠️bmw-z3-,-conectar	BMW Z3 , conectar maquinina de DIAGNOSIS
+61a5d274	787	l3xk9YywxoDQ	✅✅-bmw-e28,-restauración-de	BMW e28, restauración de MANGUETAS y SUSPENSIÓN
+04465b50	707	lWQyCosVVKOM	🔰🔰🔰montar-decantador-de-aceite	MONTAR decantador de ACEITE en motor BMW N42
+065517d4	333	lQHPj-pHB3O8	bmw-e60-535i-brembo-brake-upgrade	BMW E60 535i Brembo Brake Upgrade & Install - DIY Guide
+89b88929	1564	lbN8SiaCjETI	save-money!-easy-rear-brake-replacement	Save Money! Easy Rear Brake Replacement for Beginners (BMW E60 535i Guide)
+4f4b9047	530	lyyK0g6fCYHg	how-to-fix-your-audi's-headlight-level	How to fix your Audi's Headlight Level Sensor Repair ... for FREE
+5eef1494	100	l_O7OmQ3pkXc	audi-headlight-level-sensor-fix-(zip-tie	Audi Headlight Level Sensor Fix (Zip Tie Hack)
+a9a33737	208	lVEnjSebf-98	how-to-install-a-bmw-guibo-flex-disc	How to Install a BMW Guibo / Flex Disc Correctly
+10abf5bf	729	lx2GWdEo6Its	fuel-pump-sizing-guide-calculating-hp,	Fuel Pump Sizing Guide: Calculating HP, PSI, and Ethanol Needs
+e79caeba	525	lxne8yoM0eo8	the-beginner's-guide-to-map-sensors	The Beginner's Guide to MAP Sensors
+df283146	201	lgB60tWYkIL0	autodiagnostico-del-chevrolet-esteem	Autodiagnostico del Chevrolet Esteem Baleno
+b2bfc2f6	305	lU4V7JLjxUN4	cambio-de-bomba-agua-esteem	CAMBIO DE BOMBA AGUA ESTEEM
+ca527af2	1062	lXWyLKvRlUVU	como-cazar-un-misfire-o-falla-en-un	COMO CAZAR UN MISFIRE O FALLA EN UN CILINDRO
+5220b9e0	528	l-MjEAc0Mqvg	escaneando-el-motor-del-esteem-baleno	ESCANEANDO el motor del Esteem Baleno
+a71a7fd5	818	lITPXfSPN_rc	inyectores-sin-pulso-fallas-en-motor	INYECTORES SIN PULSO-FALLAS EN MOTOR CHEVROLET ESTEEM BALENO
+56d6acd4	942	l395rCo1I2Ho	limpieza-de-cuerpo-de-aceleración-y	Limpieza de Cuerpo de Aceleración y Válvula IAC
+a6622a5e	815	ljjGfFVOqAvg	no-llegan-pulsos-a-los-inyectores-de-mi	NO LLEGAN PULSOS A LOS INYECTORES DE MI CARRO FALTA DE POTENCIA
+ab77413f	334	lVWXxFvi4yKk	otro-fallo-que-pone-duro-el-encendido	Otro FALLO que pone DURO el ENCENDIDO del MOTOR
+8d999038	404	lSkCcVNvsMos	probando-el-sensor-ect-sensor-de	Probando el sensor ECT - Sensor de Temperatura de Refrigerante Motor
+a1ff0230	851	l0ehCbwfuHxE	⏱analisis-de-la-compresion-del-motor	ANALISIS de la COMPRESION del motor Esteem Baleno
+43101a78	538	lTcE0rmBnFgM	♻-como-limpiar-válvula-egr-esteem	COMO LIMPIAR Válvula EGR Esteem Baleno
+913e67aa	317	lRFD2yMDOhyQ	⚙️autodiagnostico-esteem-baleno-luz	Autodiagnostico ESTEEM- BALENO Luz Check Engine
+06c4f043	381	l-9ZFl1WgYsA	✒-mantenimiento-a-los-inyectores-del	Mantenimiento a los inyectores del Esteem Baleno
+d4166002	275	lGzW9NHM6Fys	✨como-ajustar-el-ralenti-motor-esteem	COMO AJUSTAR EL RALENTI - MOTOR ESTEEM - BALENO
+f2688198	378	l9Qs9GY9XT6M	❄-como-tener-un-aire-acondicionado	COMO TENER un AIRE ACONDICIONADO LIMPIO Y FRESCO
+5deb2a11	812	lstdIPJF0K0k	➿como-probar-bobinas-encendido-(dis)	COMO PROBAR Bobinas Encendido (DIS) ESTEEM BALENO
+cb6dca15	377	lB-8auENSeCc	🏁como-probar-el-sensor-vss-esteem	COMO PROBAR EL Sensor VSS ESTEEM BALENO
+f4cd2623	856	l4H6ryGOP-zI	👨‍🔧cambio-de-aceite-y-filtros-al	CAMBIO de ACEITE y FILTROS al Esteem Baleno
+f66a8151	509	lPHlSK_ETE6Q	💥que-bujías-usa-el-chevrolet-esteem	Que BUJÍAS usa EL CHEVROLET ESTEEM BALENO
+adba4bba	677	ln7K2IQFc-zE	💦como-lavar-motor-esteem-baleno-sin	COMO LAVAR MOTOR ESTEEM- BALENO SIN AFECTAR SENSORES O INYECTORES
+9e2d3612	265	lZmRxLqv-lcA	🔑como-probar-el-sensor-ckp-esteem	COMO PROBAR EL Sensor CKP ESTEEM BALENO Sensor Inductivo
+e347891d	587	ln41s3WH9u7k	🔔como-probar-el-sensor-cmp-esteem	COMO PROBAR EL Sensor CMP ESTEEM BALENO
+f7c8dd1f	192	lCz3EE_dTqSo	😥motor-se-apaga-mucho-esteem-baleno	Motor se Apaga Mucho - Esteem Baleno
+2b665f35	474	lEuk_nP4pCUw	🚕como-probar-facilmente-el-sensor-map	Como Probar FACILMENTE el sensor MAP
+42aa6fbe	379	lcIzEO5PjZmE	(primeira-partida)-do-dia-com	(Primeira Partida) do dia com Falhamento, Cheiro Forte de Gasolina e Fumaça no Escapamento.
+b38941c4	482	lZ1eCtC-LR7o	1°-marcha-dura-de-engatar-e-escapando	1° Marcha Dura de engatar e escapando às vezes. (Fiesta Zetec Rocam)
+fe3130d1	134	lnjG3N4uEvbc	ar-condicionado-do-carro-não-gela.	Ar Condicionado do Carro NÃO Gela. Compressor Não é Acionado ao ligar A/C.
+8c0ddf19	426	lxWlzXDXdYT8	aterramento-oculto-limpeza-nos	Aterramento Oculto: Limpeza nos Aterramentos Internos do Fiesta/KA e Ecosport.
+419a7640	520	lx2JMWUV7eyk	barulho-estranho-ao-passar-marchas-no	Barulho Estranho ao Passar marchas no Fiesta. O que pode ter acontecido?
+a732ff98	352	lShG9GiZDOek	barulho-de-coruja🦉ao-ligar-a	Barulho de Coruja ao ligar a Ignição. O que será?
+d08ae3fe	416	lkLzdUeG6nio	barulho-de-nhec,-nhec.-rangidos-na	Barulho de Nhec, Nhec. Rangidos na Suspensão ao Passar em Quebra Molas.
+fd993cf7	807	lncYdOn48Pj4	barulho-na-suspensão-do-fiesta.-como	Barulho na Suspensão do Fiesta. Como Identificar O que Pode Ser?
+a6c60f0b	592	lPlQB-uZ1Hdk	bomba-d'água-ou-entupimento	Bomba d'água ou entupimento? Identificando onde realmente estar o Problema do Fiesta Rocam.
+e9fa8d65	149	l23R6jdnznig	borracha-do-parabrisa-seu-carro-pode	Borracha do Parabrisa: Seu Carro Pode estar Escondendo Algo Grave
+aa31a922	223	l99vy9LuwCdw	tiempo-de-mitsubishi-montero-nativa	Tiempo de Mitsubishi Montero - Nativa - Motor 6G72
+ab7eae42	226	l6Kaoi1dlFsY	tiempo-de-kia-sephia-99-motor-1-8-16v	Tiempo de Kia Sephia 99 - Motor 1.8 16v
+7305a2c1	394	lIAGR_EZ4Wn0	temperatura-de-motor-nissan-tiida-motor	TEMPERATURA DE MOTOR NISSAN TIIDA - MOTOR MR18
+8cda8716	1395	loJhwEZ7MYX4	como-cambiar-empaque-de-culata-de-haval	COMO CAMBIAR EMPAQUE DE CULATA DE HAVAL H3 2.0 - MOTOR MITSUBISHI 4G63S4M
+39305dd2	483	lUQ-zURJyWYo	distribución-y-torque-de-culata-de-la	DISTRIBUCIÓN Y TORQUE DE CULATA DE LA TERIOS - MOTOR k3
+96262e35	656	lH1kekd1wAEM	tiempo-de-daihatsu-terios,-sirion,	TIEMPO DE DAIHATSU TERIOS, SIRION, STORIA - APRIETE DE CULATA
+a35cce9c	757	lpAmxdnr3NPs	tiempo-de-great-wall-haval-h3-2.0-motor	TIEMPO DE GREAT WALL HAVAL H3 2.0 - MOTOR MITSUBISHI 4G63S4M
+03396bde	556	l0pBv92KUpUs	great-wall-hover-con-sonido-de-motor	GREAT WALL HOVER CON SONIDO DE MOTOR SOLUCIONADO
+aea4e4ec	917	lY7OY9egVX1Q	como-instalar-correa-de-tiempo-chery	COMO INSTALAR CORREA DE TIEMPO CHERY ORINOCO 1.8 - MOTOR SQR481F
+44a03db7	610	lr9k8I67cRas	tiempo-y-torque-de-culata-de-la	TIEMPO Y TORQUE DE CULATA DE LA CHEVROLET N200-N300 - MOTOR LAQ
+92a7e810	959	lpBx_WkB9iYE	motor-muy-acelerado-chevrolet-n300	Motor muy acelerado Chevrolet N300 - CÓDIGO P0507
 d57f297f	345	lua4P-zTgfRQ	2018+-subaru-crosstrek-rear-led-turn	2018+ Subaru Crosstrek Rear LED Turn Signal Replacement
 f1321e34	167	l-LJ7730A8t8	2018+-subaru-crosstrek-serpentine-belt	2018+ Subaru Crosstrek Serpentine Belt Replacement on 2.0L (FB20)
 8f8bdadd	154	lFBaIoZx4Krs	2018-2023-subaru-crosstrek-rear	2018-2023 Subaru Crosstrek Rear Differential Fluid Change
