@@ -5578,7 +5578,7 @@ c14f962f	1321	lPSQYAKE9E98	dns-a35fe	Ремонт/апгрейд для подп
 cb2ceb4e	993	lTS1HkfdQN_E	dell-alienware-m17x-hp-g6-2211er	Ремонты для подписчиков: Dell Alienware m17x залитый колой - Половинка ноутбука HP G6-2211er
 48ff2cf1	1274	lPOlB34Jc7wg	lenovo-ideapad-330-15ikb	СЛОЖНЫЙ СЛУЧАЙ ЗАЛИТОГО НОУТА С ПРОГАРОМ НА БОРТУ. LENOVO ideapad 330-15ikb. ЕСТЬ ЛИ ШАНС?
 b60e6de0	809	lzc2D1mfR9e0	samsung-np-700z5a	Самый бюджетный способ ремонта ноутбука Samsung NP-700Z5A при отвале графического процессора.
-f86fb9f8	681	l21AbYpeN_Mc	3-notebook-31	ТОП-3 🔥 самых частых ремонтов по версии notebook-31. На примере трёх ноутбуков.
+f86fb9f8	681	l21AbYpeN_Mc	3-notebook-31	ТОП-3 🔥 самых частых ремонтов. На примере трёх ноутбуков.
 bfaf3819	1595	l5_DFXVDmbv0	топовый-ноутбук-asus-rog	ТОПОВЫЙ НОУТБУК ASUS ROG GL702VS выдаёт низкий FPS на GTX 1070 и тормозит в 3D НАГРУЗКЕ
 b2e62d82	1966	lDNyQElyOE3U	топовый-ноутбук-из	ТОПОВЫЙ ноутбук из Хлама - Инопланетный монстр! #10 Выпуск "ноутбуки из хлама"
 765c3531	1958	l2jleW4EyFGs	уникальный-ноут-из	УНИКАЛЬНЫЙ НОУТ ИЗ ХЛАМА - ТРАНCФОРМЕР от подписчика! ВОССТАНИЕ МАШИН.
@@ -5860,7 +5860,7 @@ f33d717f	666	lBH7vyZKsIFQ	👍увлажнитель	👍Увлажнитель 
 a1db969c	153	lMCKo3bF7GLY	установка-лаг-,-для	Установка лаг , для деревянного пола в доме
 492b2e6e	84	lfuYYXcTLktQ	как-укладывать	Как укладывать утеплитель между лаг на пол Часть 3
 29b00c2e	160	l3psNc04PggI	подготовка-к-заливке	Подготовка к заливке пола на землю в доме.Полы по грунту своими руками
-73eeaf03	843	lmzSvZiJlepc	👍как-утеплять-мин	👍Как утеплять мин ватой самому.Утепление фасада своими руками (Azion)👍
+73eeaf03	843	lmzSvZiJlepc	👍как-утеплять-мин	👍Как утеплять мин ватой самому.Утепление фасада своими руками
 07c27d7c	214	l9jXQIlv0gAs	как-правильно	Как правильно дюбелить фасад Утепляем мин ватой самому
 76add251	273	lj2MdBOy7HH8	можно-ли-добавлять-в	Можно ли добавлять в шпаклевку известь?
 75f1cfa8	171	ldGcoWIFa7Uo	плесень-на-откосах.ре	Плесень на откосах.Решено
@@ -6050,9 +6050,9 @@ f14158bb	498	leRp9stkK7sQ	капиталим-мопед-зид-с	Капитал
 511944a0	280	cb78790f323cacd252c2bbaae53242f46	cvk	Мотоциклетный ликбез "Из чего сделан скутер" Принцип работы вариатора CVK скутера, анимация.
 9462e335	653	c17a09981995f21a1f1fb0f264b46dad7	transparent	Полностью прозрачный цилиндр и головка 2-х тактного двигателя мопеда Simson S51. Все работает!
 4d34c695	158	cceea1cb72547e05ffef7a38bc994705e	history	История создания коробок переключения передач на мотоциклах
-e6303c77	193	c9a99c99d626d3072a671fbca92dafacd	gear-moto	Как переключать передачи на мотоцикле (Мотошкола Синуса). /. How to shift gears on a motorcycle
-35767d49	98	ca99889421d39053da596bea6523a731b	stop	Как правильно останавливаться и стоять на мотоцикле (Мотошкола Синуса).
-c47cfd3d	385	cb187421e57b1258100b37b726b3b88d7	gyroscop	Гироскопический эффект или почему движущийся мотоцикл не падает (Мотошкола Синуса)
+e6303c77	193	c9a99c99d626d3072a671fbca92dafacd	gear-moto	Как переключать передачи на мотоцикле /. How to shift gears on a motorcycle
+35767d49	98	ca99889421d39053da596bea6523a731b	stop	Как правильно останавливаться и стоять на мотоцикле
+c47cfd3d	385	cb187421e57b1258100b37b726b3b88d7	gyroscop	Гироскопический эффект или почему движущийся мотоцикл не падает
 f1d2b239	176	c6f8fa3e526261ede4ddc6fbcb846ec04	leak	How to eliminate a float chamber leak in any motorcycle carburetor in 15 minutes.
 60169c29	176	cfe0371cc16cb3bd28c35cdda048c2d23	clean	Suddenly, a puddle of gasoline appeared under the motorcycle - how easy it is to fix this
 fd79f77b	240	c1a7a6342f4cc6edd93be0ac83873bbfa	кокс-на-кольцах	The piston rings on the motorcycle engine are carbonized. How can this be fixed without disassembly
@@ -6498,7 +6498,7 @@ b56e74aa	288	l3sMKKNQXP74	часть-5.-терменвокс	Часть 5. Те�
 3832579c	553	lvCTfHLkG6AY	001-квадропод-2.0	#001 - Квадропод 2.0 - Движение + Развороты Робота
 3c7e5821	646	llYFvfYK3s24	квадропод-v2.0-+-bluetooth-hc	Квадропод v2.0 + Bluetooth HC-06 — управление через Android
 bb7fb6fc	936	lNqhmly3y4tE	робот-суммо-2.0-на-arduino	Робот СУММО 2.0 на Arduino NANO
-dd8f70dc	184	luG9SpbedtD4	сборка-3d-принтера-enjoy	Сборка 3d принтера Enjoy Robotics
+dd8f70dc	184	luG9SpbedtD4	сборка-3d-принтера-enjoy	Сборка 3d принтера
 3fd94520	571	l9RPUZV2-dE8	2000w逆变器维修，故障是指示灯亮，无输出电压	2000W逆变器维修，故障是指示灯亮，无输出电压
 169127c5	480	lc5xPnTM_6ls	4000w逆变器无输出，维修过程分享	4000W逆变器无输出，维修过程分享
 b29cf46f	503	lrJq1db2l_VI	8000w逆变器炸管维修	8000W逆变器炸管维修
@@ -6744,6 +6744,829 @@ a2ac9889	1226	lzA05OLsqrNE	بناء-سدة-أو-ميزانين	بناء سدة �
 b5a3e9f4	679	lkS9Ck3ymGUs	repair-marber-with-a-genuis-method	repair marber with a genuis method
 d349e328	428	ljLSbUq3Vb04	تقنيات-وضع-السيراميك	تقنيات وضع السيراميك/ فن تركيب السيراميك
 270f75da	252	lblCMPbv69qM	اصنع-بنفسك-ثرية-من	اصنع بنفسك ثرية من بقايا الخشب
+a35eb4af	262	lF1RlVllBwxk	【初めてのarduino】1.arduinoとは-2	【初めてのArduino】1.Arduinoとは
+74b0acc6	243	ljHuWhbQdLhA	【初めてのarduino】2.arduino-2	【初めてのArduino】2.Arduino IDEの準備
+bbefe388	324	lvNFUslQCxPs	【初めてのarduino】3.lチカ	【初めてのArduino】3.Lチカ
+9d17a997	222	lxk2BCZTjTLU	【初めてのarduino】4.スイッチ-2	【初めてのArduino】4.スイッチ
+411062a6	310	lMiQ5aftfZIQ	【初めてのarduino】5.フルカラーled	【初めてのArduino】5.フルカラーLED
+b33b2253	274	lOnypu6Dkirw	【初めてのarduino】6.サーミスタ	【初めてのArduino】6.サーミスタ
+b2e3c2f9	305	l7Niq22v6MFk	【初めてのarduino】7.サーボモータ	【初めてのArduino】7.サーボモータ
+367c6fba	276	lA0OG4rtNMUY	【初めてのarduino】8.ブザー	【初めてのArduino】8.ブザー
+43528843	400	laHkP-tNBiOI	【電子工作入門編】マイコンボードの特徴と選び方	【電子工作入門編】マイコンボードの特徴と選び方
+d618f9c9	353	l29l_n_T_jQA	【初心者向け】5分で分かる電子工作の始め方	【初心者向け】5分で分かる電子工作の始め方
+10f79329	381	lmGcFHeA8NH0	【電子工作の始め方】初心者がまず揃えるべき電子工作グッズ-2	【電子工作の始め方】初心者がまず揃えるべき電子工作グッズ
+e4163edf	382	lKfHEQTrlpdQ	【電子工作入門編】電子工作を始める人がまず抑えるべき電気の基本	【電子工作入門編】電子工作を始める人がまず抑えるべき電気の基本
+11f4a85a	398	lZzfslHqdRGY	【電子工作入門編】電子工作でまず覚えるべき5つの部品	【電子工作入門編】電子工作でまず覚えるべき5つの部品
+69ac1d9a	258	luarGi8VIT2E	【電子工作入門編】抵抗の「超」基本的な使い方	【電子工作入門編】抵抗の「超」基本的な使い方
+e9d2fea8	412	lOUEo5x3Ha0k	【電子工作入門編】電子工作初心者のためのオームの法則の使い方	【電子工作入門編】電子工作初心者のためのオームの法則の使い方
+3c503e8e	268	lsZcGYZMU0o4	【電子工作基礎編】ledに抵抗を接続する理由	【電子工作基礎編】LEDに抵抗を接続する理由
+f0bf389b	382	lbJ7lHhG8POE	【電子工作入門編】ブレッドボードの使い方	【電子工作入門編】ブレッドボードの使い方
+6167e276	383	l1uqHz_c5vfc	【電子工作基礎編】電気屋じゃなくても分かる回路図の読み方-2	【電子工作基礎編】電気屋じゃなくても分かる回路図の読み方
+a84ad305	555	lqcBCnnQrzWY	【電子工作基礎編】部品のデータシートの読み方-2	【電子工作基礎編】部品のデータシートの読み方
+f2abd2c4	501	lYSJCf63_qNo	【初心者向け】7分で分かるオシロスコープの使い方	【初心者向け】7分で分かるオシロスコープの使い方
+df8676da	247	lN51s2FMgBQc	【電子工作工具編】上手に半田付けをする方法	【電子工作工具編】上手に半田付けをする方法
+eb0cb29f	341	l4v24Sp_tuSk	【電子工作のノウハウ】電子工作でやってはいけないこと	【電子工作のノウハウ】電子工作でやってはいけないこと
+bca3822b	411	lfxQeRebpXC8	【電子工作基礎編】ノイズを除去する4つのフィルタ	【電子工作基礎編】ノイズを除去する4つのフィルタ
+cdb58e9e	408	lrXWKGLc9q3M	【電子工作実践編】ブラシ付きdcモータを安全に使いこなす方法	【電子工作実践編】ブラシ付きDCモータを安全に使いこなす方法
+3b9d0beb	719	lpZac7AEbROA	【電子工作実践編】初めての基板発注	【電子工作実践編】初めての基板発注
+11965473	740	l2FIbsE2J1hI	【電気のキホン】6.超基本の電子部品の原理と構造-2	【電気のキホン】6.超基本の電子部品の原理と構造
+3d862969	789	liUQ5grKEABA	xsmax螢幕更換	XSMAX螢幕更換
+48eb0af1	1162	lnWkX0EgQ128	iphone11pro螢幕更換	iPhone11Pro螢幕更換
+e260d833	857	l6TCaYT30cmo	iphone11尾插更換（上）	iPhone11尾插更換（上）
+17c70155	1640	l1K-GTSH3WRo	iphone5s-se螢幕電池更換	iPhone5S/SE螢幕電池更換
+4636e8c8	1684	lqwdLv7prLZY	iphone8plus螢幕更換教學	iPhone8PLUS螢幕更換教學
+ab1c81a9	1246	lSSmD2dTpyuU	iphone8p後玻璃更換	iPhone8P後玻璃更換
+e24228c3	1627	l9ImHFEa7ZxI	iphonexr中框更換全機移植（下）	iPhoneXR中框更換全機移植（下）
+9c90b02c	638	l_w3uKbXEGWo	iphonex螢幕更換，電池更換，尾插更換（上）	iPhoneX螢幕更換，電池更換，尾插更換（上）
+854ef7cf	752	lrLdXiLkZT6s	iphonex螢幕更換，電池更換，尾插更換（下）	iPhoneX螢幕更換，電池更換，尾插更換（下）
+2ccf30b2	768	lNRkY6O9hUyI	三星a50螢幕更換	三星A50螢幕更換
+5202489b	1162	lLgNWXwtfe68	三星m31如何更換螢幕	三星M31如何更換螢幕
+c5f4098f	444	lD9LrUKSb-VI	s7-edge電池更換-上	S7 Edge電池更換 上
+4c23e3e6	464	l5-HT1Ot_3FY	s7-edge電池更換-下	S7 edge電池更換 下
+881db85f	815	l4eCoXSWqozk	小米a3螢幕更換	小米A3螢幕更換
+2b316758	604	l8xgP5SYDdHY	小米poco-m3螢幕更換（上）	小米POCO M3螢幕更換（上）
+ad7737fc	1286	lho_8ytDkAu4	小米poco-m3螢幕更換（下）	小米POCO M3螢幕更換（下）
+23f79b8c	1486	lS3YuVEnQ1Qw	紅米k30-5g螢幕更換	紅米K30 5G螢幕更換
+c52e9b11	1607	loMblRmdFeC4	紅米k30至尊紀念版螢幕更換	紅米K30至尊紀念版螢幕更換
+b4d27e4b	805	lIJO-ihSKdY4	榮耀10lite螢幕更換	榮耀10Lite螢幕更換
+c021b888	493	laWbYBVO3yhU	oppo-r15螢幕+電池更換（上）	OPPO R15螢幕+電池更換（上）
+cbc64a70	1220	lo-NTZHGPaTg	oppo-r15螢幕+電池更換（下）	OPPO R15螢幕+電池更換（下）
+58fb0995	302	lHsvwZBTmTfo	oppo-r9splus電池更換	OPPO R9SPLUS電池更換
+8b606b18	1594	lUtQ5IEZaGhg	realme-gt-neo2-5g螢幕更換	Realme GT Neo2 5G螢幕更換
+5d853fe7	1170	lVCrqHVoKtp8	vivo-v17pro螢幕更換（上）	VIVO V17Pro螢幕更換（上）
+23743574	1320	lByiStZwE2b4	motorola-edge-s電池更換	MOTOROLA Edge S電池更換
+a31167e4	1418	lwPED_EK2z8c	asus-ze520kl-螢幕更換上集	ASUS ZE520KL 螢幕更換上集
+7ab64102	1466	l0crUKfnb5R8	asus-ze520kl螢幕更換下集	ASUS ZE520KL螢幕更換下集
+a54186eb	1355	lZ6D1DMp_7gU	ipad-air2第二版螢幕更換（上）	iPad Air2第二版螢幕更換（上）
+37322d16	587	ldeM_-WHKb9Q	ipad-air2第二版螢幕更換（下）	iPad Air2第二版螢幕更換（下）
+50dded5d	705	l1vTejGMUN3A	ipad-air2-a1566螢幕更換及電池更換（上）	iPad air2 A1566螢幕更換及電池更換（上）
+2a93ade1	1450	lmdQT070RamU	ipad-air2-a1566螢幕更換及電池更換（下）	iPad air2 A1566螢幕更換及電池更換（下）
+4a4609c3	1363	l-mrkBWE1Yzo	ipad-air3螢幕更換教程（上）	iPad Air3螢幕更換教程（上）
+46b750a9	390	lbT83axoXivo	dell-vostro-5480電池更換	Dell Vostro 5480電池更換
+16ce444b	1529	lxMJ6ySfP6D8	macbook-a1398-2015-16電池更換	MacBook A1398 2015-16電池更換
+62a70b77	695	lMJbRSVUY3YU	macbook-pro-a1398更換電源頭	MacBook Pro A1398更換電源頭
+62fadd67	585	lcU7FJCNs6x4	macbook-air-a1466-2017電池更換	Macbook Air A1466 2017電池更換
+2eba9a1d	1604	lET246qZsL_w	macbook-air-m2-a2681電池更換	Macbook Air M2 A2681電池更換
+6f84a4cc	695	lOIPw6wGxE84	honda-cbr650r-基本保養分享-機油	HONDA CBR650R 基本保養分享 機油 機油芯更換
+2f68c19a	314	lEe8YDUlD6l8	diy-honda-cbr-650r-diy	【DIY保養】HONDA CBR 650R 鏈條DIY清潔保養分享
+8d5cde21	315	lGYJTsoOS4Z4	cbr650r	【保養】CBR650R 汽門異音檢查 夏日健檢
+8466cd86	466	lQW76_ZOCads	honda-cbr650r-4	【保養】HONDA CBR650R 前後輪更換分享
+cf9f760a	1317	lIQYf4Jo2_1o	看完你也會!!-honda-msx125	看完你也會!! HONDA MSX125 兩萬公里大保養DIY分享
+80d96477	816	lGQnc7QZUVyc	【保養】300v喝了啦!!-yamaha-mt07	【保養】YAMAHA MT07 15000公里DIY保養分享
+9c8ccf19	870	lYlqY6ixmkVc	才用2000公里的300v竟然變這樣!!	YAMAHA MT07 DIY 保養換油 空濾&鏈條清潔 分享
+bf421b2e	645	ldIyRfs3X4n8	【diy教學】10分鐘學會!!-yamaha	【DIY教學】10分鐘學會!! YAMAHA R15 機油&機油芯更換分享
+0ce03873	734	llGF_wvMDl3U	sym-fiddle125-機油-齒輪油更換	SYM FIDDLE125 機油/齒輪油更換&日常維護DIY分享
+67dbb20d	821	ld-2VxFtiFsM	【diy保養】檔車新手diy換油教學	【DIY保養】檔車新手DIY換油教學 SYM T2 62000公里保養
+f982a499	325	lJssx4F15qg0	diy-sym-t2-diy-5	【DIY教學】SYM T2 後煞車油 DIY更換
+8bb9d383	578	lFaIck4wl1n0	t2-3	【保養】T2 前叉重整 拆裝施工篇
+29065405	407	lOKkOCmLfMoU	t2-2	【保養】 T2 前叉重整 完整心得篇
+ec86d527	341	l0gU9_eM8pfs	t2-5	【保養】T2節流閥清潔&電腦校正
+367dd094	309	lWOSaTrIZ6OQ	t2-6	【維修】T2錐形滾針珠婉更換
+d55d66f3	627	lRQ6j1wuu25s	【diy維修】煞車油變果凍!!不換油的下場!!	【DIY維修】煞車油變果凍!!不換油的下場!! BREMBO 13mm 側推總泵分解維修分享
+308e9d70	170	lQn6HWQarrzc	diy-2	【DIY教學】煞車基本清潔保養
+9120cb0f	368	lcP2OTPWfMsY	diy-3	【DIY教學】 3分鐘完成檔車出遊檢查
+2c962ac6	659	laMe-KHYP0xE	diy-10-diy	【DIY教學】10分鐘學會 如何DIY清潔安全帽
+bc32337f	983	lI9syQ71uePk	【心得】不同種類的手套怎麼清潔!	【心得】不同種類的手套怎麼清潔!? 騎士手套清潔心得分享!!
+ef3cb9e3	681	lojBYUaDLjqY	蟲蟲老師維修紀錄-2	時速表不動怎麼辦？自己更換碼表線吧！(車型：光陽GP-125)
+a27e2a10	515	l6BuDuRbnCn4	蟲蟲老師維修紀錄-3	機車發不動會怎麼辦？其實8成機會只是電池老化，教你簡單檢測電池與更換電池！
+efd10495	831	lIqKBOO6I3qo	ep12-野營必備手持鏈鋸燒了	野營必備手持鏈鋸燒了？原來維修這麼簡單，看了嚇一跳
+4c0f6a49	483	l7krZOZxMbjQ	瑞典-husqvarna-好速耐-240e	瑞典 Husqvarna 好速耐 240E 鏈鋸機 收購後檢修篇 Part 1
+dbc7c7e9	841	lZUSK1lwxByg	ep5	一秒折疊床更換實木床板、拋光、上護木漆、安裝分享。
+d8f7f7dd	527	lsjYAguPdnLw	13	第13集，折疊多功能床板維修。
+3b9494b3	910	l4vF5faiTA5A	ep9	車泊側邊櫃超簡單工法
+e7c62aa6	1192	lqQcD1KwqQ7o	停車場衣服不能曬車外，一招解決！車泊一線間，曬衣服、掛簾幕創意改裝法｜露營車改裝	停車場衣服不能曬車外，一招解決！車泊一線間，曬衣服、掛簾幕創意改裝法
+c111ab7c	1500	le7EUnX5hVLI	ep8-2	銅板價完修冷氣出風口導風板
+f7f1e6ea	1220	lG_-GMVAIkdE	露營冷氣變頻技術大突破【12v無段變頻	露營冷氣變頻技術大突破【12V無段變頻】駐車冷氣安裝教學
+d645e11f	1053	l234dDFXqOE4	露營車拋錨及維修紀錄，沒做這件事多花5400！	露營車拋錨及維修紀錄，沒做這件事多花5400！？
+6af9b370	249	l-AE3lKRvw3s	dyson-戴森-sv03-v6-吸塵器-3	DYSON 戴森 SV03 V6 吸塵器 防蟲蓋拆卸篇
+a2b1797c	355	lVFqTW8z6r4s	eltac-歐頓-eef-05n	ELTAC 歐頓 EEF 05N 微電腦霧化水冷箱扇 變壓器更換篇
+1facf41a	468	lBD3MZpv6tf8	蟲蟲老師的不專業水電-10	維修老舊不想動的電扇(電容故障造成啟動不了，轉速慢)
+650e5735	74	lHmA21Ng6Ku8	蟲蟲老師的科學教室-15	電風扇維修流程
+afaa847b	413	lmPqMHJiuD-Y	enoska-義諾斯卡-710	ENoska 義諾斯卡 710 全自動咖啡機 水箱感應磁石異常篇
+2d8a5cda	395	l1xXq4JeVR1k	logitech-羅技-z506-s-00097a-5	Logitech 羅技 Z506 環繞音箱喇叭組 電源開關更換篇
+152717f8	347	lMzezjkK4AwI	sdrd-貓頭鷹-藍芽k歌音響	SDRD 藍芽K歌音響 電源插座維修篇
+168352a6	450	ltSlSko6nOhA	mi-小米-mjcqb02qj-電動打氣機	MI 小米 MJCQB02QJ 電動打氣機 E8故障碼維修
+1db6cd19	531	laW6m4ZK7u-I	makita-牧田-dtd146	Makita 牧田 DTD146 充電式衝擊式起子機 全機保養暨鎚箱加油篇
+1b6c84e7	409	lLBe94Nq1BD8	蟲蟲老師維修543	砂帶機沒卡死但一直嗡嗡嗡卻不運作怎麼辦？
+099c2057	905	lDfJAmHsjb8Y	viva-air-mt-2520-空壓機-2-5hp-8kgcm2	VIVA air MT 2520 空壓機 2 5HP 保養維修
+175ab5f2	616	lmKQiFHHwu4w	割草機-割草刀頭-齒輪箱	割草機 割草刀頭 齒輪箱 零件更換維修
+89369fbf	467	lmzT7ArxZbd0	black-decker-百得-lst220-18v-鋰電式	BLACK DECKER 百得 LST220 18V 鋰電式 電動割草機 開箱介紹篇
+1a5512dd	333	lvXomDm9ojkk	伸縮拉繩-伸縮牽繩	伸縮拉繩 伸縮牽繩 彈簧維修篇
+d23de0bb	414	l0uuOL0sTYDo	蟲蟲老師愛改造-5	LED燈泡維修(1)找出故障原因與不亮的LED
+365f4885	521	lk1TEMR0Pqmo	蟲蟲老師愛改造-4	LED燈泡維修(2)利用拆焊台完美更換LED燈珠
+105687ed	553	lONwRE6DpTZw	蟲蟲老師的不專業水電-8	T8日光燈燈座維修(燈腳更換)
+49bcfd80	111	lgdKQ6-5S9xE	蟲蟲老師維修紀錄	瓦斯爐積碳造成燃燒不完全紅火
+fcdcbf8e	364	lA4aTHDS4drs	the-faucet-is-broken	更換水龍頭 內牙斷掉如何處理
+1717e4d2	186	ltiIH4KbewQU	apple-watch,-comment-changer-le-bracelet	Apple Watch, comment changer le bracelet
+b9c77e10	938	lbh_9Y-hFpGk	10-tahun-mati-total!-hp-nokia-jadul-ini	10 Tahun MATI TOTAL! HP NOKIA Jadul Ini LANGSUNG NYALA Setelah Diservis!
+cd5f0d4a	942	lKkSDdjGmr28	100-work!-cara-mengganti-kamera-vivo-v15	100% WORK! Cara Mengganti Kamera Vivo V15 Pro Sendiri – Tanpa ke Tukang Servis
+fb2174f2	1561	lI44oqJ4_5jE	anak-sd-bisa!-perbaiki-redmi-note-8-pro	ANAK SD BISA! Perbaiki Redmi Note 8 Pro Mati Total Hidup Lagi
+9fb1a888	945	lk6T1XUBQowg	apes!-vivo-y20-sering-masuk-servis,	Apes! Vivo Y20 Sering Masuk Servis, Ganti LCD 5 Kali Gara-Gara Terjatuh
+d46beef7	775	l6n9n97Zh6xU	batterai-hp-kembung-!-akibat-sering-main	Batterai HP Kembung !? Akibat Sering Main Game Sambil DiCas
+2d4fe5e1	761	lZtgISsHDVzE	belajar-lepas-konektor-lcd-baterai-hp	Belajar Lepas Konektor LCD & Baterai HP Pakai Blower + Solder
+df8f2482	1291	ld3O2uwFyvzw	cuma-ganti-touchscreen‼️-vivo-y66	CUMA GANTI TOUCHSCREEN‼️ VIVO Y66 LANGSUNG MULUS LAGI SEPERTI BARU
+22df6749	1018	lO-EBpWcyfwo	cara-mengatasi-layar-hp-error'-atau	Cara Mengatasi Layar Hp Error' Atau Bergerak sendiri
+7d9ad27f	827	lVJWd2CuC3XM	cara-ampuh-memperbaiki-mic-redmi-9a	Cara Ampuh Memperbaiki Mic Redmi 9A Suara Tidak Masuk
+418157f6	335	lJtnCnxGIDSA	cara-ampuh-memperbaiki-speaker-hp	Cara Ampuh Memperbaiki Speaker HP Android Kadang Bunyi Kadang Mati
+309507b8	724	ltEqbmVEWaqg	cara-ampuh-memperbaiki-xiaomi-mi-a1-mati	Cara Ampuh Memperbaiki Xiaomi MI A1 Mati Total Tanpa Perlu ke Servis!
+94db7ca3	635	l8dB0wHP6rpA	cara-ampuh-memperbaiki-xiaomi-note-5a	Cara Ampuh Memperbaiki Xiaomi Note 5A Layar Mati, Lampu Indikator Merah
+5b788808	569	ljUffKQE-JyY	cara-ganti-kamera-belakang-iphone-8	Cara Ganti Kamera Belakang iPhone 8 Goyang
+5040a263	663	lLecKzwrW9wM	cara-ganti-konektor-cas-xiomi-note-3-pro	Cara Ganti Konektor Cas Xiomi Note 3 Pro Rurak
+59e0c60f	1173	l-MnP6GGVhA0	cara-ganti-lcd-agar-awet-bertahun-tahun	Cara Ganti LCD Agar Awet Bertahun-tahun Untuk Pemula
+7439f830	617	lazFr-IzqSRg	cara-ganti-lcd-iphone-11-langkah-mudah	Cara Ganti LCD iPhone 11: Langkah Mudah dan Praktis!
+1a042f10	1517	luLn1tGDgrEo	cara-ganti-layar-touchscreen-xiaomi-6a	Cara Ganti Layar Touchscreen Xiaomi 6A Paling Mudah!
+58fbb3c4	929	lKoTngHiN20I	cara-ganti-lcd-redmi-9a-rusak-parah-efek	Cara Ganti Lcd Redmi 9A Rusak Parah Efek Jatuh
+3a6996e4	555	l7hQJODrUpRA	cara-memperbaiki-advan-s5e-4gs-mati	Cara Memperbaiki Advan S5E 4gs Mati Total Akhirnya Hidup Kembali
+4ce44af2	525	l4C0w1biQeAs	cara-memperbaiki-charger-hp-yang-rusak	Cara Memperbaiki Charger Hp Yang Rusak Tanpa Modal
+e8b10c21	649	lCAh1SG71FGU	cara-memperbaiki-hp-redmi-2-lampu	Cara Memperbaiki HP Redmi 2 Lampu Indikator Cas Mati Tidak Bisa Dicas
+73847e80	1378	lSW3U6RTF22E	cara-memperbaiki-hp-vivo-y17-kondisi	Cara Memperbaiki HP Vivo Y17 Kondisi Hancur
+7f52d4aa	1439	lzjYwppo4bF4	cara-memperbaiki-hp-vivo-y20s-layar-lcd	Cara Memperbaiki HP Vivo Y20s Layar Lcd Mati Total
+7298f2ed	875	l5y-hY-fcdoc	cara-memperbaiki-hp-vivo-y53-hidup-mati	Cara Memperbaiki HP Vivo y53 Hidup Mati Sendiri Padahal Batterai Masih 85%
+76fc0b37	917	l7St-tKqxNjw	cara-memperbaiki-hp-dengan-alat-seadanya	Cara Memperbaiki HP dengan Alat Seadanya
+c983c5b2	759	lQefck9EV01I	cara-memperbaiki-hp-infinix-lem-lcd	Cara Memperbaiki Hp Infinix Lem LCD Sampai Lepas
+d911a7d2	718	lEXJcOjQrD70	cara-memperbaiki-hp-luar-negeri-tekan	Cara Memperbaiki Hp Luar Negeri Tekan Tombol Tidak Nyala
+84920257	693	lDjCufxnQm_4	cara-memperbaiki-hp-oppo-mati-tanpa	Cara Memperbaiki Hp Oppo Mati Tanpa Modal
+ae3c1099	819	lCyBImmitZ7Y	cara-memperbaiki-hp-vivo-1609-mati-hidup	Cara Memperbaiki Hp Vivo 1609 Mati Hidup Sendiri Mentok Di Logo
+90c7abe4	841	l9dxKtCkN_Ps	cara-memperbaiki-infinix-hot-9-play	Cara Memperbaiki Infinix Hot 9 Play Dicas Layar Mati, Lampu Indikator Menyala
+c4da40cb	1120	lKC4glKoF_6Q	cara-memperbaiki-infinix-zero-5g-lcd	Cara Memperbaiki Infinix Zero 5G LCD Rusak Parah
+2fab61c7	605	lj5F4FcAmgGU	cara-memperbaiki-iphone-7-dicas-tidak	Cara Memperbaiki Iphone 7 DiCas Tidak Bertambah
+0631e2d5	901	lqBSANrdeYbU	cara-memperbaiki-kamera-depan-oppo-k3	Cara Memperbaiki Kamera Depan Oppo K3 Rusak error Tidak Berfungsi
+9f508e37	560	lsqkrU-5xQgI	cara-memperbaiki-lampu-lcd-nokia-105	Cara Memperbaiki Lampu LCD Nokia 105 Mati dengan Mudah
+d281e1ce	620	le_VZOVQLPOM	cara-memperbaiki-layar-hp-tiba-tiba	Cara Memperbaiki Layar Hp Tiba-tiba Nyala Sendiri Tidak ada Tampilan
+623a7cab	540	lOfUBOOA8Xiw	cara-memperbaiki-mic-hp-oppo-a37f-ketika	Cara Memperbaiki Mic Hp OPPO A37f Ketika Merekam Suara Tidak Ada
+0f22fa6c	657	liDXEzaw6GUg	cara-memperbaiki-nokia-rm-1187-tombol	Cara Memperbaiki Nokia Rm 1187 Tombol power Tidak Berfungsi
+beb678f9	1381	lWrgHS_2P1iQ	cara-memperbaiki-oppo-a16-masuk-air	Cara Memperbaiki Oppo A16 Masuk Air
+648f4714	1285	l28d34_lWVCU	cara-memperbaiki-oppo-a37-mati-tidak	Cara Memperbaiki Oppo A37 Mati Tidak Bisa Dicas
+4c71d392	635	lpgLkgQEXJ3E	cara-memperbaiki-oppo-a37f-layar-mati	Cara Memperbaiki Oppo A37f Layar Mati diCas Hanya Bergetar
+92722973	819	l5U5SBylFBMc	cara-memperbaiki-samsung-a11-layar-lcd	Cara Memperbaiki Samsung A11 Layar LCD Tidak Bisa Disentuh
+bd57e9a7	703	lbKCwjpjjBSs	cara-memperbaiki-tombol-power-susah	Cara Memperbaiki Tombol Power Susah Dipencet Hp Redmi 9A
+ba29862d	1518	lI9LD-NBXtQE	cara-memperbaiki-vivo-v15-rusak-layar	Cara Memperbaiki Vivo V15 Rusak Layar
+7256c495	840	lTXJh4SubHwc	cara-memperbaiki-vivo-y21-hanya-mentok	Cara Memperbaiki Vivo Y21 Hanya Mentok Di Logo
+33ab0691	1054	le-YFUqyyepU	cara-memperbaiki-vivo-y12-lcd-pecah	Cara Memperbaiki Vivo y12 Lcd Pecah Terbelah Jadi Dua Ini Solusinya
+0cfb875b	806	lAbSYZTI8MAY	cara-mengatasi-layar-hp-berkedip-kedip	Cara Mengatasi Layar Hp Berkedip-kedip Sendiri Tanpa Ganti Lcd
+b3f587fe	770	lS0hV0MozrEQ	cara-mengatasi-oppo-a31-sering-tiba-tiba	Cara Mengatasi Oppo A31 Sering Tiba tiba Mati Sendiri
+2bbfb5a1	675	ldzYHSBIdfkg	cara-mengatasi-samsung-a11-hidup,-layar	Cara Mengatasi Samsung A11 Hidup, Layar Gelap Tapi Ada Tampilan
+11b2cf14	1073	leSc7Rg_AxkQ	cara-mudah-ganti-lcd-hp-yang-sering	Cara Mudah Ganti Lcd HP Yang Sering Terjatuh
+f1e49b56	1390	lQC8l9Es4P7A	cara-mudah-ganti-touchscreen-dan	Cara Mudah Ganti Touchscreen dan Lulangan HP Xiomi Redmi Note 4X
+eded28a1	748	ltvi3dFNcM6U	cara-mudah-memperbaiki-hp-sinyal-hilang	Cara Mudah Memperbaiki HP Sinyal Hilang Muncul Tanda X
+56e89144	821	lN63qHJk9ERM	cara-mudah-memperbaiki-hp-oppo-a37-mati	Cara Mudah Memperbaiki Hp Oppo A37 Mati Total Penyebab Tombolnya Rusak
+0f965103	662	lRN2bPcvvChs	cara-mudah-memperbaiki-hp-xiomi-note-4x	Cara Mudah Memperbaiki Hp Xiomi Note 4X Mati Total Ternyata Ini Penyebabnya
+5dcc81b7	637	lG8BH5CHM4VE	cara-mudah-memperbaiki-speker-hp-suara	Cara Mudah Memperbaiki Speker Hp Suara rusak
+b535eed9	618	l_XRnyLz_dEY	cara-mudah-memperbaiki-tombol-hp-xiomi	Cara Mudah Memperbaiki Tombol HP Xiomi Redmi 2 Tanpa Ganti
+e1c7c165	927	ldp7nzeQFsSM	cara-mudah-memperbaiki-vivo-y71-tiba	Cara Mudah Memperbaiki Vivo Y71 Tiba-tiba Tidak Bisa di Cas
+fc14ef96	982	lHeK_S8RhPXE	cara-mudah-mengganti-lcd-vivo-y12	Cara Mudah Mengganti LCD Vivo Y12
+19441564	856	lVyaBylETny8	cara-mudah-mengganti-layar-lcd-realme-c2	Cara Mudah Mengganti Layar Lcd Realme c2 Rusak Parah
+fa5aca29	982	l98DPUObnHKM	cara-mudah-mengganti-touchscreen-xiomi	Cara Mudah Mengganti Touchscreen Xiomi Redmi 6A Layar Pecah Parah
+5cc5d408	595	lF9DDZKlyuDw	cara-mudah-ngatasi-hp-redmi-2-kondisi	Cara Mudah Ngatasi HP Redmi 2 Kondisi Rusak Pada Bagian Tombol, Batterai, Lcd
+eb8b0b40	721	l-RKqoCfn3s0	cara-mudah-ngatasi-hp-redmi-8a-pro-tiba	Cara Mudah Ngatasi HP Redmi 8A Pro Tiba-tiba Mati Sendiri
+da544ce7	676	lHXcKrDlrSv8	cara-mudah-ngatasi-hp-vivo-y12-tiba-tiba	Cara Mudah Ngatasi HP Vivo Y12 Tiba-tiba Mati Total 100% Normal Kembali
+e91cf058	581	l7ZbFRqTmiLc	cara-mudah-ngatasi-hp-nokia-108-rm-944	Cara Mudah Ngatasi Hp Nokia 108 RM-944 Mati Total
+200b5a73	698	ls4_CIsz0YBA	cara-mudah-ngatasi-xiomi-4a-dicas-tidak	Cara Mudah Ngatasi Xiomi 4A Dicas Tidak Masuk
+e604121f	908	l4t7IcImH8Pw	cara-ngatasi-hp-ketika-membuka-kamera	Cara Ngatasi Hp Ketika Membuka Kamera Layar Mati
+47837433	1297	l-xnpjXxsGVQ	cara-servis-samsung-galaxy-a30s-ganti	Cara Servis Samsung galaxy A30s Ganti Total
+2754c00e	870	lUybVBA0hsBk	ganti-lcd-hp-oppo-f7-sudah-4-kali	Ganti Lcd Hp Oppo f7 Sudah 4 Kali Ternyata Ini Penyebabnya
+d027cf6a	979	lbnaB1cBHjVc	ganti-lcd-vivo-y12-pakek-merek-lain-yang	Ganti Lcd Vivo Y12 Pakek Merek Lain Yang Ini Beda
+4cc7f51c	1015	lDUNUl-7N210	gara-gara-di-banting-oppo-a15-jadi-mati	Gara Gara Di Banting Oppo A15 Jadi Mati Total
+c8c2ae82	906	lICuBTysBS5I	gawat!-samsung-a11-jatuh-di-sungai,	Gawat! Samsung A11 Jatuh di Sungai, Begini Cara Menghidupkannya Lagi
+2cece12a	709	lJvFrbqKCOBU	hp-apess-baru-aja-di-servis-2-hari-jatuh	Hp Apess Baru Aja Di Servis 2 Hari Jatuh Lagi
+41b1bcbd	1081	ll5fmUf5z6x0	kasus-aneh-samsung-a01-setelah-ganti	Kasus Aneh Samsung A01 Setelah Ganti Konektor Cas: Solusi & Tips Terbaik!
+d51551e9	754	lWECCLK50vOc	kenapa-ganti-lcd-hp-mahal-bongkar	Kenapa Ganti LCD HP Mahal? Bongkar Rahasia Biaya Servis HP
+b7a7a2f5	687	lpA0T-b0-9H8	manfaatin-charger-hp-yang-rusak-agar	Manfaatin Charger Hp Yang Rusak Agar Bisa Digunakan Lagi⁉️
+d0a86b11	1200	lRTN8fZDl7VY	memperbaiki-oppo-a1k-layar-mati-mesin	Memperbaiki Oppo A1K Layar Mati Mesin Hidup Korban Terjatuh
+0a871640	997	le0oalbTVqcM	memperbaiki-realme-c15-lcd-sampai	Memperbaiki Realme C15 Lcd Sampai Terlepas
+2cd55c0f	669	lK_hl4Bt1hHU	memperbaiki-xiomi-mi4-bongkaran-kiriman	Memperbaiki Xiomi MI4 Bongkaran Kiriman Dari Subscriber
+a30783fb	1107	lNDoVPJIWnes	memprerbaiki-xioami-a1-sudah-6-tahun	Memprerbaiki Xioami A1 Sudah 6 Tahun Rusak Untuk Diambil Datanya
+b900daf0	724	l3AiWDHOFExY	mudah-ngatasi-xiaomi-redmi-5-plus-dicas	Mudah Ngatasi Xiaomi Redmi 5 plus Dicas Daya Tidak Masuk
+a1352067	599	lWYrlu74DZt0	nokia-103-sinyal-hilang‼️-cuma	NOKIA 103 SINYAL HILANG‼️ CUMA DIPANASIN IC LANGSUNG NORMAL ‼️
+4e760cd5	721	lqsSKbPU09gY	ngeri-banget!-bongkar-samsung-a01-core	Ngeri Banget! Bongkar Samsung A01 Core LCD Hancur Penuh Serbuk Putih
+3bf74ad7	674	lc7DTtoG8cMA	oppo-a5s-mati-total-dicas-tidak-nyala	OPPO A5s Mati Total Dicas Tidak Nyala? Ternyata Cuma Ini Penyebabnya!
+9037bce2	687	lEXZpNOahCIM	oppo-a16-lem-lcd-lepas-begini-cara-aman	Oppo A16 Lem Lcd Lepas Begini Cara Aman Memperbaikinya Tanpa Bongkar Hp
+ed3ec855	874	l2DMgOkGqgAM	oppo-a37-tidak-bisa-dicas-solusi-bongkar	Oppo A37 Tidak Bisa Dicas? Solusi Bongkar & Ganti Konektor Cas Tanpa Ribet!
+a2b1acc3	1320	lT7yxWf17Yrs	oppo-reno-3-jatuh-layar-mati-cara-ganti	Oppo Reno 3 Jatuh Layar Mati? Cara Ganti LCD Baru Tanpa Ke Service Center!
+aa375d86	1025	lF5MGk8P-0TU	ora-ngapak-ora-kepenak!-cara-ganti-layar	Ora Ngapak Ora Kepenak! Cara Ganti Layar LCD Remuk Realme C21y
+2221f9b4	585	lPAVR_ElI00w	poco-m5-dicas-ada-logo-tapi-tidak-nambah	POCO M5 Dicas Ada Logo Tapi Tidak Nambah? Ternyata Ini Penyebabnya
+5aca6a29	869	la17gjOgm02o	penyebab-infinix-di-cas-berkurang	Penyebab Infinix di Cas Berkurang Bengini Cara Ngatasinya
+b277be4a	926	lxqg3FGVOVHs	penyebab-realme-c11-layar-lcd-mati-total	Penyebab Realme C11 Layar Lcd Mati Total Tekan Tombol Power Mesin Hanya Bergetar
+28a8c8d9	860	lUGPATGZMSDA	proses-panjang-memperbaiki-redmi-5a	Proses Panjang Memperbaiki Redmi 5A Kasus Sinyal Hilang
+2dd440c5	890	lGmvDkfPAsy8	redmi-note-3-mati-total-fix-100	REDMI NOTE 3 MATI TOTAL FIX 100%
+c9e867ff	862	lCUaEByhp0Ag	realme-c11-tidak-bisa-dicas-cuma-10	Realme C11 Tidak Bisa Dicas Cuma 10 Menit Normal lagi
+f4f88548	760	l_CZQ17EFVrQ	redmi-10-mati-total-karena-dm-verity	Redmi 10 Mati Total Karena DM-Verity Corruption? Ini Cara Perbaikan Ampuh
+b76456ef	733	lA_c-K7_5eZo	redmi-10-suara-kresek⁉️-ini-cara	Redmi 10 Suara Kresek⁉️ Ini Cara Memperbaikinya 100% Ampuh! Tanpa Aplikasi
+b771d4f5	679	lhRlUnMJ4o4M	redmi-8a-pro-tidak-bisa-dicas-panaskan	Redmi 8A Pro Tidak Bisa Dicas? Panaskan IC Cas
+47bb4c9a	661	lws9HZM7cx6E	redmi-9c-bootloop-saat-dicas-ternyata	Redmi 9C Bootloop Saat Dicas? Ternyata Cuma R Fuse Rusak! Auto Normal Lagi!
+48b212d9	903	lq5ULshbXcLE	redmi-9c-tidak-bisa-dicas-7-cara-cek	Redmi 9C Tidak Bisa Dicas? 7 Cara Cek & Perbaiki Sendiri
+528722a4	1045	lbwn-65cbPIU	redmi-note-8-rusak!-tombol-hilang-casing	Redmi Note 8 Rusak! Tombol Hilang & Casing Belakang Pecah
+aa471f0e	869	lTDUx8JfA1C8	samsung-a05-mati-total-nyala-5-detik	Samsung A05 Mati Total? Nyala 5 Detik Mati Lagi! Ternyata Ini Penyebabnya!
+cd64c1ea	829	lSUSjZQ6-uzU	samsung-sejuta-umat-ini-hidup-lagi‼️	Samsung Sejuta Umat Ini Hidup Lagi‼️ Setelah Sekian Lama Mati Total
+8e632c8f	809	l8WQPz8nGH7Y	servis-realme-c11-tidak-mau-nyala-gara2	Servis Realme C11 Tidak Mau Nyala Gara2 Efek Jatuh
+99ff596e	635	lXc4u8VXlWMo	solusi-ampuh!-cara-memperbaiki-nokia-108	Solusi Ampuh! Cara Memperbaiki Nokia 108 yang Muncul Logo Headset
+4320f69e	724	lvdwshfaGCPo	tecno-spark-20-ganti-lcd-pecah	TECNO SPARK 20 Ganti LCD Pecah
+13cac1f0	916	lvQFA1HiWqAI	ternyata-ini-penyebab-infinix-hot-11	Ternyata Ini Penyebab Infinix Hot 11 Play Di Charger Tidak Nambah Daya
+2a0158e8	797	lPaTkc9kdTes	trik-rahasia-perbaiki-tombol-samsung-a20	Trik Rahasia Perbaiki Tombol Samsung A20 Rusak Tanpa ke Konter, Hemat Biaya!
+d39ea158	719	lSukPFEfiv0I	trik-rahasia-perbaiki-vivo-y53-mati	Trik Rahasia Perbaiki Vivo Y53 Mati Total Setelah 4 Tahun!
+9b6e37e9	574	l1Iw_qYS_Oh4	trik-rahasia!-samsung-a02-speaker-mati	Trik Rahasia! Samsung A02 Speaker Mati — BISA BUNYI LAGI Tanpa Ganti Sparepart!!
+5410c51b	765	l2tOpQ-IzhUE	vivo-y20-nyala-cuma-sampai-logo‼️	VIVO Y20 NYALA CUMA SAMPAI LOGO‼️ TERNYATA INI PENYEBABNYA
+200c977a	1226	lygM41cyEkcE	vivo-y15-jatuh-ke-air-mati-total-😱	Vivo Y15 Jatuh ke Air Mati Total 😱 Cuma Dibersihin & Ganti LCD Bisa Hidup Lagi!
+2f59ca82	685	lqLiLaO8TEUw	vivo-y17-bootloop-ternyata-bukan-rusak	Vivo Y17 Bootloop Ternyata Bukan Rusak Parah! Cuma Karena Ini
+8c528243	608	lzMCwotAjiXg	xiaomi-redmi-5a-restart-terus-saat-cas	Xiaomi Redmi 5A Restart Terus Saat Cas? Ternyata Cuma Karena Ini!
+aaa108f0	814	lxGi9mRiXUgs	iphone-8-hampir-meledak!-ini-cara-ganti	iPhone 8 Hampir Meledak! Ini Cara Ganti Baterai Agar Awet & Aman
+251dc21e	331	l2PyVlZ5gdAQ	have-you-learned-how-to-repair-iphone-12	Have you learned how to repair iPhone 12 CPU
+f6710007	473	lbUp-JMw-LKQ	how-to-repair-g532f-(repairing-cpu)	How to repair G532F (repairing CPU)
+3bf0a0ef	303	lYyhBLbnUogs	how-to-repair-the-giroscopico-ic	How to repair the giroscopico IC كيفية إصلاح اي سي الجيروسكوبيك
+cd33f2c6	397	lewhI-x7nvcs	mobile-lcd-broken-flex-repair-اصلاح	Mobile LCD Broken Flex Repair اصلاح فلاتة شاشة وتعويض مساراتها
+7c0c043f	658	lOWD7YcPoXAQ	repairex-mostafa-moaty-phone-6-plus	Phone 6 plus Touch IC Solution
+b1aee55a	160	l9s1Y2BXL3kg	تعويض-النقاط-المفقودة	تعويض النقاط المفقودة على البورد بكل سهولة
+a10b3b68	850	lmWUGhT7CUJw	صيانة-طريقة-لتغير	صيانة طريقة لتغير الميك ٤ ارجل
+c4dc3dc8	328	lyNgtzQcigq0	طريقة-تغير-سوكت-شحن	طريقة تغير سوكت شحن بكل سهولة وإصلاح عيوب الشحن
+0848b471	575	lheigdq9HSG8	what's-arduino-and-why-it's-here-to-stay	What's Arduino And Why It's Here To Stay
+1fe0dd91	1014	liXzSzvIzhZA	'hello-world'-on-an-lcd-display-using	'Hello World' on an LCD Display using Arduino on Tinkercad
+3e70e822	437	l2UkjkAByuqs	tinkercad-arduino-clock-without-rtc	#Tinkercad #Arduino Clock Without RTC Module
+1a89d7b1	584	lMxrgL0y0TAA	arduino-iot-cloud-make-iot-projects-and	Arduino IoT Cloud Make IoT Projects and control From PC or Phone Without Software
+8bbf828c	177	lny2KTrfvu_w	arduino-ohmmeter-with-16x2-lcd-on	Arduino Ohmmeter with 16x2 LCD on Tinkercad
+16fc1ebe	142	lgpuzrMfoMGw	arduino-ping-pong-game-with-16x2-lcd-on	Arduino Ping Pong Game with 16x2 LCD on Tinkercad
+2b292140	572	lmhVUtyul3hQ	arduino-seven-segment-interfacing-for	Arduino Seven Segment Interfacing for Complete Beginner
+f5730277	158	lhWyrB22N7Uc	arduino-tv-oscilloscope-using-arduino	Arduino TV Oscilloscope Using Arduino TVOut Library
+6df8dd1f	290	l20-rIt78FnU	arduino-tally-counter-make-tally-counter	Arduino Tally Counter - Make Tally Counter using Arduino and Tinkercad Simulation
+538ba441	411	l26otJ4Lrcik	arduino-temperature-controlled-fan	Arduino Temperature Controlled Fan - Tinkercad Code Blocks with Arduino
+a9b9260c	391	lLDfpC_XlJVM	build-arduino-ultrasound-speed	Build Arduino Ultrasound Speed Measurement Device Right Now
+56a42a78	296	c29d493a7381b3987059ac96af213072c	Crazy-Ultrasonic-Arduino-Powerful-Motion-Sensor--Tinkercad--AeroArduino	Crazy Ultrasonic Arduino Powerful Motion Sensor
+f7b973b6	749	lrVIjXBhqVcg	design-pir-automatic-door-control	Design PIR Automatic Door Control Circuit - Arduino Tinkercad Codeblocks
+802eb32c	237	l7bwwHupakT4	easy-arduino-emf-detector-test-ok	Easy Arduino EMF Detector Test OK
+040bdfe1	371	lr-B6rVyx9Zo	finally-i-could-use-accelerometer-in	Finally I Could Use #Accelerometer in #Tinkercad With #Arduino
+615410c0	1532	leCin8PA00z0	full-project-and-code-arduino-autonomous	Full Project and Code - #Arduino Autonomous Guided Vehicle on #Tinkercad
+d84d9322	1178	lC9BUndhdX0g	full-project-and-code-arduino-smart-home	Full Project and Code - Arduino Smart Home Lighting and Temperature Control
+67424c8c	305	l2F-eC-HPlz0	how-i-made-simple-arduino-random-number	How I Made Simple #Arduino #Random Number Generator on #Tinkercad
+1223f6fc	404	lpkksh-BD4X0	how-i-made-crazy-arduino-ultrasonic	How I made Crazy #Arduino #Ultrasonic #Robot Car in 10 minutes
+f0c2d49f	350	l0_qFnruo-PQ	how-i-made-traffic-lights-for-my-kids	How I made Traffic Lights For My Kids With #Arduino
+510984a0	383	ly_hfuv-Eu8Q	how-to-connect-lcd-to-arduino-lcd	How to Connect LCD to Arduino - LCD Display Arduino I2C
+97634194	580	c8d9a2b2d4cbafd0539971a7c0a49fa72	How-to-Connect-PIR-Sensor-with--Arduino-on--Tinkercad--AeroArduino	How to Connect PIR Sensor with #Arduino on #Tinkercad
+90fc4f44	236	lCIk193Qvlog	how-to-control-servo-motor-with-arduino	How to Control Servo Motor With Arduino on Tinkercad Simulation Software
+05635c9c	279	l8tQP66L5U7Y	how-to-make-arduino-t-rex-dinosaur-game	How to Make Arduino T-Rex Dinosaur game With Tinkercad Arduino Simulation
+dad4071a	389	lBSc8_By6aqE	how-to-make-soil-moisture-sensor-arduino	How to Make Soil Moisture Sensor Arduino Water Pump Control
+2f2b1dc7	789	l3OSXxccFKas	how-to-measure-capacitance-on-arduino	How to Measure Capacitance on #Arduino UNO and #Tinkercad
+2c33fd4d	542	lx-MiWtC39rg	how-to-measure-capacitor-with-arduino-ac	How to Measure Capacitor with Arduino AC and DC Capacitors
+332ec6f0	205	l5H5Y6kBCziI	how-to-program-arduino-from-smartphone	How to Program Arduino from SmartPhone
+bb116e5b	691	l1LUJZtxxnfE	how-to-use-arduino-gas-detector-with-lcd	How to Use #Arduino Gas Detector With LCD Display And Sound Buzzer on #Tinkercad
+db939aed	667	ljhcIgzcJ3Bk	how-to-use-arduino-uno-as-a-motor	How to Use #Arduino UNO As A Motor Controller #PWM With LCD Display
+17351e83	273	ltojvUructRM	how-to-draw-a-cute-dog-on-lcd-using	How to draw a cute dog on LCD using Arduino
+759f0c39	384	lFZkqJpoHmSc	how-to-make-arduino-ultrasonic-parking	How to make Arduino Ultrasonic Parking Assistant
+37a51656	312	loYEjjhx-obc	how-to-make-simple-arduino-frequency	How to make Simple Arduino Frequency Counter
+7fe0de96	179	l2P1PRnEtvSo	how-to-program-arduino-with-javascript	How to program #Arduino with #JavaScript tutorial
+c9b2bf67	407	l-On17Hvk1iE	how-to-use-arduino-with-flex-sensor-on	How to use Arduino with Flex Sensor on Tinkercad
+399e98f6	233	l5jdq5688Drc	how-to-use-arduino-with-vibration-motor	How to use Arduino with Vibration Motor on Tinkercad
+5ee15265	304	lEiFYRYMu-Nw	learn-how-to-connect-arduino-soil	Learn How to Connect Arduino Soil Moisture Sensor
+f5dd79ca	283	lihar7-uyKWs	oscilloscope-with-arduino-and-16x2-lcd	Oscilloscope with Arduino and 16x2 LCD on Tinkercad
+3fd0f457	357	lWAIvs_Pp4LY	remotexy-control-arduino-with-usb-cable	RemoteXY Control Arduino with USB Cable
+e2a170f2	367	l8af46iJ8SyU	temperature-sensor-arduino-tmp36-arduino	Temperature Sensor Arduino TMP36 - Arduino I2C #LCD Display Connection
+c93ccdad	595	lRU1egq1uFlI	tinkercad-arduino-servo-motor-control	Tinkercad Arduino Servo Motor Control With Potentiometer
+fd1266ad	375	ltbbZzWrJYdk	tinkercad-arduino-ultrasonic-distance	Tinkercad Arduino Ultrasonic Distance Measurement on 16x2 LCD
+15519d03	439	l0pXGf1fnwR0	using-slider-switch-with-arduino-to	Using Slider Switch with Arduino to Control DC Motor with PWM Signals
+c7756fec	187	l52MWZxzOEeQ	voltmeter-circuit-using-arduino-uno-and	Voltmeter Circuit using Arduino UNO and 16x2 LCD
+46691f7b	430	lyqqMWxvDTjI	mpu605-توصيل-أردوينو-برو	MPU605 توصيل أردوينو برو ميني وبلوتوث بوحدة مجس الحركة
+17550239	175	lTwlywVtVgWQ	أردوينو-أوميتير-اصنع	أردوينو أوميتير - اصنع دائرة أردوينو لقياس المقاومات مع شاشة كريستالية
+45ce9a2f	188	l9HMboaADB8s	أردوينو-موتور-شيلد.	أردوينو موتور شيلد. غطاء أردوينو للتحكم في الموتور بواسطة أردوينو وبلوتوث
+f61f4754	276	l28-KhWQ1Xa0	أردوينو-ويب-إيديتور	أردوينو ويب إيديتور
+7d232a84	448	lke684nAs6t8	أوامر-أي-تي-كيف-تغير	أوامر أي تي - كيف تغير من إعدادات البلوتوث موديول
+d9429e21	210	lcjVaV6UrckU	إصنع-دائرة-ساعة	إصنع دائرة ساعة الإيقاف باستخدام أردوينو
+0bb5a9d1	612	loJlMGOXkKM0	استخدام-زر-كمفتاح-مع	استخدام زر كمفتاح مع أردوينو
+a8d46290	277	l-7TSNfB3C3g	اصنع-روبوت-متدحرج	اصنع روبوت متدحرج بسيط وتحكم به بالتليفون المحمول بواسطة أردوينو والبلوتوث
+5132355d	299	ltyDYx_6oQg8	التحكم-في-باب-الجراج	التحكم في باب الجراج عن طريق أردوينو وبلوتوث والتليفون المحمول
+4dd62288	684	lRUGVw9wIYE8	انترنت-الأشياء-مع	انترنت الأشياء مع أردوينو السحابي
+6963c671	786	lLPoUy_-TbpI	برمجة-ايه-تي-تيني-85	برمجة ايه تي تيني 85 أردوينو أونو
+cc806b26	858	ldr7FPXu4jsI	تشغيل-مجس-الحركة	تشغيل مجس الحركة التناظري وإظهار القراءات بصورة رقمية وبيانية
+1d173302	533	lf4F4IzG_IDc	تطبيق-أرديودرويد-تحكم	تطبيق أرديودرويد تحكم في أردوينو عن طريق المحمول من خلال البلوتوث
+0b85fa5a	436	lomNaLQwTOn4	توليد-إشارات-تعديل	توليد إشارات تعديل إتساع النبضة باستخدام أردوينو
+9fc6a10c	568	lIs0sfc1Rj68	دائرة-أردوينو-للتحكم	دائرة أردوينو للتحكم في سرعة واتجاه موتور مع مفتاح ثنائي الاتجاه
+bfc45f12	248	lFLLnP8vcG4Q	سيارة-ريموت-كونترول	سيارة ريموت كونترول إي إس بي ٣٢
+5e3fbcda	324	l1qEvbwnWm1s	طريقة-استخدام-شاشة	طريقة استخدام شاشة كريستالية إل سي دي مع أردوينو أونو
+decd31ce	384	loKAjek9wNv8	طريقة-توصيل-أردوينو	طريقة توصيل أردوينو مع سيفين سيجمينت من البداية خطوة بخطوة
+d5457858	433	lJMS6YWgy72A	طريقة-توصيل-وبرمجة	طريقة توصيل وبرمجة أردوينو بروميني
+44d51e82	351	lTIIUuCLB3mo	عداد-أردوينو-يعمل	عداد أردوينو يعمل بالطاقة الشمسية
+45bb09aa	360	lH5seLW-4UTo	قياس-المسافات	قياس المسافات باستخدام الموجات فوق الصوتية مع أردوينو أونو
+31af5bb7	494	lSA0hyxmC6DQ	كيف-تبرمج-أردوينو-2	كيف تبرمج أردوينو بسهولة وبدون أكواد باستخدام كودبلوكس مع برنامج تينكركاد
+f17d3db9	669	lTut_BX3fPzI	كيف-تتعلم-أردوينو	كيف تتعلم أردوينو بدون هاردوير مع برنامج المحاكاة
+48787f20	528	lkszTo1S5dW8	كيف-تحول-لوحة	كيف تحول لوحة المفاتيح العادية إلى لوحة مفاتيح بلوتوث
+76afdbbd	340	lhTbG8rJrYm8	كيف-تصنع-جهاز-مساعد	كيف تصنع جهاز مساعد الاصطفاف بواسطة أردوينو وحساس الموجات فوق الصوتية
+8d52e0d7	292	loDEFAlp1Yho	كيف-تصنع-دائرة-2	كيف تصنع دائرة أردوينو لقياس منسوب المياه بدون مكونات إضافية
+2a71b396	555	laGnADcRqrjU	كيف-تصنع-دائرة	كيف تصنع دائرة إلكترونية لغلق الأبواب بكلمة السر بالأردوينو
+cdc505f6	427	l2vDoIuwyUSA	كيف-تصنع-لعبة-متاهة	كيف تصنع لعبة متاهة السلك على أردوينو.
+b6161293	628	lRVn1P9YTGAc	كيف-تصنع-ويب-سيرفر-على	كيف تصنع ويب سيرفر على دائرة إي إس بي 8266 واي فاي
+e7d570fe	303	lY-ShqXenbyQ	كيفية-تشغيل-لوحة	كيفية تشغيل لوحة المفاتيح 4*4 مع أردوينو أونو وشاشة كريستالية
+96527d24	1618	l3ZMkPBdhdG8	مشروع-سيارة-ذاتية	مشروع سيارة ذاتية القيادة بالموجات فوق الصوتية
+a83680df	1033	lq1oVHdlUZ5s	مشروع-متكامل-لتوفير	مشروع متكامل لتوفير الطاقة والمنزل الذكي
+e30d02d0	509	lk0q7h8TBqfQ	وتشغل-برنامج-إضاءة	وتشغل برنامج إضاءة الليد على بيئة برمجة أردوينو ESP8266
+48e6b7a0	721	lem_RVUol8xk	وداعاً-ريموت-إكس-واي	وداعاً ريموت إكس واي - تحكم في أردوينو بالموبايل باستخدام برنامج أب إنفنتور
+94436e9e	410	ltXuIlgH_iss	show-me-this-craftsman-how-to-sew-his	Show me this craftsman how to sew his pillow...
+b6afd242	790	lhzoN1tanHAY	كيفة-نخيط-مخدة-ديال	كيفة نخيط مخدة ديال دوبل باندا How to sew
+f8258105	481	lzl24a38qRrU	كيفية-خياطة-السنسلة	كيفية خياطة السنسلة
+8487df46	215	ldvuc1QdggLs	como-cambiar-disco-duro-ps4-cuh-1216b	Como Cambiar Disco Duro PS4 CUH-1216B
+9f4e202e	583	lbpK67cYzNxQ	como-cambiar-lente-de-ps2-slim-💥💥	Como Cambiar Lente de PS2 Slim
+47cd42ee	550	lRhrIC1Rk3gE	como-cambiar-puerto-hdmi-a-la-consola	Como Cambiar Puerto HDMi a la Consola PS5
+16458b4d	1077	loO_CzLcu4nA	como-cambiar-puerto-hdmi-de-xbox-serie-x	Como Cambiar Puerto HDMi de Xbox Serie X
+75426081	1043	lwZn_TxeJOIQ	como-hacer-reballing-a-un-ps3-💥💥	Como Hacer Reballing a un PS3
+51ab457c	253	lR0b5kj9ZWlA	como-limpiar-la-consola-ps5-simple-y	Como Limpiar la Consola PS5 Simple y Fácil
+bce660c4	200	lylhnSwvAS3o	como-limpiar-y-desmontar-un-ps4-pro	Como Limpiar y Desmontar un PS4 Pro
+941dfd4b	520	l9UOprvWDIzg	como-prevenir-el-sobrecalentamiento-de	Como Prevenir el Sobrecalentamiento de una Consola Xbox One (Reemplazo de Pasta)
+16a101a1	226	lKvOr2vwIo5A	como-reparar-control-mando-ps4-no-se	Como Reparar Control Mando PS4 No se Conecta
+dbd7419c	191	lIUUp-NVLOX4	como-reparar-control-pad-de-n64	Como Reparar Control Pad de N64
+bf8c67e1	553	lReZjzOmzERM	como-reparar-nintendo-switch-joycon-no	Como Reparar Nintendo Switch Joycon No Carga
+cca64d3a	257	lx084RKI4nxU	como-reparar-nunchuk-de-wii-(joystick	Como Reparar Nunchuk de Wii (JOYSTICK Wii)
+330ee3ef	554	leyOTh92taEM	como-reparar-ps3-hace-ruido-💥💥	Como Reparar PS3 Hace Ruido
+74395c4a	449	lYqTOcVwJBfA	como-reparar-ps3-super-slim-no-enciende	Como Reparar PS3 Super Slim No Enciende
+20db3f07	495	lofJwbSvXHe4	como-reparar-ps3-no-da-señal-de-video	Como Reparar PS3 no da Señal de Video HDMi – Pantalla Negra
+b7c58b0e	269	l70Wu8miGPNI	como-reparar-ps4-(no-reconoce-el-disco)	Como Reparar PS4 (NO RECONOCE EL DISCO)
+3dd37911	369	lRDbdpX0W7Rg	como-reparar-pantalla-azul-de-la-muerte	Como Reparar Pantalla Azul de la Muerte PS4 (SOLUCION)
+6336cc88	421	lKT_lL1Tzca8	como-reparar-problema-tarjeta-sd-no	Como Reparar Problema Tarjeta SD no Detectada Nintendo Wii
+dd128343	652	lVm1mZQYkmMw	como-reparar-xbox-one-s-no-da-señal-de	Como Reparar Xbox One S no Da Señal de Video en la TV
+3e5a3e6a	558	lG4_R4A5YSk4	como-reparar-un-disco-de-xbox-360-ps2	Como Reparar un Disco de Xbox 360/PS2/Wii (METODO CASERO)
+3d1b551d	291	lJSR_1wlNBE4	como-reparar-y-limpiar-joystick-psp	Como Reparar y Limpiar Joystick PSP
+580962d8	549	lrkvrfCjXm5A	cómo-conectar-un-control-de-ps3-y-ps4-a	Cómo Conectar un Control de PS3 y PS4 a una PC o Celular
+04665e14	196	l9N8cCUS6YHA	cómo-desmontar-las-tapas-laterales-de	Cómo Desmontar las Tapas Laterales de la Consola PS5
+c82a2fda	329	lp-42xkcTbhA	cómo-reparar-ps3-se-friza-o-congela	Cómo Reparar PS3 se Friza o Congela
+c482a2df	156	ld2XdR2on3_8	cómo-reparar-unidad-de-disco-atascada	Cómo Reparar Unidad de Disco Atascada Xbox 360 Slim
+349576bd	156	lZibk4JxAiJw	cómo-reparar-xbox-360-slim-rrod-0010,	Cómo reparar Xbox 360 Slim RROD 0010, 0011, 0012
+b101206c	335	l8M4qyEGi1vU	desmontaje-consola-ps5-💥💥	Desmontaje Consola PS5
+a7db3f14	530	lBMpZ-CJeZuc	desmontaje-de-ps4-pro-y-pintándola-de	Desmontaje de PS4 PRO y Pintándola de Amarillo
+9dd79de7	1705	l6ItJsDKcklc	desmontaje,-limpieza-y-restauración-de	Desmontaje, Limpieza y Restauración de XBOX original 2022
+e569b56a	1027	lziWCUKQWQIU	4-ps4-playstation-4-cleaning-and	كيفية إصلاح بلاي ستيشن 4 PS4 - PLAYSTATION 4 CLEANING AND MAINTENANCE 2020
+4b96e7a7	516	lZJValf9qMY8	como-reparar-boton-r2-control-mando-ps4	✅Como REPARAR BOTON R2 CONTROL MANDO PS4 2020 - PlayStation 4
+565798cb	665	lAXTVJAvxkQc	como-reparar-control-mando-roto-xbox-one	✅Como REPARAR CONTROL MANDO ROTO XBOX ONE 2020
+13ae2b97	685	l0FEU7ZPUIQU	como-reparar-joystick-control-mando-ps4	✅Como REPARAR JOYSTICK control mando PS4 – Playstation
+dfe6386c	275	leVm9CsKIIbY	como-reparar-joystick-control-mando-xbox	✅Como REPARAR JOYSTICK control mando Xbox 360 (rápido y fácil) 2020
+6e02fb2d	487	lUbF_tk4U6Ms	como-reparar-ruido-de-fuente-xbox-360	✅Como REPARAR RUIDO de fuente Xbox 360 Slim 2020
+364fc253	300	lj0eFFzk6nx0	como-reparar-ruido-en-la-ps4-playstation	✅Como REPARAR RUIDO en la PS4 – Playstation 4 -2020
+835947a9	400	lGpnoqZseUCk	como-reparar-xbox-one-no-da-salida-de	✅Como REPARAR XBOX ONE no da salida de Video - PANTALLA NEGRA
+a91bb966	545	leij6WrnGSjQ	como-reparar-y-desmontar-la-nintendo-wii	✅Como REPARAR y DESMONTAR la Nintendo Wii 2020
+76fc930a	276	l-uiyETbqnWY	como-reparar-y-limpiar-joystick-mando	✅Como REPARAR y LIMPIAR Joystick MANDO XBOX ONE SIN DESARMAR EL CONTROL
+422f86e7	349	lA-XrZ0cabxc	como-reparar-joystick-control-mando-ps3	✅como REPARAR JOYSTICK CONTROL MANDO PS3 - playstation 3
+760ee217	372	lf4JWs51ElPQ	5-ps4-top-5-problems-on-ps4-2020	✅كيفية إصلاح 5 مشاكل من PS4 -TOP 5 PROBLEMS ON PS4 2020
+de44de88	130	l_LYE4-m7ILA	mini-tutorial-de-soldadura-(para	Mini Tutorial de SOLDADURA (PARA NOVATOS)
+68acc693	540	lpccgG-PeXr8	como-montar-y-desmontar-un-pin-de-carga	Como Montar y Desmontar un PIN de Carga
+940b04cd	1605	lGWLFCx7i7Uk	bongkar-samsung-a32-batrai-ganti-batrai	BONGKAR/SAMSUNG A32/batrai/GANTI BATRAI/samsung/galaxy a320
+b230c192	162	l3-39aV7DCq8	cara-bongkar-ganti-batre-xiaomi-mi-a1	CARA BONGKAR/GANTI BATRE Xiaomi Mi A1 (Mi 5X)
+7d5d7e90	737	llnuDb3_PkbU	cara-bongkar-ganti-batre,lcd-oppo-f1+	Cara bongkar Ganti batre,lcd oppo f1+
+b8037798	147	lXXGHqlffdD4	cara-bongkar-samsung-a5-2017-(sm-a520f)	Cara bongkar Samsung A5 2017 (SM-A520F)
+de62edb3	94	lqDN4ZhWeY3c	cara-bongkar-asus-zenfone-3-max	Cara bongkar asus zenfone 3 max
+ad06c7bd	394	lbikii4SEKJI	cara-bongkar-dan-ganti-lcd-redmi-4a	Cara bongkar dan ganti lcd redmi 4A
+bb3d34b8	239	lYeGAo5glON0	cara-bongkar-iphone-7-batre-perbaikan	Cara bongkar iphone 7#batre #perbaikan #iphone
+2bf83a28	638	ljAWP8gwgdsE	cara-bongkar-oppo-a83(ganti-batre)	Cara bongkar oppo a83(ganti batre)
+638257c9	195	lTdV4U6pSu5w	cara-bongkar-oppo-neo-9-atau-a37f	Cara bongkar oppo neo 9 atau a37f
+a2da2afe	135	lydJTG1nPmA8	cara-bongkar-redmi-5-plus-(ganti-batre)	Cara bongkar redmi 5 plus (ganti batre)
+9516a65a	1320	ldcyB6IzOUyo	cara-bongkar-samsung-j3-pro-(j330)-lcd	Cara bongkar samsung j3 pro (j330)#lcd#ganti
+4521e1eb	97	lNa_H2p_3BMs	cara-bongkar-samsung-j5-(j510f)	Cara bongkar samsung j5 (j510f)
+c6989f5c	153	lI9YG4-M40Sg	cara-bongkar-samsung-s7-atau-sm-g930f	Cara bongkar samsung s7 atau sm-G930f
+85b261c2	670	lsNct3WtSb1I	cara-bongkar-ganti-batre-redmi-note-8	Cara bongkar/ganti batre Redmi note 8#xiaomi#service
+7fe1a7c3	124	lPKLQSK41tw4	cara-bongkar-ganti-batre-oppo-f1f	Cara bongkar/ganti batre oppo f1f
+f03e40fd	800	lOvIglE1OAEM	cara-bongkar-ganti-batre-samsung-a20	Cara bongkar/ganti batre samsung A20
+7ad678e9	333	lsI0Fgj5U55k	redmi-10-ganti-batre-batrai-bongkar	Redmi 10/ganti batre/batrai /bongkar
+578c6634	1190	lysv9-gdmxf8	cara-bongkar-ganti-batre-dan-lcd-vivo	cara bongkar/ganti BATRE DAN LCD VIVO Y91
+524150a3	557	lufsNlt8VHAY	cara-ganti-batre-lcd-realme-2-pro-rmx	cara ganti BATRE/lCD REALME 2 PRO/RMX 1801
+5e94cabf	937	lDKxAmQDG8dk	ganti-batre-samsung-s8-di-cas-hidup-dan	ganti batre/samsung s8 di cas hidup dan mati di copot cas
+d16fcfdb	1321	ldkmM1ufLePA	mi-5x-lcd-mati-tidak-hidup-no-display	mi 5x lcd mati/tidak hidup /No Display Light
+50382151	1148	lxk79M03Ci0U	buat-pemula...trik-mudah-ganti-lcd-vivo	BUAT PEMULA...TRIK MUDAH GANTI LCD VIVO Y81/Y83.
+343752ea	1281	lXS3BBvPYXQY	cara-mudah-ganti-lcd-vivo-y12	CARA MUDAH GANTI LCD VIVO Y12
+cf22c73e	455	lGVXDxmFFSDo	cara-ampuh-mengatasi-kamera-belakang	Cara ampuh mengatasi kamera belakang tidak fungsi di hp vivo Y91c/Y91/Y93
+ade82085	1200	l7bngXFz1TuU	ditunggu-ga-sampai-1-jam-jadi..ganti-lcd	Ditunggu Ga Sampai 1 Jam jadi..Ganti Lcd Realme C2
+b1a6c5e9	244	lcbbtOW4ZM2U	tips-memasang-lcd-fullset-agar-tidak	Tips memasang lcd fullset Agar tidak RUGI !!!
+b6327647	638	lEL2Jo6dJ2eo	hướng-dẫn-thay-màn-hình-samsung	Hướng dẫn thay màn hình Samsung Galaxy M20
+9e390747	960	lTli-V1AbwtM	realme-5-cách-tháo-máy-và-thay-màn	Realme 5 cách tháo máy và thay màn hình
+fca10224	111	l_3E5kXHG1SA	hướng-dẫn-thay-pin-airpods	Hướng dẫn thay pin AirPods
+1b690136	1041	lADC3H36rXx8	diy-mua-và-lắp-máy-lọc-nước	DIY Mua và lắp máy lọc nước tổng đầu nguồn với lõi lọc PVDF thế hệ mới
+b20ff106	529	lytHXAbh5cAk	phương-pháp-xả-cặn-bộ-lọc	Phương pháp xả cặn bộ lọc tổng UF dùng lõi PVDF sạch nhất
+f9bd7416	480	l04yMDJ93iV4	chi-tiết-máy-lọc-nước-1500l	Chi tiết máy lọc nước 1500L công nghệ UF thẩm thấu ngược PVDF
+3c1c49fd	572	luLbzmFwprvk	cốc-lọc-thô-lưới-inox-ngăn	Cốc lọc thô lưới inox ngăn chặn gỉ sét tạp chất đầu nguồn nước
+d3c3f5c1	1125	lr4wVbX48Qeg	các-hệ-thống-khử-lọc-nước	Các hệ thống khử lọc nước sinh hoạt Composite, MF, UF, NANO và RO
+1ff2458a	499	l7gPAXSaGjZk	nước-uống-siêu-tinh-khiết-màng	Nước uống siêu tinh khiết màng Reverse Osmosis (RO)
+21f78953	563	lcBrYm9iWARE	lọc-nước-uống-nano-filtration	Lọc nước uống NANO Filtration (NF) màng lọc cao cấp giữ khoáng chất
+7315912d	550	lnvMBhjw174Q	nước-cứng-là-gì-và-cách-xử	Nước cứng là gì và cách xử lý nguồn nước cứng trong sinh hoạt
+de4f9311	552	lTiso1zvIfOg	chống-vôi-hóa-tẩy-cặn-canxi	Chống vôi hóa tẩy cặn canxi bằng phương pháp điện phân ion
+f90150c5	259	l9SVVO5bk-RY	nước-máy-sinh-hoạt-có-màu-vàng	Nước máy sinh hoạt có màu vàng nguyên nhân và giải pháp
+690fee6d	305	l1UeNUXquolM	cách-nhận-biết-chất-lượng	Cách nhận biết chất lượng nguồn nước đang sử dụng
+e3bd964e	647	leb1mtyrDrVA	sai-lầm-khi-hiểu-về-chỉ-số	Sai lầm khi hiểu về chỉ số khoáng chất TDS trong nguồn nước
+66e99d85	162	laG-_89RKNv4	cách-quấn-băng-keo-non-(băng-tan,	Cách quấn băng keo non (băng tan, lụa) không lo rò rỉ nước
+6f306ac4	288	lzrte9qDPU4o	dùng-máy-hàn-nhiệt-để-hàn-ống	Dùng máy hàn nhiệt để hàn ống dẫn nước ppr chuẩn nhất
+80625e4a	757	lenrSW7dXM5Q	diy-thực-hành-rửa-máy-lạnh-sau	DIY Thực hành rửa máy lạnh sau khi xem các clip hướng dẫn
+d398c6b7	659	lyemwS6XieLc	cat-tembok-3d-balok-silang	Cat tembok 3d balok silang
+0aa44d55	686	lsvzbmr5ubIw	tutorial-cat-tembok-3d-kreatif	Tutorial cat tembok 3d kreatif
+fd57115f	658	l166XKBTXtjs	cat-3d-dinding-kamar-tidur	cat 3d dinding kamar tidur
+8708f492	745	lL7F_6Ez2A5Y	cat-3d-kreatif-untuk-ruang-tamu-tutorial	cat 3d kreatif untuk ruang tamu - tutorial cat 3d
+81c274fa	949	lN_og67Q2fZc	cat-tembok-3d-3d-wall-painting-tutorial	cat tembok 3d - 3d wall painting - Tutorial 3d wall
+b52eca2e	664	l3khtRNBtziU	cara-terbaru-dan-innovative-memperbaiki	CARA TERBARU DAN INNOVATIVE MEMPERBAIKI LAMPU LED 220 V RUSAK
+2b500766	188	lJYK5bnVRjGE	cara-memperbaiki-lampu-led-220-volt	How to Repair the Latest 220 Volt LED Lights Using Used Cables and Used Led Lights
+e5b7920d	282	l5MI4iUSRI40	terbaru!!-cara-memperbaiki-lampu-led	How to Fix Totally Dead Led Lights Easy and Fast
+2e3e63e8	216	l7GHHSkyU0kc	cara-terbaru-memperbaiki-lampu-led-220	The Latest Way to Repair LED Lights 220 Volt AC 100% From Used LED Lights
+38b38f95	565	lfXe0-m_dDMc	bongkar-jeroan-senter-super-terang	Bongkar Jeroan Senter Super Terang Emergency LED Luby L-7760 3 Watt
+a81d0d23	606	lCLmqnTm9SSw	cara-membuat-lampu-menggunakan-tenaga	Cara Membuat Lampu Menggunakan Tenaga Surya
+8994aaa9	417	lHKtGcE36WTc	cara-terbaru-memperbaiki-gunting-patah	The Latest Way to Repair Broken Scissors Using Super Glue and Lime
+221a17a0	476	l4Rh0HI68iMs	cara-menggunakan-lem-tembak	Cara Menggunakan Lem Tembak
+148c9784	446	lpAAxbFUz294	melihat-isi-lem-tembak-inside-glue-gan	Melihat Isi Lem Tembak - Inside Glue Gan
+bf662cc9	917	l3ZyIlRSD1JI	mobil-mainan-remote-control-cheetah-king	Mobil Mainan Remote Control Cheetah King Kita Bongkar
+202eda78	552	l8mfREnfkGzo	mobil-mainan-remote-control-lamborghini	Mobil Mainan Remote Control Lamborghini Murah 3 Dinamo
+2ae8c914	763	lDN5ncGZ5zUM	تحدي-تصليح-طاوله-من-1940	تحدي تصليح طاوله من 1940
+3eed97b4	611	leq1aC-IrBHg	تصليح-كماشه-قديمه	تصليح كماشه قديمه عمرها 33 سنه
+cd55d16a	652	lmBarU4Oyx9c	تصليح-مسجل-قديم	تصليح مسجل قديم وتشغيله من جديد
+8c8c1ecf	152	lopIV8dgTYgE	طريقة-فك-وتركيب-لاب	طريقة فك وتركيب لاب لينوفو
+7b6a27db	810	lq7eADIw6Tu0	thay-card-wifi-(chuẩn-2.4ghz-+-5ghz-+	Thay card Wifi (chuẩn 2.4GHz + 5GHz + Bluetooth) cho laptop ASUS X453M
+bfdabd3f	664	lTk1KzZw08xg	guide-biến-camera-trên-laptop-cũ	GUIDE Biến camera trên laptop cũ thành camera cắm qua USB
+4afff7c7	816	lwofhTXmLskY	guide-biến-card-bluetooth-cũ	GUIDE Biến card bluetooth cũ BCM92045NMD thành USB bluetooth
+eefe5abf	634	lgjIeP1ER4kY	how-to-screen-replacement-asus-x550i	HOW TO SCREEN REPLACEMENT ASUS X550I/X550IU/X555BP SERIES 15.6 INCH FULL HD
+797b2ca8	829	ltHkM8UAizWc	cara-mengganti-selang-air-pembuangan	CARA MENGGANTI SELANG AIR PEMBUANGAN MESIN CUCI PORTABLE MINI ARASHI
+5a9b224d	88	lj3O83jLbNJE	cara-mengganti-strap-apple-watch	CARA MENGGANTI STRAP APPLE WATCH
+4a29f125	262	la-qkHtRATNQ	cara-memperbaiki-tv-lg-29-slim-flat,	Cara Memperbaiki TV LG 29 Slim Flat, Mati Protek
+66a56f5b	317	lxPhpKly6yGo	cara-memperbaiki-tv-sanken-china-21-inch	Cara Memperbaiki TV Sanken / China 21 inch Garis Horizontal
+99c531d8	1668	lDPa-6nJt_o0	cara-mudah-belajar-instalasi-dasar	cara mudah belajar instalasi dasar listrik PLN belajar dari nol langsung bisa
+07db37dc	218	lhuB-kA-EGfg	penjelasan-mcb,-elcb-dan-rcbo.	Penjelasan MCB, ELCB dan RCBO.
+bbb3f2f6	727	ljs234cyhI28	tutorial-dan-cara-kerja-kontaktor-part-2	Tutorial dan cara kerja kontaktor Part 2
+77dba566	1210	lRpnXmGh8ZoQ	เลื่อยแต่งกิ่งตัวแรงจาก	เลื่อยแต่งกิ่งตัวแรงจาก DeWalt - DCMHT563
+70db5d4c	1649	lvkUgY5xwF7k	dcs578t2-เลื่อยวงเดือนที่แรงที่ส	DCS578T2 - เลื่อยวงเดือนที่แรงที่สุด
+ddee619d	1097	l6Cr6Izu6xXg	เลื่อยตัดองศา	เลื่อยตัดองศา ที่คุ้มที่สุด - STANLEY-SM18
+6c3010e9	1061	lElTzX5XBEeg	sm26-tech-tip-delta-barrel-4	החלפת אגזוז DELTA Barrel 4
+f766faf4	710	lx4UuZifh3og	sm26-tech-tip-wr250x	החלפת פילטר אוויר לWR250X
+14b8b9e2	1486	lqtw8oTDNsfw	sm26-tech-tip-wr250x-2	החלפת פילטר שמן עבור ימאהה WR250X
+ba504fea	948	lq4cnTZEK9wo	sm26-techtip-full-clutch-replacement	Full Clutch Replacement
+f6fe832f	1197	lmUSoFLQ0qco	sm26-tech-tip-2srs	החלפת סוליות במגפי סידי קרוספייר 2SRS
+08bc58db	629	l0SehTVOPP7s	kako-uraditi-mali-servis-na-motoru	KAKO URADITI MALI SERVIS NA MOTORU ?!
+79dd0a8d	639	ldO0KZvyuf0Q	kako-uraditi-mali-servis-na-motoru-2	KAKO URADITI MALI SERVIS NA MOTORU - ZAMENA ULJA I FILTERA
+3eaab9ce	401	lTnOz1plBmu0	mali-servis-na-4t-motoru-od-125-kubika	MALI SERVIS NA 4T MOTORU OD 125 KUBIKA
+4d97fef0	436	ln1Kwe0Osoh0	sredila-sam-motor-i-uradila-mali-servis	SREDILA SAM MOTOR I URADILA MALI SERVIS
+d1e14c53	741	lEYAishbcv6Q	mladen-i-ja-radimo-mali-servis-na-na-im	MLADEN I JA RADIMO MALI SERVIS NA NAŠIM YAMAHAMA
+59c251fd	894	lylxKZ9L2h3k	uradili-mali-servis-na-suzukiju-i-sad	URADILI MALI SERVIS NA SUZUKIJU I SAD GAAAS
+d85497e9	237	lJ04LaMiPCB4	devojka-ugradila-led-sijalice-na-moj	DEVOJKA UGRADILA LED SIJALICE NA MOJ MOTOR
+181b3a09	746	l_bDTkKSyEnk	a-kako-vi-menjate-brzine-na-motoru	A KAKO VI MENJATE BRZINE NA MOTORU?
+bc1b5f6a	351	lpUua4MpbOj0	cura-pokazuje-kako-veže-motor-na	CURA POKAZUJE KAKO VEŽE MOTOR NA PRIKOLICU
+3e4df326	598	lUy8ghWhP7G8	ovo-bi-svaki-kros-motor-trebao-da-ima	OVO BI SVAKI KROS MOTOR TREBAO DA IMA - MERAČ RADNIH SATI
+6ab0a150	486	laa1L_EgRq4I	šta-se-nalazi-u-paketu-prve-pomoći-za	ŠTA SE NALAZI U PAKETU PRVE POMOĆI ZA MOTOR?
+3f9ae8bb	828	lgMLVpewOU94	idealan-motor-za-početnike-na-a2	IDEALAN MOTOR ZA POČETNIKE NA A2 KATEGORIJU - Suzuki GS500F
+f2c0295c	914	l8qoNU9QfmsM	ispravili-su-sve-greške-prethodnih	ISPRAVILI SU SVE GREŠKE PRETHODNIH GENERACIJA - YAMAHA TDM900
+17aa3c9d	1151	ly0IbFnZAkR4	ovaj-motor-nema-konkurenciju-yamaha	OVAJ MOTOR NEMA KONKURENCIJU - Yamaha TDM850
+812ae242	1459	lyqUiBHNQfBE	japanski-harley-davidson-kawasaki-vulcan	JAPANSKI HARLEY-DAVIDSON - KAWASAKI VULCAN 900
+b1ebe482	898	lDibyI49N8Jc	najbolja-250-ica-u-klasi-kawasaki-ninja	NAJBOLJA 250-ICA U KLASI? KAWASAKI NINJA 250
+079042af	870	l0MXd9ZDr9C8	najbolji-nejked-i-prva-zadnjica-moto	NAJBOLJI NEJKED I PRVA ZADNJICA MOTO INDUSTRIJE - KAWASAKI Z750
+42c58daf	993	lA_TitAHxJgs	ovaj-motor-nije-napravljen-za-divljanje	OVAJ MOTOR NIJE NAPRAVLJEN ZA DIVLJANJE ALI... - KAWASAKI KLE 500
+7ffb438c	1133	lqIcVrp_OJV0	e-ovo-je-kawasaki-kog-bi-vozio!-z1000sx	E OVO JE KAWASAKI KOG BI VOZIO! Z1000SX 2011
+d003f5fe	988	lo8p68zIh7hg	zašto-je-ovaj-motor-toliko-popularan-v	ZAŠTO JE OVAJ MOTOR TOLIKO POPULARAN? V-STROM 650
+4f50377e	1020	lUqDlTAOz_Is	vozim-najbrži-motor-na-svetu	VOZIM NAJBRŽI MOTOR NA SVETU (svojevremeno) - SUZUKI HAYABUSA 1300
+9a256853	1094	l7BA7n3Ldv0A	bmw-je-ipak-bmw-motor-za-obići-evropu	BMW JE IPAK BMW - MOTOR ZA OBIĆI EVROPU R1150RT
+8a4d8dca	1078	l8DMVdSmZAVg	cafe-racer-ali-moderan-zontes-gk350-2023	CAFE RACER ALI MODERAN - ZONTES GK350 2023
+1c53031c	253	lB7QRklf2uK4	diy-majesty	【馬車DIY】Majesty氣門正時怎麼對？
+48984d92	282	l-XOnr1ug8kQ	diy-2	馬車曲軸Diy更換
+a01ebad8	657	l6w64aBevKig	20	馬車曲軸螺絲脫落 催到冒煙 20歲的車值得修嗎？
+7a57a63a	1020	l1Cus3PqPvE0	diy冷熱水龍頭更換+簡易濾水器	DIY冷熱水龍頭更換+簡易濾水器
+83eee64c	777	lPsvzyhoU4cY	diy蹲式馬桶沖水器更換..	DIY蹲式馬桶沖水器更換..
+c694a109	262	lI3K7qYEnrio	家居-解決馬桶蓋緩降問題	解決馬桶蓋緩降問題 - 緩降器更換
+12036daf	367	lgI9fdaO9KxQ	dbeeb78f203a6f6-1	馬桶蓋更換 - 馬桶蓋選擇要訣及安裝示範
+456d991f	302	lbAWgFprdXzc	replacing-kitchen-sink-drain-pipe	Replacing Kitchen Sink Drain Pipe 廚房水槽排水管
+2b881413	722	lxO07UE7ByEE	抽水馬達更換-diy示範教學	抽水馬達更換｜Diy示範教學
+5d6e6f81	364	lJ6PtnBYZT5o	浴室洗臉盆水龍頭diy更換完整教學	浴室洗臉盆水龍頭DIY更換完整教學
+c7de97be	480	lKhsjjTFIUek	清除熱水器水垢-diy加熱棒更換	清除熱水器水垢｜DIY加熱棒更換｜熱水器維修
+788c8628	607	lDZ6Az3-mG8I	熱水器內的黃金寶藏	熱水器內的黃金寶藏？換了新蓮蓬頭水量大增
+98035f2c	820	lQQOV5kYVbmE	087ad01c134bd9a-1	電風扇不轉!! 趕快拔掉插頭! 拆開來! 清潔一下吧!
+5ecbde55	244	lfn7qK7K-9II	日常-風扇搖擺電機更換	風扇搖擺電機更換 - 解決風扇不搖擺問題
+d72b5046	574	l8dXtU3IX6pI	76c514e95b276af-1	電腦維修-找到電腦出現異常聲音的原因了!! 顯示卡風扇轉動異常
+c8f9383e	211	lJUFnd7J1A4I	imac　a1224-分解からのニコイチ	iMac A1224 分解からのニコイチ
+f88c77e0	813	ltU4ryv0GeP0	無痛ssd更換和系統轉移-免重灌	無痛SSD更換和系統轉移｜免重灌｜windows 10PE
+b85e0dfd	414	lkpGyQV9SoRk	ノートパソコン　分解してから組み立てまで	ノートパソコン 分解してから組み立てまで
+414db01a	186	lb8ApHRduK7A	電腦周邊-頭戴式耳機海綿更換	頭戴式耳機海綿更換 - 解決掉皮問題
+63e9d450	458	lC_ERIOw07-M	bose-ヘッドホン-修理	BOSE ヘッドホン 修理
+91f4c7d8	202	lHIJO_sFliYY	ヘッドフォンの修理（片耳聞こえない･･･）	ヘッドフォンの修理（片耳聞こえない･･･）
+9fbe81e3	284	lkypfNfLHe8c	日常-電腦桌更新	電腦桌更新 - 換桌腳解決搖晃問題
+94f805fc	192	lpx8oUfyfDWQ	一种-qfn-dfn-封装的焊接方法	一种 QFN DFN 封装的焊接方法
+d72ce303	569	ldmqzdnCwPHE	【测评】实测2秒内能化锡的烙铁	【测评】实测2秒内能化锡的烙铁 正点原子 T80 迷你智能电烙铁
+b5532506	553	lIAJkbOW9B3s	360度カメラ　insta360-one-分解	360度カメラ insta360 one 分解、修理？
+79aa9176	301	ll6adZjuk00w	mio	Mio行車紀錄器│日期錯誤│無法開機│螢幕閃爍│當機│黑頻
+fedf2cef	298	lhYBVL49bZTA	feiyu-tech-vlog-pocket	Feiyu Tech VLOG pocket スマホ用ジンバル！修理？
+a62a146c	577	lcxS07vraOGk	sony-ウォークマン-nw-s644	SONY ウォークマン NW-S644 の修理
+88e10292	618	lhi4Bmoiq8hM	古奇哥-wifi-5-6-6e-7-一次說清楚	WiFi 5/ 6 /6E/ 7 一次說清楚 - 千萬不要買錯了
+55d9a5b9	90	lBrQEIN0cGPA	iphone-水没からの復活作戦（その１）	IPhone 水没からの復活作戦（その１）
+eca570f1	187	lJTZS558AgEY	iphone-水没からの復活作戦（その２）	Iphone 水没からの復活作戦（その２）
+f19c9980	632	l6c3XkxXY3iQ	iphone-se	第一次iPhone SE換電池就上手
+e288f044	425	lPtrOJ1ayQag	jbl-flip2-電源入るが音が出ないジャンク修理	JBL Flip2 電源入るが音が出ないジャンク修理
+5c02d175	775	lSzssy3wPXtA	【dtm】ミキサーの修理-multimix4	【DTM】ミキサーの修理 MultiMix4 USB
+0af679ca	199	l_hcGEuIWNUw	nintendo-3dsバッテリー取り外し	Nintendo 3DSバッテリー取り外し
+152f73ab	202	lT_nTzO1k-jo	sony充電器ac-vq850の修理	SONY充電器AC-VQ850の修理
+8c6dca4d	225	l4r8MF9DiaRs	6c10エラーからの復活作戦（その２）	6C10エラーからの復活作戦（その２）
+d97369a3	224	li-EOb-puLvw	6c10エラーからの復活作戦（その3）	6C10エラーからの復活作戦（その3）
+8c024491	142	lvLjrd4QOqBQ	6c10エラーからの復活作戦（その4）	6C10エラーからの復活作戦（その4）
+cf30ec8b	195	l1SksWW8dL1s	6c10エラーからの復活作戦（その5）	6C10エラーからの復活作戦（その5）
+6bdbaf48	525	lohHttFzR1GI	diy-3	DIY安裝天花板窗簾
+295319c5	167	ldZp5JcAQHZA	diy	斷耳插座替換DIY
+30491e63	280	lu1Lpy1WTBUc	usb-diy	更換USB插座DIY
+23b6db30	600	lfYzxNNAkOcY	廚房插座diy更換-插座用電安全	廚房插座diy更換｜插座用電安全｜電器耗電量推估
+fb496b87	414	l7FHYElaNa4k	【steam+樂器系列】中阮斷頸維修法，卡洛斯獨具匠心-2	中阮斷頸維修法
+3b1688be	587	lt_sOZBhaKe4	【steam+樂器系列】二胡琴筒爆裂維修法，望聞問切唯不能問	二胡琴筒爆裂維修法
+e1b8e8ef	658	lCs07GVr74T8	steam-the-repairing-and-renewal-of-an	二胡的維修及蒙皮 The Repairing and Renewal of an Erhu
+2aa3c384	585	l25y0Ggp9OPQ	【steam+樂器系列】結他品絲維修法，介紹維修工具	結他品絲維修法，介紹維修工具
+c2ea6257	826	ljmBMHS3Dh7A	【steam+樂器系列】解構卡洛斯二胡蒙皮法，絕密秘笈	二胡蒙皮法
+3e91d8bc	1685	lsVLdjw7yZAY	【我是創客系列】風琴奇俠的製琴夢＋電腦管風琴維修實錄	製琴夢＋電腦管風琴維修實錄
+f575610e	449	lzN9_vLQq_MM	【家居動手做系列】	手電鑽及油壓鑽的使用
+a092d15e	649	l2TuGXMnc5Sk	8d961075eb3b8fe-1	貼膠板及膠邊木工實作
+0a704c00	668	lz7rrRa8ikvI	古奇哥-老房子如何簡單改為智慧家庭	老房子如何簡單改為智慧家庭 - 十分鐘完工
+cc5cfb58	504	lu4TIwQCYXH4	cc字幕-大樓窗框壁癌處理│高壓灌注│浴室磁磚局部更換│磁磚裂痕	大樓窗框壁癌處理│高壓灌注│浴室磁磚局部更換│磁磚裂痕
+6ddf2ae5	554	lQnAqFvSSNyg	防水施工前最重要的兩道工序	防水施工前最重要的兩道工序
+a1aadbda	367	l8mOwwQj9RE8	有刷馬達炭刷更換	有刷馬達炭刷更換｜軟趴趴無扭力｜Makita電動衝擊板手
+3bce86ed	386	l7PlhVjGQCGg	浴室燈改造更換	浴室燈改造更換｜傳統燈管改LED燈具
+f5b45cee	781	lH88B0UZ5_ec	電卓直すぞ！　おー！（一話完結）	電卓直すぞ！（一話完結）
+878ecf5f	1590	lxEmuo7TxX9c	замена-дисплейного	Замена дисплейного модуля Samsung Galaxy J5 Prime G570
+f84b14c9	414	lNG4Nq5Gx3rQ	ремонт-xiaomi-mi-8-lite,	Ремонт Xiaomi Mi 8 Lite, замена дисплейного модуля
+2794773d	450	lsnHI_ptHQx8	ремонт-телефону-redmi-s2.	Ремонт телефону Redmi S2. Демонтаж дисплейної матриці.
+fb740b27	620	lPB1irzvM-OM	tablet-giveaway	Επισκευή Κινητού / Tablet στο ΣΠΙΤΙ!
+4f30081d	1265	lR70JO6I_ysM	asus-rtx-2070-dual-розбір-та	ASUS RTX 2070 DUAL Розбір та заміна термопасти
+b0b98691	1124	lp-ruGnK_J4I	ремонт-ноутбука-hp-dv6	Ремонт ноутбука HP DV6 своими руками. DA0LX8MB6D1
+dda92966	959	ldwZ0_DVVWeo	ремонт-петли-ноутбука	Ремонт петли ноутбука Acer Extensa 15 Slim
+20a1e522	200	ldcg6D1Oio-A	laptop	Όταν η γάτα σου σπάει την οθόνη! (Οδηγός επισκευής laptop)
+074f9a20	901	leIXyLj2rmXg	ремонт-bluetooth-колонки	Ремонт Bluetooth колонки Аля JBL
+e18ccf30	446	l4gIGEOboytY	9aa8cf58291d7b3-1	Ремонт динамика. Изготовление и замена подвеса своими руками. Часть 1.
+bdb8a99f	357	lBAIvd3rBsqg	d9f079c0fee05f5-1	Ремонт динамика. Изготовление и замена подвеса своими руками. Часть 2.
+2ca541f8	203	ltxT7BTd0NF8	s90	Ремонт и тюнинг колонок Радиотехника S90
+4b397e37	531	lZZ4_y_Tp_qI	ремонт-led-светильника	Ремонт LED светильника БЕСПЛАТНО!
+c9bd8eba	620	l2vYXaIhcKbA	как-правильно-выбрать	Как Правильно Выбрать Освещение в Квартире, Ошибки, Сценарии, Температура
+1b589881	482	lmlWS_VG_y6A	настольная-лампа-как	Настольная лампа: КАК ПОДОБРАТЬ ИДЕАЛЬНЫЙ ВАРИАНТ для вашего интерьера
+a7c1eaf6	491	c462fa5c643301752020e19d6c46f3ea9	Течёт-старый-вентильный-кран-Ремонт-своими-руками-	Течёт старый вентильный кран Ремонт своими руками
+07a35b8a	583	lho47S2sspyU	как-выбрать-мойку-для	Как выбрать МОЙКУ для КУХНИ. Ошибки и мой личный опыт
+363b4e83	605	l4jdn0azQqn0	какая-должна-быть	КАКАЯ ДОЛЖНА БЫТЬ САНТЕХНИКА В НОВОМ РЕМОНТЕ
+5b55443a	101	leexp4Fhb1A4	проверка-точности	Проверка точности хода часов
+ba5f2aa4	762	l4eebGOoJDOI	7dd298510116e32-1	Эпичный ремонт КРЫШИ ГАРАЖА)
+93d01729	696	lUeTWBP7daLE	замена-каретки-(pf30)	Замена каретки (PF30)
+befb3f24	626	lgOz7dGkf-IE	замена-каретки	Замена каретки ПрессФит - может сделать любой
+07e5b1b7	521	lUzppWOSq_08	ремонт-квазар-арм-1910	Ремонт Квазар АРМ 1910 не включается или не выключается
+0ea9f77e	682	lgusCXaV33vA	5-правил-как-нужно	5 Правил Как НУЖНО Выбирать Цвет Напольного Покрытия
+fcb87507	643	l0KK1J83OMAg	как-выбрать-2	Как Выбрать Подоконник?
+0d83fc91	379	ly3wFDTLZz5Q	как-выбрать-скрытые	КАК ВЫБРАТЬ СКРЫТЫЕ ДВЕРИ — 3 ГЛАВНЫХ СОВЕТА
+b31c82ba	787	lv2bp7Dg7_j4	какую-плитку-выбрать	Какую Плитку Выбрать Для Ванной 10 Ошибок
+8c4cddc4	834	lme5ENjVpstQ	как-делать-раскладку	Как делать раскладку керамогранита. ПОИСК РЕШЕНИЙ.
+a1fb7a4a	1109	lCwhnESd1y74	b639d5577f1d9af-1	Плитка и затирка: декоративные фоторамки своими руками.
+973676b9	623	lemNGt7HzNQ4	не-делай-потолок-пока	Не Делай Потолок Пока Не Посмотришь Это Видео! Какой Потолок Лучше Выбрать
+c30fb1cb	852	l4maHGvwK97g	так-делать-вентиляцию	Так делать вентиляцию НЕЛЬЗЯ, об этом мы узнали слишком ПОЗДНО
+a37cbe09	489	lPKNguhShhvE	как-выбрать-кровать	Как выбрать КРОВАТЬ ошибки и советы по дизайну
+0ae6942d	610	ltRasPsRKpqk	сочетание-цветов-в	Сочетание Цветов В Спальне
+436aa844	1292	liRZA7nDW8-E	ccb73e1059d21af-1	Декоративная штукатурка своими руками!
+6cdfcc6b	187	lOCkc_mkFVjI	dcfc7f6e94d20f0-1	Перегородки: как использовать в интерьере
+fab4dc86	604	llN-B_e08OWQ	кухни-на-заказ-обман	Кухни на заказ ОБМАН? ТОП 13 СЕКРЕТОВ выбора кухни
+b8a05d09	482	lpIjK9Imgs4M	diy-18	DIY: Столик из труб своими руками
+0fbcc2f9	596	lK45ZzDmBLYY	на-чем-нельзя	На чем НЕЛЬЗЯ ЭКОНОМИТЬ. 7 решений экономия на которых УБЬЕТ ваш РЕМОНТ
+ab0f5841	343	ll0ulX4qS2qA	300dbbdd0c14657-1	Ремонт: На чём экономить можно, а на чем - нельзя?
+f6777c7b	231	ltuLADqJ2GJQ	307da99a8be3eec-1	Основные ошибки при капитальном ремонте
+67703e22	290	lDy1XTvk593E	e2155be080260f4-1	Косметический ремонт ванной за 3 дня
+d5641ced	666	lY2fu1T91rhQ	как-сделать-ремонт-и	Как сделать ремонт и не сойти с ума
+3b30c8ea	604	l3FZFhVq4yQA	ремонт!-что-главное-в	Ремонт! Что главное в ремонте? С чего начать обустройства жилья?
+f4524126	543	lxrfaTG6MLRg	5-способов-увеличить	5 Способов Увеличить Высоту Потолка и Площадь Квартиры
+74cd0a2d	671	lat6aAPF4Pz0	как-сделать-идеальную	Как Сделать Идеальную Кухню, Ошибки и Советы
+5235dc35	509	lCBy6gLwdNIc	топ-10-ошибки	Топ-10 Ошибки Маленькой Ванной
+30670eb5	481	lldHvojVywGo	дизайн-детской	ДИЗАЙН ДЕТСКОЙ КОМНАТЫ, ОШИБКИ И СОВЕТЫ
+b08edba0	171	ltuWIAKIZaGo	c439c6730f6b827-1	Хороший дизайн: планировка детской комнаты
+6a33daa3	626	l9ghLKnYXlQ0	как-сделать-дизайн-в	Как Сделать Дизайн в Маленькой Квартире?
+a6025f52	1204	lyJDuI-zVFYo	как-сделать-4	Как сделать БЕЗОПАСНЫЙ для кота ИНТЕРЬЕР. Идеи для квартиры с кошками
+5afb8d96	1037	lbjfqQUgsyNs	10-ошибок-в-организаци	10 ОШИБОК В ОРГАНИЗАЦИИ ПОСТИРОЧНОЙ
+07e88058	623	lRSx2H7mKB2o	6-правил-объединения	6 Правил Объединения Кухни Гостиной. Ошибки, Сочетания Материалов
+32700979	331	lJcCVYjl2QXs	a186f5e1e8ebc46-1	Какие шторы выбрать: 5 типов для любой комнаты
+d089eca2	286	lnakv5ZWpqHg	0adeedd68ae4500-1	Узкий коридор: как оформить красиво и удобно?
+a07350c1	750	lZYQAcrDJMNU	4d1b51b2b28fcac-1	Как украсить и преобразить съёмную квартиру красиво
+7dba71e3	610	lWzxdF5bIw4A	как-преобразить	Как преобразить съемную квартиру? Как создать уют без ремонта?
+097454f0	650	lwgzjv-HREbc	дизайн-интерьера-топ-2	ТОП 5 приемов, сделать вашу квартиру дороже
+165c70a2	262	lSr2J2HL7EXg	139ec061a9b89ac-1	Экспресс-ремонт: идеи для обновления ванной
+98468558	812	lpNVFTcB8mGo	aprendiendo-a-pintar-con-pistola-3	APRENDIENDO A PINTAR CON PISTOLA BICICLETAS
+3ea80b42	977	lq1yS9gn_dLA	aprendiendo-a-pintar-con-pistola	APRENDIENDO A PINTAR CON PISTOLA BICICLETAS - 3° parte
+ef0723c7	687	lohJYon4ujfA	cambio-o-reparación-rosca-horquilla-de	Cambio o reparación rosca horquilla de bicicleta clásica
+87856536	518	lz9CH6GOz5Ms	reparacion-horquilla-tenedor-bicicletas	Reparacion horquilla/tenedor bicicletas con rosca cortada
+288dd39c	604	lKNeQV4xfc0g	roscas-dirección-bicicleta	ROSCAS DIRECCIÓN BICICLETA
+dba4040f	679	lb1ecpLQ1LtA	desmontar-piñón-libre-bicicleta-fácil	Desmontar piñón libre bicicleta fácil
+dd735125	413	lx0ymcJvT900	desmontar-piñón-rueda-libre-facil-.	Desmontar piñón rueda libre facil . extractor casero
+715b16ec	764	ltTE5NhRXclw	reparacion-horquilla-doblada-de-una	REPARACION HORQUILLA DOBLADA DE UNA BICICLETA
+53ec8e58	801	lGNtcsef4K0Q	reparación-bicicleta-doblada	REPARACIÓN BICICLETA DOBLADA
+d549cf5b	342	lqOE6QlJLSds	montar-radios-de-bicicleta-muy-fácil	Montar radios de bicicleta muy fácil
+2736e689	1563	lMZLSXOKD1OA	pulido-bujes-+-radiado-y-centrado-de	PULIDO BUJES + RADIADO Y CENTRADO DE RUEDAS PARA BICICLETA
+3f7def42	957	l8ReSOdUPHcg	modificar-horquilla-de-bicicleta-para-2	MODIFICAR HORQUILLA DE BICICLETA PARA RUEDA MÁS GRANDE
+d2126962	741	lEZtSJZ0tpG8	modificar-bicicleta-para-fixie-2	MODIFICAR BICICLETA PARA FIXIE
+6f099841	1417	la73denSZM5s	cómo-montar-un-pedalier-europeo-en-bmx	cómo montar un pedalier europeo en BMX americano BB usa 3 piezas
+3d8dc802	1081	lAXDJP6M01gw	restauración-bmx-.-pegar-pegatinas	Restauración bmx . Pegar pegatinas vinilos bicicleta
+8e84d691	238	lqncKRKSDJVo	la-mejor-bmx-decathlon-por-solo-100	La mejor bmx Decathlon por solo 100 euros !!!!! Wipe five 2015 Restauración
+5485ce4e	468	lLAhTjOaiRA4	cómo-embalar-una-bicicleta.-la-pequeña	cómo embalar una bicicleta
+009e8069	816	lmLMNCCtUBxo	soporte-para-fabricar-bicicletas.	soporte para fabricar bicicletas. soporte, utilaje , potro
+6dacc07b	199	lIhKzkDMS0bo	frenos-para-bmx-freestyle-bh-trickstyler	Frenos para bmx freestyle bh trickstyler ts240 2020
+c64d19a6	107	liLJ6diwmNSg	how-to-repair-lg-rht297h-dvd-160gb-hdd	HOW TO REPAIR LG RHT297H DVD + 160GB HDD Recorder Lockup freezing PLEASE WAIT
+0dcf616c	144	lUuaCdlB5jJU	how-to-fix-a-dead-tv-47pfl5704d-power	How to fix a dead TV 47PFL5704D power supply repair
+de1e3c5c	621	lOid9B1u7IiM	así-de-fácil-se-repara-un-control	Así De Fácil Se Repara Un Control Remoto 5 minutos
+3315df94	490	lD1Vw4G1ivrU	como-reparar-control-remoto-muy-facil	COMO REPARAR CONTROL REMOTO MUY FACIL
+46090b33	456	lFuib5w3A37U	reparacion-control-remoto-samsung-pistas	Reparacion control remoto SAMSUNG PISTAS ROTAS FÁCIL DE REPARAR
+3dfb61b3	682	l1eUG5QQlM1U	como-reparar-un-control-remoto-facil-en	como reparar UN control Remoto FACIL EN 5 MINUTOS
+4f91f521	670	lEGn9BrVaUsE	como-reparar-mandos-!!-facil-5-minutos	como reparar mandos !! facil 5 minutos
+f15a227b	141	lI48CNtdYuRw	how-to-repair-a-toshiba-laptop-that-won	How to repair a Toshiba laptop that won't boot, black screen white curser
+98b7b819	288	lyRZhpuZ-kCs	macbook-pro-a1278-no-boot-sata-ribbon	macbook Pro A1278 no boot- Sata Ribbon cable repair
+334e90dc	849	l3GIzRptIVDc	si-tu-laptop-se-apaga-tienes-que-ver	Si tu Laptop Se APAGA Tienes Que Ver Este video
+982a7438	458	lGCEDASMCW5Y	sony-g1-chassis-fd-trinitron-g500-too	Sony G1 Chassis FD-Trinitron G500 too bright Brightness r459 modification
+22f3051f	704	lHgMgUR0hOOI	como-reparar-tv-monitor-tantalla-de-pc	COMO REPARAR TV MONITOR TANTALLA DE PC
+f054d810	541	lSYjuWqMqCt4	como-reparar-tarjetas-gratificas-tarjeta	Como REPARAR TARJETAS GRATIFICAS TARJETA DE VIDEO
+4dc84970	494	lwOahUu4KpgY	como-reparar-mouse-o-raton-de-pc-facil	Como reparar mouse o Raton de PC facil
+804ace9c	709	lpOZY-OSVx10	como-reparar-puertos-usb-facil-!!!!	Como reparar puertos USB FACIL !!!!
+08237c5a	672	l862r7RQoQlY	truco-para-reparar-fuente-de-poder-(-y	Truco para Reparar Fuente De Poder ( Y No Se Dañe mas)
+da069ce3	188	lBgLneAlSLSk	nintendo-64-power-supply-pinout-and-diy	Nintendo 64 power supply pinout and diy repair
+46e267a2	1062	ll_8DiUOyv80	como-reparar-controles-ps3y4-botones	Como Reparar controles Ps3y4 botones cruzados o no funciona
+40c65b0e	222	lOC07c8wLIXw	repair-bachman-n-scale-e-z-track-points	Repair Bachman N Scale E-Z Track Points / Turnouts
+b5df3c90	496	lL_uP3Xk-BtI	usb-memory-stick-thumb-drive-data	Usb memory stick thumb drive data recovery, repair of usb plug
+1d6a790b	564	lF_z6oF09WeU	!!tienes-que-ver-esto-antes-de-tirarlo-a	reparación de cornetas bajos
+50a29565	811	lIc-wkh0iHJE	como-reparar-un-aire-acondicionado-y	COMO REPARAR UN AIRE ACONDICIONADO Y COMO FUNCIONA PARTE #1
+de029918	1066	lYcTE0my9lmY	como-reparar-un-aire-acondicionado-facil	COMO REPARAR UN AIRE ACONDICIONADO FACIL #2
+cae90d2b	843	ln1K9cXPUP1w	como-reparar-aire-acondicionados-3	COMO REPARAR AIRE ACONDICIONADOS #3
+dd38e0c0	486	ldgrTAFGL0fE	como-arreglar-mi-aire-acondicionado	COMO ARREGLAR MI AIRE ACONDICIONADO CUANDO NO ENFRÍA
+c6c8e44e	778	lrxM3pyao38E	como-reparar-ventiladores-de-aires	Como reparar ventiladores de Aires acondicionados
+bee1da3d	723	lgTb1zkxfkvY	reparación-compresor-de-aire	Reparación Compresor de Aire/Acondicionado Split Consolas
+2da76101	759	lM3-xhA5H2JA	como-reparar-cualquier-cafetera-facil	COMO REPARAR CUALQUIER CAFETERA FACIL
+e7fcb962	886	lLqYPZzSbF1I	como-reparar-cafeteras-express-y-como	como reparar cafeteras express y como funciona
+f81002d8	645	l3mcXhCNxnEs	como-reparar-botones-que-no-funciona-!!!	COMO REPARAR BOTONES QUE NO FUNCIONA !!!
+3a066902	611	l39PBNMn_p-w	reparación-de-capacitores-¡	REPARACIÓN DE CAPACITORES
+4f088e8b	590	lCF6fzYqQ-U4	como-reparar-los-cables-de-tus-audifonos	COMO REPARAR LOS CABLES DE TUS AUDIFONOS
+2b26e439	750	lAcLfil-VyZY	como-reparar-los-audífonos-del	Como Reparar los audífonos del teléfono !!
+eaf24f97	788	l6T0PdfFFvPg	como-reparar-cables-de-audifonos-facil-5	Como reparar Cables de Audifonos facil 5 minutos
+78d8509e	495	l_mmYOgDr71c	🚨facil-reparacion-de-cable-stereo	Facil Reparacion de Cable stereo plus jack
+c79ade9c	1105	lyPBNXjEPqVY	como-reparar-maquinas-de-cocer-!!	COMO REPARAR MAQUINAS DE COCER !!
+220944bf	911	lFLWI6uSYHpA	como-reparar-motores-de-ventiladores	COMO REPARAR MOTORES DE VENTILADORES RECARGABLE
+b0808412	793	lsHPI-JT8adM	como-reparar-regulador-electrónico	COMO REPARAR Regulador electrónico
+7bbf09c8	491	l8HEEBpOBxS0	cómo-reparar-un-protector-!!-do-not	CÓMO REPARAR UN PROTECTOR !! SIN ANTES VER ESTE VIDEO
+667fdeba	861	lwWpjsPJOfYA	como-reparar-secador-de-cabello-pelos	COMO REPARAR SECADOR DE CABELLO PELOS MECHAS GREÑAS MUY FÁCIL
+536fcdc0	825	liv-sXeUXZRQ	como-reparar-planchas-para-el-cabello-en	Como reparar planchas para el cabello en 5 minutos!!
+090b0334	359	lgRCzXdc8BZw	repara-tu-piscina-truco	Repara Tu Piscina Truco
+0c4deb95	661	l0cHByKu61ko	como-reparar-telefono-cuando-ring-no	COMO REPARAR TELEFONO CUANDO RING NO SUENA
+b420062e	470	lv2FCpizn1UI	como-reparar-un-cable-usb-fácil-en-5	COMO REPARAR UN CABLE USB FÁCIL EN 5 MINUTOS !!
+04bba764	664	lHOfMdPMp8wM	como-reparar-cables-usb-de-teléfonos-y	como reparar cables usb de teléfonos y pc
+06ce5ff7	790	llrk2PL2dDAM	😎-como-reparar-cables-usb-y	Como Reparar Cables USB y Teléfonos
+ede62284	1254	lHXrvLPTXDuw	como-reparar-un-gato-hidráulico-cómo	COMO REPARAR UN GATO HIDRÁULICO
+96a339d1	708	l3qFPtaa_M6Q	como-desarmar-reparar-gatos-cat-caiman-o	Como Desarmar Reparar Gatos cat Caiman o Botellita Facil 5 Minutos
+5a952c9f	709	ld5R1MRXk-G8	como-reparar-un-taladro-con-1-dolar	COMO REPARAR UN TALADRO CON 1$ DOLAR
+5f6a107e	904	lNjUSibyg6f4	como-reparar-cualquier-taladro-2018	como reparar cualquier taladro 2018
+5f23b101	818	ldX5xFbov0VM	como-reparar-tu-neveras-3	COMO Reparar tu neveras #3
+0ebceb7d	312	lyMPY_WaVr60	como-puedes-reparar-tus-focos-led,	Como Puedes Reparar Tus Focos LED, Bombillos
+8988061c	1229	lBUbi0-5aruQ	como-reparar-o-sacar-provecho-a	Como reparar o sacar provecho a bombillos de "LED"
+091afd61	1110	ldcVZNpHg1RM	como-reparar-hornos-eléctricos-curso	Como Reparar Hornos Eléctricos Curso
+352550d2	950	ldf5TbV-4MDU	como-reparar-licuadora!-mira-este-video	Como Reparar Licuadora! MIRA ESTE VIDEO
+a02b92d7	699	lsl9KhkYxiKo	como-reparar-calentadores-de-agua	Como Reparar calentadores DE Agua facilito
+89930a69	727	lnILuLEOeam0	como-reparar-ducha-electrica	como reparar ducha electrica
+a6fc18ea	707	lZzIoqFVzkGs	como-reparar-sandwicheras-cuando-no	Como reparar sandwicheras Cuando no calienta !!
+91ea28ca	529	l4yPAdoH-N4U	repara-tu-olla-arrocera-!!-en-5-minutos	Repara tu Olla Arrocera !! en "5 Minutos"
+d76f1781	636	ldWgwUQuzoAA	como-reparar-lavadora-chaca-chaca-fácil	como reparar lavadora chaca chaca fácil
+04e86e98	576	lbnlzKCItQAI	me-das-una-idea¡-intento-reparar-un	me das una idea¡ intento reparar un motor de podadora a bateria
+8c431307	1426	lWKKaDr5tA3I	como-reparar-un-arranque-o-burro-de	COMO REPARAR UN ARRANQUE O BURRO DE MOTOCICLETA
+125da25c	545	ln5mNCYj7BG8	como-trocar-o-sifão-da-pia	Como trocar o sifão da pia
+63da4727	289	l_RTE6xb748A	trocando-válvula-da-pia	Trocando Válvula da Pia
+0f566e41	153	lg0P1HNW7gl0	como-trocar-o-filtro-da-torneira	Como trocar o filtro da torneira
+80e7b54d	202	lum77eVUWG2g	reparar-fuga-indeterminada-de-piscina-de	Reparar fuga indeterminada de piscina de hormigon. Bricolaje.
+e0624de0	283	lAwwxBHZR-IY	trocando-a-tomada-que-quebrou,-faça	Trocando a tomada que quebrou, faça você mesmo!
+c8b50cb0	227	lUa-ov5k5rOg	come-riparare-onoff-breaker-venduto-da	COME RIPARARE ONOFF BREAKER VENDUTO DA AMAZON E ALIEXPRESS
+d8434e4d	632	lOlf4Sp-PF8g	como-abrir-y-recargar-un-sifon	Como abrir y recargar un sifon retornable antiguo. Objetos Vintage
+5cfc1606	549	leIJNnvYch_4	restauro-un-misterioso-voltmetro-epoca	RESTAURO UN MISTERIOSO VOLTMETRO EPOCA WW2
+ce3aabab	925	lSm2Nqu5jftc	consolidar-y-restaurar-madera-estropeada	Consolidar y restaurar madera estropeada o carcomida con paraloid
+61a6f6bf	440	lam_erZILGcc	reparar-friso-abombado-por-la-humedad	Reparar friso abombado por la humedad. Sin levantarlo.
+0e2484a5	562	lTvw_lEvRj_Y	reparar-cava-de-vino	Reparar cava de vino
+0ecf0c96	454	lP3DLhDRBSx4	reparaci-n-de-radial	Reparación de Radial
+92fc07d5	846	lYMFo0Z5Fsk0	affilare-le-punte-in-modo-professionale	Affilare le punte in modo professionale a casa.
+3a008e30	1775	lLqOFCIxkz5Q	⚠test-gravoso-parkside-sega-a	Test gravoso Parkside; sega a gattuccio su legno con chiodi e metallo
+1bb8e0c8	520	lCZXNVoUqCp0	cacciavite-elettrico-batavia	Cacciavite elettrico Batavia
+57379132	525	lJEnRH8UY4VA	restauro-cacciavite-in-legno-di-50-anni	RESTAURO CACCIAVITE IN LEGNO DI 50 ANNI
+ed73cbbb	558	lyWRb1WRjg2A	riparazione-impossibile-su-una	RIPARAZIONE IMPOSSIBILE SU UNA TAGLIACAVI DA 600€
+eb8f0543	772	lbm0LKU0gIuI	come-lucidare-un-ascia-a-specchio.-stile	Come lucidare un ascia a specchio.
+b5aa4458	1230	l-dC7cRS2m6o	quello-che-ti-sfugge-sulle-tronchesi	quello che ti sfugge sulle tronchesi laterali; cutter angolari knipex
+5fd0ca84	770	ljTc1pKuYf_k	la-dura-verità-sulla-stazione-saldante	La dura verità sulla stazione saldante ad aria calda quick 706W+
+1a408c51	506	lqYW_hYU7xec	riparazioni-impossibili-su-plastica,-4-3	riparazioni impossibili su plastica, 4 trucchi che non conoscevi.
+287240ae	238	lczov-UDE9VY	como-reparar-dolce-gusto-que-gotea-o	Como reparar Dolce Gusto que gotea o rebosa café
+cb43c8fc	113	lDj3V5g0F4i4	cómo-solucionar-problemas-de-cerraduras	Cómo Solucionar Problemas de Cerraduras que Abren Mal
+79d80bcf	972	l5-tXBWz1unM	reparación-conga-3090-cecotec-rueda	Reparación Conga 3090 Cecotec rueda rota
+6bb4894c	202	l0ueubZ5z3u8	come-cambiare-il-vetro-ad-una-zebralite	COME CAMBIARE IL VETRO AD UNA ZEBRALITE SC62
+6b17bd98	1244	li_u3j0QpoIU	la-falce-a-mano-è-davvero-obsoleta-👀	La falce a mano è davvero obsoleta? taglio erba estrema a mano.
+44295a68	647	lK8yv_WFx0Tw	la-soluzione-definitiva-ad-erba-ed	La soluzione Definitiva ad erba ed arbusti estremi.Lama oregon
+21ddc06b	609	ly7coKehtJh8	japan-vs-italy-test-forbici-da-potare.	JAPAN VS ITALY test forbici da potare.
+bb99b4d4	947	lDuH7E16Eef8	lavaggio-interno-motore-kubota-b5110,-il	Lavaggio interno motore Kubota b5110, il tagliando perfetto.
+d7631643	616	lLfn-Mmoar_s	registro-le-valvole-su-un-kubota-b5001	REGISTRO LE VALVOLE SU UN KUBOTA B5001
+fad816c5	781	l22h6L9ga08E	fari-led-su-kubota-b5001	fari led su kubota b5001
+eb80f043	769	lXjOIEKiRb1Q	ruggine-passante..-buchi..-ripristino	Ruggine passante.. buchi.. ripristino tagliaerba Honda
+9759a351	1270	lE-4UxoVIZGU	test-🤔affila-catena-per-motosega	Test Affila catena per motosega Einhell GC-CS 85
+7272d11d	447	lJSlEtOt8sG0	old-nintendo-ds-lite-restore-and-repair	OLD NINTENDO DS LITE RESTORE AND REPAIR
+dbcf985d	1466	luVqDiC6i9lU	portatile-alluvionato-si-può-salvare	Portatile alluvionato: si può salvare? Teardown Thinkpad w520
+fdb0e055	295	l1vEIKru7OtM	t460s-thinkpad-speaker-replacement,	t460s thinkpad speaker replacement, sostituzione speaker t460s
+a62b2153	376	lRvTjxmzIdqs	🔋-lenovo-p2-📱battery-change	Lenovo P2 battery change
+bb169502	1738	l1FKGuculpCE	😱smonto-3-hard-disk-in-casa-e-mischio	Smonto 3 hard disk in casa e mischio i pezzi
+4c074d96	399	lSf7y5_Pd-lI	🤑alimentatore-da-500-€-lo-riparo	Alimentatore da 500 € : Lo riparo con 20centesimi How repair ISO-Tech ips-2010
+40c4414b	339	lyvvxe3J5Bew	rivestire-sella-bicicletta-in-fibra-di	RIVESTIRE SELLA BICICLETTA IN FIBRA DI CARBONIO
+3353dcae	348	lsguSvKrm8ow	comment-changer-ses-plaquettes-de-frein	Comment changer ses plaquettes de frein arrière scooter SYM GTS 125-250-300
+40c8169c	459	l6qKRM9lrYxQ	sym-gts-joymax-125-comment-changer-ses	SYM GTS JOYMAX 125 - Comment changer ses plaquettes de frein avant
+e8650b04	267	lDxoSV3ULX3E	comment-vidanger-son-huile-de	Comment vidanger son huile de transmission
+22bacc10	243	l55edyJIJwvA	d-montage-du-filtre-air-kymco-ak-550	Démontage du filtre à air Kymco AK 550 - Comment changer son filtre à air
+c0c58b5e	633	lxFHdJbDpawk	montage-variateur-malossi-polini-sur	Montage variateur Malossi Polini sur Kymco AK 550 partie 1
+c0b190fd	496	lfVnMljGtBRo	changer-ses-plaquettes-de-frein-kymco-ak	Changer ses plaquettes de frein KYMCO AK 550 part 2/2
+95685c88	978	lu4IUUSo5cOI	akt-ds-200-cambio-de-kit-de-arrastre	akt DS 200 cambio de KIT de ARRASTRE
+5351db28	668	lVElQWhppGL8	cambio-kit-de-arrastre-de-moto-akt	cambio KIT DE ARRASTRE de moto akt ADVENTOUR 250 (zongshen RX3)
+f430f5e8	472	lENMYHZjRcDQ	cambiar-rodamientos-rueda-de-moto-akt	cambiar rodamientos RUEDA de moto AKT adventour 250 (zongshen rx3)
+2d740e61	616	lipN9qbIVoDs	como-cambiar-pastillas-de-freno	como CAMBIAR PASTILLAS de FRENO DELANTERO de una MOTO akt ADVENTOUR 250
+f4b43b44	618	limvvbgxgCew	como-cambiar-las-pastillas-de-freno	como CAMBIAR las PASTILLAS de FRENO TRASERO de una MOTO akt ADVENTOUR 250
+eb55569f	694	lftitycTN6SQ	como-cambiar-el-l-quido-hidraulico-a-la	como CAMBIAR el LÍQUIDO HIDRAULICO a la SUSPENCION de una moto AKT adventour 250
+3b20541e	772	ljrdx6uu9XnU	como-instalar-ojo-de-angel-lupa-en	como instalar *OJO DE ANGEL*lupa* en farola de zongshen rx3
+50be559e	490	l0DX2bOSpNfY	como-cambiar-el-aceite-akt-evo-150-diy	como CAMBIAR el ACEITE AKT evo 150 - DIY
+d955f04f	789	lknMxdVbK5oY	como-cambiar-el-color-de-tus	como CAMBIAR el COLOR de tus EXPLORADORAS por MENOS de UN DOLAR
+ffab639c	1070	l4o9my9WRtxE	il-miglior-kit-da-orologiaio-riparazione	IL MIGLIOR Kit da Orologiaio: Riparazione Sostituzione Batteria Regolazione Orologio
+bb835323	444	laaGCmP42B6w	sostituzione-cambiare-batteria-orologio	Sostituzione Cambiare Batteria Orologio Vip Time Italy usando Kit da orologiaio
+58be9a56	433	lrVrtrK-KQJo	nuovo-cinturino-inox-vecchio-orologio	Nuovo Cinturino Inox - Vecchio Orologio Titanio
+d86e9adc	907	lfz1pk4M89PQ	levigatrice-parkside-guida-tutorial	LEVIGATRICE PARKSIDE GUIDA TUTORIAL SOSTITUZIONE SPAZZOLE MOTORE ELETTRICO
+ba3e3144	388	l-ngm7tdweYQ	levigatrice-da-banco-parkside	Levigatrice da Banco Parkside Sostituzione Cambio Nastro Abrasivo
+b3c964b4	456	lTyKFkwVTzCc	sostituzione-spazzole-trapano-a	SOSTITUZIONE SPAZZOLE TRAPANO A PERCUSSIONE SCALPELLATORE PARKSIDE LIDL PBH 1500
+0b9b1e89	428	lHa_TznnW35Y	serra-circular-mondial-1200w-vale-a-pena	SERRA CIRCULAR MONDIAL 1200w vale a pena? 1 ano
+18b9afe2	359	lb1KhSuMKvPI	como-fazer-serra-circular-de-bancada	COMO FAZER SERRA CIRCULAR DE BANCADA
+879a2225	449	lhFuFNCof52s	sostituzione-cambio-filtro-generatore	SOSTITUZIONE CAMBIO FILTRO GENERATORE FAI DA TE
+52370a42	277	lijOs405NSk4	sostituzione-piedini-di-gomma-generatore	SOSTITUZIONE Piedini di Gomma GENERATORE CINESE Economico 650W 800W
+dd029695	481	l5Kyd01rQkUA	sostituzione-scelta-candele-alternative	SOSTITUZIONE SCELTA CANDELE ALTERNATIVE Auto Moto - Motore Gruppo Elettrogeno
+64608b1c	624	lkSXhtD6xiRA	sostituzione-lampada-neon-ko-starter-ok	SOSTITUZIONE LAMPADA NEON KO - STARTER OK
+de06cb71	211	lp93GaMcVxxI	reparar-cambiar-batería-luz-de	Reparar Cambiar Batería Luz de emergencia - Repair Emergency Light
+29afbf1a	184	lf9b_EXqvD08	cambiar-batería-multímetro-uni-t-ut70a	Cambiar batería Multímetro UNI-T UT70A
+70356a63	337	ljZKsldtvdyE	cambiar-pilas-a-mascara-soldar	Cambiar pilas a mascara soldar
+9ec56ca1	1977	ltkqJsQi8RTs	cambiar-capacitores-condensadores-de-una	Cambiar capacitores condensadores de una mother
+00e4fb94	755	lI5skPAj-5gs	reparar-fuente-de-pc-pc-powe-supply-fix	Reparar fuente de pc - Pc Powe Supply fix - cambio capacitor
+00ab89df	753	laE6dccmGnQ4	💻-como-cambiar-pasta-termica-sin	Como cambiar pasta termica sin romper tu procesador
+5ef14808	419	lI_81EpTBB3c	cambia-de-disco-duro-sin-perder-tus	Cambia de disco duro sin perder tus datos: clona tu sistema operativo
+902ef352	462	lDHlW8UsfmTo	limpeza-completa-no-pc-da-sucata	LIMPEZA COMPLETA NO PC da SUCATA
+02156360	608	lO4xAVGB7oE4	desmontar-dell-inspiron-1545-limpeza	DESMONTAR DELL INSPIRON 1545 LIMPEZA
+26fe1309	626	l9XVJO94HdJI	notebook-limpeza-troca-pasta-térmica	NOTEBOOK LIMPEZA TROCA PASTA TÉRMICA
+20e84450	443	llFMJgU2DNwQ	drone-tello-dji-água-e-areia-desmontar	#Drone #tello #DjI água e areia #desmontar motor
+dc430a0c	406	lyQHazbqSpHg	como-trocar-led-de-tv-com-defeito	COMO TROCAR LED DE TV COM DEFEITO RESOLVIDO COM R$100
+23f4f250	1204	lyfGu9RZNz5c	ventilador-quebrado-concerto-e-limpeza	VENTILADOR QUEBRADO concerto e limpeza
+8cceb33f	483	lHOH2Gvm6gus	centrifuga-não-funciona-resolvido-diy	CENTRIFUGA NÃO FUNCIONA RESOLVIDO
+40465ec3	633	lo-8uvh9GqcA	réparer-un-vélo-elliptique	Réparer un vélo Elliptique
+d895ae02	397	l7XEKpnpnuKI	reforma-do-quarto-do-nosso-filho-apenas	Reforma do quarto do nosso filho apenas com uma latinha de tinta
+dc98896e	547	lR-b4NrgqtjE	troquei-a-capa-do-banco-de-minha-moto	troquei a capa do banco de minha moto
+894a3d01	734	laFt9FVQrN0Q	cg99-como-trocar-os-retentores-de	CG99 Como trocar os retentores de válvulas da Honda CG 99 Vareta
+8c37ee33	191	l7mnk_m5VOO4	dica-assista-esse-vídeo-antes-de-trocar	DICA ASSISTA ESSE VÍDEO ANTES DE TROCAR O EIXO PEDAL DE PARTIDA DA CG 125
+20d006ad	1188	lVrYD5X6vkiI	troca-do-retentor-da-begala-kansas-150	Troca do retentor da begala kansas 150
+90cb0423	165	leiMmuekxfNE	cbr600rr-troca-de-oleo-completa-........	CBR600RR Troca de OLEO Completa
+ff03fe46	324	lXF0dHSGUNJw	troca-do-aditivo-do-radiador-do-sistema	Troca do Aditivo do radiador do sistema de arrefecimento CBR600RR
+5c74810c	130	luOkWyPW0li0	troca-de-aditivo-da-cb500f-......	Troca de aditivo da CB500F
+e4b611f9	324	loqcB1fHKyVc	trocar-aditivo-do-radiador-óleo-honda	Trocar aditivo do radiador & óleo
+83f1af13	613	lbpSbpxPTWXs	manuntençao-da-(smurfett)-troca-dos	Troca dos Retentores da suspensão
+f7c2289a	621	lf7vBo2iNF5w	motor-falhanado-troca-de-velas-da	Motor Falhanado Troca de Velas da GSXR750
+3fb8be67	345	lnpu1rlXXENc	troca-de-óleo-hayabusa-1300-será-que	Troca de óleo Hayabusa 1300
+ab6b656a	583	lanOz4qKeLd0	troca-da-bomba-(refil)-da-yamaha-xvs950a	Troca da Bomba (Refil) da YAMAHA XVS950A-MIDNIGHT-STAR
+e10281ee	1020	lyzmdY7WDOsU	troca-de-pastilhas-de-freio-da-midnight	Troca de Pastilhas de Freio da Midnight Star XVS 950 A da YAMAHA
+d75a4463	428	lZB1DHeNCoZg	trocar-do-filtro-de-combustível-da-bmw	Trocar do filtro de combustível da BMW 1150 GS
+9fbaca00	138	ldAYUuHPwV7c	revisão-e-troca-de-peças-da-k1300r	revisão e troca de peças da K1300R
+f1eab1d7	170	lxoqe3OBSRc0	como-trocar-a-pastilha-de-freio-de-fazer	Como trocar a pastilha de freio de fazer 150
+399ee495	321	lyW--G3oboMo	troca-da-partilha-de-freio-da-fazer-250	troca da partilha de freio da fazer 250 2011
+502f7143	499	lI-SeoLPcsjc	troca-de-óleo-da-yamaha-fazer-250-2011	troca de óleo da Yamaha fazer 250 2011
+c524f372	1946	lcldHIbAPeoQ	problema-na-ignição-da-moto-fazer-250	Problema na ignição da moto fazer 250
+f8279553	379	lKaaLXyT6JAg	lampada-led-caseira-para-moto	lampada led caseira para moto
+86e9136b	606	liuwXF81tlZM	aprenda-como-trocar-o-tensor-ninja-250r	APRENDA COMO TROCAR O TENSOR NINJA 250R
+21367ab9	653	lHGsYipp65J8	aprenda-a-trocar-o-liquido-arrefecimento	Aprenda a trocar o liquido arrefecimento ninja 250
+df040593	1008	lBPjPQt_57sw	como-troca-as-pastilhas-de-freio	Como Troca as Pastilhas de Freio Kawasaki Ninja 250
+fc8800f7	557	lM13-M1usQZ4	hora-de-trocar-a-relação-da-ninja	HORA DE TROCAR A RELAÇÃO DA NINJA
+115f75aa	728	lMJvM7DDKD58	hora-da-revisão-troca-do-óleo-kawasaki	Hora da revisão Troca do óleo kawasaki
+cb506cfc	946	l6mxcOfvUIg8	como-cambiar-el-aceite-de-una-talaría	como CAMBIAR EL ACEITE de una TALARÍA
+a59ba9f2	1197	ls150SSvTJ74	manutenção-do-meu-notebook-(troca	Manutenção do Meu Notebook (troca Placa MAE)
+1509233a	1325	liIOxpqa9K4M	como-trocar-teclado-lenovo-330-14isk	Como trocar teclado lenovo 330 14isk
+c8919839	165	lk_jJHKDC498	trocar-a-tela-quebrada-do-notebook	trocar a tela quebrada do notebook positivo
+e1707e93	605	l-H1voIbZK84	c-mo-cambiar-la-pantalla-de-un-port-til	Cómo cambiar la pantalla de un portátil - Fácil y rápido
+2b189431	776	lexDczMh0Sk0	cómo-mejorar-un-ordenador-portátil	CÓMO MEJORAR un ORDENADOR PORTÁTIL ANTIGUO - REVIVIR LAPTOP VIEJA
+c7080f1d	647	lWUllH9I8T8U	cambiar-pasta-t-rmica-por-metal-l-quido	Cambiar PASTA TÉRMICA por METAL LÍQUIDO en el PORTÁTIL?
+0372d715	330	lZa58EURKB-k	como-trocar-a-fonte-do-computador	Como trocar a fonte do computador
+e7d76699	671	l1QzaOdirZXk	como-trocar-placa-mãe-de-computador	como trocar placa mãe de computador
+74ae7301	408	lYrLe37cxrhc	troca-placa-m-e-computador	troca placa mãe computador
+a53603bd	826	l93ZKH2-wpzM	c-mo-cambiar-la-tarjeta-gr-fica-y	Cómo cambiar la tarjeta gráfica y recomendaciones GTX1060 6GB
+ea3db33f	964	l97muVGzEvdw	c-mo-cambiar-la-cpu-o-procesador-merece	Cómo CAMBIAR la CPU o PROCESADOR ¿Merece la pena poner una mejor?
+9a096818	274	lKYE57RGwY5A	cambiar-pasta-t-rmica-por-metal-l-2	Cambiar PASTA TÉRMICA por METAL LÍQUIDO en una TARJETA GRÁFICA GPU
+163e8227	83	ljqytf289E98	small-vga-monitor-fault-finding-part2	small VGA monitor fault finding part2 repair update
+691ecf93	836	lBbWhD9HQsFQ	como-trocar-o-painel-do-micro-ondas	Como Trocar o Painel do Micro-ondas
+43786ab3	1844	lId1IoyMWIiI	impressora-hp-não-reconhece-o-cartucho,	Impressora HP não reconhece o cartucho, troca de carro de impressão.
+eaa83996	1949	ljZkTi3cfLvs	impressora-hp-com-problema-led-piscando	impressora hp com problema Led piscando troca de carro de impressão
+e5624af0	438	lZWeZOQio1IM	manutenção-de-impressora-ananindeua	manutenção de impressora desmontagem impressora hp
+591b64f8	1276	lfP0GlmBGEb4	como-trocar-cordas-violão	como trocar cordas violão
+4f43f2ae	518	l__97gNk1vfI	maquina-de-lavar-brastemp-9-kg-com	maquina de lavar brastemp 9 kg com problema, troca de placa.
+9d54cb08	507	lV3UCSYPvWCE	how-to-remove-or-clean-your-waste-water	How to remove or clean your waste water pump on your beko 7kg washing machine
+38c8d97e	262	ladWJNsUD4-w	troca-do-touch-cce-motion-tr-91	troca do touch CCE motion TR 91
+391e6ef0	459	lIG_4YXKH52I	troca-bateria-máscara-lynus	Troca bateria máscara Lynus
+53996f69	408	l2NELa-Mofyk	uni-t-ut210e-teardown-and-repair.	UNI-T UT210E teardown and repair.
+63aa2438	1134	lbuZrVzvpRHg	cambiar-termostatos-de-calefacci-n-por	CAMBIAR TERMOSTATOS de CALEFACCIÓN por INTELIGENTES
+4f0101ee	514	lm8vJIIlSfEQ	como-cambiar-las-pastillas-de-freno-de	Como cambiar las pastillas de freno de disco - Mantenimiento de la bicicleta
+a5d94826	874	le9oE8IPrTM0	c-mo-cambiar-platos-y-cassette-pi-ones	Cómo cambiar platos y cassette (piñones) de la bicicleta
+b76ce746	275	l0gsrNjayUGE	como-cambiar-pastillas-de-freno-hid	COMO CAMBIAR PASTILLAS DE FRENO HIDRAULICO
+a4d59383	492	lrYdPtoTezHE	como-cambiar-o-hacerle-mantenimiento-	COMO CAMBIAR O HACERLE MANTENIMIENTO A TUS BIELAS
+ae26221e	917	l6EFOhzmpXqw	como-cambiar-un-manubrio-con-manten	COMO CAMBIAR UN MANUBRIO CON MANTENIMIENTO INCLUIDO
+f66f26ec	939	lUWqUo9UA6fY	como-cambiar-el-eje-para-los-pegs	COMO CAMBIAR EL EJE PARA LOS PEGS
+09f0b3b9	209	xhttps://thumbs.odycdn.com/e1f1946997b45f49d7762a77ea9e26a0.jpg	bricolage-vtt,-changer-vos-plaquettes-en	VTT, changer vos plaquettes en moins de 15 minutes
+5450704a	125	lGyzi8PYMQp8	tutoriel-pour-changer-un-carrelage	Tutoriel pour changer un carrelage cassé
+d8bafa16	866	lPD2H4wgrWhc	cómo-instalar-fibra-óptica-plástica	Cómo INSTALAR FIBRA ÓPTICA PLÁSTICA - INTERNET por CABLE en TODA la CASA
+905dc81c	401	lF8KEV-DNrDE	sonoff-wifi-smart-socket-repair	sonoff wifi smart socket repair
+61348c4a	707	lZgX1t_4HNi0	c-mo-poner-luces-led-a-un-flexo-hal-geno	Cómo poner luces LED a un flexo halógeno
+e5c491ca	532	lIFIWBTfVzAo	c-mo-cambiar-focos-fluorescentes-por	CÓMO CAMBIAR FOCOS FLUORESCENTES por PANTALLAS LED
+77c1f725	644	lACrtabScOvs	led-ceiling-light-repair.	led ceiling light repair.
+28452970	717	lwfgtoTfdInQ	automatic-bulb-repair-(flashing-light	automatic bulb repair (flashing light warning!)
+69a84db1	623	lnWUQ56A6diE	touch-my-lamp.-repair.	touch my lamp. repair.
+ed0416f6	474	lKhkX-roQoXc	rope-light-repair,-almost!!	rope light repair, almost!!
+0d2b4683	739	l8LSt_Z7m8y4	c-mo-cambiar-m-quina-trif-sica-a-monof	CÓMO CAMBIAR MÁQUINA TRIFÁSICA a MONOFÁSICA
+df19b17d	693	ly1rql_wcScc	dyson-v8-teardown-and-repair	Dyson v8 teardown and repair
+4262c915	388	ls4xB0ezzjgI	jvc-tv-repair	JVC tv repair
+1027d5ed	142	lpY4qL8RBYq4	tv-with-no-backlight.-very-quick-repair	TV with no backlight. very quick repair
+26f10939	697	lFy-yMbDbe6E	remote-control-plug-repair.	remote control plug repair.
+36793363	259	l7F3tFSRE1j4	lilliput-lane-led-upgrade-and-repair	Lilliput lane LED upgrade and repair.
+03a0d013	190	lnFjGMaNBJkg	big-lilliput-lane-repair-and-led-upgrade	big lilliput lane repair and led upgrade
+568a129f	150	ltTgEYao0QP8	trackmaster-train-repair-how-to-fix-a	trackmaster train repair how to fix a broken train
+7d51eaa0	310	lrUSq6CI4bOw	how-to-replace-steering-servo-rc-car	How to replace steering servo RC car
+e67f6073	237	lOMuI7FNOVZU	fountain-repair	fountain repair
+8e34084c	495	lvvShN55eVXI	assembling-the-samsung-clothes-drying	Assembling The Samsung Clothes Drying Machine and testing it there after.
+a1c87a8b	144	lXgh7gKE0pKc	samsung-clothing-dryer-repair-and	Samsung Clothing dryer repair and assembly no motor replacement required.
+9805af0c	1455	lrtmSdffNX4k	husqvarna-briggs-stratton-service	Husqvarna Briggs & stratton service
 a1d96448	482	lKQf_HpKz3A0	3.stop-lambası-nasıl-değiştirilir	
 5d9b53d4	643	ltOfsnCLiW_o	arka-silecek-nasıl-sökülür-peugeot	
 bcf8e7a5	1011	lA8vKbIuwffo	gaz-kelebek-temizliği-ve-tps-temizliği	
@@ -9632,6 +10455,182 @@ c31ac037	486	lSX3Xf9CQt70	mercedes-benz-replace-battery	Mercedes-Benz Replace Ba
 ce6749a8	486	lTqWPX5pusWs	replace-windshield-washer-pump	Replace Windshield Washer Pump 更换风挡喷水泵
 b1448880	531	lYNZKSwXgEtI	thoroughly-change-engine-oil	Thoroughly Change Engine Oil 彻底更换机油的方法
 82b0bde0	96	lnURBoaFoCIo	replace-the-oil-filter	Replace the Oil Filter 更换机油滤芯
+9492244c	266	lAwLif0TlBZY	focus-st-line-6萬公里保養分享	FOCUS ST LINE 6萬公里保養分享
+1f827688	345	lYXbevWTKEuY	【保養】外廠保養千元有找!	FOCUS MK2 5MT 14萬公里保養分享
+11918dd2	416	l6ZUnY-Q9HkM	ford-focus-mk4-2	FORD FOCUS MK4 發電機皮帶護蓋回裝&價格分享
+4c53f27e	1236	lhd0i8oZe_KM	1994-corolla	【傳承三代的家人】將一台1994年的 COROLLA 重返戰場
+2d2b1e54	929	lVsHicOEPqO0	【內裝全面改造】把一台本田accord	【內裝全面改造】把一台本田Accord K11的米內裝換成黑內裝
+d3a761b2	555	lMi6E4N-OGGM	golf-mk3-surging-memories	【Golf Mk3 老車翻新】回憶湧上心頭 Surging memories！
+ba48c827	799	lXJhR9yCDh-g	mk-star-es300h-repair-car-headliner	ES300h汽車天蓬翻新｜車頂天篷塌陷更換維修 車頂換色 異音排除
+3e765476	253	liAw7wNawaUw	935c9285baf078f-1	內裝清洗教學 汽車美容店究竟都怎麼洗內裝？
+6c4d2b39	197	lPK_aT7y4YZU	【除膠diy】汽車貼紙要怎麼除	【除膠DIY】汽車貼紙要怎麼除?
+fbfe5a8a	649	lxj7kwBLcdfQ	changer-des-essuie-glaces-sur-renault	Changer des essuie-glaces sur Renault Scénic 3
+676e5b17	549	lFMOJlslaS_4	anecdote,-j'ai-voulu-changer-les	Anecdote, j'ai voulu changer les ampoules des phares de ma Megane 2 CC
+5de130d6	526	lf-ifrvZDDO8	changer-l'autoradio-d'origine-d'une	Changer l'autoradio d'origine d'une Renault Megane 2 CC
+92dd0ed7	253	lC9Tmp5jdPwY	como-trocar-bateria-pilha-da-chave	Como TROCAR BATERIA PILHA da Chave Canivete Fiat Argo, Mobi, Toro, Cronos, Doblo, Fiorino
+ed2682ab	637	lEvuK6LvtM8k	🔧-ремонт-света-на	РЕМОНТ СВЕТА НА ЖИГЕ ВАЗ 2101
+8d8bb151	690	ls4qqgmNZM_8	🔨-ремонт-двери-в	РЕМОНТ ДВЕРИ В СЕМЁРКЕ
+1ed35f73	767	lYVS3_FH0XO0	74fe25550deef4d-1	طريقة تغيير ماء الراديترللسيارة وتنظيفه
+d800a6dd	591	lCNxyG__ewbA	bce09e00ecac06a-1	كيف تغيرزيت السيارة
+56871384	372	l2lwlEkVkceg	إصلاح-إطار-السيارة	إصلاح إطار السيارة
+44e81ffa	277	lih6ZUHzUjPc	auto-diagnostico-lectura-de-c-digos-ecn	Auto diagnostico🔧🔧 (Lectura De Códigos ECN)🔧🔧دياكنوستيك السيارة بدون جهاز
+8c7bb57f	542	llZT3476bEHU	заміна-заднього-стопа	Заміна заднього стопа на універсалі Reno Megan 2.
+05536a1a	309	lBVILO_9r51I	перестав-працювати	Перестав працювати стіклопідйомник. Які можливі поломки та ремонт.
+1c719419	343	ldgT_he8Rt_k	проблеми-із-омиванням	Проблеми із омиванням лобового скла, заднього скла. Ремонт компресора склоомивача
+4eaa37fb	212	lqMcybbQ-qGY	8-3	Ремонт бампера своими руками 8 часов за 3 минуты
+fb7617f0	107	lKw-vbN-s2Z0	как-покрасить-диски	КАК ПОКРАСИТЬ ДИСКИ НА АВТО СВОИМИ РУКАМИ
+7763b926	613	lP0vUfQK3nY0	замена-ксенона-на-бмв	Замена ксенона на БМВ 320 е90 LCI FL
+dbd7f9be	345	lgBwvpclmr_M	замена-лампы-стоп	Замена лампы стоп-сигнала БМВ 320 е90 LCI FL
+e7a16159	466	lPP4t1Xzj3PE	замена-липкой	Замена липкой дверной ручки БМВ Е90 LCI
+9b185957	578	lF9dvpUMZ3m8	ремонт-вентилятора	Ремонт вентилятора БМВ Е90
+063f3ed3	1126	lah-7TFXYZ2g	diy更換引擎冷卻水進水管頭(上集)toyota	DIY更換引擎冷卻水進水管頭(上集)TOYOTA HIACE 2.7CC 1997
+f9f422db	552	lPjnnE2oHE4M	diy更換引擎冷卻水進水管頭(下集)toyota	DIY更換引擎冷卻水進水管頭(下集)TOYOTA HIACE2.7CC.1997
+f8d2b566	413	lQbrnx8VbRGA	0fa2771248a9247-1	換汽車大燈
+9aba752a	564	l2lmYyA6YU9U	barulho-na-suspensão-do-corsa-celta,	BARULHO NA SUSPENSÃO DO CORSA CELTA, COMO TROCAR A BUCHA DO ESTABILIZADOR
+9af84701	570	lubEpoS5_MPo	como-trocar-cabo-de-enbreagem-do-agile,	COMO TROCAR CABO DE ENBREAGEM DO AGILE, CORSA , CELTA
+5c8a5989	852	lWHpqCVlkS5M	corsa-com-embreagem-dura-pos-trocar-do	CORSA COM EMBREAGEM DURA POS TROCAR DO KIT!
+5705aed7	705	l4ZTd3dcUZTw	caixa-d-marcha-corsa-oleo-branco-tem-que	Caixa d marcha corsa Oleo branco tem que trocar o óleo
+9170c044	1686	lCaTqx3tjeFo	como-trocar-cabo-de-engate-e-selecao-de	Como Trocar Cabo De Engate E Selecao De Marcha Do Corsa E Celta?
+3a1af0be	1980	lPqANaRofmlk	como-trocar-correia-dentada-do-corsa-ao	Como Trocar Correia Dentada Do Corsa Ao Vivo
+8909eed1	1709	lWVlM2zhEIjw	faça-voce-mesmo-troca-rolamento	Faça Voce Mesmo - Troca Rolamento Traseiro Gol Corsa
+031e995c	170	lSzOeQ9Q_HEM	troca-da-bomba-d'água-do-corsa-1.0-8v	troca da bomba d'água do Corsa 1.0 8v com vazamento de água
+549b92a3	200	lqT8iNpX0cow	troca-da-bucha-do-varão-do-trabulador	troca da bucha do varão do trabulador do Corsa e troca da boia de combustível
+a37a17a2	457	lVzHMG9dBtM4	troca-da-correia-dentada-do-corsa	troca da correia dentada do Corsa classic 1.0 8v
+9c7d8736	188	lVc3K5QyOwSY	troca-da-embreagem-do-corsa-1.0-8v-troca	troca da embreagem do Corsa 1.0 8v troca do retentor do volante
+a9673974	123	l6vSInIfAIaY	troca-do-garfo-de-acionamento-da-2	troca do garfo de acionamento da embreagem do Corsa 1.0 8 v
+ea8c6e1c	111	lyXTzY0cjFGk	troca-do-retentor-de-válvula-com-o	troca do retentor de válvula com o cabeçote do Corsa 1.0 8v
+4d736003	132	lKbysIph2MGs	troca-dos-tubos-d'água-do-corsa-wagon	troca dos tubos d'água do Corsa wagon 1.6 8v ano1996
+be93eaa7	133	lQCygIKrQkzQ	dica-de-troca-do-censor-de-rotação-do	Dica de troca do censor de Rotação do Vectra 2.0 8v
+92caf50c	187	lKoX04ZcnOB8	troca-do-rolamento-de-roda-dianteira-e	troca do Rolamento de Roda dianteira e troca do terminal do Vectra
+4abe0ea5	548	lOulJuq5o8ng	barulho-na-suspensão-do-fiat-uno-na	Barulho na Suspensão do Fiat Uno na Bucha De Caixa De Direcao Como Trocar
+f2274ff8	542	lpnTziuFg0ck	como-trocar-a-bucha-de-direção-do-uno	COMO TROCAR A BUCHA DE DIREÇÃO DO UNO QUE FAZ BARULHO EM BURACO?
+1f567127	722	lwBHnRwhBdjQ	como-saber-que-calço-do-motor-ta-com	COMO SABER QUE CALÇO DO MOTOR TA COM DEFEITO? COMO TROCAR CALÇO DO UNO?
+6bb31865	452	lvvFHB5re8Jw	sintomas-do-calço-estourado-do-motor-e	SINTOMAS DO CALÇO ESTOURADO DO MOTOR E COMO TROCAR DO UNO FIRE?
+0dab54df	234	lTlgUAMgiado	como-trocar-a-bieleta-do-uno	COMO TROCAR A BIELETA DO UNO?
+dabc3bd9	601	lPI5ReN7aCX8	trocar-do-batente-e-o-coxim-do	Trocar Do Batente e o Coxim do Amortecedor Dianteiro do Uno e Fiorino
+d94a34a7	324	lAAuVROX6hQc	como-trocar-o-cabo-do-capô-do-uno	Como trocar o cabo do capô do Uno
+20f06aae	109	lfN2ifzBtYHQ	fiat-uno-vivace-troca-da-flange-da-2	Fiat uno Vivace Troca da flange da bomba de combustível com vazamento
+848817c9	650	lYIf6vpTntCY	como-trocar-selo-do-bloco-do-palio-motor	Como Trocar Selo Do Bloco Do Palio Motor Fire Ao Vivo
+d2be5a08	171	lakusy4Rp8fk	troca-da-caixa-de-direção-do-palio	troca da caixa de direção do Palio
+6aee0b35	207	lVzuKBorRmq0	troca-da-embreagem-do-palio-1.0-8v-troca	troca da embreagem do Palio 1.0 8v
+9ed24b6b	155	lzx3aCseeuxc	troca-da-bandeja-do-tipo-1.6	troca da bandeja do tipo 1.6
+b0f147a6	163	lyG5ouHCNMHA	troca-do-batentes-do-amortecedor-2	troca do batentes do amortecedor traseiro do Tempra ano 96
+dd897a04	943	lVOtjKFhsPHk	como-trocar-a-bucha-da-balança-do-city	COMO TROCAR A BUCHA DA BALANÇA DO CITY E HONDA FIT
+cb91ebbd	921	l6eXd47guIFQ	como-trocar-a-bucha-da-bandeja-balança	Como Trocar A Bucha Da bandeja Balança Do Honda Fit e City?
+f87c9286	126	loRSQsGYBpSE	dica-da-troca-da-bóia-de-combustível	Dica da troca da Bóia de combustível do Honda Fit
+d8869db2	136	l1nVerlFQJp0	troca-do-kits-do-batente-do-2	troca do Kits do batente do amortecedor dianteiro do Honda Civic com barulho
+9a1606f5	847	lWhyCMWulNmE	como-trocar-pastilha-de-freio-da-hilux	COMO TROCAR PASTILHA DE FREIO DA HILUX PASSO A PASSO
+ee09155a	226	lfgXcC2xK7I4	troca-da-bucha-da-bandeja-do-corolla	troca da bucha da bandeja do corolla 2012
+37adb794	655	lZPjzThVW2Eo	como-tira-o-agregado-do-sentra-e-trocar	como tira o agregado do sentra e trocar as buchas?
+b36c1b51	186	lCTN0exZntVA	troca-da-bucha-da-bandeja-do-nissan	troca da bucha da bandeja do nissan marCH 3 cilindro 2016
+0c3689ab	133	l5UXBRlTK78E	ford-ka-troca-da-carcaça-da-válvula	Ford Ka troca da carcaça da válvula termostica
+21da9f5b	142	luo9db0RQyug	troca-da-bucha-de-bandeja-e-troca-do	troca da bucha de bandeja e troca do Axial do Ford Ka 1.0 Zetec Rocan
+64e88ea7	229	l8N8Gn50R-3k	troca-da-corrente-de-comando-do-ford-ka	troca da corrente de comando do Ford Ka 1.0 8v e limpeza do pescador de óleo
+ad5a00e7	119	lODa-0kanth8	troca-da-embreagem-do-ford-ka-1.0-zetec	troca da embreagem do Ford Ka 1.0 Zetec Rocan
+242f301f	163	luEK7zIkbVzc	troca-do-rolamento-da-roda-traseiro-do	troca do Rolamento da Roda traseiro do Ford Ka
+f6d08d35	116	lVWDYjaKI1rE	troca-do-cabo-do-freio-de-mão-do-ford	troca do cabo do freio de mão do Ford Ka e alternador com barulho
+9ddbfac2	130	lrjpgpnyqgtw	troca-da-embreagem-do-fiesta-zetec-rocan	troca da embreagem do fiesta Zetec Rocan 1.6 8v
+73df449d	123	lNaN0Dij4mhE	troca-da-embreagem-do-renault-sandero	troca da embreagem do Renault Sandero embreagem patinando
+a7a946f6	102	lhA3y8rqa7ns	troca-da-flange-da-válvula	troca da flange da válvula termostática do Renault Sandero
+b2ee704f	243	lnjA6nJqansw	troca-do-amortecedor-do-renault-symbol	troca do amortecedor do Renault symbol 1.6 16v e troca dos batentes
+cf27814c	151	lQONLqey1-lk	troca-do-amortecedor-traseiro-do-c3-da	troca do amortecedor traseiro do C3 da Citroen
+4ec2f21a	153	l67vSXKI54cw	troca-do-cilindro-mestri-do-peugeot-1.2	troca do cilindro mestri do Peugeot 1.2 208 2017
+d0276d30	405	lx1LfbHc6ZfA	troca-do-refil-do-coxim-do-motor-cambio	Troca do refil do coxim do motor cambio Peugeot e Citroen em casa 307 C4 308
+673c8197	660	l2jSveFXleFE	troca-carcaça-chave-canivete-gm-onix	Troca carcaça chave canivete GM Onix Cruze Cobalt Spin
+75a632ca	330	lpCSz3RZmCVU	borra-de-óleo-no-motor-dicas-para	Borra de Óleo no motor - Dicas para manter a saúde do motor
+905a50bb	325	lOhS_QErh5rk	como-trocar-o-tucho-balancim-eixo	Como trocar o tucho balancim eixo comando com cabeçote no lugar
+83b8e993	424	l4V837oJT914	como-saber-a-hora-de-troca-o-disco-de	COMO SABER A HORA DE TROCA O DISCO DE FREIO? COMO TROCAR O DISCO E PASTILHA
+8bb4fc41	326	lRz_8ckEQ9b4	qual-a-quilometragem-correta-para-trocar	Qual a quilometragem correta para trocar as pastilhas e lona de freio do carro.
+8aa2aa27	1764	l0ZpK84oBcXo	como-saber-a-hora-de-trocar-correia	COMO SABER A HORA DE TROCAR CORREIA DENTADA PARA NAO QUEBRA
+b5a6c484	1274	laPE_IYTdT88	como-saber-que-o-carro-ta-bebendo-muito	COMO SABER QUE O CARRO TA BEBENDO MUITO GASOLINA PODE SER SONDA LAMBDA
+1e5bd75c	1675	llLVwTIy-y6g	como-ter-ceteza-que-o-defeito-do-carro	Como Ter Ceteza Que O Defeito Do Carro É A Sonda Lambda?
+eedc2247	443	lz4aB5XhQ6-A	como-trocar-o-filtro-bico-injetor-usando	Como Trocar O Filtro Bico Injetor Usando Ferramenta Caseira
+44a4359f	208	lBigJzKcO7go	como-saber-a-hora-de-trocar-a-mola-do	Como saber a hora de trocar a mola do carro.
+d839fb63	410	lUMh3f3RlW0M	como-trocar-o-óleo-de-freio-do-carro-de	Como trocar o óleo de freio do carro de forma fácil Como testar o fluído de freio
+06cc6f09	980	le_MrSwRGBIY	ferramenta-para-trocar-fluido-de-freio-d	Ferramenta Para Trocar Fluido De Freio D Forma Fácil Ao Vivo
+1b233c73	810	lduHL1Av4iJU	perdeu-o-freio-veja-a-importância-de	Perdeu O Freio Veja A Importância De Trocar O Óleo De Freio
+19708ea8	136	lIgUAuTSmOUk	os-efeitos-da-troca-correta-do-óleo-do	Os efeitos da troca correta do óleo do seu carro
+87ab1f7d	1034	lzmNF6RAuUAQ	(tips-)-problemas-en-los-frenos	PROBLEMAS EN LOS FRENOS ? SOLUCIONALOS CON ESTE VIDEO !
+1b7ff7d9	484	lzDhky1ttIrY	como-evitar-que-se-desgasten-las	COMO EVITAR QUE SE DESGAsTEN LAS LLANTAS, CAUCHO, GOMAS, NEUMÁTICOS DE TU CARRO
+0a5d16a4	973	ldgrNqUlfK30	como-reparar-embrague-crochet-frenos	COMO REPARAR EMBRAGUE CROCHET FRENOS HIDRÁULICOS
+79533d9b	901	lzH3sYD4-Bxg	como-reparar-embrague-o-crochet	Como Reparar embrague o crochet
+5d176582	537	lT8mF-SAQxjo	cambio-de-disco-de-embrague-nivel-novato	Cambio de disco de Embrague nivel novato
+7cbf7d08	439	ls5xS8LGZOoA	reparaci-n-de-embrague-collarin	REPARACIÓN DE EMBRAGUE COLLARIN
+f58ebd4c	1197	ljHOKVdPYrbA	cómo-reparar-collarines-hidráulicos	cómo reparar Collarines hidráulicos muy Fácil
+bf9984d0	381	leCXp1jaTz6Q	como-reparar-burros-o-arranque-facil	COMO REPARAR burros o arranque FACIL
+b6aff147	405	lGlew9wLE9h4	como-reparar-automático-de-carros-en-5	COMO Reparar Automático de carros en 5 minutos
+f6af23d5	1020	lhBoYnLVWznE	como-reparar-soleniode-de-encedido	COMO REPARAR SOLENIODE DE ENCEDIDO ELECTRICO
+5a6340df	1247	lslKJbzDN3m8	como-reparar-electro-ventilador	COMO REPARAR ELECTRO VENTILADOR?
+48b6ffc3	775	lnVt0tV-9vMQ	como-reparar-electro-ventilador-del	Como Reparar electro ventilador del coche
+616f300e	897	lkwJgBP3CYl0	como-reparar-bomba-de-gasolina	Como reparar bomba de gasolina
+f4bb1ee5	597	luXZ1I7PpOUg	como-reparar-relé-pila-o-bomba-de-2	COMO REPARAR RELÉ PILA O BOMBA DE GASOLINA
+3e09663d	669	lHJG1eRKfApk	¿cómo-reparar-el-indicador-de-gasolina	¿Cómo reparar el indicador de gasolina ?
+58d3b76d	1393	lPzWniIZxjEQ	como-reparar-un-compresores-de-aires	COMO REPARAR UN COMPRESORES DE AIRES ACONICIONADO DE CARRO
+b339d65d	709	lTGkyPCUl-NE	🚕reparación-compresores-automotriz	Reparación compresores Automotriz
+0de88447	1057	lhNzBu8Qv3uQ	como-reparar-módulos-gm-encendido	Como Reparar Módulos GM Encendido Chevrolet Mas prueba 2019
+1850ebb6	499	lBp58teldF6Y	como-reparar-puertas-de-coche-gratis	Como Reparar puertas de coche GRATIS cero 0$ en casa / tapicería
+89937d37	530	l0MYuSweUSWU	cómo-reemplazar-manijas-de-puertas-de	CÓMO REEMPLAZAR MANIJAS DE PUERTAS DE VEHICULOS
+a38d163f	699	luC5SJdgm--M	como-reparar-bomba-de-aceite-sin	Como reparar bomba de Aceite Sin desarmar El coche
+02f6f8b0	1138	lJPreLPrlOIY	no-te-dejes-engañar-por-los-mecánicos	Ruidos raros en tu vehículo
+68e5af51	515	ldwgpuR_wJe4	como-reparar-alternadores	como reparar alternadores
+8b093b68	1041	l9BJCr-qZ04c	cómo-reparar-una-diodera-de-alternador	cómo reparar una diodera DE ALTERNADOR
+e18dc5b3	942	lcniwLoR135M	como-reparar-bomba-de-frenos-trucos-2020	como reparar bomba de frenos trucos 2020
+5ef3f716	1113	lTbKTtGzFRlw	como-reparar-vidrio-eléctrico-del-carro	como reparar vidrio eléctrico del carro
+c437b328	950	lrTtOyhIqeQk	comment-remplacer-un-🌡-thermostat	Comment Remplacer un Thermostat (Calorstat) démo sur le Rodius
+1a7c260c	652	lkA_JyrrMtqk	comment-remplacer-une-batterie-🔋	Comment Remplacer une Batterie démo sur le Rodius
+f26c1efd	909	lSIvV33rA8pg	comment-changer-une-🌡-sonde-de	Comment changer une Sonde de Température sur un Ssangyong Rodius P240B
+7f1e0e46	1087	lt7UthikmtEQ	pas-de-pot-!-☹️-il-faut-changer	Pas de POT ! il faut changer l'Echappement du Rodius
+33fe9e93	1938	l9-qBdKUuiMY	rodius-roulement-avant-🛠-partie-1	Rodius roulement avant - partie 1
+039b208c	162	ldl0AdjnyfHQ	✅-rodius-roulement-avant-▸▸	Rodius roulement avant ▸▸ version courte
+6cb34a91	921	lCis1F4AEoIM	rodius-🚙-autopsie-du-filtre-à	Rodius AUTOPSIE du Filtre à Gasoil
+1963eb7f	233	lxok8AtNAUe4	rodius-🚙-changement-du-filtre	Rodius Changement du Filtre d'Habitacle
+cbc2b3f6	757	lPR8ssXzXWmQ	rodius-🚙-vidange-direction-assistée	Rodius Vidange Direction Assistée
+53d46ffd	498	lqfCsWL70c-w	réparation-du-rétroéclairage-💡	Réparation du Rétroéclairage des Boutons du Tableau de Bord Rodius
+40a3ab73	983	l31-ihD0N3vc	🐈-rodius-frein-de-stationnement	Rodius - frein de stationnement
+dc0603e6	109	lNZ-iZbkitHM	✅-rodius-frein-stationnement-⏩	Rodius frein stationnement ⏩ version courte
+0092a709	1498	l6l_fG9y4KC0	rodius-🚙-rexton-xdi270🕯-bougies-de	Rodius Rexton Xdi270 Bougies de Préchauffage
+ecb52816	954	ldxgBzjpaN7U	je-n'ai-plus-de-main-!-🖐-changer-un	Changer un SOUFFLET de CRÉMAILLÈRE sur une Twingo 1
+0cbb0ac9	615	lkUmw_9p4N_w	twingo-🚘-faire-une-vidange-à	Twingo Faire une Vidange à l'Arrache
+ae7afdc9	1454	lP0xZg6VoDLU	♨️-remplacement-joint-cache	Remplacement joint cache culbuteurs Twingo
+ca0ba284	144	lUeSmHgysTzc	✅-twingo-joint-couvre-culbuteur-⏩	Twingo joint couvre culbuteur ⏩ version courte
+8b11be7e	794	lNKNpC_aL6s8	changer-les-roues-sur-⚡️-tesla-model	Changer les Roues sur Tesla Model 3
+15ba1dd4	181	lluP95dhRgrQ	comment-changer-le-filtre-habitacle-sur	Comment changer le Filtre Habitacle sur Tesla Model 3
+1269ba1b	1282	lI35FndKxWS4	contrôle-technique-🚕-défi-réussi	Contrôle Technique défi réussi pour la Hyundai Accent
+78002390	1335	lAdsDuqLwXOA	mustang-🐎-changement-des⚙	Mustang Changement des Engrenages du Différentiel
+5ac15539	109	l6U-72eJzgIY	⚙-comment-changer-l'huile-de-boite-de	Comment changer l'huile de boite de vitesse - Ford Mustang
+3877c0fd	108	lLnvXcVxuQIQ	✅-changement-des-roulements-à-billes	Changement des Roulements à Billes Arrière Ford Mustang
+92163939	1297	lbj3OZX512Bw	🐴-mustang-🐎-changement-des	Mustang changement des Câbles de Frein à Main
+5a4afc34	1285	lnpDDV-vHYOE	🐴-mustang-🐎-changement-freins	Mustang changement Freins Avant et Roulements
+26bdb066	928	lRogLSlD-jhI	🐴-mustang-🐴-traitement-rouille	Mustang Traitement Rouille et Contrôle Technique
+1017e5ff	1611	laq4LMs1cATE	🐴-mustang-🦄-changement-de-la-2	Mustang Changement de la Pompe à Essence 1/3
+e266eb1c	977	lhGsXuvfR518	🐴mustang-🦄sonde-lambda-test-et	Mustang Sonde Lambda: test et remplacement
+38634c3b	991	lSDmNo8bmHrc	32-€-seulement-🤑-changer-les	32 € seulement Changer les Amortisseurs Arrière TROP FACILE !!
+56301dbf	1124	lg5sNvzAC32g	63€-seulement-🤑-changement-des	63€ seulement Changement des Triangles de Suspension Avant
+255f93b8	501	lKWyRFn_hpsc	comment-changer-les-bougies-d'allumage	Comment changer les Bougies d'Allumage
+d2e4577e	750	lEezDLC4_cXg	bougies-d'allumage-long-life-ça-donne	Bougies d'allumage "long life" ça donne quoi 200000 km après ?
+3da360c6	603	lzgx8_B-6luI	changer-ses-pneus-✅-bonus-nettoyer-ses	CHANGER ses PNEUS Bonus: Nettoyer ses Jantes à l'ULTRASON
+c50c9360	616	laPeOSakif4M	✅-changer-une-roue-et-utiliser-une	Changer une Roue et Utiliser une Clé Dynamométrique
+f1930671	1699	lEYlLMUvFz-I	courroie-de-distribution-comment-être	Courroie de Distribution - Comment être sûr de ne PAS se TROMPER
+f3a697e2	1580	ls3FDJl9wMtk	démontage-soupapes-(+-joints)-et	Démontage Soupapes (+ joints) et Resurfaçage Culasse
+7f2120f3	1180	l_xA0NWAZ7hk	embrayage-hydraulique-changer-emetteur	Embrayage Hydraulique: changer Emetteur Récepteur et PURGE !
+804680fe	144	lRVaUFr2dPig	✅-changer-un-embrayage-⏩-version	Changer un embrayage ⏩ version courte
+af669912	1419	le_qCYwVZxqo	je-change-la-batterie-🔋d'une-voiture	JE CHANGE LA BATTERIE D'UNE VOITURE ÉLECTRIQUE ! (la 12V hein...)
+86a9d760	1394	lHbyYq4LkOA8	✅-changer-ses-plaquettes-de-freins	Changer ses Plaquettes de Freins
+15947895	145	lG7kQTU9K8BE	✅-plaquettes-de-freins-⏩-version	Plaquettes de Freins ⏩ version courte
+0d05047d	146	lrh-XD6YPjzY	le-plus-important-après-un-changement	Le plus IMPORTANT après un changement de plaquettes: RODER les FREINS !
+f387b079	1910	lYzIRYoOtAz4	outil-obd2-à-800€-réclame-600€-et	Outil OBD2 à 800€ réclame 600€ et me fait changer une SONDE LAMBDA POUR RIEN !
+6829f928	982	l6dwOZnFhsjg	restauration-des-joints-de-vitre-ça	Restauration des Joints de Vitre: Ça Change Tout!
+ebf72c96	1704	laLax_GvnA54	réparation-des-phares-avant-y'a-rien	Réparation des phares avant: Y'A RIEN QUI VA !
+f5153dd9	1002	lo1l_lanDdbk	tuto-💡-veilleuses-rénovation-phares	TUTO veilleuses - Rénovation Phares par Polymérisation
+467b684d	1008	lGQMGrLl0kQs	rénovez-ces-phares-de-voiture-!!-ça	Rénovez ces phares de voiture !! Ça marche??
+938924c7	1265	lP6ljNEX0nl0	test-et-nettoyage-des-injecteurs-à	Test et Nettoyage des Injecteurs à l'Ultrason Autool CT150
+e05d3a70	1269	lhjY7ztvqrlc	y'en-a-marre-💥😡💥-je-change-tout	Y'EN A MARRE JE CHANGE TOUT L'ALLUMAGE
+422eabc9	1655	l74WzpH6_ToM	levier-de-vitesses-dur-la-cause-est	LEVIER DE VITESSES DUR: la cause est INCROYABLE et la solution est SIMPLE!
+21285ace	108	lbm9Lk-rTypA	⚙-comment-changer-l'huile-de-son	Comment changer l'huile de son différentiel (pont)
+0aaed51f	705	lpdJ0cTCSzag	✅-comment-remplacer-un-roulement-à-3	Comment remplacer un roulement à billes arrière
+f8338dfe	109	lTJ-8uoFkwk4	✅-comment-remplacer-un-roulement-à	Comment remplacer un roulement à billes arrière ▸▸ version courte
+8ecb7710	109	l_KqwBkNPWdY	✅-comment-remplacer-un-roulement-à-2	Comment remplacer un roulement à billes avant ▸▸ version courte
+bacecece	257	lisRGMRJohh4	things-to-check-before-buying-a-used-car	Things to Check Before Buying A Used Car - Basic Tips
 0d0adb1e	825	l-5qSsakeIDs	vw-a2-1.8l-noisy-timing-belt-tensioner	VW A2: 1.8L Noisy timing belt tensioner
 2355ccf7	803	lx6bz31-f82I	vw-a2-16v-timing-belt-removal	VW A2: 16V Timing belt removal
 0400aead	523	lyCW9iLi_ih0	vw-a2-16v-valve-cover-gasket-removal	VW A2: 16V Valve cover gasket removal
@@ -9979,6 +10978,254 @@ bb1a52c5	133	lIcCSWlXynDA	quick-tip-post-o2-sensor-connector	Quick tip: Post O2 
 9984bbb2	149	liIqRxeEblIM	wheel-hub-bearing-race-removal...-the	Wheel hub bearing race removal... the easy way!!!
 51218a2b	160	lFB_2HU54K_k	crank-pulley-tdc,-keep-in-mind-that...	Crank Pulley TDC, keep in mind that...
 01da9b32	156	ly3Psix8XJPY	bad-ground-can-cause-electrical-issues.	Bad ground can cause electrical issues.
+71142bbb	277	lqLBCm9YcxqE	a-importância-da-troca-periódica-de	A importância da troca periódica de velas • Sandero 2019
+d548dd50	397	lxMLPI_8lMuc	injetores-sandero-1.6-16v-flex-teste-e	Injetores Sandero 1.6 16V Flex - Teste e Limpeza
+c761309c	470	lnGSJ2MG4Q64	análise-parâmetros-valeo-v42-sandero	Análise parâmetros Valeo V42 - Sandero 1.0 16V
+d2103108	479	lgqcIrHggWbo	logan-1.0-d4d-ponto-correia-e-dica-de	Logan 1.0 D4D - Ponto correia e dica de troca do cabo embreagem
+7104845a	315	ls32aP_lPUz0	aprendizado-sensor-fase-•-mercedes	Aprendizado sensor fase • Mercedes W205 C180 156cv
+39dac5e2	521	lK8iHmU43DoA	buscando-um-curto-circuito-na-fiorino	Buscando um curto circuito na Fiorino • Importância da Anamnese
+fe7256e6	400	lbRjD_yuUVt8	aditivo-tirreno-troca-de-fluído-de	Aditivo Tirreno - Troca de Fluído de Arrefecimento Uno
+ca1def2b	1262	lBcXZyM579Wo	consumo-alto-no-uno-fire-flex-•-testes	Consumo alto no Uno Fire Flex • Testes bomba combustível e Rastreamento
+16b0aec8	1480	lGnj5VSIZpC0	troca-da-bucha-do-setor-fiat-e-pré	Troca da bucha do setor Fiat e pré-alinhamento • Uno
+b635beb3	254	lWx28q7zMDHk	teste-de-resistência-em-ω-do-sensor-de	Teste de resistência em Ω do sensor de nível no Uno Way - Fora do veículo
+97facd3e	838	lorD4RyxEJuw	rastreamento-após-troca-de-radiador	Rastreamento após troca de radiador - Siena 1.0 com ar
+fa9da283	1349	lQBr7lrXJ8ko	teste-funcionamento-eletro-ventilador	Teste funcionamento eletro ventilador Palio Fiasa
+11372db3	227	lD_-6n90X-5g	cavalete-e-localização-válvulas	Cavalete e localização válvulas termostáticas • Ford Ka 1.0 12V
+a90af525	162	lN5MKaDolp0M	rastreamento-ford-ka-após-troca-do	Rastreamento Ford Ka - Após Troca do cavalete e válvula
+91ac7e1c	190	ltBCpLp6EMsw	chama-a-nasa!-bucha-refil-do-coxim-do	Bucha Refil do Coxim do Motor • Peugeot 307
+2c381e1d	193	lXVuap3BWgyE	como-trocar-estojo-de-roda-mitsubish	Como trocar estojo de roda Mitsubish Lancer • Dianteiro e traseiro
+2294c47d	422	lPR1lJjAXn5I	detalhes-na-troca-do-tensor-e-correia	Detalhes na troca do tensor e correia auxiliar • Mitsubishi ASX
+fd3f1bc3	262	l6mP7IDw9Nh0	dica-na-troca-da-bomba-d'água-ea-211	Dica na troca da bomba d'água EA-211 - Gol, Up, A3, Golf, Seat, Skoda
+4f09cf43	1006	leqxQY38Bqec	dicas-na-troca-de-correia-do-vw-3	Dicas na troca de correia do VW 3 cilindros • IJ2140
+300696f3	532	lZGYI1CLJQzw	honda-city-queimando-fusível-de-freio-e	Honda City queimando fusível de freio e buzina - Engate sem módulo reboque!
+d37275a9	144	lLXsK-ZCf9rU	honda-civic-pós-superaquecimento-não	Honda Civic pós superaquecimento - Não ligava nem com reza.
+236b6536	185	lMa-EeJi_vl0	teste-injetores-motor-m4r-•-fluence-e	Teste injetores motor M4R • Fluence e Oroch
+2fe6a0c3	89	lA1XuuUYGeoA	troca-de-amortecedores-traseiros-kia	Troca de amortecedores traseiros Kia Sportage
+337848ea	880	lfRnB6ufRVDc	a-polêmica-da-polia-comando-com-óleo	A polêmica da polia comando com óleo na linha GM: Defeito da polia?
+fd456d36	1796	lTAm3b8Vgwx8	bateria-descarregando-como-fazer-testes	Bateria descarregando? Como fazer testes de fuga de corrente.
+98674387	1201	l2YOnMuf4aqA	bobinas-dis,-avanço-de-ignição-do	Bobinas DIS, avanço de ignição do motor e detalhes Renault 1.8 8V
+1fe09489	322	l9SNeBacRtEo	gol-com-falha-de-cilindro-pós	Falha de cilindro pós abastecimento • Injetor, vela, cabo ou bobina?
+39d688b6	592	lJizxDJJZXag	medir-vazão-antes-de-limpar-os	Medir vazão antes de limpar os injetores?
+fd8d09da	182	lX-vOrQ4alPM	encontrando-vazamento-de-óleo-máquina	Encontrando vazamento de óleo: Máquina de Fumaça
+9850be8e	488	lhluE6AAppl8	obrigatório-trocar-tensor-junto-com	Obrigatório trocar tensor junto com correia dentada?
+fb97fe04	1246	lvH23radkiXE	porque-trocar-o-fluído-de-freio-papo-de	Porque trocar o fluído de freio?
+c606654d	397	lsMfllvsW8fI	a-troca-de-pastilhas-vai-ficar-muito	A troca de pastilhas vai ficar muito cara? Se for só a pastilha, não!
+a4dd37c7	702	lQwaEPdOTrao	seu-carro-precisa-troca-correta-das	Seu carro precisa: Troca correta das Pastilhas de Freio
+fc2a8d94	364	leoRfvpkDq6I	trocar-ou-não-discos-e-tambores-de	Trocar ou não discos e tambores de freio? Vale a pena retificar?
+b3d546f0	1282	lK9kKgbJGLOQ	a-troca-de-óleo-baratinha-do-panfleto	A troca de óleo baratinha do panfleto • Fazer revisão ou troca de óleo?
+372a042e	1047	lJzXypqyUUaM	simples-troca-de-óleo-ou-revisão-o-que	Simples troca de óleo ou revisão? O que vale a pena?
+c6a68fbf	520	lZja-To2mYCw	queimou-a-saída-da-luz-de-posição-o	Queimou a saída da luz de posição - O que fazer?
+0428e41e	257	lmQmOupYlrgg	troca-do-fluído-do-arrefecimento	Troca do fluído do arrefecimento - Equipamento feito na oficina
+698fc0a4	306	lliVIXhBqd34	teste-de-vedação-cabeçote-3-cilindros	Teste de vedação cabeçote 3 cilindros
+039915b5	274	lrAHL8gc1MBo	troca-de-coifa-expansiva-de	Troca de coifa expansiva de homocinética
+faff0f0d	490	lEAUKCtIjvv8	embreagem-dura-e-fazendo-barulho-resolva	Embreagem dura e fazendo barulho? Resolva em casa!
+55e1ad86	1153	lXbNal4gOGPA	troca-do-amortecedor-traseiro-new-fiesta	Troca do Amortecedor Traseiro New Fiesta
+7cb08a69	1882	lPjb70_8VVT4	troca-do-calço-da-mola-traseira-new	Troca do Calço da Mola Traseira - New Fiesta
+24cf93f2	1095	lKsRXp5xuTLY	troca-do-disco-e-pastilhas-freio-do-new	Troca do disco e pastilhas - Freio do New Fiesta
+117d5f88	823	lVi7D2IFg6NA	trocando-as-lâmpadas-do-farol-new	Trocando as lâmpadas do farol - New Fiesta
+44c083c2	267	lLsMT-bDm1hY	troca-de-óleo-em-casa!-rápido-e-fácil	Troca de Óleo Em Casa! Rápido e fácil
+e19fb81b	389	lDfIsXyjWu54	abrir-maletero-de-jaguar-xtype-2200d	Abrir maletero de Jaguar Xtype 2200d 155cv y reparar fallo
+f3c9edcf	350	lSuYa_Wjg_pY	diagnosticar-fallo-de-encendido-y	Diagnosticar fallo de encendido y reparar en Audi TT 1800cc 180cv
+9cdbc135	471	lhXF3yaTFJs4	reparaci-n-de-panel-de-puerta-de-audi-tt	Reparación de panel de puerta de Audi TT 1800cc 180cv
+f5ef8d18	219	lNvVORJe5SAI	reparaci-n-de-asiento-recaro-de-audi-tt	Reparación de asiento Recaro de Audi TT 1800cc 180cv
+e001e8eb	462	lKncbezpWaek	reparar-tapicer-a-y-cambiar-el-color-en	Reparar tapicería y cambiar el color en Audi TT 1800cc 180cv
+2b73af97	455	lw1P5yCt6Z2E	reparar-en-7-minutos-micro-interruptor	REPARAR en 7 minutos MICRO INTERRUPTOR de VAG ( Audi TT)
+0c84d643	191	lZvc4mpPR9XY	✅✅reparar-retrovisor-roto-de-bmw	Reparar RETROVISOR ROTO de Bmw Z3
+c6539afd	604	lm1ocA5eCLVA	reparaci-n-de-asiento-bmw-z3-1900-16v	Reparación de asiento BMW Z3 1900 16v 🔧🔧
+1d6de7ef	1297	le5Yd7U5W0kU	reparar-holguras-de-los-asientos-del-bmw	Reparar holguras de los asientos del BMW Z3 1900 16v
+6ace1016	246	l9j1Tafco1Yg	⚒️⚒️-reparar-tirador-de-puerta	Reparar Tirador de puerta de BMW Z3.
+2d6e43bb	138	lQ72mTsGRpeo	reparaci-n-de-tensores-de-capota-de-bmw	Reparación de tensores de capota de BMW Z3 1900cc 16v
+124723ed	649	lEyAij5z43pg	reparar-espejo-retrovisor-mercedes-slk	Reparar espejo retrovisor Mercedes SLK R170
+9bd61287	771	lD7WwHiYJhII	🔰🔰jeep-cherokee-liberty,-reparar	JEEP CHEROKEE LiBERTy, reparar elevalunas trasero
+e0eb9a03	553	lEQ-JAEzE9O0	reparar-chapa-con-herramientas-de	Reparar chapa con herramientas de AliExpress de menos de 30€
+28fdd091	128	lbrCDjrQLxJU	solución-aire-acondicionado-coche	Solución Aire Acondicionado Coche: Repara y Ahorra
+513ab9eb	113	lNiigKl61fq0	kit-reparaci-n-lunas-econ-mico-y	Kit reparación lunas económico y sencillo hazlo tu mismo
+b95c0db7	133	lRklYVBp3ZSQ	cómo-reparar-el-sobrecalentamiento-del	Cómo reparar el sobrecalentamiento del motor en tu coche
+d71b7d7a	701	l-A9Z5b7e5xg	cerchi-in-lega-danneggiati-li-ripristino	Cerchi in lega danneggiati? li ripristino a casa.
+f279465d	590	l6NFemQ2egGQ	ripristino-cerchi-in-lega-fatto!-ultima	Ripristino cerchi in lega FATTO! Ultima parte!
+07d22114	1048	lrdbaYiQwhM8	truffa-standard-carrozzeria.-rifacimento	Rifacimento cofano in casa. pt1
+6362d117	933	lUkKLvZGpboA	verniciatura🚙-a-bomboletta-in-casa	VERNICIATURA A BOMBOLETTA IN CASA PARTE 2
+15c81df3	823	lfQVyq7HClXQ	the-end-verniciatura-auto-fai-da-te.	Verniciatura auto fai da te.
+a270e680	613	lOaHAUt_LFzE	riparazione-parasole-auto.-molla-rotta	Riparazione Parasole auto. Molla rotta?
+cae4a7f5	283	lM0U0xOMMu5M	rinnovamento-fari-auto-fai-da-te🚗👌	RINNOVAMENTO FARI AUTO FAI DA TE 3M 39014
+5aae8fc1	860	ljchyfpD6KQ4	dischi-freno-storti-mettiamo-un-punto	Dischi freno storti; mettiamo un punto fermo, sostituzione dischi e pasticche
+9aa97ebe	734	l3mNPLXEJU0E	saldiamo-a-stagno-un-radiatore-di-40	SALDIAMO A STAGNO UN RADIATORE DI 40 ANNI FA.
+c4f8df4b	1483	laLpvzSS-nd4	il-cambio-olio-che-non-conosci.	Il cambio olio che non conosci.
+665e64b1	399	lhdFddLezVtI	lavaggio-filtro-aria-in-casa-possibile	Lavaggio filtro aria in casa; Possibile? Land cruiser 90
+fcb4334f	717	l9GSgOkT9U5U	sostituzione-cintura-sicurezza-land	Sostituzione cintura sicurezza land cruiser 90
+88f21899	761	lCnttnpWGdDY	sostituzione-valvole-scv-toyota-land	sostituzione valvole scv toyota land cruiser 90
+4f947269	988	lZkm1BHArUsE	🔧revisione-motorino-avviamento	Revisione motorino avviamento Rumoroso! Land cruiser 90
+5e2629ac	321	lssNzLxo7r1I	changement-amortisseur-arriere-hj-60-ou	changement amortisseur arriere HJ 60 ou 61
+e8fa3844	545	lCxt2YtTBdN0	changement-joint-collecteur-d-admission	changement joint collecteur d admission toyota hj 61
+7477b9cb	291	lryrBP2sLJ9U	riparazione-tergicristallo☠-fiat	Riparazione Tergicristallo fiat fiorino
+ebed11e2	1236	lZpx1kbvqTls	nissan-qashqai-bracci-oscillanti,	nissan qashqai bracci oscillanti, testine, dischi e pasticche in casa.
+ad918609	162	lR46w5GSVlqM	tuto-changement-commodo-twingo-1	TUTO changement commodo twingo 1
+dd0de26f	1249	lnMuNHxpfrck	tuto-changement-courroie-distribution	TUTO changement courroie distribution twingo 1 D7F
+d47ad51e	951	leAXfMtjyTfc	tuto-changement-d-aile-suite-a-la	TUTO changement d aile suite a la rouille twingo 1
+de7e2a88	288	lbE3rUg38_Q4	tuto-changement-sonde-lambda-twingo-1	TUTO changement sonde lambda twingo 1
+3da60388	490	lzrH6Um7e7zA	tuto-changement-rotule-de-direction	Tuto changement rotule de direction twingo 1
+690f0bfd	736	lo1Mk-o8Tbc0	changement-rotule-axiale-twingo-1	changement rotule axiale twingo 1
+401f9703	1057	lCB5j9gH-dzQ	tuto-changement-roulement-avant-twingo-1	Tuto changement roulement avant twingo 1 phase 1 1997
+e6ac970b	521	l9AGs51Xar8Y	tuto-changement-de-soufflet-de-cardan	tuto changement de soufflet de cardan twingo 1
+73663330	618	lRUaTK8YZn00	tuto-changement-lunette-arriere-renault	tuto changement lunette arriere renault twingo
+9e64897d	882	lItSr-lyrxT4	💥💥-tuto-changement-bougie-et-fils	[TUTO] changement bougie et fils de bougie twingo D7F
+de567e1a	966	lZVV2Dtj6qxA	📢📢tuto-changement-frein-arriere	TUTO changement frein arriere twingo 1 phase 1
+0fbd95f8	493	lL8PYAXcEM_M	tuto-changement-roulement-arriere	[TUTO] changement roulement arriere peugeot 106
+26f4cb34	1438	lDo991HDIPmo	tuto-changement-plaquette-et-disque-de	[tuto] changement plaquette et disque de frein ford transit MK3
+80745501	1203	lGIkTsMf0QIw	tuto-changement-de-frein-a-disque-et	tuto changement de frein a disque et plaquette arriére BMW E36
+9fd51a52	953	l3BaqhC11E6Q	code-erreur-jeep-dtc-p0135-p0138-p0132	Code erreur JEEP DTC P0135 P0138 P0132 sonde O2 sonde lambda
+7cc56c55	1138	lho3BYf5eaCQ	changement-rotule-de-pivot-porte-fusée	changement rotule de pivot porte fusée DEATH WOBBLE
+d692c368	1495	lAnenq4JF2x0	🚨🚨-comment-changer-un-mécanisme	comment changer un mécanisme de vitre électrique
+70dd264c	182	li8VG94_0FTk	limpeza-do-ar-condicionado-automotivo	Limpeza do ar condicionado automotivo por flushing
+5b3fc242	125	lehKLtlI_ZKs	higienização-por-motivos-de-2	Higienização por motivos de Vazamento e água ou enchente Mau cheiro Mofo
+d8a3a3de	483	lVtC4fiYk-YE	conversión-de-viscoso-a	CONVERSIÓN de VISCOSO a ELECTROVENTILADOR en el SUZUKI VITARA
+3c42d5f0	464	ltAz_6-SxWKc	cómo-cambiar-el-radiador-del-coche	Cómo CAMBIAR el RADIADOR del COCHE SUZUKI VITARA Radiador ALUMINIO
+22ec3f44	155	l9_S2CgnalOM	c-mo-cambiar-un-mando-interruptor-de	Cómo CAMBIAR un MANDO INTERRUPTOR de LUCES SKODA OCTAVIA, VW, AUDI, SEAT
+77b6d2cc	255	lrQE8T_y_Gnc	✅-cómo-cambiar-el-filtro-del-aire-del	Cómo CAMBIAR el FILTRO del AIRE del MOTOR en el SKODA SCOUT 2.0 TDI
+471ef4ec	327	lR8HYUWX92mc	c-mo-cambiar-el-termostato-del	CÓMO CAMBIAR el TERMOSTATO del REFRIGERANTE 1.9 TDI Skoda Octavia Seat, VW, AUDI
+0cad9733	1113	lh0T9uRmBhwo	cambiar-radio-skoda-vw-seat-audi	CAMBIAR RADIO SKODA, VW, SEAT, AUDI
+a506e724	928	lJkBTXOekh2Q	c-mo-cambiar-el-aceite-del-coche-skoda	CÓMO CAMBIAR el ACEITE del COCHE SKODA OCTAVIA SUZUKI VITARA
+6cf5391f	334	l6vptr8c8nPM	c-mo-cambiar-el-sensor-de-la-temperatura	CÓMO CAMBIAR el SENSOR de la TEMPERATURA del COMBUSTIBLE TDI ERROR G81
+7e092a3f	581	lYcvaL87KpWQ	cómo-cambiar,-comprobar-la-batería-del	CÓMO CAMBIAR, COMPROBAR la BATERÍA del COCHE y CONSEJOS
+ba435c53	367	lH0Cx7oRDWS4	c-mo-cambiar-el-filtro-de-aire-del-habit	Cómo CAMBIAR el FILTRO de AIRE del HABITÁCULO POLEN del COCHE
+e9462f6c	339	l7WtPA0mSfpM	c-mo-cambiar-un-buje-rodamiento-trasero	Cómo CAMBIAR un BUJE RODAMIENTO TRASERO del COCHE o REMOLQUE
+d1cf2349	517	l_STKf9hkPlE	c-mo-cambiar-las-buj-as-del-coche-buj-as	Cómo CAMBIAR las BUJÍAS del COCHE BUJÍAS 4 ELECTRODOS
+66ca6562	423	lGXE63CG2kfE	c-mo-instalar-cables-de-buj-as-de	CÓMO INSTALAR CABLES de BUJÍAS de COMPETICIÓN PRUEBA BOSCH SUPER 4
+b3e8449f	270	ltiCkH_IqxVY	✅-electroventilador-encendido-todo-el	ELECTROVENTILADOR ENCENDIDO todo el rato Cambiar SENSOR TEMPERATURA
+5673ddaa	390	lkPRVDaLVC8s	c-mo-cambiar-las-buj-as-calentadoras-de	CÓMO CAMBIAR las BUJÍAS CALENTADORAS de un COCHE DIÉSEL TDI
+fb2eb73b	397	l9IarcOjXsfM	c-mo-cambiar-el-termostato-del-coche	Cómo CAMBIAR el TERMOSTATO del COCHE
+683efd93	424	lhKcfK8Tz7-I	c-mo-cambiar-la-junta-de-tapa-de-v	Cómo CAMBIAR la JUNTA de TAPA de VÁLVULAS del COCHE
+1478222e	650	l-rCNUDUNfuY	cambiar-el-l-quido-de-frenos-del-coche	Cambiar el LÍQUIDO de FRENOS del coche
+db392629	763	l8nq8YiqKPdk	cambiar-mangueras-de-freno-por-unos	Cambiar MANGUERAS de FRENO por unos TRENZADOS de ACERO INOX
+ec173c52	227	looFNd2n0Mp0	c-mo-cambiar-la-c-nula-o-tubo-de-la	CÓMO CAMBIAR la CÁNULA o TUBO de la VARILLA del ACEITE
+593d2183	387	lFM7TbOiHKEY	como-cambiar-faro-remolque-y-solucionar	Como CAMBIAR FARO REMOLQUE y Solucionar PROBLEMA MAL CONTACTO MASA
+54560f77	238	lJE8vA6zypFY	cambiar-el-espejo-retrovisor-en-3-min	CAMBIAR el ESPEJO RETROVISOR en 3 MIN
+08a970d1	82	lI8l2oA1_FiU	comment-changer-la-pile-de-la-clef-de-la	Comment changer la pile de la clef de la MG4 !
+8b4c9907	704	lseFsWKPVsIU	freni-a-disco-pinza-posteriore-renault	Freni a Disco: pinza posteriore Renault Trafic ❌ sostituzione pastiglie disco
+c024240f	262	lR43wFMuysrY	sostituzione-lampadina-luce-targa	Sostituzione lampadina luce targa posteriore Renault Trafic Opel Vivaro
+872b3d29	228	ll0kpowyrLWQ	sostituzione-filtro-aria-motore-renault	SOSTITUZIONE FILTRO ARIA MOTORE RENAULT OPEL NISSAN
+24b62192	272	lmS2T1pnbK6Y	puzza-e-perdita-di-gasolio-dagli	Puzza e Perdita di gasolio dagli iniettori del motore Ford Fiesta
+971f1af0	235	lA1ysnIHYBaE	03-sostituzione-cilindretti-freno-a	03 Sostituzione Cilindretti Freno a Tamburo
+ff73aed9	264	l56upXCGmMOU	04-cambio-sostituzione-cilindretti-freno	04 Cambio - Sostituzione Cilindretti Freno a Tamburo
+a2eb968c	957	lsaMvrTwDd_c	05-cambio-sostituzione-cilindretti-freno	05 Cambio - Sostituzione Cilindretti Freno a Tamburo
+8b7a2c5a	1690	lCrSQ05Md90E	economico-cambio-sostituzione-pastiglie	ECONOMICO: Cambio Sostituzione Pastiglie Brembo Freni a Disco Renault IL FAI DA TE
+10a150b5	407	ltfbHmH72h1g	cambio-sostituzione-smontare-i-freni	CAMBIO - SOSTITUZIONE & SMONTARE i FRENI dell'AUTO: UNA PARTE DELL'OCCORRENTE
+db67935c	555	lOluiS4Rufyk	tutorial-per-mordenti-sostituzione-pinza	Tutorial per Mordenti & Sostituzione Pinza Tubo Idraulico Olio Freno
+b85191bb	864	lJjCkTMdp6D4	sostituzione-filtro-gasolio-fai-da-te	SOSTITUZIONE FILTRO GASOLIO FAI DA TE: CAMBIARE SENZA MECCANICO
+1175730a	362	lzrSOvhw3aJw	sostituzione-batteria-3v-chiave	Sostituzione Batteria 3V Chiave Telecomando Auto CR 1220
+11fec130	135	lI-yOPvzVpLc	sostituzione-spazzole-tergicristallo	Sostituzione Spazzole Tergicristallo - Sustitucion Escobillas Limpia Lunas
+f08c1d47	782	lkoj3ym1x2_4	clip-di-fissaggio-per-auto-e-set-di-fiss	Clip di fissaggio per auto e set di fissaggio
+9ae6942e	203	lVn4NYLc_oXk	quando-devo-trocar-a-bobina-de-ignição	QUANDO DEVO TROCAR A BOBINA DE IGNIÇÃO?
+3bafdbd1	333	lTqrQrfCfi0A	como-aumentar-a-vida-útil-dos-cabos-de	Como Aumentar a vida útil dos Cabos de Vela do Seu Carro.
+104f7bc1	776	lNuT0f7mZG6Y	como-funciona-a-válvula-pcv-(anti	Como Funciona a Válvula PCV (Anti-Chamas) do Fiesta Com Motor Zetec Rocam?
+6772e105	564	lJ1ET5XXn1yM	como-trocar-a-pcv-(anti-chamas)-do	Como Trocar a PCV (Anti-Chamas) do Fiesta e Reaproveitar o Filtro Original.
+5515adb7	1483	lqi9Qbkj5SC8	como-restaurar-a-potência-do-motor.	Como Restaurar a Potência do Motor. Como Ficou o Fiesta Após a Troca da PCV?
+8fd1c356	727	lqUv5vUzsbTI	como-limpar-aditivo-(sujo)-sem-precisar	Como Limpar Aditivo (Sujo) sem Precisar Remover nem trocar.
+f54fefdc	324	lGv2HPy35Ohg	como-travar-encaixe-do-regulador-do	Como Travar Encaixe do Regulador do Retrovisor Manual do Fiesta Rocam!
+9af5144f	161	l8_6JxDpcukc	como-trocar-as-mangueiras-do-ar-quente	Como Trocar As Mangueiras do Ar quente do Fiesta de Maneira Simples!
+f2ddda10	984	lYJDBGvbF_as	como-trocar-cabo-interno-do-puxador-da	Como Trocar Cabo interno do Puxador da Porta do Fiesta Rocam
+959bb849	729	liftsvaWQOJQ	como-trocar-filtro-de-ar-condicionado-do	Como Trocar Filtro de Ar Condicionado do Fiesta
+172b828d	138	lYmpu4szAmtw	como-trocar-filtro-de-combustível-com	Como Trocar Filtro de Combustível Com um Alicate Comum!
+062ae6fc	554	lhD6s85QukZ4	como-trocar-lanterna-interna-do-fiesta.	Como Trocar Lanterna interna do Fiesta.
+a3a9c1ed	656	lPSmvpoyvtH8	como-trocar-pastilhas-de-freio-do-fiesta	Como Trocar Pastilhas de Freio do Fiesta Zetec Rocam.
+e48fe38a	778	lFidwBPenijs	como-trocar-terminais-de-direção.	Como Trocar Terminais de Direção. Fiesta Zetec Rocam
+f0875d4d	555	lXX4NJTl8rgI	como-trocar-o-sensor-tps-(sensor-de	Como Trocar o Sensor TPS (Sensor de Posição da Borboleta) do Fiesta
+ec7663fc	1384	l89nFec7axgk	troca-e-comparação-do-tps.-qual-o	Troca e Comparação do TPS. Qual o Melhor Sensor de Posição da Borboleta?
+72b50bfa	484	lJlYrFT1xL08	como-verificar-o-nível-de-óleo-do	Como Verificar o Nível de Óleo do Câmbio do Fiesta? (Câmbio IB5)
+f418811a	545	lEFpF3Ra228s	como-trocar-o-radiador-do-fiesta-zetec	Como trocar o Radiador do Fiesta Zetec Rocam sem DESMONTAR TUDO.
+2aaf67dc	1186	loNJpOSuwoqI	dificuldade-em-engatar-marchas.-folga-no	Dificuldade em engatar Marchas. Folga no Trambulador.
+823b027a	442	lT9K-5OhPwAY	marcha-lenta-irregular-e-cheiro-forte-de	Marcha Lenta irregular e Cheiro Forte de Catalizador. Fiesta 1.0 2008!
+5962a9a0	1408	l7LpqzM3MhrA	passo-a-passo-troca-da-bomba-d'água-do	Passo a Passo: Troca da Bomba D'água do Fiesta Zetec Rocam.
+f38a7668	385	lsBhQPFtqc8E	trancos-indesejáveis-ao-passar-marchas	Trancos indesejáveis ao passar marchas e ao arrancar com o veículo.
+bb51aa8c	1142	l32uwRglakRI	troca-da-correia-de-acessórios-+-troca	Troca da Correia de Acessórios + Troca das Polias. Fiesta Zetec Rocam
+3b57cc69	1078	lUG1VrTOBum4	troca-das-lâmpadas-internas-halógenas	Troca das Lâmpadas Internas Halógenas do Fiesta por LEDs
+a0d0aa51	821	lST15jMkT2gk	troca-do-regulador-de-pressão-(fiesta,	Troca do Regulador de Pressão (Fiesta, KA, Ecosport)
+2dd1d8d2	1794	ljiYe82lbht0	trocar-aditivo-e-tirar-ar-do-sistema-de	Trocar Aditivo e Tirar Ar do Sistema de Arrefecimento do Ford Fiesta.
+a9f775e6	1452	l_6UIk_Fz-cE	tutorial-troca-de-óleo-do-carro-em	Tutorial: Troca de Óleo do Carro em CASA, sem COMPLICAÇÃO.
+ec802d00	1220	le6Wr6isu9tg	vidro-elétrico-subindo-torto.-troca-da	Vidro Elétrico Subindo Torto. Troca da Máquina e Regulagem. Fiesta Zetec Rocam!
+9275e63f	255	lYlceT2gcoDs	ford-fiesta-trocar-pastilhas-de-freio	Ford fiesta trocar pastilhas de freio
+e06972cd	837	lBZpwSbksY08	4,5h-w-14-min-wymiana-progu-w-vwt4	4,5h w 14 min - Wymiana progu w #vwt4
+e417bc53	688	lSV5n0pb_AkM	bez-doświadczenia-blacharskiego-wymiana	Bez doświadczenia blacharskiego - Wymiana poszycia drzwi przesuwnych VW T4
+53e1b6be	908	lKhB5Vc61_As	urwałem-drzwi!-vw-t4-renowacja-wymiana	VW T4 Renowacja - Wymiana progu drzwi suwanych część 1
+77106008	549	lgR79UGnTJ1w	golf-v-wymiana-tarczy-i-klocków	Golf V wymiana tarczy i klocków hamulcowych
+ae2de4ca	1144	lMEKqCjhRBaM	szybka-robótka-zamieniła-się-w-kilka	wymiana progu w golf v
+93ccbcdd	504	l-JAFQ5U__aU	cambiar-correa-de-distribución-del	CAMBIAR Correa de Distribución del Esteem Baleno
+20fcd3b7	969	lpG_q5Xs08mo	cuando-cambiar-empaque-tapa-válvulas	CUANDO CAMBIAR EMPAQUE TAPA VÁLVULAS ESTEEM - BALENO - Bujías con aceite
+a8370926	238	lwcJzJlP4jMs	cuando-cambiar-copelas-amortiguadores	CUANDO cambiar COPELAS amortiguadores delanteros #ESTEEM #BALENO
+c5b1d4fb	357	lTFMG7pBhmiM	cambio-amortiguador-delantero-esteem	Cambio Amortiguador Delantero ESTEEM
+db787267	305	lr_oOEmfRpmU	cambio-bomba-agua-esteem-baleno	Cambio Bomba Agua Esteem Baleno
+e2d3a0a9	764	lYK5OtmBr_Fc	porque-me-toco-cambiar-el-radiador	PORQUE ME TOCO CAMBIAR EL RADIADOR
+5f9d4cce	305	lrihoUrbQUX0	⚠cuando-cambiar-válvula-pcv-esteem	CUANDO CAMBIAR Válvula PCV #ESTEEM #BALENO
+5e80ec52	516	lZXzXO2myzqs	💡como-cambiar-la-luz-del-tablero	COMO CAMBIAR la LUZ del tablero #ESTEEM - #BALENO ¡LUZ LED!
+c8351cf1	354	l3Eq-lDTseqc	😰cuando-cambiar-bieletas-suspensión	CUANDO Cambiar BIELETAS suspensión delantera #Esteem #Baleno
+24278063	370	l1X1Fr1eizYc	🛠como-cambiar-correa-alternador	COMO CAMBIAR CORREA ALTERNADOR #ESTEEM- #BALENO
+d7131937	508	lGihIHcd9HZc	🔧►cómo-cambiar-aceite-del-motor	CÓMO cambiar ACEITE del motor FÁCIL y RAPIDO
+009b79a4	1040	lznTtwNxkd34	truco-para-cambiar-aceite-a-tu-motor	TRUCO PARA CAMBIAR ACEITE A TU MOTOR
+bfb39951	951	lG4tMHM7u0XU	🛑-no-conduzcas-con-los-amortiguadores	NO CONDUZCAS con los AMORTIGUADORES ASÍ
+7e0b3f5a	389	lg_seN2mw-kw	cambiar-bomba-de-agua-fiat-uno-mille-1.3	CAMBIAR BOMBA DE AGUA - Fiat Uno Mille 1.3 1993
+652949e3	459	l36bfxGsmOjw	cambiar-liquido-direccion-hidraulica	CAMBIAR LIQUIDO DIRECCION HIDRAULICA
+be6c6a15	428	lf9wzEqPWe4o	c-mo-cambiar-pastillas-de-frenos	¡¡¡Cómo cambiar pastillas de frenos delanteros!!!
+1c0e6d54	814	lsC0BEqLiBv4	alfa-romeo-giulietta-tagliando-completo	Alfa Romeo Giulietta - Tagliando Completo - Trattamento De-carbonizzazione
+9f172cdd	451	l1WIi4juSXZA	facciamo-un-super-tagliando-alla-mia	Facciamo Un Super Tagliando Alla Mia Nuova Macchina - BMW 318 Ci e46
+179c3b6a	840	laJITa-nuuOc	nuova-fiat-panda-1.2-fire-testiamo-una	Nuova Fiat Panda 1.2 FIRE - Testiamo una Dash Cam - Problemi Impianto GPL
+171f8344	897	lYc49rAph8W0	réparer-un-lève-vitre-électrique-de	Réparer un Lève Vitre Électrique de Voiture pour 5€
+4b04d7a0	893	c3c03271ff9ca534f8e97692df4eb0138	Astra-como-troca-pastilhas-de-freio-e-discos-de-freio	Astra como troca pastilhas de freio e discos de freio
+fa26c372	1443	c994a23458361ecc769b98b7881c36755	Astra-como-trocar-a-bomba-de-combustivel-e-limpeza-do-tanque	Astra como trocar a bomba de combustivel e limpeza do tanque
+4f51fde3	479	c5ecee36cc01a631fd9518a6593fb4a2f	Astra-como-trocar-a-caixa-do-filtro-de-ar	Astra como trocar a caixa do filtro de ar
+c0b98007	384	c603bbbc9cfa2876178bd8495f854c030	Astra-como-trocar-a-junta-da-tampa-de-valvulas-	Astra como trocar a junta da tampa de valvulas
+a28646dc	248	cc4996398eca554bc13405bd210cb6c64	Astra-como-trocar-o-coxim-do-motor	Astra como trocar o coxim do motor
+f7b453d7	902	c62c12cc398d1e9403b4a8357efa6d50c	Astra-procedimento-de-troca-da-valvula-termostatica	Astra procedimento de troca da valvula termostatica
+e10cc18f	378	c4851a3bfb2c9cffb80f146c693b86d4f	Astra-trocar-do-fusível-térmico-da-primeira-velocidade-do-eletro-ventilador	Astra trocar do fusível térmico da primeira velocidade do eletro ventilador
+9e8d3abe	483	lKpBTfmFiVKs	como-trocar-a-lanterna-traseira-do-novo	Como trocar a lanterna traseira do novo pálio
+88ee948f	765	l5PJUjHuF5Ak	como-trocar-a-pastilha-de-freio-do	Como trocar a pastilha de freio do pálio attractive.
+83e79b6a	554	lyU1CTZap6hs	palio-1.0-8v-tirando-bomba-hidráulica-e	PALIO 1.0 8V tirando bomba hidráulica e cabeçote
+801c8944	453	lhMVJBnu5iCw	palio-e-vazamentos-escap-admissão	Palio e vazamentos escap admissão mangueiras
+0aec19d5	439	lS2IFV6bBfRo	como-trocar-o-filtro-de-combustível-do	Como trocar o filtro de combustível do Honda Civic G8 em casa.
+7183f844	469	lfrm5UGckThc	entrou-água-no-porta-malas-do-honda	Entrou água no porta malas do Honda Civic e vamos arrumar.
+899262d4	744	lgP1PHMKVLf0	escort-cht-perdendo-força-acerto	ESCORT CHT PERDENDO FORÇA acerto #carburador
+c1d63804	322	lOFh222XYmmI	distribuidor-motor-cht-(-testar-velas	DISTRIBUIDOR MOTOR CHT ( TESTAR VELAS CABOS)
+7a39e799	307	lvbKqagACABE	corsa-vectra-trambulador-perfeito-dnovo	CORSA VECTRA trambulador perfeito dnovo
+972c5fc4	112	lw_pN7HTZckE	vectra-não-engata-rê-1-e-3-consertei	Vectra não engata rê 1 e 3 consertei 50reais
+45d4a57d	340	lxji_XWAzmHI	alternador-derreteu-bateria-bomba-de	ALTERNADOR DERRETEU BATERIA BOMBA DE COMBUSTIVEL
+463a731d	843	lelhU3aCUGVA	troca-da-trava-eletrica-porta-do-polo-l	Troca da trava eletrica porta do Polo L/Dir
+87405324	1105	lIeFuw5YVAVo	troca-das-velas-do-polo-1.6-8v-2003-moto	Troca das velas do polo 1.6 8v 2003 Moto EA111
+7ead57f2	1242	lP44bsLs0jD4	troca-das-velas-e-dos-cabos-polo	Troca das velas e dos cabos Polo 2003....(velas NGk Iridium).
+ed8c17e9	397	lXdky85NV8MM	troca-dos-amortecedores-da-suspensão	Troca dos Amortecedores da suspensão Dianteira Polo
+6a206ae7	519	lCq_T7tVR2e8	furo-do-parafuso-da-troca-de-óleo	furo do Parafuso da troca de óleo gasto, espanado
+1d279e4f	1039	lWv2BZlAbZ4w	conversi-n-a-luces-led-completa-vitara	Conversión a luces LED completa Vitara
+951d9358	638	l2DRYsqQaALk	conversti-n-a-electroventilador-en	Converstión a electroventilador en nuestro coche
+38ef05b5	578	lyo7JG5v0gHA	c-mo-cambiar-bater-a-del-coche-y-saber	Cómo cambiar batería del coche y saber cuál poner muy fácil
+7b1e0e7a	633	lYh_zmDssnyA	c-mo-cambiar-el-radiador-de-nuestro	Cómo cambiar el radiador de nuestro coche
+4dfa3a99	408	lreYEfrl1omY	renovar-la-antigua-llave-del-coche	Renovar la antigua llave del coche!
+b7f5082b	131	cc2c609ea5c06c55e9ab0332eab1d4575	méthode-pour-changer-soi-même-ses	Method to change your wiper blades yourself at a lower cost
+2747fb46	399	l0BN84KIQn0o	aprenda-como-trocar-a-lampada-uno	Aprenda Como Trocar a Lampada Uno modelos Vivace
+0e992f01	186	ll55lgU31pcg	como-testar-e-trocar-as-velas-de	Como testar e trocar as velas de aquecimento Hyundai h100, HR, Mitsubishi L200
+d59dc131	614	lx2rZmLEY7Vc	como-trocar-a-bomba-de-direção	Como trocar a bomba de direção Hidráulica do carro # H100, HR, L200, L300, Pajero
+c4d5bdee	585	lteVT_xB6f3I	como-trocar-rolamento-e-retentor-da-roda	Como trocar rolamento e retentor da roda do eixo traseiro do carro # Hyundai HR, H100
+1efa2680	763	lwhJnhuaS7xU	hyundai-hr-h100-e-kia-bongo.	Hyundai HR H100 e Kia Bongo. Substituição da Válvula Termostática
+497bd5e9	371	la6UXkUnl9Vw	mecanica-troca-das-bieletas-da-hyundai	Mecanica: Troca das bieletas da Hyundai H100, HR, H1
+f4e9b6a0	416	lkWydSsllOvc	troca-das-bieletas-da-suspensão-do	Troca das bieletas da suspensão do carro # da van Hyundai H100, HR, H1
+27b3b45d	452	lyXbetfJvSaI	troca-da-correia-dentada-da-hyundai-h100	Troca da Correia dentada da Hyundai H100
+ad88209d	311	lyvCjDTTGOB0	troca-da-mangueira-pressão-da-direção	Troca da Mangueira Pressão da Direção Hidráulica
+5a28b295	570	lbvYHdNuClx0	troca-da-cebolinha-interruptor-de-ré-na	Troca da cebolinha interruptor de ré na hyunday H100
+207b35d2	382	lSLehSq1Kfnc	troca-do-filtro-de-combustível-e	Troca do Filtro de combustível e separador de agua da hyundai H100
+f16dfcfc	734	lJk9W-bf0ao4	o-limpador-de-parabrisa-parou-de	O limpador de parabrisa parou de funcionar? Isso é uma solução incrível
+15c1838a	272	l5e-e-uBpDG4	a4-avant-damper-replaced	A4 Avant Damper replaced
+57943800	396	l3bUUqdIvuSw	audi-a4-avant-sport-b6-tdi-powers-2	Audi a4 avant sport b6 Tdi powers steering pipe saga end.
+911bc107	496	lg7WZ8k_vUWk	why-you-need-to-replace-your-audi-a4	Why You NEED to Replace Your Audi a4 Control Arms!
+a37e40bd	1169	lX2VHtTiLsd8	my-audi-a4-4-years-later-what-i've	My Audi A4: 4 Years Later - What I've Learned
+bf781eeb	1517	lr3Zr7jSYo8Q	skoda-superb-brakes-part-2	Skoda Superb brakes part 2
+85f39b72	1025	ltO5lgrPFazg	skoda-superb-mk1-1.9-tdi-scrap-or-repair	Skoda Superb Mk1 1.9 Tdi Scrap or repair Avb
+9efc6df5	1085	lqfxpRsG0pjk	vw-golf-gt-tdi-project-will-it-start	Vw Golf GT Tdi Project will it start
+edf41476	562	lzU_t4GKJnG4	2006-vw-volkswagen-touran-1-9tdi-turbo	2006 VW VOLKSWAGEN TOURAN 1.9tdi Turbo strip down to clean the variable vanes
+f24f8bce	280	lrmuJK1DgeLQ	vauxhall-astra-mk5-scrap-or-repair-🤔	vauxhall Astra mk5 scrap or repair
+34504660	331	lYzWjkXGssrI	vauxhall-corsa-cooling-fan-speed	Vauxhall corsa cooling fan speed controller thing repair.
+d3aa50cd	234	lNEs9sOxZv-c	almost-dead-mercedes-benz-c230-w204-car	Almost dead Mercedes Benz c230 w204 Car Battery on start up cold start
+a46b6da6	121	lmi11fvXs9JI	tire-puncture-repair-mercedes-benz-2	TIRE puncture repair Mercedes Benz C230 part 1
+dfc4592a	124	lERL_eDOewvA	tire-puncture-repair-mercedes-benz-part	Tire Puncture Repair Mercedes Benz Part 2 two the conclusion
+fb80bb6a	476	l5Q4xFSUljNE	how-to-repair-renault-pulse-nissan-micra	How to Repair Renault Pulse / Nissan Micra Suspension
+d6690311	457	lwmVymZiSu3k	range-rover-door-lock-repair	Range Rover door lock repair
+c4544115	1050	lC0Z6X-M-Azg	topdon-arti-201-battery-tester-unboxing	Topdon arti 201 battery tester unboxing and first use
 d57f297f	345	lua4P-zTgfRQ	2018+-subaru-crosstrek-rear-led-turn	2018+ Subaru Crosstrek Rear LED Turn Signal Replacement
 f1321e34	167	l-LJ7730A8t8	2018+-subaru-crosstrek-serpentine-belt	2018+ Subaru Crosstrek Serpentine Belt Replacement on 2.0L (FB20)
 8f8bdadd	154	lFBaIoZx4Krs	2018-2023-subaru-crosstrek-rear	2018-2023 Subaru Crosstrek Rear Differential Fluid Change
