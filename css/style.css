@@ -338,6 +338,9 @@ a.search{text-decoration:none}
 .nimg,.nth{position:relative;overflow:hidden}.nimg img,.nth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 
 /* Ana sayfa: 2x2 kare kutular */
+/* Ana sayfada kutular ekranın ortasında durur */
+#app:has(>.kareler){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#app>.kareler{margin-top:auto;margin-bottom:auto;width:100%}
 .carsi.kareler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:480px;margin-left:auto;margin-right:auto}
 .kareler .dukkan{aspect-ratio:1;display:flex;flex-direction:column;border-radius:18px;margin:0;min-width:0}
 .kareler .dukkan .dk{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;padding:10px;min-height:0}
