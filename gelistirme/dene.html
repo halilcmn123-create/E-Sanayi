@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Dene</title></head>
+<body><p id="d">BEKLE</p><pre id="o"></pre>
+<script>
+/* Geliştirme aracı: verilen adresler bu sayfadan okunabiliyor mu, ilk harflerini gösterir. */
+const P=new URLSearchParams(location.hash.slice(1)),L=P.getAll("u"),n=+(P.get("n")||300);
+(async()=>{const o=[];for(const u of L){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(u,{signal:c.signal});const x=await r.text();o.push(`# ${u.slice(0,90)}\n${r.status} ${x.length} ${x.replace(/\s+/g," ").slice(0,n)}`)}catch(e){o.push(`# ${u.slice(0,90)}\nHATA ${e.message}`)}clearTimeout(t)}
+document.querySelector("#o").textContent=o.join("\n\n");document.querySelector("#d").textContent="BITTI"})();
+</script></body></html>
