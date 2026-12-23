@@ -400,17 +400,13 @@ body[data-bolum=parca] a.fbtn{background:#ff8a00;border-color:#ff8a00;color:#111
 
 /* Arama ve kısayollar */
 .anaara{max-width:480px;width:100%;margin:8px auto 0;border:2px solid #cc1122;min-height:48px;background:var(--card)}
-.hizli{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:480px;width:100%;margin:0 auto}
-.hizli a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;line-height:1.2}
-.hizli span{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
 .cipler{display:flex;flex-wrap:wrap;gap:8px}.cipler .cipt{background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:40px}
 .nimg,.nth{background:var(--soft);color:var(--muted)}
 .kareler .dukkan{background:var(--card);color:var(--ink)}
 .kareler .dukkan .ko{color:var(--ink)}
 .kareler .dukkan .ko small{color:var(--muted)}
 .kareler .d-videolar small{color:var(--red)}
-#app>.hizli{padding-bottom:8px}
-#bres>[onclick]+[onclick]{margin-top:8px}
+#app>#bres>[onclick]+[onclick]{margin-top:8px}
 a[href="gizlilik.html"]{display:inline-block;padding:10px 0;min-height:44px}
 
 /* Video bölümleri YouTube'daki gibi Roboto; yedek parça Trendyol'daki gibi Source Sans */
@@ -422,3 +418,5 @@ body[data-bolum=parca]{font-family:"Source Sans 3",Arial,sans-serif}
 body[data-bolum=parca] :is(h1,h2,h3,b,.s-ad){letter-spacing:0;font-weight:600}
 body[data-bolum=parca] .satir .s-ad{font-size:17px}
 body[data-bolum=parca] .satir .s-ad small{font-size:14px;font-weight:400}
+#app>.kareler{margin-bottom:12px}
+#app>a.yoldabtn{margin:0 auto auto;max-width:480px;text-align:center;text-decoration:none;min-height:52px;display:flex;align-items:center;justify-content:center}

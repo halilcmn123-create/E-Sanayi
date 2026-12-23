@@ -63,7 +63,7 @@ function Giris(){
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><b>${esc(b.ad)}</b><span class="ko">${k==="videolar"?PLAY:`<span class="ik" aria-hidden="true">${b.vit.slice(0,3).map(i=>ikn(i,30)).join("")}</span>`}${say[k]?`<small>${bin(say[k])} video</small>`:""}</span></a>`};
  app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40" onclick="AR.logo()"><h1>E-Sanayi</h1></header>
  <nav class="carsi kareler${gelistirici()?"":" uc"}" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>
- <nav class="hizli" aria-label="Kısayollar">${[["shield","Yolda Kaldım","#/acil"],["code","Arıza Kodları","#/obd"],["car","Garajım","#/garaj"],["star","Kaydettiklerim","#/kayit"]].map(([i,t,h])=>`<a href="${h}"><span>${svg(i)}</span>${t}</a>`).join("")}</nav>${installCard()}`}
+ <a class="yoldabtn" href="#/acil">Yolda mı kaldınız? Kurtarıcı çağır ›</a>${installCard()}`}
 function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small><span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn(i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span></span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
  app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","moto"].map(d).join("")}</nav>`}
