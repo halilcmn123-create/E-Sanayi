@@ -436,3 +436,15 @@ body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=mot
 /* "YouTube'da aç": küçük, sönük bağlantı */
 .btns{align-items:center}
 .btns a.disac{flex:none;min-height:44px;display:flex;align-items:center;padding:0 8px;font-size:13px;color:var(--muted);text-decoration:underline}
+
+.konular{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.konular a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:62px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}
+.konular b{font-size:14px;line-height:1.25;font-weight:600}.konular small{color:var(--muted);font-size:12px}
+
+.izl{font-weight:600;color:var(--ink)}
+.btns .paylas{flex:0 0 auto}
+.ysira{width:100%;margin:0 0 10px;font-size:14px;min-height:44px}
+.btns{flex-wrap:wrap;align-items:center}
+.btns .btn{flex:1 1 0;width:auto;min-width:0;margin:0}
+.btns .disac{flex:0 0 100%;text-align:right}
+#kybl button.link{min-height:44px;padding:0 6px}

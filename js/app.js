@@ -56,6 +56,7 @@ const CLEAN={
  rehber:v=>{const o=v&&typeof v==="object"?v:{},n=o.numara||{},z=o.ozellik||{};return{plaka:str(o.plaka,12),numara:Object.fromEntries(["sigorta","cekici","usta","yakin"].map(k=>[k,str(n[k],24)])),ozellik:Object.fromEntries(["oto","elektrik","cekis","alcak"].map(k=>[k,!!z[k]]))}},
  tarihler:v=>obj(v,o=>Object.fromEntries(["muayene","egzoz","sigorta","kasko","ruhsat"].map(k=>[k,dateStr(o&&o[k])]))),
  yakit:v=>obj(v,l=>arr(l,x=>x&&dateStr(x.d)&&num(x.lt)>0?{d:x.d,km:numStr(x.km),lt:numStr(x.lt),tl:numStr(x.tl),tur:["Benzin","Motorin","LPG","Elektrik"].includes(x.tur)?x.tur:"Benzin",dolu:!!x.dolu,t:num(x.t)}:null)),
+ son:v=>CLEAN.kayit(v).slice(0,30),
  kayit:v=>arr(v,x=>x&&/^[ydvcmztlso][\w-]{1,24}$/.test(x.k||"")&&["ev","araba","moto"].includes(x.b)&&/^#\/(izle|video)\/[\w\/%.?=&~-]{1,240}$/.test(x.h||"")?{k:x.k,b:x.b,ad:str(x.ad,240),s:num(x.s),h:x.h,t:num(x.t)}:null),
  vcomments:v=>Object.fromEntries(Object.entries(v&&typeof v==="object"&&!Array.isArray(v)?v:{}).filter(([k])=>VKEY.test(k)).map(([k,l])=>[k,arr(l,c=>c&&str(c.m,4000)?{m:str(c.m,4000),t:num(c.t),img:/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.img||"")?c.img:null}:null)]))
 };
@@ -500,7 +501,7 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,24}$/.test(
  ${P.dis?`<div class="vframe vdis"><img src="${P.img(rid)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>${is?`<p style="margin:0 0 4px"><b>${esc(is)}</b></p>`:""}${ad2?`<p class="sub" style="margin:0 0 6px">${esc(ad2)}</p>`:""}<p class="sub vnot" style="margin:0 0 8px">${esc(DIL_AD[dil]||"")} · Bu video ${esc(P.ad)} sitesindedir ve burada oynatılamaz. Aşağıdaki düğmeyle sitesinde açılır.</p>`
  :`<div class="vframe"><iframe src="${P.emb(rid)}" title="${esc(tr||trTemiz(ad))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <p class="sub vnot" style="margin:0 0 8px"${p==="y"?` data-yt="${rid}"`:""}>${esc(DIL_AD[dil]||"")} · Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa aşağıdaki bağlantıyla açın.</p>`}
- <div class="btns"><button class="btn${kayitli(p+id)?"":" ghost"}" id="kybtn" aria-pressed="${kayitli(p+id)}" onclick="AR.kaydet('${p+id}')">${kayitli(p+id)?"Kaydedildi ✓":"Kaydet"}</button><a class="disac" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}${P.da||"’da"} aç</a></div>
+ <div class="btns"><button class="btn${kayitli(p+id)?"":" ghost"}" id="kybtn" aria-pressed="${kayitli(p+id)}" onclick="AR.kaydet('${p+id}')">${kayitli(p+id)?"Kaydedildi ✓":"Kaydet"}</button>${paylasBtn(p+id)}<a class="disac" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}${P.da||"’da"} aç</a></div>
  ${i?`<div class="note" style="margin-top:12px">İlgili arıza: <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">${esc(i.baslik)}</a>${gc?` · <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">Arızanın genel yorumları (${gc})</a>`:""}</div>`:""}
  ${bm?`<div class="note" style="margin-top:12px">İlgili model: <a href="#/${tm?"tamir":"bakim"}/${bm.b.id}/${bm.m.id}">${esc(bm.b.ad+" "+bm.m.ad)} ${tm?"tamir":"bakım"} videoları</a>${bc&&!tm?` · <a href="#/bakim/${bm.b.id}/${bm.m.id}">Modelin bakım yorumları (${bc})</a>`:""}</div>`:""}
  <h2>Bu videonun yorumları (${cm.length})</h2>
@@ -510,7 +511,7 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,24}$/.test(
   <button class="btn" style="margin-top:12px" onclick="AR.addVComment('${key}')">Yorumu kaydet</button>
   <p class="sub" style="margin:8px 0 0">Yorumlar şimdilik yalnızca bu telefonda saklanır.</p>
   ${cm.map((c,k)=>`<div class="comment"><div class="who">${day(c.t)}</div><div style="white-space:pre-wrap">${linkify(c.m)}</div>${c.img?`<img src="${esc(c.img)}" alt="Eklediğiniz fotoğraf">`:""}<button class="link" onclick="AR.delVComment('${key}',${k})">Sil</button></div>`).join("")}
- </div>`;ytFill(app)}
+ </div>`;sonEkle(p+id);ytFill(app)}
 /* ================= Bakım videoları (arıza videosu değil) ================= */
 /* Yalnızca marka ve model düzeyinde tutulur. Motor ailesine yazılmış videolar o motoru kullanan tüm modellerde görünür. */
 const BV=typeof BVIDEO==="object"&&BVIDEO&&BVIDEO.m&&BVIDEO.e?BVIDEO:{m:{},e:{}};
@@ -568,6 +569,10 @@ function bBrandCount(b){if(!_bbc.has(b.id)){const s=new Set();b.modeller.forEach
 function bFind(p,id){for(const s of ["m","e"])for(const k in BV[s])for(const x of BV[s][k]||[])if(bOk(x)&&vsame(x,p,id))return {x,k:s==="m"?k:null};return null}
 /* ================= Araba: bütün videolar ve markaya bağlı olmayanlar ================= */
 let acikVideo=null;
+/* Son izlenenler: yalnızca bu telefonda */
+const sonlar=()=>read("son",[]),izlendi=k=>sonlar().some(x=>x.k===k);
+function sonEkle(k){const x=kayitVeri(k);if(!x)return;LS.set("son",[{...x,t:Date.now()},...sonlar().filter(y=>y.k!==k)].slice(0,30))}
+const paylasBtn=k=>`<button class="btn ghost paylas" onclick="AR.paylas('${k}')">Paylaş</button>`;
 const kayitVeri=k=>{if(/^#\/izle\//.test(location.hash)){for(const b of["ev","moto"]){const V=YVERI[b],i=V&&V.kim.get(k);if(i!==undefined)return{k,b,ad:V.v[i].ad,s:V.v[i].sn,h:`#/izle/${k}?y=${encodeURIComponent(listeYol(V.v[i].l[0]))}`}}}return acikVideo&&acikVideo.k===k?acikVideo:null};
 let _av=null;const aT={yol:"",dil:0,tur:0,n:40};
 /* Her video bir kez; arıza videosu önce geldiği arızaya, bakım videosu modeline bağlanır */
@@ -889,7 +894,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="112";
+const SURUM="113";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -971,6 +976,7 @@ const AR={go,toast,
  sTur(i){secTur=i;const y=$("#tchips"),s=y?y.scrollLeft:0;render();const c=$("#tchips");if(c){c.scrollLeft=s;cipKay(c)}},
  yDil(i){if(!yL)return;yL.D.dil=i>1?2:i?1:0;yL.D.n=YSAYFA;yCiz()},
  yTur(i){if(!yL)return;yL.D.tur=+i||0;yL.D.n=YSAYFA;yCiz()},
+ yKon(i){if(!yL)return;yL.D.k=+i;yL.D.n=YSAYFA;yCiz()},
  yMod(m){if(!yL)return;yL.D.m=String(m||"");yL.D.n=YSAYFA;yCiz()},
  ySuz(q){if(!yL)return;yL.D.q=String(q||"").slice(0,60);yL.D.n=YSAYFA;const e=$("#ylst");if(e){e.innerHTML=yLst();ozDoldur(e)}},
  yCok(){if(!yL)return;const y=window.scrollY;yL.D.n+=YSAYFA;yCiz();window.scrollTo(0,y)},
@@ -981,6 +987,10 @@ const AR={go,toast,
  kaydet(k,yenile){const l=kayitlar(),i=l.findIndex(x=>x.k===k);if(i>=0)l.splice(i,1);else{const x=kayitVeri(k);if(!x)return;l.unshift({...x,t:Date.now()})}
   if(!save("kayit",l))return;toast(i>=0?"Kayıtlardan çıkarıldı":"Kaydettiklerim’e eklendi");if(yenile)return AR.kayF(kayB||"hepsi");
   const b=$("#kybtn");if(b){b.textContent=i>=0?"Kaydet":"Kaydedildi ✓";b.classList.toggle("ghost",i>=0);b.setAttribute("aria-pressed",i<0)}},
+ paylas(k){const x=kayitVeri(k);if(!x)return;const u="https://halilcmn123-create.github.io/E-Sanayi/"+x.h,elle=()=>modal(`<h2 style="margin-top:0">Videoyu paylaş</h2><p class="sub">Bağlantıyı kopyalayıp gönderin.</p><input readonly value="${esc(u)}" aria-label="Video bağlantısı" onfocus="this.select()">`),kopya=()=>navigator.clipboard?navigator.clipboard.writeText(u).then(()=>toast("Bağlantı kopyalandı"),elle):elle();
+  if(navigator.share)navigator.share({title:x.ad,text:x.ad,url:u}).catch(e=>{if(!e||e.name!=="AbortError")kopya()});else kopya()},
+ sonSil(){LS.del("son");const e=$("#kybl");if(e)e.innerHTML=kayBlok(kayB||"hepsi")},
+ ySira(v){if(!yL)return;yL.D.s=+v||0;yL.D.n=YSAYFA;const e=$("#ylst");if(e){e.innerHTML=yLst();ozDoldur(e)}},
  kayF(F){kayB=F;const e=$("#kybl");if(e)e.innerHTML=kayBlok(F)},
  aTum(k,v){aT[k]=v;aT.n=40;aTumCiz()},
  tamir(k,v){tT[k]=v;if(k==="dil")tT.k=0;tT.n=30;tCiz()},
