@@ -420,3 +420,12 @@ body[data-bolum=parca] .satir .s-ad{font-size:17px}
 body[data-bolum=parca] .satir .s-ad small{font-size:14px;font-weight:400}
 #app>.kareler{margin-bottom:12px}
 #app>a.yoldabtn{margin:0 auto auto;max-width:480px;text-align:center;text-decoration:none;min-height:52px;display:flex;align-items:center;justify-content:center}
+
+/* Video bölümleri sakin: beyaz zemin, siyah yazı; kırmızı yalnız küçük vurgu */
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]){--bar:var(--card);--bar-ink:var(--ink);--bar-cizgi:var(--line);--blue-soft:var(--soft);--blue-ink:var(--ink)}
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) header.top:not(.giris){border-bottom-width:1px}
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) header.top:not(.giris) .back{background:var(--soft);color:var(--ink)}
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) :is(.chip.on,.cipt.on,.fbtn.big,.btn:not(.ghost)){background:var(--ink);border-color:var(--ink);color:var(--card)}
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) :is(.uyari,.dikkat){background:var(--soft);color:var(--muted);border-color:var(--line)}
+.vt-ic,.dk-say{color:var(--muted)}
+body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=moto]) header.top:not(.giris) .b-ic{color:var(--ink)}
