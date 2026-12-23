@@ -23,7 +23,7 @@ async function bilgi(p,id){p.__h=0;try{p.cueVideoById(id)}catch(e){return{id,h:"
  return{id,h:"zaman"}}
 /* Shorts denetimi: dik videoların özgün oranlı kapağı vardır */
 const dikMi=id=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i.naturalHeight>i.naturalWidth);i.onerror=()=>ok(false);setTimeout(()=>ok(false),8000);i.src=`https://i.ytimg.com/vi/${id}/oardefault.jpg`});
-async function oembed(id){for(let d=0;d<2;d++){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(!r.ok){if(r.status===429){await bekle(3000);continue}return{id,h:r.status}}const j=await r.json();return{id,t:j.title,a:j.author_name,dik:P.get("dikyok")?false:await dikMi(id)}}catch(e){await bekle(500)}}return{id,h:"ag"}}
+async function oembed(id){for(let d=0;d<2;d++){try{const r=await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));if(!r.ok){if(r.status===429){await bekle(3000);continue}return{id,h:r.status}}const j=await r.json();return{id,t:j.title,a:j.author_name,dik:P.get("dikyok")||P.get("hizli")?false:await dikMi(id)}}catch(e){await bekle(500)}}return{id,h:"ag"}}
 const havuz=async(l,n,f,ad)=>{let i=0,b=0;const s=[];await Promise.all(Array.from({length:Math.min(n,l.length)},async(_,k)=>{while(i<l.length){const j=i++;s[j]=await f(l[j],k);if(++b%10===0)durum(`BEKLE ${ad||""} ${b}/${l.length}`)}}));return s};
 /* Başlık temizliği: emoji, etiket, tekrar eden işaretler */
 const temiz=t=>String(t).replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE00}-\u{FE0F}\u{200B}-\u{200F}\u{E0000}-\u{E007F}]/gu," ").replace(/#[^\s#]+/g," ").replace(/[|~]+/g," - ").replace(/([!?.])\1+/g,"$1").replace(/\s*-\s*(-\s*)+/g," - ").replace(/\s+/g," ").replace(/^[\s\-–:,.]+|[\s\-–:,]+$/g,"").slice(0,+(P.get("uz")||78));
@@ -54,14 +54,16 @@ function coz(t,en){const k=norm(t).replace(/[^a-z0-9.,]+/g," ").replace(/\s+/g,"
  if(c.includes("vk")&&!/debriyaj|balata|clutch (bell|shoe|pad)/.test(k))c=c.filter(x=>x!=="db");if(c.includes("ac")&&c.length>1)c=c.filter(x=>x!=="ac");if(c.includes("dy")||c.includes("fh")||c.includes("am"))c=c.filter(x=>x!=="yd");if(c.includes("rs")&&c.length>1)c=["rs"];
  c=c.slice(0,3);if(!c.length)return null;return{b,m,c,y:yon(k,c,en),a:atv?1:0}}
 (async()=>{const T=performance.now();try{await kural();const KA="t_"+AN,KG="g_"+AN;
- if(P.get("sil"))[KA,KG].forEach(k=>localStorage.removeItem("tp_"+k));
+ if(P.get("sil"))[KA,KG].forEach(k=>localStorage.removeItem("tp_"+k));if(P.get("temizle"))P.get("temizle").split(",").forEach(k=>["t_","g_","kan_"].forEach(o=>localStorage.removeItem("tp_"+o+k)));
+ if(P.get("yer"))log("YER "+Object.keys(localStorage).map(k=>k+":"+Math.round(localStorage[k].length/1000)+"k").join(" "));
  const D=LS.get(KA,{}),G=new Set(LS.get(KG,[]));const VAR=new Set((await(await fetch((P.get("varolan")||AN+"-varolan.txt")+"?"+Math.random())).text()).split(/\s+/));
  const min=+(P.get("min")||40),max=1980,cap=+(P.get("cap")||200);
  if(P.get("f")){const [x,y]=P.get("f").split("-").map(Number),l=(await(await fetch((P.get("dosya")||AN+"-liste.txt")+"?"+Math.random())).text()).split("\n").map(z=>z.trim().split(" ")[0]).filter(Boolean).slice(x,y);P.set("pl",l.flatMap(z=>z.startsWith("UC")?(P.get("on")||"UULF,UULP").split(",").map(o=>o+z.slice(2)):[z]).join(","))}
  if(P.get("viddosya"))P.set("vid",(await(await fetch(P.get("viddosya")+"?"+Math.random())).text()).trim().replace(/\s+/g,","));
  if(P.get("vid"))P.set("pl",(P.get("pl")?P.get("pl")+",":"")+"vid");const KAN2={};if(P.get("pl"))for(const id of P.get("pl").split(",")){durum("BEKLE liste "+id);let l=id==="vid"?P.get("vid").split(/[\s,.]+/).filter(x=>/^[\w-]{11}$/.test(x)):await liste(id);const n=l.length;l=[...new Set(l)].filter(x=>!G.has(x)).slice(0,id==="vid"?900:cap);
-  const r=await havuz(l,12,oembed,"ad");l.forEach(x=>G.add(x));const ad=(r.find(x=>x.a)||{}).a||"?";if(P.get("kanal"))r.forEach(x=>{if(x.a&&!YAPAY.test(norm(x.a)))(KAN2[x.a]=KAN2[x.a]||[]).push(x.id)});
+  const r=await havuz(l,+(P.get("es")||12),oembed,"ad");l.forEach(x=>G.add(x));const ad=(r.find(x=>x.a)||{}).a||"?";if(P.get("kanal"))r.forEach(x=>{if(x.a&&!YAPAY.test(norm(x.a)))(KAN2[x.a]=KAN2[x.a]||[]).push(x.id)});
   let s=[];for(const x of r){if(!x.t||VAR.has(x.id)||D[x.id]||x.dik||YAPAY.test(norm(x.a)))continue;const k=norm(x.t);if(REKLAM.test(k.replace(/[^a-z0-9]+/g," "))||YASAK.test(k)||!latin(x.t))continue;const tr=trMi(x.t);if(!tr&&!ENG.test(k)&&!P.get("hepdil"))continue;let z=coz(x.t,!tr),y=!tr;if(!z&&tr&&!/[ğşıİŞĞ]/.test(x.t)&&ENG.test(k)){z=coz(x.t,true);y=true}if(z)s.push([x.id,x.t,z,y?1:0])}
+  if(P.get("hizli")&&s.length){const dk=await havuz(s,10,x=>dikMi(x[0]),"dik");s=s.filter((_,i)=>!dk[i])}
   if(s.length){const ps=[];for(let i=0;i<Math.min(8,s.length);i++)ps.push(oyuncu({},s[i][0]));const pl=await Promise.all(ps);const q=await havuz(s,pl.length,(x,k)=>bilgi(pl[k],x[0]),"sure");pl.forEach(p=>{try{p.destroy()}catch(e){}});$("#p").innerHTML="";
    let e=0;q.forEach((x,i)=>{if(x.h||x.s<min||x.s>max)return;const z=s[i][2];D[x.id]=[x.s,temiz(s[i][1]).slice(0,90),z.b,z.m,z.c,z.y,z.a,s[i][3]];e++});log(`${ad} ${n}>${s.length}>${e}`)}else log(`${ad} ${n}>0`);
   LS.set(KA,D);LS.set(KG,[...G])}
