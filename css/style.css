@@ -1,11 +1,3 @@
-@font-face{font-family:"Nunito";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/nunito-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Nunito";font-style:normal;font-weight:800;font-display:swap;src:url(../fonts/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20CF}
 /* light-dark() eski telefonlarda desteklenmediği için renkler iki ayrı blokta tanımlanır */
 :root{color-scheme:light;--bg:#f3f3f3;--card:#fff;--ink:#1d1d1f;--muted:#666a70;--line:#e4e4e4;--soft:#efefef;--blue:#2563eb;--blue-soft:#eff4ff;--blue-ink:#1e3a8a;--link:#1d4ed8;--dark:#0f172a;--red:#c81e1e;--red-soft:#fef2f2;--amber:#a34a07;--amber-soft:#fffbeb;--green:#157038;--green-soft:#f0fdf4}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101011;--card:#1a1a1c;--ink:#ececee;--muted:#a2a4a9;--line:#2e2e32;--soft:#252528;--blue-soft:#172554;--blue-ink:#bfdbfe;--link:#93c5fd;--red:#f87171;--red-soft:#3a1515;--amber:#fbbf24;--amber-soft:#3a2a0d;--green:#4ade80;--green-soft:#0f2e1c}}
@@ -393,3 +385,18 @@ body[data-bolum=parca] a.fbtn{background:#ff8a00;border-color:#ff8a00;color:#111
 .badge{background:var(--soft)!important;color:var(--ink)!important;border-radius:8px!important}
 .kareler .play{width:52%;max-width:82px}
 .kareler .dukkan .ko{padding:8px}
+
+/* Arama ve kısayollar */
+.anaara{max-width:480px;width:100%;margin:8px auto 0;border:2px solid #cc1122;min-height:48px;background:var(--card)}
+.hizli{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:480px;width:100%;margin:0 auto}
+.hizli a{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--ink);font-size:12px;font-weight:600;line-height:1.2}
+.hizli span{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.cipler{display:flex;flex-wrap:wrap;gap:8px}.cipler .cipt{background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:40px}
+.nimg,.nth{background:var(--soft);color:var(--muted)}
+.kareler .dukkan{background:var(--card);color:var(--ink)}
+.kareler .dukkan .ko{color:var(--ink)}
+.kareler .dukkan .ko small{color:var(--muted)}
+.kareler .d-videolar small{color:var(--red)}
+#app>.hizli{padding-bottom:8px}
+#bres>[onclick]+[onclick]{margin-top:8px}
+a[href="gizlilik.html"]{display:inline-block;padding:10px 0;min-height:44px}
