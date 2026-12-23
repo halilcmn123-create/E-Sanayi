@@ -334,3 +334,5 @@ a.search{text-decoration:none}
 .fbtn2{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:11px;font-weight:700;color:var(--ink);font:inherit}
 .d-parca{--c:#b91c1c;--ta:#fca5a5}.d-videolar{--c:#0d7a52;--ta:#7fd3ae}.d-yonetici{--c:#334155;--ta:#cbd5e1}
 .logo{cursor:pointer}
+
+.nimg,.nth{position:relative;overflow:hidden}.nimg img,.nth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}

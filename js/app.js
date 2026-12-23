@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="96";
+const SURUM="97";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1122,8 +1122,9 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")return closeModal();
  if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
 const MENU={araba:[["#/araba","home","Keşfet"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"],["#/haberler","news","Haberler"]],
- ev:[["#/ev","tumu","Kategoriler"],["#/ev/ara","search","Ara"],["#/ev/kayit","kayit","Kaydettiklerim"]],
- moto:[["#/moto","tumu","Markalar"],["#/moto/ara","search","Ara"],["#/moto/kayit","kayit","Kaydettiklerim"]]};
+ ev:[["#/ev","tumu","Kategoriler"],["#/ev/ara","search","Ara"],["#/ev/kayit","kayit","Kaydettiklerim"],["#/haberler/ev","news","Haberler"]],
+ moto:[["#/moto","tumu","Markalar"],["#/moto/ara","search","Ara"],["#/moto/kayit","kayit","Kaydettiklerim"],["#/haberler/moto","news","Haberler"]],
+ parca:[["#/parca","tumu","Parçalar"],["#/haberler/parca","news","Haberler"]]};
 function tabs(b,cur){const n=$("#tabs"),T=MENU[b];n.style.display=T?"":"none";n.innerHTML=T?`<div>${T.map(([h,i,t])=>`<a href="${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico[i]?svg(i):ikn(i,22)}${t}</a>`).join("")}</div>`:""}
 const dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
 let lastRoute=null,depth=0,sonBolum="",hazir=false;
@@ -1145,10 +1146,10 @@ function render(){
  const keep=h===lastRoute?[...app.querySelectorAll("input[id]:not([type=file]):not([type=checkbox]),textarea[id]")].map(e=>[e.id,e.value]):[];
  closeModal();
  if(r==="arac-ekle"&&!p[1])pickBase=depth;
- const bl=bolumu(r,q);if(MENU[bl])sonBolum=bl;document.body.dataset.bolum=bl;document.body.classList.toggle("bana",r===bl&&!p[1]&&!!MENU[bl]);YOLLAR[depth]=path;
- tabs(r==="arac-ekle"?"":bl,bl==="araba"?(!r||r==="araba"?"#/araba":r==="garaj"?"#/garaj":r==="haberler"?"#/haberler":r==="yonetici"?"#/yonetici":["araclar","acil","hesap","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","kayit"].includes(r)?"#/araclar":"#/araba"):r==="yonetici"?"#/yonetici":p[1]==="ara"||p[1]==="kayit"?`#/${bl}/${p[1]}`:"#/"+bl);
+ const bl=r==="haberler"&&NBOL[p[1]]?p[1]:bolumu(r,q);if(MENU[bl])sonBolum=bl;document.body.dataset.bolum=bl;document.body.classList.toggle("bana",r===bl&&!p[1]&&!!MENU[bl]);YOLLAR[depth]=path;
+ tabs(r==="arac-ekle"||bl==="parca"&&!gelistirici()?"":bl,bl==="araba"?(!r||r==="araba"?"#/araba":r==="garaj"?"#/garaj":r==="haberler"?"#/haberler":r==="yonetici"?"#/yonetici":["araclar","acil","hesap","obd","ikaz","belirti","kontrol","kontrol-sec","motorlar","kayit"].includes(r)?"#/araclar":"#/araba"):r==="yonetici"?"#/yonetici":r==="haberler"?`#/haberler/${bl}`:p[1]==="ara"||p[1]==="kayit"?`#/${bl}/${p[1]}`:"#/"+bl);
  if(r&&!hazir&&!KATALOGSUZ.has(r)){app.innerHTML=`<header class="top"><h1>E-Sanayi</h1></header><div class="empty">Katalog yükleniyor…</div>`;return}
- ytBosalt();if(!r)Giris();else if(r==="videolar")Videolar();else if(r==="parca")ParcaSayfa(p.slice(1));else if(r==="ev")EvSayfa(p.slice(1));else if(r==="moto")MotoSayfa(p.slice(1));else if(r==="izle")Izle(p[1],q.get("y"));else if(r==="kayit")Kayitlar("");else if(r==="araba")p[1]?ArabaTum(p[1],p[2]):Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="tamir")TamirModel(p[1],p[2]);else if(r==="haberler")News();else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="yonetici")Yonetici();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
+ ytBosalt();if(!r)Giris();else if(r==="videolar")Videolar();else if(r==="parca")ParcaSayfa(p.slice(1));else if(r==="ev")EvSayfa(p.slice(1));else if(r==="moto")MotoSayfa(p.slice(1));else if(r==="izle")Izle(p[1],q.get("y"));else if(r==="kayit")Kayitlar("");else if(r==="araba")p[1]?ArabaTum(p[1],p[2]):Home();else if(r==="marka")Brand(p[1]);else if(r==="model")Model(p[1],p[2]);else if(r==="arac")Vehicle(p[1]);else if(r==="motor")MotorPage(p[1]||"",p[2]);else if(r==="fvideo")FamVideo(p[1]||"",p[2],p[3]);else if(r==="motorlar")MotorList();else if(r==="sorun")Issue(p[1],q.get("v"));else if(r==="video")VideoPage(p[1],p[2],q.get("s"),q.get("v"),q.get("b"));else if(r==="bmarka")BakimBrand(p[1]);else if(r==="bakim")BakimModel(p[1],p[2]);else if(r==="tamir")TamirModel(p[1],p[2]);else if(r==="haberler")News(p[1]);else if(r==="ekle")Add(q.get("v"));else if(r==="kontrol")p[1]?Check(p[1]):CheckPick();else if(r==="kontrol-sec")CheckPick(p[1],p[2]);else if(r==="ara")Search();else if(r==="garaj")Garage(p[1]);else if(r==="arac-ekle")AddCar(p[1],p[2]);else if(r==="araclar")Tools();else if(r==="obd")ObdPage(q.get("q"));else if(r==="ikaz")Lights();else if(r==="acil")Acil();else if(r==="yonetici")Yonetici();else if(r==="hesap")Hesap();else if(r==="belirti")Symptom();else if(r==="hakkinda")About();else NotFound();
  keep.forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.value=v});
  a11y(app);lastRoute=h;if(hazir)bildirimGonder()}
 /* Geri düğmesi için uygulama içi derinlik: doğrudan bağlantıyla gelen kullanıcı uygulamadan atılmaz */
@@ -1175,23 +1176,25 @@ Promise.all([getJ("data/catalog.json").catch(()=>null),getJ("data/nhtsa-map.json
 if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
 /* Haberler: js/haberler.js içindeki NEWS listesinden okunur */
-const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma",kampanya:"Sıfır araç indirim ve kampanyaları"};
-const NGUN=90*864e5;
-/* Yalnızca son 7 günün, tarihi belli ve kaynağı olan haberleri; en yeni başta */
-const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5).map(n=>({...n,t:n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
-/* Haber resimleri için kategoriye göre çizilmiş simgeler (dış görsel kullanılmaz) */
-const NIMG={kampanya:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
-const NBG={kampanya:"linear-gradient(135deg,#7a1d5a,#c23b7a)",ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(135deg,#2a3b55,#4b6a9a)",ariza:"linear-gradient(135deg,#7a3b12,#c0662a)"};
-function nsvg(k,big){return `<div class="${big?"nimg":"nth"}" style="background:${NBG[k]||"#333"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg></div>`}
-function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(NKAT[n.k])} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0)}</a>`}
-function News(){const g=k=>NLIST.filter(n=>n.k===k);
+const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma",kampanya:"Sıfır araç indirim ve kampanyaları",haber:"Haberler"};
+const NBOL={araba:{alt:"Sıfır araç kampanyası, elektrikli araç, sanayi ve parça arızası haberleri.",kat:["kampanya","ev","sanayi","ariza"]},ev:{alt:"Beyaz eşya, klima ve ev aletlerinde indirimler ve haberler.",kat:["kampanya","haber"]},moto:{alt:"Motosiklet kampanyaları ve haberleri.",kat:["kampanya","haber"]},parca:{alt:"Yedek parça haberleri.",kat:["kampanya","haber"]}};
+const nAd=n=>n.k==="kampanya"&&n.bol?"İndirim ve Kampanyalar":NKAT[n.k];
+const NGUN=31*864e5;
+/* Yalnızca son 1 ayın, tarihi belli ve kaynağı olan haberleri; en yeni başta */
+const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5&&!(n.son&&Date.now()>Date.parse(n.son)+864e5)).map(n=>({...n,t:n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
+/* Haber resmi kaynak sayfanın kapak resmidir (r); yoksa ya da açılmazsa çizilmiş simge görünür */
+const NIMG={haber:'<path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-2 0M7 9h7M7 13h7"/>',kampanya:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
+const NBG={haber:"linear-gradient(135deg,#1f2a44,#3b4f7d)",kampanya:"linear-gradient(135deg,#7a1d5a,#c23b7a)",ev:"linear-gradient(135deg,#0b5d3b,#1b8f5a)",sanayi:"linear-gradient(135deg,#2a3b55,#4b6a9a)",ariza:"linear-gradient(135deg,#7a3b12,#c0662a)"};
+function nsvg(k,big,r){return `<div class="${big?"nimg":"nth"}" style="background:${NBG[k]||"#333"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg>${r&&/^https:\/\//.test(r)?`<img src="${esc(r)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</div>`}
+function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1,n.r):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(nAd(n))} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0,n.r)}</a>`}
+function News(bol){const B=NBOL[bol]||NBOL.araba,L=NLIST.filter(n=>(n.bol||"araba")===(NBOL[bol]?bol:"araba")),g=k=>L.filter(n=>n.k===k);
  setTimeout(nAuto,0);
- const one=NLIST;
- app.innerHTML=`<header class="top"><h1>Haberler</h1></header>
- <p class="sub">Son 3 ayın sıfır araç kampanyası, elektrikli araç, sanayi ve parça arızası haberleri. En yeni haber en üstte.</p>
+ const one=L;
+ app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Haberler</h1></header>
+ <p class="sub">${B.alt} Son 1 ay. En yeni haber en üstte.</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
- ${["kampanya","ev","sanayi","ariza"].map(k=>g(k).length?`<h2>${NKAT[k]}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
- ${NLIST.length?"":`<div class="empty">Son 3 ayda doğrulanmış haber yok.</div>`}
+ ${B.kat.map(k=>g(k).length?`<h2>${nAd(g(k)[0])}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
+ ${L.length?"":`<div class="empty">Son 1 ayda doğrulanmış haber yok.</div>`}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
 
 /* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
