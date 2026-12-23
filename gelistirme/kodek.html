@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Kodek</title></head><body><p id="d">BEKLE</p>
+<script>
+const v=document.createElement("video"),t=["video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"","video/mp4; codecs=\"avc1.640028\"","video/webm; codecs=\"vp9, opus\"","application/vnd.apple.mpegurl"];
+document.querySelector("#d").textContent="BITTI "+t.map(x=>x+" → "+(v.canPlayType(x)||"yok")).join(" | ")+" | MSE h264: "+(window.MediaSource&&MediaSource.isTypeSupported("video/mp4; codecs=\"avc1.640028\""));
+</script></body></html>
