@@ -14,9 +14,9 @@ const uz=+(P.get("uz")||60),n=+(P.get("n")||400),bas=+(P.get("bas")||0),al=P.get
   const K={};for(const v of M.values())(K[v.channel_claim_id]=K[v.channel_claim_id]||{ad:v.channel,l:[]}).l.push(v);
   const S=Object.entries(K).sort((a,b)=>b[1].l.length-a[1].l.length);
   txt=`${Q.length} arama, ${M.size} video, ${S.length} kanal || `+S.slice(bas,bas+n).map(([k,c])=>`${c.ad} ${k.slice(0,6)} ${c.l.length}: ${c.l.slice(0,+(P.get("orn")||2)).map(v=>v.title.slice(0,uz)).join(" / ")}`).join(" ~ ")}
- else if(mod==="kanal"){const id=P.get("k");let s=1,A=[];for(;s<=+(P.get("sayfa")||20);s++){const r=await rpc("claim_search",{channel_ids:id.split(","),claim_type:["stream"],stream_types:["video"],page:s,page_size:50,order_by:["release_time"],no_totals:false,has_source:true,fee_amount:"<=0"});A.push(...r.items);if(s>=r.total_pages)break}
+ else if(mod==="kanal"){let id=P.get("k");if(id.includes("@")){const u=id.split(",").map(x=>"lbry://"+x),r=await rpc("resolve",{urls:u});id=u.map(x=>(r[x]||{}).claim_id).filter(Boolean).join(",")}let s=1,A=[];for(;s<=+(P.get("sayfa")||20);s++){const r=await rpc("claim_search",{channel_ids:id.split(","),claim_type:["stream"],stream_types:["video"],page:s,page_size:50,order_by:["release_time"],no_totals:false,has_source:true,fee_amount:"<=0"});A.push(...r.items);if(s>=r.total_pages)break}
   A=A.map(c=>({id:c.claim_id,ad:c.name,t:(c.value||{}).title||"",s:(((c.value||{}).video)||{}).duration||0,r:c.value&&c.value.release_time}));const tum=A.length;A=A.filter(v=>v.s>=45&&v.s<=1980&&(!al||al.test(v.t))&&(!at||!at.test(v.t)));
-  txt=`${tum} video, süzülen ${A.length} || `+A.slice(bas,bas+n).map(v=>`${v.id.slice(0,+(P.get("kis")||40))} ${v.s} ${v.t.slice(0,uz)}`).join(" ~ ")}
+  txt=`${tum} video, süzülen ${A.length} || `+A.slice(bas,bas+n).map(v=>P.get("ad")?`${v.ad}:${v.id.slice(0,4)} ${v.s}${P.get("ad")==="2"?" "+v.t.slice(0,uz):""}`:`${v.id.slice(0,+(P.get("kis")||40))} ${v.s} ${v.t.slice(0,uz)}`).join(" ~ ")}
  else if(mod==="bul"){const r=await rpc("resolve",{urls:P.getAll("u")});txt=Object.entries(r).map(([u,c])=>`${u} ${c.claim_id||"YOK"} ${(c.value||{}).title||""} ${((c.meta||{}).claims_in_channel)||""}`).join(" ~ ")}
 }catch(e){txt="HATA "+e.message}$("#o").textContent=txt;$("#d").textContent=`BITTI ${Math.round((performance.now()-T)/1000)} sn ${txt.length} harf`})();
 </script></body></html>
