@@ -1991,6 +1991,42 @@ ceb5f983	482	lm0cAg9AE0vA	a101'de-satılan-aprilla-ahc-5026
 209ae6be	963	l2RQzRGRiUO4	remington-t-series-ile-şekilli-sakal	
 f3e86a44	1225	lhs_5LAERVP0	herkesin-yapabileceği-basitlikte,	
 ecad3a88	184	l68W6K55X04I	capcaut-ile-siyah-beyaz-fotoğrafları	
+ff4cf256	68	lc4w4RZXPegw	samsung-a10s-batarya-değişimi-2	
+202c11b2	74	lqqXkc0DD_fs	samsung-a21s-ekran-değişimi-2	
+72a300a2	63	l8Qw_f3_fGr8	samsung-a300h-ekran-,-şarj-bordu-,-sim	
+e0ec57fd	65	l2N03GlOi4h0	samsung-grand-prime-ekran-ve-dokunmatik	
+a8c4761a	76	lt4nBnK5am-4	samsung-j4-plus-geldi-müşterimiz	
+cba8c27b	69	lXLu2DoEI860	iphone-x-arka-cam-değişimi	
+f8ac3294	78	lFg2-ewNo4Fk	redmi-note-10-dead-açılmayan-cihaz	
+bcbfc484	71	lFaBHlk0ofNE	üstünden-araba-geçmiş-redmi-note-8	
+e00426cf	599	lNyDPl4LgoW0	huawei-mate-20-lite-ekran-değişimi	
+b9cedb99	92	lde9ucFX1NJE	lenovo-tablet-şarj-soketi-ve-power	
+1a9f1600	84	lnjoTisI5CP0	samsung-galaxy-tab-s6-lite-ekran	
+35c8799d	550	l5Q8UnMoVcQU	vorcom-quartz-lite-tablet-dokunmatik	
+7ffd33d1	237	l58FTIowFTUY	ipad-4-a1458-dokunmatik-değişimi	
+f06f5ff9	514	lIPFQ6Zz70T8	ipad-4-dokunmatik-değişimi,dokunmatik	
+c2f7fb3c	629	lLojDXHJnrag	telefon-,-bilgisayar-,-tablet-,-laptop-,	
+b2a1dd8b	579	l4XisHAFAbzQ	kraliçeyi-(ana-arıyı)-kovana-verme	
+46644535	549	ld_TSr5KbIho	2.-kontrol-bu-kovana-4-5-kat-atılır!!!	
+2ce822a8	779	ltWnM-x5QGYE	3.-kontrol-arıları-çok	
+04998655	594	l9h9YbQBFLJM	bal-akımı-başladı-3.-kat-bal-doldu	
+45132363	459	lfkMgqmAI-UY	kovan-bal-doldu-son-kontrol-şehirde	
+41a40593	314	l1bftlUyvzQ4	çıtalar-bal-doldu-2.-hasada-yakın	
+59bd650f	517	lWs9mMx8NiYI	bütün-çıtalar-sırlandı-şehirde	
+12dd25aa	306	lbXZm2BXDL5U	ekim-ayı-kovan-kontrolü-şehirde	
+f69dadfc	233	lcCax2DwiYdY	ekim-ayı-polen-ayı-şehirde-arıcı	
+d43f371e	461	lKQroMXSiUOA	bu-sene-işler-kesat-nektar-durdu	
+ba94aaf6	551	lICyLjVwk-9g	sakin-arı-terminatöre-döndü	
+8ec77fe5	826	lBIjsusIIQ74	karavanda-kahvaltida-pankek-var,	
+21f222fa	997	lkfNiw--3CRk	yolda-kaldik,-karavan-çalişmadi!	
+a8005aad	795	lbpaH66Aq-Jo	karavan-muayenede-kaldi!-trafik	
+6cf8fbb2	498	lPbei6EDH0XU	karavan-muayene-maceram-ilk-denemede	
+b38513d9	502	l0LYoLrNcCC4	karavan-sigorta,-muayene-,-vergi-kaç	
+2379d90b	756	l3O4amhCH3-A	araç-üstü-çadir-ile-kamp-yapmak	
+6dcaa796	676	l7EPl8mDAwPw	offroad-çekme-karavan-incelemesi	
+4ffe15af	578	ltkekLHisRbA	karavanda-toplu-paket-açilişi-karavan	
+dd8cb8b1	1340	lHjoU02WtOEA	karavanin-zorluklari-karavan-hayatı-zor	
+b8cec99b	1457	l8VgktmuO5L4	çocukla-karavan-hayati-nasil-oluyor	
 86e19708	217	l95MLyrtKMY0	3-way-valves-and-dual-evaporator	3-way Valves and Dual Evaporator Refrigerators
 12fd4028	384	lI5KCdVQFHTs	amana-side-by-side-evaporator-covered-in	Amana Side-by-Side Evaporator Covered in Rime Ice
 7229d200	82	lKJVE0N8gR08	common-technician-mistakes-dealing-with	Common Technician Mistakes | Dealing with Hermetic Compressors in Home Refrigerators
