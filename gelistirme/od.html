@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>OD</title></head>
+<body><p id="d">BEKLE</p><p id="o"></p>
+<script>
+/* Geliştirme aracı: Odysee'de herkese açık video arar. mod=ara (q="a;b;c") · mod=kanal (k=kanal kimliği) */
+const $=s=>document.querySelector(s),P=new URLSearchParams(location.hash.slice(1));try{history.replaceState(null,"","od")}catch(e){}
+const L="https://lighthouse.odysee.tv/search?claimType=file&mediaType=video&resolve=true&free_only=true&nsfw=false&";
+const X="https://api.na-backend.odysee.com/api/v1/proxy?m=";
+const rpc=(m,p)=>fetch(X+m,{method:"POST",headers:{"Content-Type":"application/json-rpc"},body:JSON.stringify({jsonrpc:"2.0",method:m,params:p,id:Date.now()})}).then(r=>r.json()).then(j=>{if(j.error)throw Error(j.error.message);return j.result});
+const uz=+(P.get("uz")||60),n=+(P.get("n")||400),bas=+(P.get("bas")||0),al=P.get("al")&&new RegExp(P.get("al"),"i"),at=P.get("at")&&new RegExp(P.get("at"),"i");
+(async()=>{const T=performance.now();let txt="";try{const mod=P.get("mod")||"ara";
+ if(mod==="ara"){const M=new Map(),Q=(P.get("q")||"").split(";").filter(Boolean),is=[];for(const q of Q)for(let f=0;f<+(P.get("sayfa")||1);f++)is.push([q,f*50]);
+  let i=0;await Promise.all(Array.from({length:8},async()=>{while(i<is.length){const [q,f]=is[i++];try{const r=await fetch(L+`s=${encodeURIComponent(q)}&size=50&from=${f}`);if(!r.ok)continue;(await r.json()).forEach(v=>{if(!(v.duration>=45&&v.duration<=1980)||!v.channel_claim_id)return;if(!M.has(v.claimId))M.set(v.claimId,{...v,q})})}catch(e){}}}));
+  const K={};for(const v of M.values())(K[v.channel_claim_id]=K[v.channel_claim_id]||{ad:v.channel,l:[]}).l.push(v);
+  const S=Object.entries(K).sort((a,b)=>b[1].l.length-a[1].l.length);
+  txt=`${Q.length} arama, ${M.size} video, ${S.length} kanal || `+S.slice(bas,bas+n).map(([k,c])=>`${c.ad} ${k.slice(0,6)} ${c.l.length}: ${c.l.slice(0,+(P.get("orn")||2)).map(v=>v.title.slice(0,uz)).join(" / ")}`).join(" ~ ")}
+ else if(mod==="kanal"){const id=P.get("k");let s=1,A=[];for(;s<=+(P.get("sayfa")||20);s++){const r=await rpc("claim_search",{channel_ids:id.split(","),claim_type:["stream"],stream_types:["video"],page:s,page_size:50,order_by:["release_time"],no_totals:false,has_source:true,fee_amount:"<=0"});A.push(...r.items);if(s>=r.total_pages)break}
+  A=A.map(c=>({id:c.claim_id,ad:c.name,t:(c.value||{}).title||"",s:(((c.value||{}).video)||{}).duration||0,r:c.value&&c.value.release_time}));const tum=A.length;A=A.filter(v=>v.s>=45&&v.s<=1980&&(!al||al.test(v.t))&&(!at||!at.test(v.t)));
+  txt=`${tum} video, süzülen ${A.length} || `+A.slice(bas,bas+n).map(v=>`${v.id.slice(0,+(P.get("kis")||40))} ${v.s} ${v.t.slice(0,uz)}`).join(" ~ ")}
+ else if(mod==="bul"){const r=await rpc("resolve",{urls:P.getAll("u")});txt=Object.entries(r).map(([u,c])=>`${u} ${c.claim_id||"YOK"} ${(c.value||{}).title||""} ${((c.meta||{}).claims_in_channel)||""}`).join(" ~ ")}
+}catch(e){txt="HATA "+e.message}$("#o").textContent=txt;$("#d").textContent=`BITTI ${Math.round((performance.now()-T)/1000)} sn ${txt.length} harf`})();
+</script></body></html>
