@@ -29,7 +29,7 @@ uydu:"Botech,Kamosonic,Magicbox,Next,Redline,Sunny",capa:"Antrac,Honda,Husqvarna
 hizarbenzin:"Alpina,Husqvarna,Oleo-Mac,RTRMAX,Stihl",hizarelektrik:"Bosch,Einhell,Makita,RTRMAX,Stihl",
 tesisat:"Artema,ECA,Grohe,Kale,Vitra",elektrikli:AL,sarjli:AL,manuel:"Bahco,Ceta Form,Force,Gedore,İzeltaş,King Tony,Knipex,Stanley,Wera,Wiha",
 projeksiyon:"BenQ,Epson,Everest,Optoma,Sony,Xiaomi"};
-const o={};for(const k in M)o[k]=M[k].split(",").sort((a,b)=>a.localeCompare(b,"tr"));return o})();
+const trSira=new Intl.Collator("tr").compare,o={};for(const k in M)o[k]=M[k].split(",").sort((a,b)=>trSira(a,b));return o})();
 const ALTOZEL={ECA:"e\\.?c\\.?a",DemirDöküm:"demir ?döküm",Hikoki:"hikoki|hitachi","Black+Decker":"black ?(\\+|&|and)? ?decker",Kärcher:"k[aä]rcher",HP:"hp",LG:"lg",SEG:"seg",İzeltaş:"[iİ]zeltaş",Apple:"apple|iphone|ipad|macbook|airpods",PlayStation:"playstation|ps[345]",Ninebot:"ninebot",Mitsubishi:"mitsubishi",Delonghi:"de ?'?longhi",King:"king(?! tony)",Uğur:"uğur (derin|dondurucu|soğutma)"};
 const ALTRE=new Map();
 function altDesen(m){let r=ALTRE.get(m);if(!r){r=new RegExp("(^|[^\\p{L}\\p{N}])("+(ALTOZEL[m]||m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))+")(?![\\p{L}\\p{N}])","iu");ALTRE.set(m,r)}return r}

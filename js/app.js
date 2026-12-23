@@ -13,7 +13,7 @@ const LS={
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Arama için: büyük/küçük harf, Türkçe I/ı/İ ve aksanlar (ë, é, ç, ş…) farkını yok say */
-const norm=s=>String(s??"").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+const _nm=new Map(),norm=s=>{s=String(s??"");let r=_nm.get(s);if(r===undefined){r=/^[\x00-\x7f]*$/.test(s)?s.toLowerCase():s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");if(s.length<200)_nm.set(s,r)}return r};
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const go=h=>{location.hash=h};
 const tl=n=>Math.round(n).toLocaleString("tr-TR")+" ₺";
@@ -890,7 +890,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="100";
+const SURUM="101";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
