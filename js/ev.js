@@ -5,7 +5,7 @@ const BOLUM={
  ev:{ad:"Ev & Bahçe & Yaşam",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["camasir","kombi","lamba","bahce","koltuk","alet"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
  araba:{ad:"Araba",sim:"araba",alt:"Arızalar, arıza kodları, bakım, ikinci el kontrol, garaj",vit:["b-araba","t-motor","t-aku","m-garaj","t-direksiyon","t-teker"]},
  moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["b-moto","t-atv","t-kask","t-scooter","t-anahtar","t-teker"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
- ismak:{ad:"İş Makineleri",sim:"motor",alt:"Ekskavatör, beko loder, forklift, dozer, greyder tamir ve bakım",vit:["is-ekskavator","is-bekoloder","is-forklift","is-mini","is-dozer"]},
+ ismak:{ad:"İş Makineleri",sim:"motor",alt:"Traktör, ekskavatör, beko loder, forklift, vinç, dozer ve hidrolik tamiri",vit:["is-traktor","is-ekskavator","is-bekoloder","is-forklift","is-vinc"]},
  hakkinda:{ad:"Hakkında",sim:"bilgi",vit:["b-hakkinda"],alt:"Bu uygulama nedir, gizlilik, yedek alma"},
  parca:{ad:"Yedek Parça ve Malzemeler",sim:"anahtar",alt:"Marka ve modeli seçin, parçayı bulun",vit:["b-araba","t-motor","camasir","elektronik","t-anahtar","t-teker"]},
  videolar:{ad:"Videolar",sim:"ev",alt:"Ev, araba ve motosiklet için tamir ve kurulum videoları",vit:["wash-machine","flame","car","motorbike","plant-2","tools"]},
@@ -326,8 +326,8 @@ function motoKonular(o,a){const V=YVERI.moto,l=ySira("moto",o.ls).map(i=>V.v[i])
  return grupSayfa(o,"moto",`#/moto/${a}`,l,marka)}
 /* Uzun video listesi: Tümü, konu kutuları ve kalanlar için "Diğer Konular" */
 const konuKalan=a=>x=>{const t=norm(x.ad);return !EVKONU[a].some((k,i)=>konuRe(a,i).test(t))};
-const konuSim=(a,i)=>a==="moto"?["l-mk-"+i,"gri"]:["anahtar","turuncu"];
-function grupSayfa(o,ka,href,l,ek=""){const K=EVKONU[ka];if(!K||l.length<40)return false;
+const konuSim=(a,i)=>a==="moto"?["l-mk-"+i,"gri"]:a==="ismak"?[["l-mk-2","l-mk-0","l-mk-5","l-is-hidrolik","l-is-ekskavator","l-mk-10","l-mk-3","l-is-forklift"][i]||"anahtar","gri"]:["anahtar","turuncu"];
+function grupSayfa(o,ka,href,l,ek="",enaz=40){const K=EVKONU[ka];if(!K||l.length<enaz)return false;
  const say=K.map((k,i)=>l.filter(x=>konuRe(ka,i).test(norm(x.ad))).length),kalan=l.filter(konuKalan(ka)).length;
  const kt=(i,ad,n)=>kutu(`${href}/k-${i}`,...konuSim(ka,i),ad,n);
  app.innerHTML=`${o.bas}${o.uy||""}<div class="izgara">${kutu(`${href}/tumu`,"tumu","mavi","Tümü",l.length)}</div><h2>Konular</h2><div class="izgara">${K.map((k,i)=>say[i]?kt(i,k[0],say[i]):"").join("")}${kalan?kt(K.length,"Diğer Konular",kalan):""}</div>${ek}${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;
