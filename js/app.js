@@ -500,8 +500,7 @@ function VideoPage(p,id,sid,vid,bk){const P=VPL[p];if(!P||!/^[\w-]{1,24}$/.test(
  const tr=trAd(x),yb=yabanci(x),is=!tr&&P.dis&&VIS[rid.split("/").slice(1).join("/")],ad2=P.dis&&(VAD.find(([re])=>re.test(rid))||[])[1];
  app.innerHTML=`<header class="top${yb?" yab":""}"${p==="y"?` data-yt="${rid}"${x[5]?` data-sb="1"`:""}`:""}>${backBtn}<div><div class="sub">${yb?"Yabancı video":"Türkçe video"}</div><h1 style="font-size:18px">${esc(tr||trTemiz(ad))}</h1>${tr?`<div class="sub oz">${esc(ozAd(ad))}</div>`:""}</div></header>
  ${P.dis?`<div class="vframe vdis"><img src="${P.img(rid)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div>${is?`<p style="margin:0 0 4px"><b>${esc(is)}</b></p>`:""}${ad2?`<p class="sub" style="margin:0 0 6px">${esc(ad2)}</p>`:""}<p class="sub vnot" style="margin:0 0 8px">${esc(DIL_AD[dil]||"")} · Bu video ${esc(P.ad)} sitesindedir ve burada oynatılamaz. Aşağıdaki düğmeyle sitesinde açılır.</p>`
- :`<div class="vframe"><iframe src="${P.emb(rid)}" title="${esc(tr||trTemiz(ad))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
- <p class="sub vnot" style="margin:0 0 8px"${p==="y"?` data-yt="${rid}"`:""}>${esc(DIL_AD[dil]||"")} · Video ${esc(P.ad)} sitesindeki sahibine aittir. Oynamazsa aşağıdaki bağlantıyla açın.</p>`}
+ :`<div class="vframe"><iframe src="${P.emb(rid)}" title="${esc(tr||trTemiz(ad))}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`}
  <div class="btns"><button class="btn${kayitli(p+id)?"":" ghost"}" id="kybtn" aria-pressed="${kayitli(p+id)}" onclick="AR.kaydet('${p+id}')">${kayitli(p+id)?"Kaydedildi ✓":"Kaydet"}</button>${paylasBtn(p+id)}<a class="disac" href="${esc(P.url(rid))}" target="_blank" rel="noopener noreferrer">${esc(P.ad)}${P.da||"’da"} aç</a></div>
  ${i?`<div class="note" style="margin-top:12px">İlgili arıza: <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">${esc(i.baslik)}</a>${gc?` · <a href="#/sorun/${encodeURIComponent(i.id)}${v?`?v=${encodeURIComponent(v.id)}`:""}">Arızanın genel yorumları (${gc})</a>`:""}</div>`:""}
  ${bm?`<div class="note" style="margin-top:12px">İlgili model: <a href="#/${tm?"tamir":"bakim"}/${bm.b.id}/${bm.m.id}">${esc(bm.b.ad+" "+bm.m.ad)} ${tm?"tamir":"bakım"} videoları</a>${bc&&!tm?` · <a href="#/bakim/${bm.b.id}/${bm.m.id}">Modelin bakım yorumları (${bc})</a>`:""}</div>`:""}
@@ -898,7 +897,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="132";
+const SURUM="133";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -984,7 +983,7 @@ const AR={go,toast,
  garAra(q){const e=$("#gsec");if(e)e.innerHTML=garListe(q)},
  esyaEkle(k){const l=esyalar();if(l.length>=60)return toast("Garaj dolu");const i=Date.now().toString(36);if(!save("esya",l.concat({i,k,ad:val("gad"),t:Date.now()})))return;toast("Garajınıza eklendi");history.go(-2)},
  esyaSil(i){if(!save("esya",esyalar().filter(x=>x.i!==i)))return;toast("Garajdan çıkarıldı");AR.back()},
- yFil(a){if(yL)yL.D.ac=a},
+
  yTur(i){if(!yL)return;yL.D.tur=+i||0;yL.D.n=YSAYFA;yCiz()},
  yKon(i){if(!yL)return;yL.D.k=+i;yL.D.n=YSAYFA;yCiz()},
  yMod(m){if(!yL)return;yL.D.m=String(m||"");yL.D.n=YSAYFA;yCiz()},
