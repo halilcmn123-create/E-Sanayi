@@ -279,7 +279,7 @@ header.top.giris h1{font-size:30px;font-weight:800}
 .dukkan{position:relative;display:block;border-radius:6px 6px 20px 20px;overflow:hidden;color:#fff;text-decoration:none;background:var(--c)}
 .dukkan:active{filter:brightness(.94)}
 .dukkan:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.d-ev{--c:#0d7a52;--ta:#7fd3ae}.d-araba{--c:#1f52d6;--ta:#9dbcff}.d-moto{--c:#c2410c;--ta:#ffb68a}.d-hakkinda{--c:#6d28d9;--ta:#cbb2fb}
+.d-ev{--c:#0d7a52;--ta:#7fd3ae}.d-araba{--c:#1f52d6;--ta:#9dbcff}.d-moto{--c:#c2410c;--ta:#ffb68a}.d-ismak{--c:#a16207;--ta:#ffd666}.d-hakkinda{--c:#6d28d9;--ta:#cbb2fb}
 .dk{display:block;padding:7px 16px 14px}
 .dk>b{display:block;font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
 .dk>small{display:block;font-size:14.5px;line-height:1.35;opacity:.94;margin-top:2px}

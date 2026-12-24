@@ -5,6 +5,7 @@ const BOLUM={
  ev:{ad:"Ev & Bahçe & Yaşam",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["camasir","kombi","lamba","bahce","koltuk","alet"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
  araba:{ad:"Araba",sim:"araba",alt:"Arızalar, arıza kodları, bakım, ikinci el kontrol, garaj",vit:["b-araba","t-motor","t-aku","m-garaj","t-direksiyon","t-teker"]},
  moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["b-moto","t-atv","t-kask","t-scooter","t-anahtar","t-teker"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
+ ismak:{ad:"İş Makineleri",sim:"motor",alt:"Ekskavatör, beko loder, forklift, dozer, greyder tamir ve bakım",vit:["is-ekskavator","is-bekoloder","is-forklift","is-mini","is-dozer"]},
  hakkinda:{ad:"Hakkında",sim:"bilgi",vit:["b-hakkinda"],alt:"Bu uygulama nedir, gizlilik, yedek alma"},
  parca:{ad:"Yedek Parça ve Malzemeler",sim:"anahtar",alt:"Marka ve modeli seçin, parçayı bulun",vit:["b-araba","t-motor","camasir","elektronik","t-anahtar","t-teker"]},
  videolar:{ad:"Videolar",sim:"ev",alt:"Ev, araba ve motosiklet için tamir ve kurulum videoları",vit:["wash-machine","flame","car","motorbike","plant-2","tools"]},
@@ -29,9 +30,9 @@ const ustAdi=d=>d.ust?DUGUM[d.ust].ad:BOLUM.ev.ad;
 /* Alt bölümü olan iki kategoride hiçbir alt bölüme girmeyen genel videolar: liste -> [üst kategori, ad, simge] */
 const GENELLISTE={elektrik:["elektriktes","Priz, Anahtar, Sigorta","plug-connected"],insaatgenel:["insaat","Kaba İnşaat ve Proje","shovel"]};
 /* Liste adresinden ("kombi", "tv/samsung", "moto/honda") okunur ad */
-function listeAd(l){const [a,m]=l.split("/");if(!m)return DUGUM[a]?DUGUM[a].ad:GENELLISTE[a]?DUGUM[GENELLISTE[a][0]].ad:a;
+function listeAd(l){const [a,m]=l.split("/");if(a==="ismak")return (ISMAK.find(x=>x[0]===m)||[0,"İş Makineleri"])[1];if(!m)return DUGUM[a]?DUGUM[a].ad:GENELLISTE[a]?DUGUM[GENELLISTE[a][0]].ad:a;
  const k=m==="atv"?"ATV’ler":m==="diger"?"Diğer":(MARKALIST[a].find(x=>x[0]===m)||[])[1]||m;return a==="moto"?(m==="diger"?"Motosiklet":k):`${DUGUM[a].ad}: ${k}`}
-function listeHref(l){const [a,m]=l.split("/");return a==="moto"?`#/moto/${m}`:GENELLISTE[a]?`#/ev/${GENELLISTE[a][0]}/genel`:`#/ev/${l}`}
+function listeHref(l){const [a,m]=l.split("/");return a==="ismak"?`#/ismak/${m}`:a==="moto"?`#/moto/${m}`:GENELLISTE[a]?`#/ev/${GENELLISTE[a][0]}/genel`:`#/ev/${l}`}
 /* ---------- video verisi: bölüme ilk girişte yüklenir ---------- */
 /* PeerTube ve Odysee videolarının kapak resmi, özgün adı (ve Odysee sayfa adı): js/ev-veri.js ile gelir */
 let MTEK={};
@@ -47,7 +48,7 @@ function yCoz(b,V){const v=V.v.split("\n").map(s=>{const [k,sn,dt,ad]=s.split("\
  Object.entries(V.l).forEach(([l,a])=>a.forEach(i=>v[i].l.push(l)));
  if(V.m)mtekEkle(V.m);
  return YVERI[b]={v,l:V.l,kim}}
-function yVeri(b){if(YVERI[b])return Promise.resolve(YVERI[b]);const g=b==="ev"?"EV_VERI":"MOTO_VERI";if(window[g])return Promise.resolve(yCoz(b,window[g]));
+function yVeri(b){if(YVERI[b])return Promise.resolve(YVERI[b]);const g=b.toUpperCase()+"_VERI";if(window[g])return Promise.resolve(yCoz(b,window[g]));
  return _yuk[b]||(_yuk[b]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=`js/${b}-veri.js`;
   s.onload=()=>{window[g]?ok(yCoz(b,window[g])):no()};s.onerror=()=>{s.remove();_yuk[b]=null;no()};document.head.append(s)}))}
 /* Veri hazır değilse bekleme yazısını koyar, gelince sayfayı yeniden çizer */
@@ -61,14 +62,14 @@ setTimeout(()=>{const bos=f=>window.requestIdleCallback?requestIdleCallback(f,{t
 /* ---------- açılış ekranı: sanayi sokağındaki dükkânlar ---------- */
 const PLAY=`<svg class="play" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 9L94 50L16 91Z" fill="#cc1122" stroke="#cc1122" stroke-width="8" stroke-linejoin="round"/><text x="42" y="56" fill="#fff" font-size="18" font-weight="800" text-anchor="middle">PLAY</text></svg>`;
 function Giris(){
- const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
+ const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+BOLUMSAYI.ismak[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><b>${esc(b.ad)}</b><span class="ko">${k==="videolar"?PLAY:`<span class="ik" aria-hidden="true">${b.vit.slice(0,3).map(i=>ikn("l-"+i,30)).join("")}</span>`}${say[k]?`<small>${bin(say[k])} video</small>`:""}</span></a>`};
  app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40" onclick="AR.logo()"><h1>E-Sanayi</h1></header>
  <nav class="carsi kareler${gelistirici()?"":" uc"}" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>
  <a class="yoldabtn" href="#/acil"><svg viewBox="0 0 100 90" aria-hidden="true"><path class="lz" d="M50 5 95 84H5Z"/><path class="lc" d="M50 17 85 78H15Z"/><path class="lu" d="M45.5 36h9L52.5 60h-5Z"/><circle class="lu" cx="50" cy="69" r="5"/></svg><span><b>Yolda mı kaldınız?</b>Kurtarıcı çağır ›</span></a>${installCard()}`}
-function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
+function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,ismak:BOLUMSAYI.ismak[0]},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small><span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn("l-"+i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span></span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
- app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","moto"].map(d).join("")}</nav>`}
+ app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","ismak","moto"].map(d).join("")}</nav>`}
 /* Henüz çalışmayan üyelik ve puan sisteminin planlanan kuralları (sunucu gerektirir) */
 function Kurallar(){const b=(t,a)=>`<h2>${t}</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  app.innerHTML=`<header class="top">${backBtn}<h1>Puan kuralları</h1></header>
@@ -86,7 +87,7 @@ function parcaDizin(){if(_pdiz)return _pdiz;const m=new Map();
  return _pdiz=[...m.values()]}
 function Bul(){app.innerHTML=`<header class="top">${backBtn}<div class="search" style="flex:1;margin:0"><input id="bq" type="search" placeholder="Video, parça, marka veya arıza kodu ara" aria-label="Her yerde ara" value="${esc(bulQ)}"></div></header><div id="bres"></div>`;
  const q=$("#bq");q.oninput=()=>{bulQ=q.value;clearTimeout(_bulT);_bulT=setTimeout(bulYaz,160)};if(!bulQ)q.focus({preventScroll:true});bulYaz();
- ["ev","moto"].forEach(b=>{if(!YVERI[b])yVeri(b).then(()=>{if($("#bq")===q)bulYaz()},()=>{})})}
+ ["ev","moto","ismak"].forEach(b=>{if(!YVERI[b])yVeri(b).then(()=>{if($("#bq")===q)bulYaz()},()=>{})})}
 function bulYaz(){const e=$("#bres");if(!e)return;const s=norm(bulQ).trim();
  if(s.length<2){e.innerHTML=`<h2>Sık Arananlar</h2><div class="cipler">${BUL_ORNEK.map(x=>`<button class="cipt" onclick="AR.bulSec('${x}')">${esc(x)}</button>`).join("")}</div>`;return}
  const w=s.split(/\s+/),uy=t=>w.every(x=>t.includes(x)),bolum=(ad,icerik,hepsi)=>`<h2>${ad}</h2>${icerik}${hepsi||""}`,hepsi=(n,git)=>n>5?`<button class="btn ghost" style="margin-top:8px" onclick="${git}">Tümünü gör (${bin(n)})</button>`:"";
@@ -103,7 +104,7 @@ function bulYaz(){const e=$("#bres");if(!e)return;const s=norm(bulQ).trim();
  const is=allIssues().filter(i=>uy(norm([i.baslik,i.belirti].join(" "))));
  if(is.length)h+=bolum("Arızalar",is.slice(0,4).map(i=>issueCard(i)).join(""));
  let bekle=0;
- [["ev","Ev ve Yaşam Videoları"],["moto","Motosiklet Videoları"]].forEach(([b,ad])=>{const V=YVERI[b];if(!V){bekle=1;return}
+ [["ev","Ev ve Yaşam Videoları"],["ismak","İş Makinesi Videoları"],["moto","Motosiklet Videoları"]].forEach(([b,ad])=>{const V=YVERI[b];if(!V){bekle=1;return}
   V.v.forEach(x=>{if(!x.q)x.q=norm(x.ad+" "+x.l.map(l=>listeAd(l)+" "+(YES[l.split("/")[0]]||"")).join(" "))});
   const l=V.v.filter(x=>!x.yok&&!x.dis&&uy(x.q)),bas=l.filter(x=>uy(norm(x.ad))),r=bas.concat(l.filter(x=>!bas.includes(x))).sort((x,y)=>x.yab-y.yab);
   if(r.length)h+=bolum(ad,`<div class="vlist">${r.slice(0,5).map(x=>yKart(x,listeYol(x.l[0]),listeAd(x.l[0]))).join("")}</div>`,hepsi(r.length,`AR.bulGit('${b}')`))});
@@ -372,10 +373,10 @@ function yAraYaz(b){const e=$("#yres"),s=norm(yQ[b]).trim();if(!e)return;if(s.le
   h+=r.length?`<h2>Videolar (${bin(r.length)})</h2><div class="vlist">${r.slice(0,n).map(x=>yKart(x,listeYol(x.l[0]),listeAd(x.l[0])+(x.dis?" · Dailymotion’da açılır":""))).join("")}</div>${r.length>n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.yAraCok('${b}')">Daha fazla göster (kalan ${bin(r.length-n)})</button>`:""}`:kat.length?"":`<div class="empty">“${esc(yQ[b])}” için sonuç bulunamadı. Daha kısa yazmayı deneyin.</div>`}
  e.innerHTML=h;ozDoldur(e)}
 let yAn=YSAYFA;
-const listeYol=l=>l.startsWith("moto/")?l:GENELLISTE[l]?`ev/${GENELLISTE[l][0]}/genel`:"ev/"+l;
+const listeYol=l=>l.startsWith("moto/")||l.startsWith("ismak/")?l:GENELLISTE[l]?`ev/${GENELLISTE[l][0]}/genel`:"ev/"+l;
 /* ---------- video sayfası ---------- */
 function Izle(k,yol){k=String(k||"");const m=/^([ydmztlso])([\w-]{5,24})$/.exec(k);if(!m||!VPL[m[1]].re.test(m[2]))return NotFound();
- const b=String(yol||"").startsWith("moto")?"moto":"ev";if(yBekle(b,"Video"))return;let V=YVERI[b],i=V.kim.get(k);
+ const b=String(yol||"").startsWith("moto")?"moto":String(yol||"").startsWith("ismak")?"ismak":"ev";if(yBekle(b,"Video"))return;let V=YVERI[b],i=V.kim.get(k);
  if(i===undefined){const d=b==="ev"?"moto":"ev";if(yBekle(d,"Video"))return;V=YVERI[d];i=V.kim.get(k);if(i===undefined)return NotFound()}
  const x=V.v[i],P=VPL[x.p],key=x.p+":"+x.id,cm=vcomments(key),l=x.l.find(y=>listeYol(y)===yol)||x.l[0],kay=kayitli(k),
  es=(V.l[l]||[]).map(j=>V.v[j]).filter(y=>!y.yok&&!y.dis&&y!==x&&y.yab===x.yab),
