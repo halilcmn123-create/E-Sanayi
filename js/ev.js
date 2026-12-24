@@ -310,12 +310,33 @@ function markaEk(k,kok,b,h){if(k[2][0]>=8||!YVERI[b])return "";const V=YVERI[b],
  const al=kok==="alet",dl=al?["manuel","sarjli","elektrikli"]:[`${kok}/diger`],T=ySira(b,dl).map(i=>V.v[i]).filter(x=>!x.dis),D=T.filter(x=>!x.yab&&x.tur===1&&!ek.slice(0,8).includes(x));
  if(D.length>3)o+=`<h2>${al?"El aletleri için genel videolar":`Her marka ${esc(kok==="tv"?"TV":ad.toLocaleLowerCase("tr"))} için işe yarayanlar`}</h2><div class="vlist">${D.slice(0,8).map(x=>yKart(x,listeYol(dl.includes(x.l[0])?x.l[0]:dl[0]),"")).join("")}</div><a class="btn ghost" style="margin-top:10px" href="${al?"#/ev/elaletleri/tumu":h}">${al?"El aletleri listesinin":"Diğer listesinin"} hepsi (${bin(T.length)})</a>`;
  return o}
-function MotoSayfa(p){const [a]=p;if(!a)return BolumAna("moto");if(a==="ara")return yAra("moto");if(a==="kayit")return Kayitlar("moto");
- const g=(ad,s,r,ls,ek)=>yListe({b:"moto",konu:"moto",...ek,yol:"moto/"+a,ad,ls,bas:dBas({ad,s,r},BOLUM.moto.ad),uy:uyariKart("moto")});
- if(a==="tumu")return g("Tüm videolar","tumu","mavi",markaYap("moto",MARKALIST.moto).concat("moto/atv"));
- if(a==="diger")return g("Diğer","digerm","gri",["moto/diger"],{kok:"moto",diger:1});if(a==="atv")return g("ATV’ler","atv","turuncu",["moto/atv"],{kok:"moto",diger:1});
- const k=MARKALIST.moto.find(x=>x[0]===a);if(!k)return NotFound();
- yListe({b:"moto",kok:"moto",konu:"moto",marka:k[1],yol:"moto/"+a,ad:k[1],ls:["moto/"+a],bas:mBas(k,BOLUM.moto.ad),uy:uyariKart("moto"),son:markaEk(k,"moto","moto","#/moto/diger")})}
+/* Uzun motosiklet listeleri tek sıra hâlinde değil, konu kutularıyla açılır */
+const motoKalan=x=>{const t=norm(x.ad);return !EVKONU.moto.some((k,i)=>konuRe("moto",i).test(t))};
+const motoMarka=ad=>yModelAd(ad,{kok:"moto",diger:1}).replace(/-\d+$/,"");
+function motoKonular(o,a){const V=YVERI.moto,l=ySira("moto",o.ls).map(i=>V.v[i]).filter(x=>!secTur||x.tur===secTur);
+ if(l.length<40)return false;
+ const K=EVKONU.moto,say=K.map((k,i)=>l.filter(x=>konuRe("moto",i).test(norm(x.ad))).length),kalan=l.filter(motoKalan).length;
+ let marka="";
+ if(a==="diger"||a==="atv"){const c=new Map();l.forEach(x=>{const m=motoMarka(x.ad);if(m&&!/^(Arazi|Kros|Cub|Spor|Elektrikli|Scooter|Motosiklet|Motor)/.test(m))c.set(m,(c.get(m)||0)+1)});
+  const s=[...c].filter(x=>x[1]>4).sort((x,y)=>alfa(x[0],y[0]));
+  if(s.length>1)marka=`<h2>${a==="atv"?"ATV Markaları":"Diğer Markalar"}</h2><div class="izgara">${s.map(([m,n])=>kutu(`#/moto/${a}/b-${encodeURIComponent(m)}`,"l-b-moto","gri",m,n)).join("")}</div>`}
+ app.innerHTML=`${o.bas}${o.uy||""}<div class="izgara">${kutu(`#/moto/${a}/tumu`,"tumu","mavi","Tümü",l.length)}</div><h2>Konular</h2><div class="izgara">${K.map((k,i)=>say[i]?kutu(`#/moto/${a}/k-${i}`,"l-mk-"+i,"gri",k[0],say[i]):"").join("")}${kalan?kutu(`#/moto/${a}/k-${K.length}`,"l-mk-"+K.length,"gri","Diğer Konular",kalan):""}</div>${marka}${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;
+ a11y(app);return true}
+function MotoSayfa(p){const [a,alt]=p;if(!a)return BolumAna("moto");if(a==="ara")return yAra("moto");if(a==="kayit")return Kayitlar("moto");
+ let o;const g=(ad,s,r,ls,ek)=>({b:"moto",konu:"moto",...ek,yol:"moto/"+a,ad,ls,bas:dBas({ad,s,r},BOLUM.moto.ad),uy:uyariKart("moto")});
+ if(a==="tumu")return yListe(g("Tüm videolar","tumu","mavi",markaYap("moto",MARKALIST.moto).concat("moto/atv")));
+ if(a==="diger")o=g("Diğer","digerm","gri",["moto/diger"],{kok:"moto",diger:1});else if(a==="atv")o=g("ATV’ler","atv","turuncu",["moto/atv"],{kok:"moto",diger:1});
+ else{const k=MARKALIST.moto.find(x=>x[0]===a);if(!k)return NotFound();
+  o={b:"moto",kok:"moto",konu:"moto",marka:k[1],yol:"moto/"+a,ad:k[1],ls:["moto/"+a],bas:mBas(k,BOLUM.moto.ad),uy:uyariKart("moto")};o.son=markaEk(k,"moto","moto","#/moto/diger")}
+ if(yBekle("moto",o.ad))return;
+ if(!alt){if(motoKonular(o,a))return;return yListe(o)}
+ if(alt==="tumu")return yListe({...o,yol:o.yol+"/tumu",son:""});
+ const bas=(ad,id="b-moto")=>dBas({ad,id,r:"gri"},o.ad),kon=/^k-(\d+)$/.exec(alt);
+ if(kon){const i=+kon[1],K=EVKONU.moto;if(i>K.length)return NotFound();const ad=i<K.length?K[i][0]:"Diğer Konular";
+  return yListe({...o,konu:"",yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad,"mk-"+i),suz:i<K.length?x=>konuRe("moto",i).test(norm(x.ad)):motoKalan})}
+ if(alt.startsWith("b-")){let ad;try{ad=decodeURIComponent(alt.slice(2))}catch(e){return NotFound()}
+  return yListe({...o,yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad),suz:x=>motoMarka(x.ad)===ad})}
+ NotFound()}
 /* ---------- arama ---------- */
 const YES={supompasi:"dalgıç pompa su motoru kuyu",kaynak:"elektrik kaynağı argon gazaltı",kisiselbakim:"fön saç kesme sakal tıraş",basincli:"oto yıkama karcher",fermuar:"çanta fermuar",akvaryum:"balık filtre",tv:"televizyon ekran",telefon:"cep telefonu akıllı telefon",dizustu:"laptop notebook",masaustu:"pc bilgisayar kasa",kettle:"su ısıtıcı ketıl",supurge:"elektrik süpürgesi",dikey:"şarjlı süpürge",kapipencere:"kapı pencere pvc sineklik kilit menteşe",tesisat:"musluk batarya sifon klozet boru petek kalorifer lavabo",elektrik:"priz anahtar sigorta kablo",gamer:"oyun konsol playstation xbox joystick klavye",hizar:"testere motorlu ağaç kesme",guvenlik:"alarm kamera kilit",uydu:"çanak anten receiver",capa:"çapa motoru",sofben:"termosifon su ısıtıcı",kompozitoyuncak:"maket model reçine",terstavan:"asma tavan alçıpan",airfryer:"yağsız fritöz",klima:"hava temizleyici nem"};
 let yQ={ev:"",moto:""};
