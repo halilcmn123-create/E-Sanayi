@@ -8,7 +8,7 @@ function logoDokun(){if(HERKESE)return;const s=Date.now();logoSay=s-logoT<1500?l
  try{localStorage.setItem("ar_gel",gelistirici()?"0":"1")}catch(e){}toast(gelistirici()?"Yedek Parça bölümü açıldı":"Yedek Parça bölümü gizlendi");render()}
 /* [anahtar, ad, simge, renk] */
 const PGRUP=[
-["hirdavat","Hırdavat","tool","turuncu",null],
+["hirdavat","Teknik Malzeme","tool","turuncu",null],
 ["beyaz","Beyaz Eşya","fridge","mavi",[["ankastre","Ankastre Fırın","cooker"],["aspirator","Aspiratör ve Davlumbaz","wind"],["bulasik","Bulaşık Makinesi","droplet"],["buzdolabi","Buzdolabı","fridge"],["camasir","Çamaşır Makinesi","wash-machine"],["kurutma","Çamaşır Kurutma Makinesi","wash-dry-1"],["dondurucu","Derin Dondurucu","snowflake"],["firin","Fırın","flame"],["mikrodalga","Mikrodalga Fırın","microwave"],["ocak","Ocak","tools-kitchen-2"]]],
 ["kucuk","Küçük Ev Aletleri","blender","mor",[["airfryer","Airfryer ve Fritöz","grill"],["supurge","Elektrikli Süpürge (Kablolu)","vacuum-cleaner"],["dikey","Dikey Süpürge","battery-charging"],["robotsupurge","Robot Süpürge","vacuum-cleaner"],["haliyikama","Halı Yıkama Makinesi","bucket-droplet"],["utu","Ütü","ironing-1"],["kahve","Kahve Makinesi","coffee"],["robot","Mutfak Robotu","blender"],["sackurutma","Saç Kurutma Makinesi","wind"],["bakim","Kişisel Bakım Cihazları","cut"]]],
 ["iklim","Klima ve Isıtma","air-conditioning","cam",[["klima","Klima","air-conditioning"],["kombi","Kombi","flame"],["sofben","Şofben ve Termosifon","temperature"],["isitici","Elektrikli Isıtıcı","sun-high"]]],
@@ -37,7 +37,7 @@ function ParcaSayfa(p){
  if(a==="hirdavat"||a==="elektronik"||a==="aletler"||a==="tesisat")return pParca(a,[],r,PAD[a]);
  pUrun(a,r)}
 function pAna(){app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>'+pListe(
- pSat(pYol("hirdavat"),pSim("tool","turuncu"),"Hırdavat","Vida, el aleti, elektrik, tesisat, boya ve daha fazlası")+[["araba","Araba","car","mavi"],["moto","Motosiklet ve ATV","motorbike","turuncu"],...PGRUP.filter(g=>g[0]!=="hirdavat")].sort((x,y)=>trS(x[1],y[1])).map(g=>pSat(pYol(g[0]),pSim(g[2],g[3]),g[1])).join(""))}
+ pSat(pYol("hirdavat"),pSim("tool","turuncu"),"Teknik Malzeme","Bağlantı elemanı, el aleti, elektrik, tesisat, rulman ve daha fazlası")+[["araba","Araba","car","mavi"],["moto","Motosiklet ve ATV","motorbike","turuncu"],...PGRUP.filter(g=>g[0]!=="hirdavat")].sort((x,y)=>trS(x[1],y[1])).map(g=>pSat(pYol(g[0]),pSim(g[2],g[3]),g[1])).join(""))}
 /* Cihaz: marka → model → parça */
 const DIGER_MARKA={camasir:"camasir",bulasik:"bulasik",buzdolabi:"buzdolabi",kurutma:"kurutma",ankastre:"ankastre",aspirator:"aspirator",dondurucu:"dondurucu",firin:"firin",mikrodalga:"mikrodalga",ocak:"ocak",klima:"klima",kombi:"kombi",sofben:"sofben",isitici:"isitici",supurge:"supurge",dikey:"dikey",robotsupurge:"robotsupurge",haliyikama:"haliyikama",utu:"utu",kahve:"kahve",airfryer:"airfryer",robot:"robot",sackurutma:"",bakim:"",tv:"",telefon:""};
 function pMarkalar(c){const l=new Set(Object.keys(PMODEL[c]||{}));(ALTM[DIGER_MARKA[c]]||[]).forEach(m=>l.add(m));
@@ -64,17 +64,22 @@ function pParca(c,on,r,yol){let d=PARCA[c]||[];const ad=[];
  if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(c==="hirdavat"?hKutu(ad):"")+pListe(d.map(e=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),pSim((c==="hirdavat"&&HSIM[ad[0]||n])||(PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1]),n,alt)}).join(""),c==="hirdavat"?"":"Parça ara");return}
  if(!ad.length){app.innerHTML=pBas(bas,ust)+`<div class="empty">Bu başlığın parça listesi henüz hazır değil.</div>`;return}
  pIlan(c,on,ad,yol)}
-/* Hırdavat araması: bulunulan dalın altındaki her düzeyde arar ("m8 30", "küresel vana 1/2") */
+/* Teknik Malzeme araması: bulunulan dalın altındaki her düzeyde arar ("m8 30", "küresel vana 1/2") */
 let HDAL=[];
-const hKutu=ad=>{HDAL=ad;return '<div class="search"><input type="search" placeholder="Burada ara (örnek: m8 imbus)" aria-label="Hırdavatta ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div>'};
-function hAra(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc"),liste=kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
+const hKutu=ad=>{HDAL=ad;return '<div class="search"><input type="search" placeholder="Burada ara (örnek: m8 imbus a2)" aria-label="Teknik malzemede ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div>'};
+let HZAMAN=0;
+function hAra(q){clearTimeout(HZAMAN);HZAMAN=setTimeout(()=>hBul(q),180)}
+/* Kelimelerin hepsi yolun herhangi bir yerinde geçmeli; uyan en üst düzey gösterilir. Sonuçlar A–Z. */
+function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc");if(!kutu)return;const liste=kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
  liste.hidden=!!k.length;kutu.hidden=!k.length;if(!k.length){kutu.innerHTML="";return}
  let d=PARCA.hirdavat;for(const x of HDAL)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];
- const s=[];let n=0;const gez=(l,yol)=>{for(const e of l){const ad=Array.isArray(e)?e[0]:e,y=[...yol,ad],m=norm(y.join(" "));
-  if(k.every(w=>m.includes(w))){n++;if(s.length<60)s.push(pSat(pYol("hirdavat",...HDAL,...y),pSim("tool","turuncu"),ad,[...HDAL,...yol].join(" › ")))}
-  else if(Array.isArray(e))gez(e[1],y)}};gez(d,[]);
- kutu.innerHTML=s.join("")+(n?n>60?`<div class="empty">${n} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
-const HSIM={"Bağlantı Elemanları (vida, cıvata, dübel)":"bolt","El Aletleri":"hammer","Elektrikli ve Akülü Aletler":"plug-connected","Matkap Uçları ve Diskler":"disc","Elektrik Malzemeleri":"bulb","Su Tesisatı":"droplet","Isıtma, Doğalgaz ve Havalandırma":"flame","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon, Bant ve Yağ":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya Hırdavatı":"door","Halat, Zincir ve Yay":"settings-cog","Rulman, Keçe, O-ring ve Kayış":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Merdiven, Teker ve Depolama":"stairs"};
+ const s=[],bellek=new Map(),kucult=a=>{let v=bellek.get(a);if(v===undefined)bellek.set(a,v=norm(a));return v};
+ /* kalan: yolda henüz geçmemiş kelimeler */
+ const gez=(l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!m.includes(w));
+  if(!r.length)s.push([ad,[...yol,ad]]);else if(Array.isArray(e))gez(e[1],[...yol,ad],r)}};gez(d,[],k);
+ s.sort((a,b)=>alfa(a[1].join(" "),b[1].join(" ")));
+ kutu.innerHTML=s.slice(0,60).map(([ad,y])=>pSat(pYol("hirdavat",...HDAL,...y),pSim("tool","turuncu"),ad,[...HDAL,...y.slice(0,-1)].join(" › "))).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
+const HSIM={"Bağlantı Elemanları":"bolt","El Aletleri":"hammer","Ölçme ve Kontrol Aletleri":"ruler-2","Elektrikli ve Akülü Aletler":"plug-connected","Kesici Takımlar":"disc","Aşındırıcılar":"disc","Kaynak ve Lehim":"flame","Elektrik Tesisatı":"plug-connected","Pano ve Şalt Malzemeleri":"cpu","Aydınlatma":"bulb","Sıhhi Tesisat":"droplet","Isıtma, Gaz ve İklimlendirme":"air-conditioning","Pompa ve Motor":"engine","Pnömatik ve Hidrolik":"pipeline","Rulman ve Güç Aktarımı":"settings-cog","Sızdırmazlık Elemanları":"droplet-half","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon ve Kimyasal":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya":"door","Kaldırma ve Bağlama":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Depolama, Merdiven ve Taşıma":"stairs"};
 /* İlan sayfası: filtre ve sıralama hazır; satıcılar açılmadığı için ilan yok */
 function pIlan(c,on,ad,yol){const v=c==="araba"||c==="moto"?c==="moto"?"#/moto":"#/araba":PGRUP.some(g=>(g[4]||[]).some(x=>x[0]===c))?`#/ev/${c}`:"#/ev";
  app.innerHTML=pBas(ad[ad.length-1],[yol,...ad.slice(0,-1)].join(", "))+`<div class="fsatir"><button class="fbtn2" onclick="AR.pPencere('Filtrele')">Filtrele</button><button class="fbtn2" onclick="AR.pPencere('Sırala')">Sırala</button></div>
