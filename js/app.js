@@ -894,7 +894,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="119";
+const SURUM="120";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1197,7 +1197,11 @@ const NGUN=31*864e5;
 const NLIST=typeof NEWS==="object"&&Array.isArray(NEWS)?NEWS.filter(n=>n&&n.r&&n.u&&/^https:\/\//.test(n.u)&&NKAT[n.k]&&n.d&&Date.now()-Date.parse(n.d)<=NGUN&&Date.parse(n.d)<=Date.now()+864e5&&!(n.son&&Date.now()>Date.parse(n.son)+864e5)).map(n=>({...n,t:n.g||n.d.split("-").reverse().join(".")})).sort((x,y)=>Date.parse(y.d)-Date.parse(x.d)):[];
 /* Haber resmi kaynak sayfanın kapak resmidir (r); yoksa ya da açılmazsa çizilmiş simge görünür */
 const NIMG={haber:'<path d="M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-2 0M7 9h7M7 13h7"/>',kampanya:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',ev:'<path d="M5 15l1.5-5h11L19 15v3H5z"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M12 4v3M10 5.5h4"/>',sanayi:'<path d="M3 20V10l5 3V10l5 3V8l5-4v16z"/><path d="M3 20h18"/>',ariza:'<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/>'};
-function nsvg(k,big,r){return `<div class="${big?"nimg":"nth"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg>${r&&/^https:\/\//.test(r)?`<img src="${esc(r)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(navigator.onLine){const c=this.closest('.ncard');c&&c.remove()}else this.remove()">`:""}</div>`}
+function nsvg(k,big,r){return `<div class="${big?"nimg":"nth"}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${NIMG[k]||""}</svg>${r&&/^https:\/\//.test(r)?`<img src="${esc(r)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="nSil(this)">`:""}</div>`}
+/* Resmi açılmayan haber gösterilmez; boşalan başlık ve nokta da kaldırılır */
+function nSil(im){if(!navigator.onLine){im.remove();return}const c=im.closest(".ncard");if(!c)return;const p=c.parentElement;
+ if(p.classList.contains("nslide")){p.remove();const d=$("#ndots");d&&d.lastElementChild&&d.lastElementChild.remove()}
+ else{c.remove();if(p.classList.contains("vlist")&&!p.children.length){p.previousElementSibling&&p.previousElementSibling.remove();p.remove()}}}
 function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1,n.r):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(nAd(n))} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0,n.r)}</a>`}
 function News(bol){const B=NBOL[bol]||NBOL.araba,L=NLIST.filter(n=>(n.bol||"araba")===(NBOL[bol]?bol:"araba")),g=k=>L.filter(n=>n.k===k);
  setTimeout(nAuto,0);
