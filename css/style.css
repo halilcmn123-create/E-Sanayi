@@ -457,3 +457,27 @@ body:not([data-bolum=parca]) .vlist .vt{padding:10px 12px 12px}
 body:not([data-bolum=parca]) .vlist .vsure{font-size:12px;right:8px;bottom:8px;padding:3px 6px}
 body:not([data-bolum=parca]) .vlist .vph{font-size:34px}
 @media(min-width:700px){body:not([data-bolum=parca]) .vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Fotoğraflı kategori kutuları */
+.izgara.fotolu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px;background:none;border:0;border-radius:0!important;box-shadow:none;overflow:visible}
+.izgara.fotolu .kutu.foto{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:0;margin:0;border:0;background:none;box-shadow:none;min-height:0;text-align:left}
+.izgara.fotolu .kutu.foto:after{content:none}
+.izgara.fotolu .foto .ks{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#e5e5e5}
+.izgara.fotolu .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.izgara.fotolu .foto .ka{font-size:14px;font-weight:500;line-height:1.3;text-align:left}
+.izgara.fotolu .foto small,.izgara .badge,.grid .brand .badge,header.top .badge,header.top .ks,header.top .kus{display:none!important}
+/* Filtre */
+.yfil{margin:0 0 8px}
+.yfil summary{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:500;list-style:none}
+.yfil summary::-webkit-details-marker{display:none}
+.yfil summary:after{content:"▾";margin-left:auto;color:#606060}
+.yfil[open] summary:after{content:"▴"}
+.yfil summary span{font-weight:400;color:#606060;font-size:14px}
+.yfil .ysira{margin-bottom:6px}
+/* Sade başlık ve uyarı */
+.top .b-ic{display:none}
+body:not([data-bolum=parca]) .uyari{background:none;border:0;padding:0;font-weight:400;font-size:13px;color:#606060}
+/* Telefonda video listesi kenardan kenara */
+@media(max-width:699px){body:not([data-bolum=parca]) .vlist .vcard{border:0;border-radius:0;box-shadow:none;margin:0 -16px;background:none}
+body:not([data-bolum=parca]) .vlist .vt{padding:10px 16px 6px}}
+.izgara.tek{margin-top:10px}
