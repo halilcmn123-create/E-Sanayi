@@ -295,10 +295,12 @@ function EvSayfa(p){const [a,m]=p;if(!a)return BolumAna("ev");if(a==="ara")retur
   if(/^k-\d+$/.test(m)){const i=+m.slice(2),K=(EVKONU[a]||[])[i];if(!K)return NotFound();return yListe({b:"ev",kok:"urun",yol:`ev/${a}/${m}`,ad:K[0],ls:[a],suz:x=>konuRe(a,i).test(norm(x.ad)),bas:dBas({...d,ad:K[0]},d.ad),uy:uyariKart(a)})}
   if(m==="tumu")return yListe({b:"ev",kok:"urun",konu:a,yol:`ev/${a}/tumu`,ad:d.ad,ls:[a],bas:dBas({...d,ad:"Tümü"},d.ad),uy:uyariKart(a)});
   const mk=(ALTM[a]||[]).find(k=>m==="m-"+altSlug(k));
-  if(mk||m==="m-diger"){const ad=mk||"Diğer";return yListe({b:"ev",kok:"urun",yol:`ev/${a}/${m}`,ad,ls:[a],suz:x=>mk?altUyar(x,mk):!ALTM[a].some(k=>altUyar(x,k)),bas:dBas({...d,ad},d.ad),uy:uyariKart(a)})}}
+  if(mk||m==="m-diger"){const ad=mk||"Diğer",o={b:"ev",kok:"urun",yol:`ev/${a}/${m}`,ad,ls:[a],suz:x=>mk?altUyar(x,mk):!ALTM[a].some(k=>altUyar(x,k)),bas:dBas({...d,ad},d.ad),uy:uyariKart(a)};return evGrup(o,a,p[2],t=>dBas({...d,ad:t},`${d.ad} · ${ad}`))}}
  if(m==="tumu"&&d.c)return g(yapraklari(d),"Tümü");
  if(m==="genel"&&d.g)return g([d.g[0]],GENELLISTE[d.g[0]][1]);
- if(d.c==="m"){if(m==="diger")return g([`${a}/diger`],"Diğer",undefined,{kok:a,diger:1});const k=MARKALIST[a].find(x=>x[0]===m);if(k)return yListe({b:"ev",kok:a,marka:k[1],yol:`ev/${a}/${m}`,ad:k[1],ls:[`${a}/${m}`],bas:mBas(k,d.ad),uy:uyariKart(a),son:markaEk(k,a,"ev",`#/ev/${a}/diger`)})}
+ if(d.c==="m"){const alt=p[2],k=m==="diger"?null:MARKALIST[a].find(x=>x[0]===m);if(m!=="diger"&&!k)return NotFound();
+  const ad=k?k[1]:"Diğer",o={b:"ev",kok:a,yol:`ev/${a}/${m}`,ad,ls:[`${a}/${m}`],uy:uyariKart(a),...(k?{marka:ad,bas:mBas(k,d.ad),son:markaEk(k,a,"ev",`#/ev/${a}/diger`)}:{diger:1,bas:dBas({...d,ad},d.ad)})};
+  return evGrup(o,a,alt,t=>dBas({...d,ad:t},ad==="Diğer"?d.ad:`${d.ad} · ${ad}`))}
  NotFound()}
 const mBas=(k,ust)=>`<header class="top">${backBtn}<div class="badge" aria-hidden="true" style="background:${mrenk(k[0])};width:42px;height:42px;font-size:14px;margin:0">${esc(mkisa(k[1]))}</div><div><div class="sub">${esc(ust)}</div><h1 class="orta">${esc(k[1])}</h1></div></header>`;
 /* Az videosu olan marka: aynı üretici grubunun markaları, markanın öbür videoları ve her markada işe yarayanlar */
@@ -314,17 +316,29 @@ function markaEk(k,kok,b,h){if(k[2][0]>=8||!YVERI[b])return "";const V=YVERI[b],
  if(D.length>3)o+=`<h2>${al?"El aletleri için genel videolar":`Her marka ${esc(kok==="tv"?"TV":ad.toLocaleLowerCase("tr"))} için işe yarayanlar`}</h2><div class="vlist">${D.slice(0,8).map(x=>yKart(x,listeYol(dl.includes(x.l[0])?x.l[0]:dl[0]),"")).join("")}</div><a class="btn ghost" style="margin-top:10px" href="${al?"#/ev/elaletleri/tumu":h}">${al?"El aletleri listesinin":"Diğer listesinin"} hepsi (${bin(T.length)})</a>`;
  return o}
 /* Uzun motosiklet listeleri tek sıra hâlinde değil, konu kutularıyla açılır */
-const motoKalan=x=>{const t=norm(x.ad);return !EVKONU.moto.some((k,i)=>konuRe("moto",i).test(t))};
 const motoMarka=ad=>yModelAd(ad,{kok:"moto",diger:1}).replace(/-\d+$/,"");
 function motoKonular(o,a){const V=YVERI.moto,l=ySira("moto",o.ls).map(i=>V.v[i]).filter(x=>!secTur||x.tur===secTur);
- if(l.length<40)return false;
- const K=EVKONU.moto,say=K.map((k,i)=>l.filter(x=>konuRe("moto",i).test(norm(x.ad))).length),kalan=l.filter(motoKalan).length;
  let marka="";
  if(a==="diger"||a==="atv"){const c=new Map();l.forEach(x=>{const m=motoMarka(x.ad);if(m&&!/^(Arazi|Kros|Cub|Spor|Elektrikli|Scooter|Motosiklet|Motor)/.test(m))c.set(m,(c.get(m)||0)+1)});
   const s=[...c].filter(x=>x[1]>4).sort((x,y)=>alfa(x[0],y[0]));
   if(s.length>1)marka=`<h2>${a==="atv"?"ATV Markaları":"Diğer Markalar"}</h2><div class="izgara">${s.map(([m,n])=>msatir(`#/moto/${a}/b-${encodeURIComponent(m)}`,m.toLowerCase(),m,n)).join("")}</div>`}
- app.innerHTML=`${o.bas}${o.uy||""}<div class="izgara">${kutu(`#/moto/${a}/tumu`,"tumu","mavi","Tümü",l.length)}</div><h2>Konular</h2><div class="izgara">${K.map((k,i)=>say[i]?kutu(`#/moto/${a}/k-${i}`,"l-mk-"+i,"gri",k[0],say[i]):"").join("")}${kalan?kutu(`#/moto/${a}/k-${K.length}`,"l-mk-"+K.length,"gri","Diğer Konular",kalan):""}</div>${marka}${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;
+ return grupSayfa(o,"moto",`#/moto/${a}`,l,marka)}
+/* Uzun video listesi: Tümü, konu kutuları ve kalanlar için "Diğer Konular" */
+const konuKalan=a=>x=>{const t=norm(x.ad);return !EVKONU[a].some((k,i)=>konuRe(a,i).test(t))};
+const konuSim=(a,i)=>a==="moto"?["l-mk-"+i,"gri"]:["anahtar","turuncu"];
+function grupSayfa(o,ka,href,l,ek=""){const K=EVKONU[ka];if(!K||l.length<40)return false;
+ const say=K.map((k,i)=>l.filter(x=>konuRe(ka,i).test(norm(x.ad))).length),kalan=l.filter(konuKalan(ka)).length;
+ const kt=(i,ad,n)=>kutu(`${href}/k-${i}`,...konuSim(ka,i),ad,n);
+ app.innerHTML=`${o.bas}${o.uy||""}<div class="izgara">${kutu(`${href}/tumu`,"tumu","mavi","Tümü",l.length)}</div><h2>Konular</h2><div class="izgara">${K.map((k,i)=>say[i]?kt(i,k[0],say[i]):"").join("")}${kalan?kt(K.length,"Diğer Konular",kalan):""}</div>${ek}${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;
  a11y(app);return true}
+/* Ev listeleri (marka, "Diğer"): aynı konu düzeni; alt adres /tumu ya da /k-<sıra> */
+function evGrup(o,ka,alt,basK){if(yBekle("ev",o.ad))return;const K=EVKONU[ka];
+ if(!alt){const V=YVERI.ev,l=ySira("ev",o.ls).map(i=>V.v[i]).filter(x=>(!secTur||x.tur===secTur)&&(!o.suz||o.suz(x)));
+  if(grupSayfa(o,ka,"#/"+o.yol,l))return;return yListe(o)}
+ if(alt==="tumu")return yListe({...o,yol:o.yol+"/tumu",son:""});
+ const n=/^k-(\d+)$/.exec(alt);if(!n||!K||+n[1]>K.length)return NotFound();
+ const i=+n[1],ad=i<K.length?K[i][0]:"Diğer Konular",kalan=konuKalan(ka),onceki=o.suz;
+ return yListe({...o,konu:"",yol:`${o.yol}/${alt}`,ad,son:"",bas:basK(ad),suz:x=>(!onceki||onceki(x))&&(i<K.length?konuRe(ka,i).test(norm(x.ad)):kalan(x))})}
 function MotoSayfa(p){const [a,alt]=p;if(!a)return BolumAna("moto");if(a==="ara")return yAra("moto");if(a==="kayit")return Kayitlar("moto");
  let o;const g=(ad,s,r,ls,ek)=>({b:"moto",konu:"moto",...ek,yol:"moto/"+a,ad,ls,bas:dBas({ad,s,r},BOLUM.moto.ad),uy:uyariKart("moto")});
  if(a==="tumu")return yListe(g("Tüm videolar","tumu","mavi",markaYap("moto",MARKALIST.moto).concat("moto/atv")));
@@ -336,7 +350,7 @@ function MotoSayfa(p){const [a,alt]=p;if(!a)return BolumAna("moto");if(a==="ara"
  if(alt==="tumu")return yListe({...o,yol:o.yol+"/tumu",son:""});
  const bas=(ad,id="b-moto")=>dBas({ad,id,r:"gri"},o.ad),kon=/^k-(\d+)$/.exec(alt);
  if(kon){const i=+kon[1],K=EVKONU.moto;if(i>K.length)return NotFound();const ad=i<K.length?K[i][0]:"Diğer Konular";
-  return yListe({...o,konu:"",yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad,"mk-"+i),suz:i<K.length?x=>konuRe("moto",i).test(norm(x.ad)):motoKalan})}
+  return yListe({...o,konu:"",yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad,"mk-"+i),suz:i<K.length?x=>konuRe("moto",i).test(norm(x.ad)):konuKalan("moto")})}
  if(alt.startsWith("b-")){let ad;try{ad=decodeURIComponent(alt.slice(2))}catch(e){return NotFound()}
   return yListe({...o,yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad),suz:x=>motoMarka(x.ad)===ad})}
  NotFound()}
