@@ -544,3 +544,5 @@ svg.lg{stroke:none!important}
 .furun .fa{font-size:14px;line-height:1.3;flex:1}.furun b{font-size:16px}
 .fm{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px}
 .f-a{background:#00798a}.f-b{background:#c4101c}.f-s{background:#1d3f8f}
+/* Marka satırı: solda harf logosu, sağda ad */
+.mlogo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
