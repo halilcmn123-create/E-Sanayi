@@ -552,3 +552,4 @@ svg.lg{stroke:none!important}
 .furun-pen .fr img{max-width:100%;max-height:100%}
 .furun-pen h2{margin:8px 0 4px}.furun-pen .fp{font-size:26px;font-weight:700;margin:4px 0}
 .furun-pen .btn{display:block;width:100%;box-sizing:border-box;margin-top:10px;text-decoration:none}
+.cipt:disabled{opacity:.45;cursor:default}
