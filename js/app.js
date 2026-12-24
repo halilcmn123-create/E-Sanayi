@@ -898,7 +898,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="143";
+const SURUM="144";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1202,7 +1202,15 @@ Promise.all([getJ("data/catalog.json").catch(()=>null),getJ("data/nhtsa-map.json
  hazir=true;migrate();
  /* İlk girişte araç ekleme ekranı; bir kez araç eklendikten sonra bir daha çıkmaz */
  render()});
-if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+if("serviceWorker" in navigator&&!ANDROID_APP&&(location.protocol==="https:"||location.hostname==="localhost")){const sw=navigator.serviceWorker;let kurulu=!!sw.controller,dokundu=false;
+ for(const o of ["pointerdown","keydown"])addEventListener(o,()=>{dokundu=true},{capture:true,passive:true});
+ /* Yeni sürüm inince: henüz bir yere dokunulmadıysa sayfa kendisi yenilenir; kullanım sürüyorsa bölmemek için düğme çıkar */
+ sw.addEventListener("controllerchange",()=>{if(!kurulu){kurulu=true;return}
+  if(!dokundu)return location.reload();
+  if($("#yenile"))return;const b=document.createElement("button");b.id="yenile";b.type="button";b.textContent="Yeni sürüm hazır · Yenilemek için dokunun";b.onclick=()=>location.reload();document.body.appendChild(b)});
+ sw.register("sw.js",{updateViaCache:"none"}).then(r=>{
+  /* Arkada açık kalan uygulama öne gelince yeniden bakılır */
+  addEventListener("visibilitychange",()=>{if(!document.hidden){dokundu=false;r.update().catch(()=>{})}})}).catch(()=>{})}
 
 /* Haberler: js/haberler.js içindeki NEWS listesinden okunur */
 const NKAT={ev:"Elektrikli araç",sanayi:"Sanayi",ariza:"Arıza ve geri çağırma",kampanya:"Sıfır araç indirim ve kampanyaları",haber:"Haberler"};
