@@ -290,7 +290,7 @@ function badge(b,size){const st=size?`width:${size}px;height:${size}px;font-size
 const money=n=>"₺".repeat(n||1);
 const backBtn=`<button class="back" onclick="AR.back()" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
 const chev=`<span class="chev" aria-hidden="true">›</span>`;
-const ico={star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',car:'<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',code:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',light:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',engine:'<path d="M4 10h3l2-3h6v3h3l2 2v5h-2v-2h-2v3H8l-2-3H4z"/>'};
+const ico={star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',news:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',kesfet:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5 5"/>',listara:'<path d="M3 6h18M3 12h6M3 18h6"/><circle cx="15.5" cy="15" r="3.8"/><path d="M18.5 18l2.5 2.5"/>',car:'<path d="M5 16l1.5-5a2 2 0 0 1 2-1.5h7a2 2 0 0 1 2 1.5L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/>',tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',code:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h7"/>',light:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.2v.1"/>',wand:'<path d="M4 20L16 8M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM19 11l.6 1.4L21 13l-1.4.6L19 15l-.6-1.4L17 13l1.4-.6z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',engine:'<path d="M4 10h3l2-3h6v3h3l2 2v5h-2v-2h-2v3H8l-2-3H4z"/>'};
 const svg=n=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ico[n]}</svg>`;
 const isStandalone=()=>ANDROID_APP||PREVIEW||matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -897,7 +897,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="133";
+const SURUM="134";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
@@ -1141,10 +1141,10 @@ function a11y(root){root.querySelectorAll(".row[onclick],.issue,.brand,.tile,.ga
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")return closeModal();
  if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
-const MENU={araba:[["#/araba","tumu","Markalar"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"],["#/haberler","news","Keşfet"]],
- ev:[["#/ev","tumu","Kategoriler"],["#/garaj","car","Garajım"],["#/ev/ara","search","Ara"],["#/ev/kayit","kayit","Kaydettiklerim"],["#/haberler/ev","news","Keşfet"]],
- moto:[["#/moto","tumu","Markalar"],["#/moto/ara","search","Ara"],["#/moto/kayit","kayit","Kaydettiklerim"],["#/haberler/moto","news","Keşfet"]],
- parca:[["#/parca","tumu","Parçalar"],["#/haberler/parca","news","Keşfet"]]};
+const MENU={araba:[["#/araba","tumu","Markalar"],["#/garaj","car","Garajım"],["#/araclar","tool","Araçlar"],["#/haberler","kesfet","Keşfet"]],
+ ev:[["#/ev","tumu","Kategoriler"],["#/garaj","car","Garajım"],["#/ev/ara","listara","Ara"],["#/ev/kayit","kayit","Kaydettiklerim"],["#/haberler/ev","kesfet","Keşfet"]],
+ moto:[["#/moto","tumu","Markalar"],["#/moto/ara","listara","Ara"],["#/moto/kayit","kayit","Kaydettiklerim"],["#/haberler/moto","kesfet","Keşfet"]],
+ parca:[["#/parca","tumu","Parçalar"],["#/haberler/parca","kesfet","Keşfet"]]};
 function tabs(b,cur){const n=$("#tabs"),T=MENU[b];n.style.display=T?"":"none";n.innerHTML=T?`<div>${T.map(([h,i,t])=>`<a href="${h}" class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ico[i]?svg(i):ikn(i,22)}${t}</a>`).join("")}</div>`:""}
 const dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
 /* Uygulamanın her yerinde aynı sıra: A–Z, sayılar büyüklüğüne göre ("1/2" < "3/4" < "1"). "Tümü" ve "Diğer" gibi başlıklar ayrıca yerleştirilir. */
