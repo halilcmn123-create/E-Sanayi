@@ -13,7 +13,7 @@ const YTUR=["Hepsi","Tamir ve bakım","Kurulum","Kutu açılışı","Yapım","Ta
 /* Menü yazılarında her kelime büyük harfle başlar ("ve" hariç). Rakamlı ya da içinde büyük harf olan adlara (i20, iPhone, dCi) dokunulmaz. */
 const BASLIK="h1,h2,h3,.ka,.brand>span,.chip,.cipt,.tabs a,.tabs button,.dk>b,.ust-sim";
 const basYap=t=>t.replace(/(^|[\s(\/\-–])([a-zçğıöşü][a-zçğıöşü’']*)(?=$|[\s),.:\/?!\-–])/g,(m,o,k)=>k==="ve"||k==="km"||o==="-"&&k.length<3?m:o+k[0].toLocaleUpperCase("tr")+k.slice(1));
-function basliklar(){document.querySelectorAll(BASLIK).forEach(e=>e.childNodes.forEach(c=>{if(c.nodeType===3){const y=basYap(c.data);if(y!==c.data)c.data=y}}))}
+function basliklar(){if(location.hash.startsWith("#/parca/hirdavat"))return;document.querySelectorAll(BASLIK).forEach(e=>e.childNodes.forEach(c=>{if(c.nodeType===3){const y=basYap(c.data);if(y!==c.data)c.data=y}}))}
 if(typeof MutationObserver!=="undefined")new MutationObserver(basliklar).observe(document.body,{childList:true,subtree:true});
 const ikn=(n,s=24)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IKON[SIMGE[n]||n]||""}</svg>`;
 const bin=n=>(+n||0).toLocaleString("tr-TR");
