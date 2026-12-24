@@ -898,7 +898,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="148";
+const SURUM="149";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -993,6 +993,7 @@ const AR={go,toast,
  yAraCok(b){yAn+=YSAYFA*2;const y=window.scrollY;yAraYaz(b);window.scrollTo(0,y)},
  yAraGit(b,ad){if(b!=="ev"&&b!=="moto")return;yQ[b]=ad;yAn=YSAYFA;AR.go(`#/${b}/ara`)},
  yTekrar(){render()},
+ fSec(m){fSec=m;render();},
  mAra(v){const n=norm(v).trim();document.querySelectorAll("#mizg .kutu").forEach(k=>{k.hidden=!!n&&!norm(k.querySelector(".ka").textContent).includes(n)})},
  kaydet(k,yenile){const l=kayitlar(),i=l.findIndex(x=>x.k===k);if(i>=0)l.splice(i,1);else{const x=kayitVeri(k);if(!x)return;l.unshift({...x,t:Date.now()})}
   if(!save("kayit",l))return;toast(i>=0?"Kayıtlardan çıkarıldı":"Kaydettiklerim’e eklendi");if(yenile)return AR.kayF(kayB||"hepsi");
@@ -1227,16 +1228,18 @@ function nSil(im){if(!navigator.onLine){im.remove();return}const c=im.closest(".
  if(p.classList.contains("nslide")){p.remove();const d=$("#ndots");d&&d.lastElementChild&&d.lastElementChild.remove()}
  else{c.remove();if(p.classList.contains("vlist")&&!p.children.length){p.previousElementSibling&&p.previousElementSibling.remove();p.remove()}}}
 function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1,n.r):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(nAd(n))} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0,n.r)}</a>`}
-function News(bol){const B=NBOL[bol]||NBOL.araba,L=NLIST.filter(n=>(n.bol||"araba")===(NBOL[bol]?bol:"araba")),g=k=>L.filter(n=>n.k===k);
+function News(bol){if(bol==="firsat")return Firsatlar();
+ const B=NBOL[bol]||NBOL.araba,L=NLIST.filter(n=>(n.bol||"araba")===(NBOL[bol]?bol:"araba")),g=k=>L.filter(n=>n.k===k);
  setTimeout(()=>kesfetVideo(bol),0);
  /* Garajında eşya olan kullanıcı yalnızca kendi eşyalarıyla ilgili videoları ve haberleri görür */
  if(!tumHaber&&(read("garaj",[]).length||esyalar().length)){app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Keşfet</h1></header>
+  ${firsatKart(bol)}
   <div id="kvid"><div class="empty">Yükleniyor…</div></div>
   <button class="btn ghost" style="margin-top:14px" onclick="AR.tumHaber()">Bütün haberleri göster</button>`;return}
  setTimeout(nAuto,0);
  const one=L;
  app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Keşfet</h1></header>
- <div id="kvid"></div>
+ ${firsatKart(bol)}<div id="kvid"></div>
  <h2>Haberler</h2>
  <p class="sub">${B.alt} Son 1 ay.</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}

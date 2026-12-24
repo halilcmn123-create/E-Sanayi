@@ -533,3 +533,14 @@ svg.lg{stroke:none!important}
 .tabs a:not(.on) svg.lg{opacity:.82}
 .satir .ks svg.lg,.kutu .ks svg.lg,header.top .ks svg.lg{width:32px;height:32px}
 .tile .ic svg.lg{width:34px;height:34px}
+/* Market fırsatları */
+.fkart{display:flex;flex-direction:column;gap:10px;background:var(--card,#fff);border:1px solid var(--line,#e4e4e4);border-radius:14px;padding:12px;margin:0 0 14px;color:inherit;text-decoration:none}
+.fbas b{display:block;font-size:17px}.fbas small{color:var(--muted,#666)}
+.fon{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fon span,.furun .fr{background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;aspect-ratio:1;overflow:hidden}
+.fon img,.furun .fr img{width:100%;height:100%;object-fit:contain}
+.furun{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.furun a{display:flex;flex-direction:column;gap:5px;background:var(--card,#fff);border:1px solid var(--line,#e4e4e4);border-radius:14px;padding:8px;color:inherit;text-decoration:none;min-width:0}
+.furun .fa{font-size:14px;line-height:1.3;flex:1}.furun b{font-size:16px}
+.fm{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;border-radius:6px;padding:2px 7px}
+.f-a{background:#00798a}.f-b{background:#c4101c}.f-s{background:#1d3f8f}
