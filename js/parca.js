@@ -17,7 +17,7 @@ const PGRUP=[
 ["aletler","El Aletleri Yedek Parçaları","tool","turuncu",null],["tesisat","Tesisat Malzemeleri","pipeline","cam",null]];
 const PAD={araba:"Araba",moto:"Motosiklet ve ATV"};PGRUP.forEach(g=>{PAD[g[0]]=g[1];(g[4]||[]).forEach(c=>PAD[c[0]]=c[1])});
 const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSIM[c[0]]=[c[2],g[3]])});
-const trS=(a,b)=>a.localeCompare(b,"tr",{numeric:true});
+const trS=(a,b)=>alfa(a,b);
 const pYol=(...a)=>"#/parca/"+a.map(encodeURIComponent).join("/");
 const pRozet=ad=>`<span class="badge" aria-hidden="true" style="background:${mrenk(ad)}">${esc(mkisa(ad))}</span>`;
 const pSat=(href,sol,ad,alt)=>`<a class="satir" href="${href}">${sol}<span class="s-ad">${esc(ad)}${alt?`<small>${esc(alt)}</small>`:""}</span>${chev}</a>`;
@@ -37,7 +37,7 @@ function ParcaSayfa(p){
  if(a==="hirdavat"||a==="elektronik"||a==="aletler"||a==="tesisat")return pParca(a,[],r,PAD[a]);
  pUrun(a,r)}
 function pAna(){app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>'+pListe(
- pSat(pYol("hirdavat"),pSim("tool","turuncu"),"Hırdavat","Vida, el aleti, elektrik, tesisat, boya ve daha fazlası")+pSat(pYol("araba"),pSim("car","mavi"),"Araba")+pSat(pYol("moto"),pSim("motorbike","turuncu"),"Motosiklet ve ATV")+PGRUP.filter(g=>g[0]!=="hirdavat").map(g=>pSat(pYol(g[0]),pSim(g[2],g[3]),g[1])).join(""))}
+ pSat(pYol("hirdavat"),pSim("tool","turuncu"),"Hırdavat","Vida, el aleti, elektrik, tesisat, boya ve daha fazlası")+[["araba","Araba","car","mavi"],["moto","Motosiklet ve ATV","motorbike","turuncu"],...PGRUP.filter(g=>g[0]!=="hirdavat")].sort((x,y)=>trS(x[1],y[1])).map(g=>pSat(pYol(g[0]),pSim(g[2],g[3]),g[1])).join(""))}
 /* Cihaz: marka → model → parça */
 const DIGER_MARKA={camasir:"camasir",bulasik:"bulasik",buzdolabi:"buzdolabi",kurutma:"kurutma",ankastre:"ankastre",aspirator:"aspirator",dondurucu:"dondurucu",firin:"firin",mikrodalga:"mikrodalga",ocak:"ocak",klima:"klima",kombi:"kombi",sofben:"sofben",isitici:"isitici",supurge:"supurge",dikey:"dikey",robotsupurge:"robotsupurge",haliyikama:"haliyikama",utu:"utu",kahve:"kahve",airfryer:"airfryer",robot:"robot",sackurutma:"",bakim:"",tv:"",telefon:""};
 function pMarkalar(c){const l=new Set(Object.keys(PMODEL[c]||{}));(ALTM[DIGER_MARKA[c]]||[]).forEach(m=>l.add(m));
@@ -60,7 +60,7 @@ function pUrun(c,[marka,model,...r]){const ust=PAD[c];
 function pParca(c,on,r,yol){let d=PARCA[c]||[];const ad=[];
  for(const x of r){const n=(d||[]).find(e=>(Array.isArray(e)?e[0]:e)===x);if(!n)return NotFound();ad.push(x);d=Array.isArray(n)?n[1]:null}
  const bas=ad.length?ad[ad.length-1]:(on.length?"Parça Seçin":PAD[c]),ust=[yol,...ad.slice(0,-1)].join(", ");
- const ad_=e=>Array.isArray(e)?e[0]:e;if(d&&d.length&&!d.some(e=>/^\d/.test(ad_(e))))d=[...d].sort((a,b)=>/^Diğer/.test(ad_(a))-/^Diğer/.test(ad_(b))||trS(ad_(a),ad_(b)));
+ const ad_=e=>Array.isArray(e)?e[0]:e;if(d&&d.length)d=[...d].sort((a,b)=>/^Diğer/.test(ad_(a))-/^Diğer/.test(ad_(b))||trS(ad_(a),ad_(b)));
  if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(c==="hirdavat"?hKutu(ad):"")+pListe(d.map(e=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),pSim((c==="hirdavat"&&HSIM[ad[0]||n])||(PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1]),n,alt)}).join(""),c==="hirdavat"?"":"Parça ara");return}
  if(!ad.length){app.innerHTML=pBas(bas,ust)+`<div class="empty">Bu başlığın parça listesi henüz hazır değil.</div>`;return}
  pIlan(c,on,ad,yol)}

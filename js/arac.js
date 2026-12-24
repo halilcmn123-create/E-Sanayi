@@ -66,7 +66,7 @@ function yakitGovde(gid){const l=yakitOf(gid).slice().sort((a,b)=>b.d.localeComp
 /* ===== Yöneticiye yaz =====
    Mesajların ulaşacağı adres. Depo herkese açık olduğu için yönetici onaylamadan yazılmaz. */
 const YONETICI={eposta:"",whatsapp:""};
-const MESAJ_TUR=["Geliştirilsin","Düzeltilsin","Yanlış bilgi var","Video ekleyin","Diğer"];
+const MESAJ_TUR=["Düzeltilsin","Geliştirilsin","Video ekleyin","Yanlış bilgi var","Diğer"];
 function Yonetici(){const l=read("talepler",[]),hazir=YONETICI.eposta||YONETICI.whatsapp;
  app.innerHTML=`<header class="top">${anaBtn}<h1>Yönetim</h1></header>
  <div class="card"><b>Mağaza Girişi</b><p class="sub" style="margin:4px 0 0">Mağazalar için giriş henüz açık değil.</p></div>

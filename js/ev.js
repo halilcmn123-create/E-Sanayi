@@ -118,11 +118,11 @@ const mrenk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return PAL
 const mkutu=(href,[s,ad,n],t,key)=>foto(href,key,ad,n[t]);
 /* Marka listesi: ilk sırada Tümü, ikinci sırada Diğer, sonra (motosiklette ATV'ler ve) A–Z markalar */
 function markaIzgara(k,kok,top,t){const on=k==="moto"?"moto":"ev/"+k;return [foto(`${kok}/tumu`,on+"/tumu","Tümü",top[t]),foto(`${kok}/diger`,on+"/diger","Diğer",DIGERSAYI[k][t])]
- .concat(k==="moto"?[foto(`${kok}/atv`,"moto/atv","ATV’ler",ATVSAYI[t])]:[]).concat(MARKALIST[k].filter(m=>m[2][t]>0).map(m=>mkutu(`${kok}/${m[0]}`,m,t,on+"/"+m[0]))).join("")}
+ .concat(k==="moto"?[foto(`${kok}/atv`,"moto/atv","ATV’ler",ATVSAYI[t])]:[]).concat(MARKALIST[k].filter(m=>m[2][t]>0).sort((x,y)=>alfa(x[1],y[1])).map(m=>mkutu(`${kok}/${m[0]}`,m,t,on+"/"+m[0]))).join("")}
 function BolumAna(b){const S=BOLUMSAYI[b],t=secTur,B=BOLUM[b];
  app.innerHTML=`${bBas(b)}
  <a class="search" href="#/${b}/ara">${svg("search")}<span class="ph">${esc(B.ara)}</span></a>
- <div class="chips" id="tchips">${[0,1,2,3,4].map(i=>`<button class="chip ${t===i?"on":""}" onclick="AR.sTur(${i})">${i?YTUR[i]:B.liste}</button>`).join("")}</div>
+ <div class="chips" id="tchips">${[0,...[1,2,3,4].sort((x,y)=>alfa(YTUR[x],YTUR[y]))].map(i=>`<button class="chip ${t===i?"on":""}" onclick="AR.sTur(${i})">${i?YTUR[i]:B.liste}</button>`).join("")}</div>
  ${t||b==="moto"?`<h2>${t?YTUR[t]+" videoları":B.liste}</h2>`:""}
  ${b==="moto"?`<div class="izgara fotolu">${markaIzgara("moto","#/moto",S,t)}</div>`:evGruplu(S,t)}
  <p class="foot">Sayılar video sayısıdır. Videolar sahiplerinin sayfalarından oynatılır; 33 dakikadan uzun ve canlı videolar alınmaz.</p>`;cipKay($("#tchips"))}
@@ -141,7 +141,8 @@ const kapakImg=id=>EVKAPAK[id]?`<img src="https://i.ytimg.com/vi/${EVKAPAK[id].s
 const foto=(href,id,ad,n)=>`<a class="kutu foto${n?"":" bos"}" href="${href}"><span class="ks" aria-hidden="true">${kapakImg(id)}</span><span class="ka">${esc(ad)}</span><small>(${bin(n)})</small></a>`;
 function evGruplu(S,t){const M=new Map(AGAC.filter(d=>!t||d[4][t]).map(d=>[d[0],d])),k=([id,ad,s,r,n])=>foto(`#/ev/${id}`,id,ad,n[t]),
  G=EVGRUP.map(([ad,ids])=>[ad,ids.split(" ").map(id=>{const d=M.get(id);M.delete(id);return d}).filter(Boolean)]);
- G.push(["Diğer",[...M.values()]]);
+ G.forEach(g=>g[1].sort((x,y)=>alfa(x[1],y[1])));G.sort((x,y)=>alfa(x[0],y[0]));
+ G.push(["Diğer",[...M.values()].sort((x,y)=>alfa(x[1],y[1]))]);
  return `<div class="izgara tek">${kutu("#/ev/tumu","tumu","mavi","Tümü",S[t])}</div>${G.filter(g=>g[1].length).map(([ad,l])=>`<h2>${ad}</h2><div class="izgara fotolu">${l.map(k).join("")}</div>`).join("")}`}
 /* Seçili çip görünür kalsın */
 function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.offsetWidth>c.clientWidth+c.scrollLeft)c.scrollLeft=on.offsetLeft-16}
@@ -149,9 +150,9 @@ function cipKay(c){const on=c&&c.querySelector(".on");if(on&&on.offsetLeft+on.of
 const dBas=(d,alt)=>`<header class="top">${backBtn}<span class="ks kucuk r-${d.r}" aria-hidden="true">${ikn(d.s,24)}</span><div>${alt?`<div class="sub">${esc(alt)}</div>`:""}<h1 class="orta">${esc(d.ad)}</h1></div></header>`;
 /* Alt başlıkların da alt başlığı varsa hepsi tek sayfada, gruplar hâlinde gösterilir */
 function altIzgara(d){const t=secTur,s=n=>n[t]||n[0],k=([id,ad,sm,r,n])=>foto(`#/ev/${id}`,id,ad,s(n));
- return `<div class="izgara fotolu">${foto(`#/ev/${d.id}/tumu`,d.id,"Tümü",s(d.n))}${d.c.filter(c=>/^Diğer/.test(c[1])).map(k).join("")}${d.g?foto(`#/ev/${d.id}/genel`,d.g[0],GENELLISTE[d.g[0]][1],s(d.g[1])):""}${d.c.filter(c=>!/^Diğer/.test(c[1])).map(k).join("")}</div>`}
+ return `<div class="izgara fotolu">${foto(`#/ev/${d.id}/tumu`,d.id,"Tümü",s(d.n))}${d.c.filter(c=>/^Diğer/.test(c[1])).map(k).join("")}${d.c.filter(c=>!/^Diğer/.test(c[1])).map(c=>[c[1],k(c)]).concat(d.g?[[GENELLISTE[d.g[0]][1],foto(`#/ev/${d.id}/genel`,d.g[0],GENELLISTE[d.g[0]][1],s(d.g[1]))]]:[]).sort((x,y)=>alfa(x[0],y[0])).map(x=>x[1]).join("")}</div>`}
 function AltSec(d){const grup=d.c.every(c=>Array.isArray(c[5]));
- app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}${grup?`<a class="row" href="#/ev/${d.id}/tumu"><span class="ks kucuk r-mavi" aria-hidden="true">${ikn("tumu",24)}</span><div class="t">Tümü (${bin(d.n[0])})</div>${chev}</a>${d.c.map(c=>`<h2>${esc(c[1])}</h2>${altIzgara(DUGUM[c[0]])}`).join("")}`:altIzgara(d)}`}
+ app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}${grup?`<a class="row" href="#/ev/${d.id}/tumu"><span class="ks kucuk r-mavi" aria-hidden="true">${ikn("tumu",24)}</span><div class="t">Tümü (${bin(d.n[0])})</div>${chev}</a>${[...d.c].sort((x,y)=>/^Diğer/.test(x[1])-/^Diğer/.test(y[1])||alfa(x[1],y[1])).map(c=>`<h2>${esc(c[1])}</h2>${altIzgara(DUGUM[c[0]])}`).join("")}`:altIzgara(d)}`}
 function MarkaSec(d){const cok=MARKALIST[d.id].length>30;
  app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}${cok?`<div class="search"><input id="mq" type="search" placeholder="Marka yazın" aria-label="Marka ara" oninput="AR.mAra(this.value)"></div>`:""}
  <div class="izgara fotolu" id="mizg">${markaIzgara(d.id,`#/ev/${d.id}`,d.n,0)}</div>`;const q=$("#mq");if(q&&q.value)AR.mAra(q.value)}
@@ -250,7 +251,7 @@ function yBlok(){const {o,T,D}=yL,l=T[D.dil],c=[l.length,0,0,0,0,0];l.forEach(x=
  if(!T.some(x=>x.length))return `<div class="empty">Bu başlıkta henüz video yok${o.son?"; aşağıdakiler işinize yarayabilir":""}. İsterseniz yöneticiye yazarak video isteyin.<br><a class="btn ghost" style="margin-top:12px" href="#/yonetici">Yöneticiye yaz</a></div>`;
  const sira=["Sıralama: önerilen","Sıralama: kısa videolar önce","Sıralama: uzun videolar önce"],ara=l.length>=30;if(!ara){D.q="";D.s=0}
  return `<details class="yfil"${D.ac||window.FILTRE_ACIK?" open":""} ontoggle="AR.yFil(this.open)"><summary>Filtre<span>${[["Türkçe","Yabancı","Dailymotion"][D.dil],D.tur?YTUR[D.tur]:"",D.s?sira[D.s].slice(10):""].filter(Boolean).join(", ")}</span></summary><div class="chips" id="ydilc" role="tablist" aria-label="Video dili">${YDILAD.map((t,i)=>i<2||T[2].length?`<button class="chip ${D.dil===i?"on":""}" role="tab" aria-selected="${D.dil===i}" onclick="AR.yDil(${i})">${t} (${bin(T[i].length)})</button>`:"").join("")}</div>
- ${c.filter((n,i)=>i&&n).length>1?`<div class="chips ince" id="yturc">${c.map((n,i)=>n?`<button class="cipt ${D.tur===i?"on":""}" aria-pressed="${D.tur===i}" onclick="AR.yTur(${i})">${YTUR[i]} (${bin(n)})</button>`:"").join("")}</div>`:""}
+ ${c.filter((n,i)=>i&&n).length>1?`<div class="chips ince" id="yturc">${c.map((n,i)=>i).sort((x,y)=>!!x-!!y||alfa(YTUR[x],YTUR[y])).map(i=>[c[i],i]).map(([n,i])=>n?`<button class="cipt ${D.tur===i?"on":""}" aria-pressed="${D.tur===i}" onclick="AR.yTur(${i})">${YTUR[i]} (${bin(n)})</button>`:"").join("")}</div>`:""}
  ${ara?`<select class="ysira" aria-label="Sıralama" onchange="AR.ySira(this.value)">${sira.map((t,i)=>`<option value="${i}"${D.s===i?" selected":""}>${t}</option>`).join("")}</select>`:""}</details>
  ${yKonuCip(l)}${yModCip(l)}${ara?`<div class="search ysuz">${svg("search")}<input id="yqs" type="search" placeholder="${o.kok==="moto"||o.kok==="telefon"?"Modelinizi ya da arızayı yazın":"Bu listede ara"}" aria-label="Bu listede ara" value="${esc(D.q)}" oninput="AR.ySuz(this.value)"></div>`:""}
  <div id="ylst">${yLst()}</div>`}
