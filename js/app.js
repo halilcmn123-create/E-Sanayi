@@ -907,7 +907,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="156";
+const SURUM="157";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1003,6 +1003,7 @@ const AR={go,toast,
  yAraGit(b,ad){if(b!=="ev"&&b!=="moto")return;yQ[b]=ad;yAn=YSAYFA;AR.go(`#/${b}/ara`)},
  yTekrar(){render()},
  fSec(m){fSec=m;render();},
+ fUrun(i,m){fUrun(i,m)},
  mAra(v){const n=norm(v).trim();document.querySelectorAll("#mizg .kutu").forEach(k=>{k.hidden=!!n&&!norm(k.querySelector(".ka").textContent).includes(n)})},
  kaydet(k,yenile){const l=kayitlar(),i=l.findIndex(x=>x.k===k);if(i>=0)l.splice(i,1);else{const x=kayitVeri(k);if(!x)return;l.unshift({...x,t:Date.now()})}
   if(!save("kayit",l))return;toast(i>=0?"Kayıtlardan çıkarıldı":"Kaydettiklerim’e eklendi");if(yenile)return AR.kayF(kayB||"hepsi");

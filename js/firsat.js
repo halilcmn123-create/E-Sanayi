@@ -13,5 +13,14 @@ function Firsatlar(){const L=fAcik();if(!L.some(f=>f.m===fSec))fSec="";
  app.innerHTML=`<header class="top">${backBtn}<h1>Market Fırsatları</h1></header>
  ${L.length?`<div class="chips">${["",...L.map(f=>f.m).sort(alfa)].map(m=>`<button class="chip ${fSec===m?"on":""}" onclick="AR.fSec('${m}')">${m||"Tümü"}</button>`).join("")}</div>
  <p class="sub">${L.filter(f=>!fSec||f.m===fSec).map(f=>`${f.m}: ${fGun(f.bas)} tarihinden itibaren`).join(" · ")}. Stok ve fiyat mağazaya göre değişebilir; almadan önce kaynağa bakın.</p>
- ${g.map(k=>`<h2>${k}</h2><div class="furun">${u.filter(x=>x[1]===k).map(([f,,ad,fiyat,r,adres])=>`<a href="${esc(adres)}" target="_blank" rel="noopener noreferrer"><span class="fr">${fResim(r,64)}</span><span class="fm f-${f.m==="A101"?"a":f.m==="BİM"?"b":"s"}">${f.m}</span><span class="fa">${esc(ad)}</span><b>${bin(fiyat)} TL</b></a>`).join("")}</div>`).join("")}
+ ${g.map(k=>`<h2>${k}</h2><div class="furun">${u.filter(x=>x[1]===k).map(([f,,ad,fiyat,r,adres])=>{const ic=`<span class="fr">${fResim(r,64)}</span><span class="fm f-${f.m==="A101"?"a":f.m==="BİM"?"b":"s"}">${f.m}</span><span class="fa">${esc(ad)}</span><b>${bin(fiyat)} TL</b>`;
+ /* PDF bağlantısı telefonda dosya indirir; onun yerine ürün uygulamanın içinde açılır */
+ return /\.pdf($|\?)/i.test(adres)?`<button type="button" onclick="AR.fUrun(${f.u.findIndex(y=>y[1]===ad)},'${f.m}')">${ic}</button>`:`<a href="${esc(adres)}" target="_blank" rel="noopener noreferrer">${ic}</a>`}).join("")}</div>`).join("")}
  <p class="foot">Ürün resimleri marketlerin kendi sayfalarından gösterilir. ŞOK broşüründe ayrı ürün resmi olmadığı için bizim çizimimiz kullanılır. E-Sanayi satıcı değildir.</p>`:`<div class="empty">Şu an geçerli broşür ürünü yok. Yeni broşür gelince burada görünür.</div>`}`}
+/* Market ürün sayfası olmayan ürünler: indirme yok, bilgiler pencerede */
+const FSAYFA={"ŞOK":"https://kurumsal.sokmarket.com.tr/tr/firsatlar"};
+function fUrun(i,m){const f=fAcik().find(x=>x.m===m),x=f&&f.u[i];if(!x)return;const [grup,ad,fiyat,r]=x;
+ const d=document.createElement("dialog");d.className="furun-pen";
+ d.innerHTML=`<span class="fr">${fResim(r,96)}</span><span class="fm f-${m==="A101"?"a":m==="BİM"?"b":"s"}">${m}</span><h2>${esc(ad)}</h2><p class="fp">${bin(fiyat)} TL</p><p class="sub">${esc(grup)} · ${fGun(f.bas)} tarihinden itibaren mağazalarda. Stok ve fiyat mağazaya göre değişebilir.</p>${FSAYFA[m]?`<a class="btn ghost" href="${FSAYFA[m]}" target="_blank" rel="noopener noreferrer">${m} fırsat sayfasını aç</a>`:""}<button type="button" class="btn">Kapat</button>`;
+ document.body.appendChild(d);const kapat=()=>{d.close();d.remove();removeEventListener("hashchange",kapat)};
+ d.querySelector("button.btn").onclick=kapat;d.onclick=e=>{if(e.target===d)kapat()};d.oncancel=()=>kapat();addEventListener("hashchange",kapat);d.showModal()}
