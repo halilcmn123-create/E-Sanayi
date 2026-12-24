@@ -329,7 +329,7 @@ function homeBody(){
  else if(filter==="obd")body=`<h2>Arıza Kodları (${Object.keys(OBD).length})</h2>`+obdBody("");
  else if(filter==="kontrol")body=`<h2>2. El Kontrol</h2>${yearBar()}<p class="sub">Önce model yılını seçin (istemezseniz “Tüm yıllar” kalsın), sonra aracın markasını seçin.</p><div class="grid">${BRANDS.map(x=>`<div class="brand" onclick="AR.go('#/kontrol-sec/${x.id}')">${badge(x)}<span>${esc(x.ad)}</span></div>`).join("")}</div>`;
  else if(filter==="bakim")body=bHome();
- else body=`<h2>Markalar <span class="sub">(${BRANDS.length})</span></h2><div class="grid fotolu">${aKutu("tumu","Tümü",ARABASAYI.t)}${aKutu("diger","Birçok Araçta Olabilen Arızalar",ARABASAYI.d)}${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')"><i class="ks" aria-hidden="true">${kapakImg("araba/"+b.id)}</i><span>${esc(b.ad)}</span><small class="bn">(${bin(ARABASAYI.m[b.id])})</small></div>`).join("")}</div><p class="sub">Parantez içindeki sayı, o markanın arıza ve bakım videosu sayısıdır.</p>`;
+ else body=`<h2>Markalar <span class="sub">(${BRANDS.length})</span></h2><div class="grid fotolu">${aKutu("tumu","Tümü",ARABASAYI.t)}${aKutu("diger","Birçok Araçta Olabilen Arızalar",ARABASAYI.d)}${BRANDS.map(b=>`<div class="brand" onclick="AR.go('#/marka/${b.id}')"><i class="ks" aria-hidden="true">${kapakImg("araba/"+b.id)}</i><span>${esc(b.ad)}</span><small class="bn">(${bin(ARABASAYI.m[b.id])})</small></div>`).join("")}</div>`;
  return body}
 /* Marka ızgarasının ilk iki kutusu: bütün videolar ve markaya bağlı olmayanlar */
 const aKutu=(k,ad,n)=>`<div class="brand" onclick="AR.go('#/araba/${k}')"><i class="ks" aria-hidden="true">${kapakImg("araba/"+k)}</i><span>${ad}</span><small class="bn">(${bin(n)})</small></div>`;
@@ -898,7 +898,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="122";
+const SURUM="123";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
