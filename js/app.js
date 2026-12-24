@@ -321,6 +321,8 @@ function famList(){const q=norm(typeof famQ==="string"?famQ:"").trim().split(/\s
 let famQ="";
 
 /* ================= Ekranlar ================= */
+/* Üst sekmelerin tek sırası: düğmeler, seçili işareti ve parmakla kaydırma hep buna bakar */
+const CIPLER=[["tumu","Markalar"],["kontrol","2. El Kontrol"],["obd","Arıza Kodları"],["ciddi","Arızalar"],["bakim","Bakım"],["motor","Motor Aileleri"]];
 let filter="tumu",lastQuery="",installPrompt=null;
 function homeBody(){
  let body="";
@@ -338,19 +340,19 @@ function Home(){
  const gids=garageIds();const body=homeBody();
  app.innerHTML=`${bBas("araba")}
  <div class="search" onclick="AR.go('#/ara')" aria-label="Ara">${svg("search")}<span class="ph">Araç, motor veya OBD kodu ara…</span></div>
- <div class="chips" id="hchips">${[["tumu","Markalar"],["kontrol","2. El Kontrol"],["obd","Arıza Kodları"],["ciddi","Arızalar"],["bakim","Bakım"],["motor","Motor Aileleri"]].map(([k,t])=>`<button class="chip ${filter===k?"on":""}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
+ <div class="chips" id="hchips">${CIPLER.map(([k,t])=>`<button class="chip ${filter===k?"on":""}" data-k="${k}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${yaklasanKart()}
  <div id="hbody">${body}</div>
  <p class="foot">Bağımsız bilgi uygulaması · resmi marka uygulaması değildir. Marka adları sahiplerine aittir. Arıza kayıtları internetteki kullanıcı bildirimlerinden derlenmiştir; uzman onayından geçmemiştir.</p>`;
  bindHome();chipFix()}
 /* Sekme şeridi en son kaldığı yerde kalır; seçili sekme görünmüyorsa yalnızca görünecek kadar kaydırılır */
-function chipFix(){const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.right<c.left+20)hc.scrollLeft-=c.left-o.left+8;else if(o.left>c.right-20)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
+function chipFix(){const hc=$("#hchips");if(hc){hc.scrollLeft=chipScroll;hc.onscroll=()=>{chipScroll=hc.scrollLeft};const on=hc.querySelector(".on");if(on){const c=hc.getBoundingClientRect(),o=on.getBoundingClientRect();if(o.left<c.left)hc.scrollLeft-=c.left-o.left+8;else if(o.right>c.right)hc.scrollLeft+=o.right-c.right+8;chipScroll=hc.scrollLeft}}}
 let chipScroll=0;
-const HOME_TABS=["tumu","ciddi","obd","bakim","motor","kontrol"];
+const HOME_TABS=CIPLER.map(c=>c[0]);
 /* Ana sayfada parmakla yana kaydırma: içerik parmağı izler, bırakınca hızla yan sekmeye geçer */
 function switchTab(k){filter=k;famQ="";const hb=$("#hbody");if(!hb)return render();
- document.querySelectorAll("#hchips .chip").forEach((c,i)=>c.classList.toggle("on",HOME_TABS[i]===k));hb.innerHTML=homeBody();a11y(hb);bindHome();chipFix()}
+ document.querySelectorAll("#hchips .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));hb.innerHTML=homeBody();a11y(hb);bindHome();chipFix()}
 {let sx=0,sy=0,st=0,mode=0,hb=null,busy=false;const W=()=>innerWidth;
  const tr=(x,ms)=>{hb.style.transition=ms?`transform ${ms}ms cubic-bezier(.2,.7,.3,1)`:"none";hb.style.transform=x?`translate3d(${x}px,0,0)`:""};
  addEventListener("touchstart",e=>{mode=0;hb=null;if(busy||e.touches.length!==1||location.hash!=="#/araba")return;const el=e.target;if(el.closest("input,select,textarea,.chips,#modal"))return;
@@ -386,7 +388,7 @@ function Model(bid,mid){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.find(
 function modelSorunlari(m){const pool=allIssues(),c=new Map();
  m.tsb.forEach(id=>{const v=VARS[id];if(v)issuesFor(v,pool).forEach(i=>{const e=c.get(i.id)||c.set(i.id,{i,n:0}).get(i.id);e.n++})});
  const l=[...c.values()].sort((a,b)=>bySeverity(a.i,b.i)||b.n-a.n);if(!l.length)return"";
- return `<details class="motor" style="margin:14px 0"><summary><b>Bu modelde bildirilen sorunlar</b><span class="sub">${l.length} kayıt</span></summary><p class="sub">Alt modellerdeki kayıtlardan derlendi. Aracınıza özel sonuç için aşağıdan alt modelinizi seçin.</p><div class="list">${l.map(({i,n})=>`<div class="row" onclick="AR.go('#/sorun/${i.id}')"><div><div class="t">${esc(i.baslik)}</div><div class="sub">${n} alt modelde</div></div>${chev}</div>`).join("")}</div></details>`}
+ return `<details class="motor" style="margin:14px 0"><summary><b>Bu modelde bildirilen sorunlar</b><span class="sub">${l.length} kayıt</span></summary><div class="list">${l.map(({i})=>`<div class="row" onclick="AR.go('#/sorun/${i.id}')"><div><div class="t">${esc(i.baslik)}</div></div>${chev}</div>`).join("")}</div></details>`}
 let bakimMod=false;
 function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&FAM[v.motor];const list=issuesFor(v).sort(bySeverity);const inG=garageIds().includes(id);
  if(bakimMod){app.innerHTML=`<header class="top">${backBtn}<h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1></header>
@@ -896,7 +898,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="142";
+const SURUM="143";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
