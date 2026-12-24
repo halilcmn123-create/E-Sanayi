@@ -1,8 +1,8 @@
-/* Açılış ekranı ve video bölümleri: "Ev & Bahçe & Yaşam" ile "Motosiklet ve ATV".
+/* Açılış ekranı ve video bölümleri: "Evdeki Usta" ile "Motosiklet ve ATV".
    Kategori ağacı, sayılar ve simgeler js/agac.js içindedir. Videolar js/ev-veri.js ve js/moto-veri.js
    dosyalarındadır; bölümün bir listesi ilk kez açılınca yüklenir. app.js'deki yardımcılar yalnızca çağrıldığı anda kullanılır. */
 const BOLUM={
- ev:{ad:"Ev & Bahçe & Yaşam",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["camasir","kombi","lamba","bahce","koltuk","alet"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
+ ev:{ad:"Evdeki Usta",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["camasir","kombi","lamba","bahce","koltuk","alet"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
  araba:{ad:"Araba",sim:"araba",alt:"Arızalar, arıza kodları, bakım, ikinci el kontrol, garaj",vit:["b-araba","t-motor","t-aku","m-garaj","t-direksiyon","t-teker"]},
  moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["b-moto","t-atv","t-kask","t-scooter","t-anahtar","t-teker"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
  ismak:{ad:"İş Makineleri",sim:"motor",alt:"Traktör, ekskavatör, beko loder, forklift, vinç, dozer ve hidrolik tamiri",vit:["is-traktor","is-ekskavator","is-bekoloder","is-forklift","is-vinc"]},
@@ -104,7 +104,7 @@ function bulYaz(){const e=$("#bres");if(!e)return;const s=norm(bulQ).trim();
  const is=allIssues().filter(i=>uy(norm([i.baslik,i.belirti].join(" "))));
  if(is.length)h+=bolum("Arızalar",is.slice(0,4).map(i=>issueCard(i)).join(""));
  let bekle=0;
- [["ev","Ev ve Yaşam Videoları"],["ismak","İş Makinesi Videoları"],["moto","Motosiklet Videoları"]].forEach(([b,ad])=>{const V=YVERI[b];if(!V){bekle=1;return}
+ [["ev","Evdeki Usta Videoları"],["ismak","İş Makinesi Videoları"],["moto","Motosiklet Videoları"]].forEach(([b,ad])=>{const V=YVERI[b];if(!V){bekle=1;return}
   V.v.forEach(x=>{if(!x.q)x.q=norm(x.ad+" "+x.l.map(l=>listeAd(l)+" "+(YES[l.split("/")[0]]||"")).join(" "))});
   const l=V.v.filter(x=>!x.yok&&!x.dis&&uy(x.q)),bas=l.filter(x=>uy(norm(x.ad))),r=bas.concat(l.filter(x=>!bas.includes(x))).sort((x,y)=>x.yab-y.yab);
   if(r.length)h+=bolum(ad,`<div class="vlist">${r.slice(0,5).map(x=>yKart(x,listeYol(x.l[0]),listeAd(x.l[0]))).join("")}</div>`,hepsi(r.length,`AR.bulGit('${b}')`))});
@@ -399,10 +399,10 @@ function Izle(k,yol){k=String(k||"");const m=/^([ydmztlso])([\w-]{5,24})$/.exec(
 /* ---------- kaydettiklerim (bütün bölümler) ---------- */
 const kayitlar=()=>read("kayit",[]),kayitli=k=>kayitlar().some(x=>x.k===k);
 let kayB="";
-function Kayitlar(b){const l=kayitlar();if(b)kayB="";const F=kayB||b||"",A={ev:"Ev & Bahçe",araba:"Araba",moto:"Motosiklet"},g=F&&F!=="hepsi"?l.filter(x=>x.b===F):l;
+function Kayitlar(b){const l=kayitlar();if(b)kayB="";const F=kayB||b||"",A={ev:"Evdeki Usta",araba:"Araba",moto:"Motosiklet"},g=F&&F!=="hepsi"?l.filter(x=>x.b===F):l;
  app.innerHTML=`<header class="top">${b==="araba"||!b?backBtn:""}<h1>Kaydettiklerim</h1></header><div id="kybl">${kayBlok(F||"hepsi")}</div>`}
 function kayBlok(F){return kayUst(F)+sonBlok()}
-function kayUst(F){const l=kayitlar(),A={hepsi:"Hepsi",ev:"Ev & Bahçe",araba:"Araba",moto:"Motosiklet"},g=F==="hepsi"?l:l.filter(x=>x.b===F);
+function kayUst(F){const l=kayitlar(),A={hepsi:"Hepsi",ev:"Evdeki Usta",araba:"Araba",moto:"Motosiklet"},g=F==="hepsi"?l:l.filter(x=>x.b===F);
  if(!l.length)return `<div class="empty">Henüz video kaydetmediniz.<br>Bir videoyu açıp “Kaydet” düğmesine basın; burada durur.</div>`;
  return `<div class="chips">${Object.entries(A).map(([k,t])=>`<button class="chip ${F===k?"on":""}" onclick="AR.kayF('${k}')">${t} (${k==="hepsi"?l.length:l.filter(x=>x.b===k).length})</button>`).join("")}</div>
  ${g.length?`<div class="vlist">${g.map(x=>{const P=VPL[x.k[0]],id=x.k.slice(1),im=yKapak({p:x.k[0],id});return `<div class="kysat"><a class="vcard" href="${esc(x.h)}"><div class="vt"><div class="t">${esc(x.ad)}</div><div class="sub">${A[x.b]}</div></div><div class="vth">${im}${x.s>0?`<span class="vsure">${sure(x.s)}</span>`:""}</div></a><button class="link" onclick="AR.kaydet('${x.k}',1)" aria-label="${esc(x.ad)} kaydını sil">Sil</button></div>`}).join("")}</div>`:`<div class="empty">Bu bölümden kaydettiğiniz video yok.</div>`}

@@ -17,7 +17,7 @@
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Ev ve bahçe", "url": "./#/ev" },
+    { "name": "Evdeki Usta", "url": "./#/ev" },
     { "name": "Araba", "url": "./#/araba" },
     { "name": "Motosiklet ve ATV", "url": "./#/moto" },
     { "name": "Garajım", "url": "./#/garaj" }
