@@ -22,10 +22,10 @@ function IsMakSayfa(p){const [a,alt]=p,n=BOLUMSAYI.ismak[0];
  const t=a==="tumu"?["tumu","Tüm iş makineleri",n]:ISMAK.find(x=>x[0]===a);if(!t)return NotFound();
  const d={ad:t[1],id:a==="tumu"?"tumu":"is-"+a,s:"tumu",r:"gri"},bas=ad=>dBas({...d,ad},BOLUM.ismak.ad);
  const o={b:"ismak",yol:"ismak/"+a,ad:t[1],ls:a==="tumu"?ISMAK.map(x=>"ismak/"+x[0]):["ismak/"+a],bas:bas(t[1]),uy:`<p class="sub">Makine üstünde çalışmadan önce motoru durdurun, kepçeyi yere indirin ve basıncı boşaltın.</p>`};
- /* kalabalık listeler konulara ayrılır: Tümü, konular, Diğer Konular */
+ /* kalabalık listeler konulara ayrılır: Tümü, konular, Diğer */
  if(yBekle("ismak",o.ad))return;const V=YVERI.ismak,l=ySira("ismak",o.ls).map(i=>V.v[i]);
  if(!alt){if(grupSayfa(o,"ismak","#/"+o.yol,l,"",20))return;return yListe(o)}
  if(alt==="tumu")return yListe({...o,yol:o.yol+"/tumu"});
  const K=EVKONU.ismak,m=/^k-(\d+)$/.exec(alt);if(!m||+m[1]>K.length)return NotFound();
- const i=+m[1],ad=i<K.length?K[i][0]:"Diğer Konular";
+ const i=+m[1],ad=i<K.length?K[i][0]:"Diğer";
  return yListe({...o,yol:`${o.yol}/${alt}`,ad,bas:bas(ad),suz:x=>i<K.length?konuRe("ismak",i).test(norm(x.ad)):konuKalan("ismak")(x)})}

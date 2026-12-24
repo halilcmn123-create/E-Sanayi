@@ -14,7 +14,8 @@ const PGRUP=[
 ["iklim","Klima ve Isıtma","air-conditioning","cam",[["klima","Klima","air-conditioning"],["kombi","Kombi","flame"],["sofben","Şofben ve Termosifon","temperature"],["isitici","Elektrikli Isıtıcı","sun-high"]]],
 ["elektronik","Elektronik","cpu","mor",null],
 ["tv","TV","device-tv","mavi",null],["telefon","Cep Telefonu","device-mobile","cam",null],["bilgisayar","Bilgisayar","device-desktop","mavi",null],
-["aletler","El Aletleri Yedek Parçaları","tool","turuncu",null],["tesisat","Tesisat Malzemeleri","pipeline","cam",null]];
+["aletler","El Aletleri Yedek Parçaları","tool","turuncu",null],["tesisat","Tesisat Malzemeleri","pipeline","cam",null],
+...[["agirvasita","Kamyon, Otobüs ve Dorse"],["bahce","Bahçe Makineleri ve Havuz"],["bisiklet","Bisiklet"],["deniz","Tekne ve Deniz"],["dikis","Dikiş ve Tekstil"],["endmutfak","Sanayi Tipi Mutfak"],["gunes","Güneş Enerjisi"],["guvenlik","Güvenlik ve Kamera Sistemleri"],["isparca","İş Makinesi ve Forklift"],["jenerator","Jeneratör, Kompresör, Kaynak ve Motor"],["kapi","Kapı, Pencere ve Mobilya"],["karavan","Karavan ve Kamp"],["konsol","Oyun Konsolu"],["otomasyon","Otomasyon ve Asansör"],["scooter","Elektrikli Scooter"],["ses","Ses, Müzik ve Oto Ses"],["spor","Spor Aleti, Oyuncak ve Bebek"],["su","Su Arıtma, Pompa ve Sebil"],["tablet","Tablet, Saat, Kamera ve Drone"],["tarim","Traktör, Tarım ve Hayvancılık"]].map(g=>[g[0],g[1],"tool","mavi",null])];
 const PAD={araba:"Araba",moto:"Motosiklet ve ATV"};PGRUP.forEach(g=>{PAD[g[0]]=g[1];(g[4]||[]).forEach(c=>PAD[c[0]]=c[1])});
 const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSIM[c[0]]=[c[2],g[3]])});
 const trS=(a,b)=>alfa(a,b);
@@ -26,13 +27,17 @@ const PLOGO={"tumu":["#7c4dff","#448aff","<rect x=\"9\" y=\"9\" width=\"13\" hei
 const PTON={mavi:["#40c4ff","#2962ff"],turuncu:["#ffab40","#f4511e"],mor:["#b388ff","#6200ea"],cam:["#26d9c4","#00796b"],yesil:["#69e07a","#2e7d32"],pembe:["#ff80ab","#c2185b"]};
 const pKare=([a,b],ic)=>`<span class="plogo" style="background:linear-gradient(145deg,${a},${b})" aria-hidden="true">${ic}</span>`;
 /* Ana başlıklar renkli çizimle, alt parça satırları renkli zemin üstünde beyaz simgeyle */
+const PYENI={agirvasita:["#90caf9","#3f51b5","tir"],bahce:["#c5e1a5","#43a047","cim"],bisiklet:["#80deea","#00838f","bisiklet"],deniz:["#81d4fa","#0277bd","tekne"],dikis:["#f8bbd0","#ad1457","masura"],endmutfak:["#cfd8dc","#546e7a","bek"],gunes:["#ffe082","#ff8f00","gunes-panel"],guvenlik:["#b0bec5","#37474f","kamera-g"],isparca:["#ffd180","#ef6c00","kova"],jenerator:["#ffcc80","#d84315","jenerator"],kapi:["#d7ccc8","#6d4c41","kilit"],karavan:["#c8e6c9","#2e7d32","cadir"],konsol:["#d1c4e9","#512da8","joystick"],otomasyon:["#b2dfdb","#00695c","plc"],scooter:["#b3e5fc","#01579b","scooter"],ses:["#e1bee7","#6a1b9a","hoparlor"],spor:["#ffcdd2","#c62828","kosu"],su:["#b3e5fc","#0288d1","su-filtre"],tablet:["#c5cae9","#283593","tablet"],tarim:["#dcedc8","#558b2f","traktor"]};
+for(const k in PYENI){const[a,b,i]=PYENI[k];PLOGO[k]=[a,b,`<circle cx="24" cy="24" r="19" fill="#fff"/><g transform="translate(10 10) scale(${28/(i.length&&["tir","bisiklet","tekne","traktor","joystick","scooter"].includes(i)?32:32)})">${LOGO["i-"+i]}</g>`]}
 const pLogo=k=>pKare(PLOGO[k],`<svg viewBox="0 0 48 48">${PLOGO[k][2]}</svg>`);
 const pSim=(s,r)=>pKare(PTON[r]||PTON.mavi,ikn(s,24));
 /* Parça başlıkları: açık zemin üstünde renkli resim */
 const pResim=k=>`<span class="plogo acik" aria-hidden="true">${ikn("l-"+k,28)}</span>`;
 const pBas=(ad,ust)=>`<header class="top">${backBtn}<div>${ust?`<div class="sub">${esc(ust)}</div>`:""}<h1 class="orta">${esc(ad)}</h1></div></header>`;
 const pListe=(s,ara)=>`${ara?`<div class="search"><input type="search" placeholder="${ara}" aria-label="${ara}" oninput="AR.pAra(this.value)"></div>`:""}<div class="satirlar">${s}</div>`;
-function pAra(q){q=norm(q||"").trim();document.querySelectorAll("#app .satirlar .satir").forEach(e=>{e.hidden=!!q&&!norm(e.textContent).includes(q)});document.querySelectorAll("#app .satirlar details").forEach(d=>{if(q)d.open=true;d.hidden=![...d.querySelectorAll(".satir")].some(e=>!e.hidden)})}
+let PZAMAN;
+function pAra(q){clearTimeout(PZAMAN);PZAMAN=setTimeout(()=>pSuz(q),150)}
+function pSuz(q){q=norm(q||"").trim();document.querySelectorAll("#app .satirlar .satir").forEach(e=>{e.hidden=!!q&&!norm(e.textContent).includes(q)});document.querySelectorAll("#app .satirlar details").forEach(d=>{if(q)d.open=true;d.hidden=![...d.querySelectorAll(".satir")].some(e=>!e.hidden)})}
 function ParcaSayfa(p){
  if(!gelistirici()){app.innerHTML=pBas("Yakında")+`<div class="empty">Yedek parça bölümü henüz açık değil.</div>`;return}
  const [a,...r]=p;
@@ -42,10 +47,18 @@ function ParcaSayfa(p){
  const g=PGRUP.find(x=>x[0]===a);
  if(g&&g[4])return void(app.innerHTML=pBas(g[1],"Yedek Parça ve Malzemeler")+pListe([...g[4]].sort((x,y)=>trS(x[1],y[1])).map(c=>pSat(pYol(c[0]),pLogo(c[0]),c[1])).join("")));
  if(!PAD[a])return NotFound();
- if(a==="hirdavat"||a==="elektronik"||a==="aletler"||a==="tesisat")return pParca(a,[],r,PAD[a]);
+ if(PDUZ.includes(a))return pParca(a,[],r,PAD[a]);
  pUrun(a,r)}
-function pAna(){app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>'+pListe(
- pSat(pYol("hirdavat"),pLogo("hirdavat"),"Teknik Malzeme","Bağlantı elemanı, el aleti, elektrik, tesisat, rulman ve daha fazlası")+[["araba","Araba","car","mavi"],["moto","Motosiklet ve ATV","motorbike","turuncu"],...PGRUP.filter(g=>g[0]!=="hirdavat")].sort((x,y)=>trS(x[1],y[1])).map(g=>pSat(pYol(g[0]),pLogo(g[0]),g[1])).join(""))}
+/* Marka adımı olmadan doğrudan parça ağacı açılan başlıklar */
+const PDUZ=["hirdavat","elektronik","aletler","tesisat","agirvasita","bahce","bisiklet","deniz","dikis","endmutfak","gunes","guvenlik","isparca","jenerator","kapi","karavan","konsol","otomasyon","scooter","ses","spor","su","tablet","tarim"];
+const PBOLUM=[["Araç ve Taşıt",["araba","moto","agirvasita","bisiklet","deniz","isparca","karavan","scooter","tarim"]],
+ ["Ev Aletleri",["beyaz","kucuk","iklim","su","kapi","dikis","spor","bahce"]],
+ ["Elektronik",["elektronik","tv","telefon","bilgisayar","tablet","konsol","ses","guvenlik"]],
+ ["Atölye, Enerji ve Sanayi",["aletler","tesisat","jenerator","gunes","otomasyon","endmutfak"]]];
+function pAna(){const ad=k=>PAD[k]||(PGRUP.find(g=>g[0]===k)||[])[1];
+ app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a><div class="search"><input type="search" placeholder="Parça ara (örnek: rulman, sigorta, kayış)" aria-label="Bütün parçalarda ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div><div id="pana">'+
+ pListe(pSat(pYol("hirdavat"),pLogo("hirdavat"),"Teknik Malzeme","Bağlantı elemanı, el aleti, elektrik, tesisat, rulman ve daha fazlası"))+
+ PBOLUM.map(([b,l])=>`<h2>${b}</h2>`+pListe([...l].sort((x,y)=>trS(ad(x),ad(y))).map(k=>pSat(pYol(k),pLogo(k),ad(k))).join(""))).join("")+"</div>";HDAL=[];HKOK=""}
 /* Cihaz: marka → model → parça */
 const DIGER_MARKA={camasir:"camasir",bulasik:"bulasik",buzdolabi:"buzdolabi",kurutma:"kurutma",ankastre:"ankastre",aspirator:"aspirator",dondurucu:"dondurucu",firin:"firin",mikrodalga:"mikrodalga",ocak:"ocak",klima:"klima",kombi:"kombi",sofben:"sofben",isitici:"isitici",supurge:"supurge",dikey:"dikey",robotsupurge:"robotsupurge",haliyikama:"haliyikama",utu:"utu",kahve:"kahve",airfryer:"airfryer",robot:"robot",sackurutma:"",bakim:"",tv:"",telefon:""};
 function pMarkalar(c){const l=new Set(Object.keys(PMODEL[c]||{}));(ALTM[DIGER_MARKA[c]]||[]).forEach(m=>l.add(m));
@@ -69,32 +82,39 @@ function pParca(c,on,r,yol){let d=PARCA[c]||[];const ad=[];
  for(const x of r){const n=(d||[]).find(e=>(Array.isArray(e)?e[0]:e)===x);if(!n)return NotFound();ad.push(x);d=Array.isArray(n)?n[1]:null}
  const bas=ad.length?ad[ad.length-1]:(on.length?"Parça Seçin":PAD[c]),ust=[yol,...ad.slice(0,-1)].join(", ");
  const ad_=e=>Array.isArray(e)?e[0]:e;if(d&&d.length)d=[...d].sort((a,b)=>/^Diğer/.test(ad_(a))-/^Diğer/.test(ad_(b))||trS(ad_(a),ad_(b)));
- if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(c==="hirdavat"?hKutu(ad):"")+pListe(d.map((e,i)=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),pLogoSatir(c,[...ad,n]),n,alt)}).join(""),c==="hirdavat"?"":"Parça ara");return}
+ if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(PDUZ.includes(c)?hKutu(ad,c):"")+pListe(d.map((e,i)=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),pLogoSatir(c,[...ad,n]),n,alt)}).join(""),PDUZ.includes(c)?"":"Parça ara");return}
  if(!ad.length){app.innerHTML=pBas(bas,ust)+`<div class="empty">Bu başlığın parça listesi henüz hazır değil.</div>`;return}
  pIlan(c,on,ad,yol)}
-/* Satır logosu: Teknik Malzeme'de en yakın alt başlığın resmi, yoksa ana başlığınki */
-const pLogoSatir=(c,y)=>{if(c==="hirdavat")for(let j=y.length;j>1;j--){const k="s-"+y.slice(0,j).join("/");if(LOGO[k])return pResim(k)}
- return LOGO["p-"+y[0]]?pResim("p-"+y[0]):pSim((PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1])};
+/* Satır simgesi: önce adına uyan resim; uymazsa üst başlığınki */
+const sade=a=>String(a).replace(/İ/g,"i").toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,""),_ik=new Map();
+function ikonBul(ad){let k=_ik.get(ad);if(k===undefined){const t=sade(ad),x=IKKURAL.find(r=>r[0].test(t));_ik.set(ad,k=x?"i-"+x[1]:"")}return k}
+const GENEL_IK={"i-paket":1,"i-alet":1};
+const pLogoSatir=(c,y)=>{
+ if(c==="hirdavat")for(let j=y.length;j>1;j--){const k="s-"+y.slice(0,j).join("/");if(LOGO[k])return pResim(k)}
+ let yedek="";for(let j=y.length-1;j>=0;j--){const k=ikonBul(y[j]);if(k&&!GENEL_IK[k])return pResim(k);yedek=yedek||k}
+ return yedek?pResim(yedek):LOGO["p-"+y[0]]?pResim("p-"+y[0]):PYENI[c]?pResim("i-"+PYENI[c][2]):pSim((PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1])};
 /* Teknik Malzeme araması: bulunulan dalın altındaki her düzeyde arar ("m8 30", "küresel vana 1/2") */
-let HDAL=[];
-const hKutu=ad=>{HDAL=ad;return '<div class="search"><input type="search" placeholder="Burada ara (örnek: m8 imbus a2)" aria-label="Teknik malzemede ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div>'};
+let HDAL=[],HKOK="hirdavat";
+const hKutu=(ad,c)=>{HDAL=ad;HKOK=c;return '<div class="search"><input type="search" placeholder="Burada ara'+(c==="hirdavat"?" (örnek: m8 imbus a2)":"")+'" aria-label="Bu başlıkta ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div>'};
 let HZAMAN=0;
 function hAra(q){clearTimeout(HZAMAN);HZAMAN=setTimeout(()=>hBul(q),180)}
 /* Kelimelerin hepsi yolun herhangi bir yerinde geçmeli; uyan en üst düzey gösterilir. Sonuçlar A–Z. */
-function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc");if(!kutu)return;const liste=kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
+function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc");if(!kutu)return;const liste=document.getElementById("pana")||kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
  liste.hidden=!!k.length;kutu.hidden=!k.length;if(!k.length){kutu.innerHTML="";return}
- let d=PARCA.hirdavat;for(const x of HDAL)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];
  const s=[],bellek=new Map(),kucult=a=>{let v=bellek.get(a);if(v===undefined)bellek.set(a,v=norm(a));return v};
  /* kalan: yolda henüz geçmemiş kelimeler */
- const gez=(l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!m.includes(w));
-  if(!r.length)s.push([ad,[...yol,ad]]);else if(Array.isArray(e))gez(e[1],[...yol,ad],r)}};gez(d,[],k);
+ const gez=(kok,on,l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!m.includes(w));
+  if(!r.length)s.push([ad,[...yol,ad],kok,on]);else if(Array.isArray(e))gez(kok,on,e[1],[...yol,ad],r)}};
+ if(HKOK){let d=PARCA[HKOK];for(const x of HDAL)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];gez(HKOK,HDAL,d,[],k)}
+ else Object.keys(PARCA).forEach(c=>{if(c!=="araba"&&c!=="moto")gez(c,[],PARCA[c],[],k)});
  s.sort((a,b)=>alfa(a[1].join(" "),b[1].join(" ")));
- kutu.innerHTML=s.slice(0,60).map(([ad,y])=>pSat(pYol("hirdavat",...HDAL,...y),pSim("tool","turuncu"),ad,[...HDAL,...y.slice(0,-1)].join(" › "))).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
+ /* cihaz parçasında önce marka seçilir */
+ kutu.innerHTML=s.slice(0,60).map(([ad,y,c,on])=>pSat(PDUZ.includes(c)?pYol(c,...on,...y):pYol(c),pLogoSatir(c,[...on,...y]),ad,[...(HKOK?[]:[PAD[c]]),...on,...y.slice(0,-1)].join(" › "))).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
 const HSIM={"Bağlantı Elemanları":"bolt","El Aletleri":"hammer","Ölçme ve Kontrol Aletleri":"ruler-2","Elektrikli ve Akülü Aletler":"plug-connected","Kesici Takımlar":"disc","Aşındırıcılar":"disc","Kaynak ve Lehim":"flame","Elektrik Tesisatı":"plug-connected","Pano ve Şalt Malzemeleri":"cpu","Aydınlatma":"bulb","Sıhhi Tesisat":"droplet","Isıtma, Gaz ve İklimlendirme":"air-conditioning","Pompa ve Motor":"engine","Pnömatik ve Hidrolik":"pipeline","Rulman ve Güç Aktarımı":"settings-cog","Sızdırmazlık Elemanları":"droplet-half","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon ve Kimyasal":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya":"door","Kaldırma ve Bağlama":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Depolama, Merdiven ve Taşıma":"stairs"};
 /* İlan sayfası: filtre ve sıralama hazır; satıcılar açılmadığı için ilan yok */
 function pIlan(c,on,ad,yol){const v=c==="araba"||c==="moto"?c==="moto"?"#/moto":"#/araba":PGRUP.some(g=>(g[4]||[]).some(x=>x[0]===c))?`#/ev/${c}`:"#/ev";
  app.innerHTML=pBas(ad[ad.length-1],[yol,...ad.slice(0,-1)].join(", "))+`<div class="fsatir"><button class="fbtn2" onclick="AR.pPencere('Filtrele')">Filtrele</button><button class="fbtn2" onclick="AR.pPencere('Sırala')">Sırala</button></div>
- <div class="empty"><b>Henüz ilan yok.</b><br>Mağazalar açıldığında bu modele uyan ürünler burada listelenecek.${c==="hirdavat"?"":`<br><a class="btn ghost" style="margin-top:12px" href="${v}">Tamir videolarına bak</a>`}</div>`}
+ <div class="empty"><b>Henüz ilan yok.</b><br>Mağazalar açıldığında bu modele uyan ürünler burada listelenecek.${PDUZ.includes(c)?"":`<br><a class="btn ghost" style="margin-top:12px" href="${v}">Tamir videolarına bak</a>`}</div>`}
 function pPencere(t){const s=t==="Sırala"?["Önerilen Sıralama","En Düşük Fiyat","En Yüksek Fiyat","En Yeni"]:["Fiyat Aralığı","Durum: Sıfır ya da Çıkma","Orijinal ya da Yan Sanayi","Satıcı Şehri"];
  modal(`<h2>${t}</h2>${s.map(x=>`<div class="row"><div class="t">${x}</div></div>`).join("")}<p class="sub">İlanlar açılınca çalışacak.</p>`)}
 /* Araç: marka → model → yıl → motor → parça */
