@@ -69,9 +69,12 @@ function pParca(c,on,r,yol){let d=PARCA[c]||[];const ad=[];
  for(const x of r){const n=(d||[]).find(e=>(Array.isArray(e)?e[0]:e)===x);if(!n)return NotFound();ad.push(x);d=Array.isArray(n)?n[1]:null}
  const bas=ad.length?ad[ad.length-1]:(on.length?"Parça Seçin":PAD[c]),ust=[yol,...ad.slice(0,-1)].join(", ");
  const ad_=e=>Array.isArray(e)?e[0]:e;if(d&&d.length)d=[...d].sort((a,b)=>/^Diğer/.test(ad_(a))-/^Diğer/.test(ad_(b))||trS(ad_(a),ad_(b)));
- if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(c==="hirdavat"?hKutu(ad):"")+pListe(d.map((e,i)=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),LOGO["p-"+(ad[0]||n)]?pResim("p-"+(ad[0]||n)):pSim((PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1]),n,alt)}).join(""),c==="hirdavat"?"":"Parça ara");return}
+ if(d&&d.length){app.innerHTML=pBas(bas,ust===bas?"":ust)+(c==="hirdavat"?hKutu(ad):"")+pListe(d.map((e,i)=>{const n=Array.isArray(e)?e[0]:e,alt=Array.isArray(e)?e[1].length+" çeşit":"";return pSat(pYol(c,...on,...ad,n),pLogoSatir(c,[...ad,n]),n,alt)}).join(""),c==="hirdavat"?"":"Parça ara");return}
  if(!ad.length){app.innerHTML=pBas(bas,ust)+`<div class="empty">Bu başlığın parça listesi henüz hazır değil.</div>`;return}
  pIlan(c,on,ad,yol)}
+/* Satır logosu: Teknik Malzeme'de en yakın alt başlığın resmi, yoksa ana başlığınki */
+const pLogoSatir=(c,y)=>{if(c==="hirdavat")for(let j=y.length;j>1;j--){const k="s-"+y.slice(0,j).join("/");if(LOGO[k])return pResim(k)}
+ return LOGO["p-"+y[0]]?pResim("p-"+y[0]):pSim((PSIM[c]||["car"])[0],(PSIM[c]||["","mavi"])[1])};
 /* Teknik Malzeme araması: bulunulan dalın altındaki her düzeyde arar ("m8 30", "küresel vana 1/2") */
 let HDAL=[];
 const hKutu=ad=>{HDAL=ad;return '<div class="search"><input type="search" placeholder="Burada ara (örnek: m8 imbus a2)" aria-label="Teknik malzemede ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div>'};
