@@ -4,7 +4,7 @@
 const BOLUM={
  ev:{ad:"Evdeki Usta",sim:"ev",alt:"Beyaz eşya, kombi, tesisat, bahçe, telefon, TV, el aletleri",vit:["camasir","kombi","lamba","bahce","koltuk","alet"],ara:"Kombi, musluk, priz, perde…",liste:"Kategoriler"},
  araba:{ad:"Araba",sim:"araba",alt:"Arızalar, arıza kodları, bakım, ikinci el kontrol, garaj",vit:["b-araba","t-motor","t-aku","m-garaj","t-direksiyon","t-teker"]},
- moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir, bakım, kurulum ve kutu açılışı",vit:["b-moto","t-atv","t-kask","t-scooter","t-anahtar","t-teker"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
+ moto:{ad:"Motosiklet ve ATV",sim:"motor",alt:"Markaya göre tamir ve bakım videoları",vit:["b-moto","t-atv","t-kask","t-scooter","t-anahtar","t-teker"],ara:"Honda debriyaj, zincir, karbüratör…",liste:"Markalar"},
  ismak:{ad:"İş Makineleri",sim:"motor",alt:"Traktör, ekskavatör, beko loder, forklift, vinç, dozer ve hidrolik tamiri",vit:["is-traktor","is-ekskavator","is-bekoloder","is-forklift","is-vinc"]},
  hakkinda:{ad:"Hakkında",sim:"bilgi",vit:["b-hakkinda"],alt:"Bu uygulama nedir, gizlilik, yedek alma"},
  parca:{ad:"Yedek Parça ve Malzemeler",sim:"anahtar",alt:"Marka ve modeli seçin, parçayı bulun",vit:["b-araba","t-motor","camasir","elektronik","t-anahtar","t-teker"]},

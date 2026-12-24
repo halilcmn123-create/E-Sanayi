@@ -223,7 +223,7 @@ label{display:block;margin:10px 0 4px}
 .gun{display:inline-block;white-space:nowrap;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
 .gun.kirmizi{background:var(--red-soft);color:var(--red)}.gun.sari{background:var(--amber-soft);color:var(--amber)}.gun.yesil{background:var(--green-soft);color:var(--green)}
 .trh{margin-bottom:10px}.trh-bas{display:flex;justify-content:space-between;align-items:center;gap:10px}.trh-bas label{margin:0;font-weight:800}.trh input{margin-top:8px}.trh .sub{margin:6px 0 0}
-.ozet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.ozet small{display:block;color:var(--muted)}.ozet b{font-size:18px}
+.ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;text-align:center}.ozet small{display:block;color:var(--muted)}.ozet b{font-size:18px}
 .onay{display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:700}.onay input{width:22px;height:22px}
 .ay{margin-bottom:10px}.ay-bas{display:flex;justify-content:space-between;font-size:14px}
 .cubuk{display:flex;height:10px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
