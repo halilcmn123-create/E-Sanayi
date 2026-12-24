@@ -520,3 +520,16 @@ body[data-bolum=ev] #app h2::after{content:"";display:block;flex-basis:100%;widt
 .plogo svg[viewBox="0 0 24 24"]{width:28px;height:28px;stroke-width:2}
 /* Yeni sürüm düğmesi: alt menünün üstünde durur */
 #yenile{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;min-height:48px;border:0;border-radius:12px;background:#0d7a52;color:#fff;font:600 15px inherit;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+
+/* Renkli logolar (js/logo.js): bölüm renkleri resimlerin üstüne binmesin */
+svg.lg{stroke:none!important}
+.plogo.acik{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.14);border:1px solid rgba(0,0,0,.07)}
+.plogo.acik svg{width:34px;height:34px}
+.kareler .d-parca .ko .ik svg:nth-child(2){color:inherit}
+.kareler .dukkan .ko .ik svg{width:40px;height:40px}
+.kareler .d-parca .ko .ik svg{width:34px;height:34px}
+.kareler .d-hakkinda .ko .ik svg,.kareler .d-yonetici .ko .ik svg{width:60px;height:60px}
+.tabs svg.lg{width:25px;height:25px}
+.tabs a:not(.on) svg.lg{opacity:.82}
+.satir .ks svg.lg,.kutu .ks svg.lg,header.top .ks svg.lg{width:32px;height:32px}
+.tile .ic svg.lg{width:34px;height:34px}
