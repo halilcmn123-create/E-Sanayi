@@ -601,7 +601,7 @@ function ArabaTum(k,alt){
  const K=k==="diger"&&alt&&alt!=="tumu"?GENELKONU.find(x=>x[0]===alt):null;if(alt&&!(k==="diger"&&(alt==="tumu"||K)))return NotFound();
  const bas=(ad,sm,rk,ust)=>`<header class="top">${backBtn}<span class="ks kucuk r-${rk}" aria-hidden="true">${ikn(sm,24)}</span><div><div class="sub">${ust}</div><h1 class="orta">${esc(ad)}</h1></div></header>`;
  if(k==="diger"&&!alt){app.innerHTML=`${bas("Birçok Araçta Olabilen Arızalar","digerm","gri","Araba")}<p class="sub">Tek bir markaya bağlı olmayan, her arabada işe yarayan videolar. Bir konu seçin.</p>
- <div class="izgara">${kutu("#/araba/diger/tumu","tumu","mavi","Tümü",arabaVideolari().filter(o=>o.gen).length)}${[...GENELKONU].sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(x=>kutu(`#/araba/diger/${x[0]}`,x[2],x[3],x[1],konuVid(x).length)).join("")}</div>`;return}
+ <div class="izgara">${kutu("#/araba/diger/tumu","r-tumu","mavi","Tümü",arabaVideolari().filter(o=>o.gen).length)}${[...GENELKONU].sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(x=>kutu(`#/araba/diger/${x[0]}`,"r-"+x[0],x[3],x[1],konuVid(x).length)).join("")}</div>`;return}
  const yol=k+(alt?"/"+alt:"");if(aT.yol!==yol)Object.assign(aT,{yol,k:K,b:null,dil:0,tur:0,n:40});
  const ar=K?K[4].map(issueById).filter(Boolean):[];
  app.innerHTML=`${k==="tumu"?bas("Tüm videolar","tumu","mavi","Araba"):K?bas(K[1],K[2],K[3],"Birçok Araçta Olabilen Arızalar"):bas("Tümü","tumu","mavi","Birçok Araçta Olabilen Arızalar")}<div id="ablok"></div>
@@ -897,7 +897,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="136";
+const SURUM="137";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("bilgi",24)}</span><h1>Hakkında</h1></header>
