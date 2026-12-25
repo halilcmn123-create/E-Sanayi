@@ -128,7 +128,7 @@ const PBOLUM=[["Araç ve Taşıt",["araba","moto","agirvasita","bisiklet","deniz
 /* Oto sarf, Araba sayfasının en üstünde durur */
 PAD.otosarf="Oto Sarf ve Servis Malzemeleri";PSIM.otosarf=["car","mavi"];
 function pAna(){const ad=k=>PAD[k]||(PGRUP.find(g=>g[0]===k)||[])[1];
- app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a><div class="search"><input type="search" placeholder="Parça ara (örnek: rulman, sigorta, kayış)" aria-label="Bütün parçalarda ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div><div id="pana">'+
+ app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a>'+araKutu()+'<div class="search"><input type="search" placeholder="Parça ara (örnek: rulman, sigorta, kayış)" aria-label="Bütün parçalarda ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div><div id="pana">'+
  pListe(pSat(pYol("hirdavat"),pLogo("hirdavat"),"Teknik Malzeme","Bağlantı elemanı, el aleti, elektrik, tesisat, rulman ve daha fazlası"))+
  PBOLUM.map(([b,l])=>`<h2>${b}</h2>`+pListe([...l].sort((x,y)=>trS(ad(x),ad(y))).map(k=>pSat(pYol(k),pLogo(k),ad(k))).join(""))).join("")+"</div>";HDAL=[];HKOK=""}
 /* Cihaz: marka → model → parça */
@@ -182,17 +182,23 @@ const hKutu=(ad,c)=>{HDAL=ad;HKOK=c;return '<div class="search"><input type="sea
 let HZAMAN=0;
 function hAra(q){clearTimeout(HZAMAN);HZAMAN=setTimeout(()=>hBul(q),180)}
 /* Kelimelerin hepsi yolun herhangi bir yerinde geçmeli; uyan en üst düzey gösterilir. Sonuçlar A–Z. */
-function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc");if(!kutu)return;const liste=document.getElementById("pana")||kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
- liste.hidden=!!k.length;kutu.hidden=!k.length;if(!k.length){kutu.innerHTML="";return}
- const s=[],bellek=new Map(),kucult=a=>{let v=bellek.get(a);if(v===undefined)bellek.set(a,v=norm(a));return v};
+const PBELLEK=new Map();
+/* Parça ağacında yol boyunca arar; hem sayfa içi hem üstteki arama kullanır */
+function pTara(k,kok0,dal){
+ const s=[],bellek=PBELLEK,kucult=a=>{let v=bellek.get(a);if(v===undefined)bellek.set(a,v=norm(a));return v};
  /* kalan: yolda henüz geçmemiş kelimeler */
  const gez=(kok,on,l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!(/\d/.test(w)?m.includes(w):uyar(m,w)));
   if(!r.length)s.push([ad,[...yol,ad],kok,on]);else if(Array.isArray(e))gez(kok,on,e[1],[...yol,ad],r)}};
- if(HKOK){let d=PARCA[HKOK];for(const x of HDAL)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];gez(HKOK,HDAL,d,[],k)}
+ if(kok0){let d=PARCA[kok0];for(const x of dal)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];gez(kok0,dal,d,[],k)}
  else Object.keys(PARCA).forEach(c=>{if(c!=="araba"&&c!=="moto")gez(c,[],PARCA[c],[],k)});
+ return s}
+const pSatir=(kok0,[ad,y,c,on])=>pSat(PDUZ.includes(c)?pYol(c,...on,...y):pYol(c),pLogoSatir(c,[...on,...y]),ad,[...(kok0?[]:[PAD[c]]),...on,...y.slice(0,-1)].join(" › "));
+function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.getElementById("hsonuc");if(!kutu)return;const liste=document.getElementById("pana")||kutu.parentNode.querySelector(".satirlar:not(#hsonuc)");
+ liste.hidden=!!k.length;kutu.hidden=!k.length;if(!k.length){kutu.innerHTML="";return}
+ const s=pTara(k,HKOK,HDAL);
  s.sort((a,b)=>alfa(a[1].join(" "),b[1].join(" ")));
  /* cihaz parçasında önce marka seçilir */
- kutu.innerHTML=s.slice(0,60).map(([ad,y,c,on])=>pSat(PDUZ.includes(c)?pYol(c,...on,...y):pYol(c),pLogoSatir(c,[...on,...y]),ad,[...(HKOK?[]:[PAD[c]]),...on,...y.slice(0,-1)].join(" › "))).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
+ kutu.innerHTML=s.slice(0,60).map(x=>pSatir(HKOK,x)).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
 const HSIM={"Markalar":"tool","Bağlantı Elemanları":"bolt","El Aletleri":"hammer","Ölçme ve Kontrol Aletleri":"ruler-2","Elektrikli ve Akülü Aletler":"plug-connected","Kesici Takımlar":"disc","Aşındırıcılar":"disc","Kaynak ve Lehim":"flame","Elektrik Tesisatı":"plug-connected","Pano ve Şalt Malzemeleri":"cpu","Aydınlatma":"bulb","Sıhhi Tesisat":"droplet","Isıtma, Gaz ve İklimlendirme":"air-conditioning","Pompa ve Motor":"engine","Pnömatik ve Hidrolik":"pipeline","Rulman ve Güç Aktarımı":"settings-cog","Sızdırmazlık Elemanları":"droplet-half","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon ve Kimyasal":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya":"door","Kaldırma ve Bağlama":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Depolama, Merdiven ve Taşıma":"stairs"};
 /* İlan sayfası: filtre ve sıralama hazır; satıcılar açılmadığı için ilan yok */
 function pIlan(c,on,ad,yol){const v=c==="araba"||c==="moto"?c==="moto"?"#/moto":"#/araba":typeof DUGUM!=="undefined"&&DUGUM[c]&&PGRUP.some(g=>(g[4]||[]).some(x=>x[0]===c))?`#/ev/${c}`:"#/ev";

@@ -69,11 +69,12 @@ function Giris(){
  const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,videolar:BOLUMSAYI.ev[0]+BOLUMSAYI.moto[0]+BOLUMSAYI.ismak[0]+ARABASAYI.t},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><b>${esc(b.ad)}</b><span class="ko">${k==="videolar"?PLAY:`<span class="ik" aria-hidden="true">${b.vit.slice(0,3).map(i=>ikn("l-"+i,30)).join("")}</span>`}${say[k]?`<small>${bin(say[k])} video</small>`:""}</span></a>`};
  app.innerHTML=`<header class="top giris"><img class="logo" src="icons/icon-192.png" alt="" width="40" height="40" onclick="AR.logo()"><h1>E-Sanayi</h1></header>
+ ${araKutu()}
  <nav class="carsi kareler${gelistirici()?"":" uc"}" aria-label="Bölümler">${[...(gelistirici()?["parca"]:[]),"videolar","hakkinda","yonetici"].map(d).join("")}</nav>
  <a class="yoldabtn" href="#/acil"><svg viewBox="0 0 100 90" aria-hidden="true"><path class="lz" d="M50 5 95 84H5Z"/><path class="lc" d="M50 17 85 78H15Z"/><path class="lu" d="M45.5 36h9L52.5 60h-5Z"/><circle class="lu" cx="50" cy="69" r="5"/></svg><span><b>Yolda mı kaldınız?</b>Kurtarıcı çağır ›</span></a>${installCard()}`}
 function Videolar(){const say={ev:BOLUMSAYI.ev[0],moto:BOLUMSAYI.moto[0],araba:ARABASAYI.t,ismak:BOLUMSAYI.ismak[0]},n=hazir?yaklasanlar().filter(x=>x.gid).length:0;
  const d=k=>{const b=BOLUM[k];return `<a class="dukkan d-${k}" href="#/${k}"><span class="tente" aria-hidden="true"></span><span class="dk"><b>${esc(b.ad)}</b><small>${esc(b.alt)}</small><span class="vitrin"><span class="vt-ic" aria-hidden="true">${b.vit.map(i=>ikn("l-"+i,25)).join("")}</span><span class="dk-say">${bin(say[k])} video</span></span></span>${k==="araba"&&n?`<span class="dk-uyari">${n} hatırlatma</span>`:""}</a>`};
- app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header><nav class="carsi" aria-label="Video bölümleri">${["ev","araba","ismak","moto"].map(d).join("")}</nav>`}
+ app.innerHTML=`<header class="top">${anaBtn}<h1>Videolar</h1></header>${araKutu()}<nav class="carsi" aria-label="Video bölümleri">${["ev","araba","ismak","moto"].map(d).join("")}</nav>`}
 /* Henüz çalışmayan üyelik ve puan sisteminin planlanan kuralları (sunucu gerektirir) */
 function Kurallar(){const b=(t,a)=>`<h2>${t}</h2><div class="card"><ul style="margin:0;padding-left:20px;line-height:1.6">${a.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
  app.innerHTML=`<header class="top">${backBtn}<h1>Puan kuralları</h1></header>
@@ -81,18 +82,15 @@ function Kurallar(){const b=(t,a)=>`<h2>${t}</h2><div class="card"><ul style="ma
  ${b("Video yükleyenler için",["Ekranda görünen izlenme sayısı her tıklamayı sayar.","Puan yalnız üyelerin, ileri sarmadan baştan sona izlemesiyle kazanılır.","Her tam izlenme 0,25 puandır. 1 puan 1 TL’dir.","Puanı videoyu yükleyen alır.","Bir üye bir videodan yalnız bir kez puan kazandırır. Kendi izlemeniz sayılmaz.","Bir video en fazla 100 puan kazandırır.","Başkasının videosuna puan verilmez.","Sahte izlenme tespit edilirse puanlar silinir, hesap kapatılabilir."])}
  ${b("Üyelik",["Telefon ve e-posta zorunludur, ikisi de onaylanır.","Bir telefon, tablet veya bilgisayardan günde en fazla 1 hesapla giriş kabul edilir."])}
  ${b("Alışveriş güvenliği",["Ödeme, lisanslı bir ödeme şirketinin korumalı sistemiyle yapılır. E-Sanayi paranızı tutmaz.","Para, ürün teslim edildikten sonra satıcıya geçer.","İade, ödemede kullandığınız karta yapılır."])}`}
-/* ---------- tek arama: alttaki "Ara" her şeyi arar ---------- */
+/* ---------- tek arama: üstteki kutu her şeyi arar ---------- */
 let bulQ="",_pdiz=null,_bulT=0,_bulAc={};
 const BUL_ORNEK=["buzdolabı soğutmuyor","fren balatası","kombi","musluk","samsung tv","P0300","triger"];
 const sonAramalar=()=>LS.get("son_ara",[]);
 function bulKaydet(){const q=bulQ.trim();if(q.length>1)LS.set("son_ara",[q,...sonAramalar().filter(x=>norm(x)!==norm(q))].slice(0,5))}
 /* Eski bölüm aramalarının adresleri tek aramaya gelir */
 const bulYonlen=()=>location.replace("#/bul");
-function parcaDizin(){if(_pdiz)return _pdiz;const m=new Map();
- const gez=(c,d,yol)=>(d||[]).forEach(e=>{const ad=Array.isArray(e)?e[0]:e,y=[...yol,ad],dogru=c!=="hirdavat"&&PDUZ.includes(c);
-  const href=dogru?pYol(c,...y):pYol(c),k=c+"|"+ad;if(!m.has(k))m.set(k,{ad,c,href,n:norm(ad+" "+PAD[c])});if(Array.isArray(e))gez(c,e[1],y)});
- Object.keys(PARCA).forEach(c=>{if(PAD[c])gez(c,PARCA[c],[])});
- return _pdiz=[...m.values()]}
+/* Uygulamadaki tek arama: üstteki büyük kutu */
+const araKutu=()=>`<button class="ustara" onclick="AR.yeniAra();AR.go('#/bul')">${svg("search")}<span>Ne arıyorsunuz?</span></button>`;
 function Bul(){app.innerHTML=`<header class="top">${backBtn}<div class="search" style="flex:1;margin:0"><input id="bq" type="search" placeholder="Ne arıyorsunuz?" aria-label="Her yerde ara" value="${esc(bulQ)}"></div></header><div id="bres"></div>`;
  const q=$("#bq");q.oninput=()=>{bulQ=q.value;_bulAc={};clearTimeout(_bulT);_bulT=setTimeout(bulYaz,160)};q.onkeydown=e=>{if(e.key==="Enter"){bulKaydet();q.blur()}};$("#bres").onclick=e=>{if(e.target.closest("a,.row,.card"))bulKaydet()};if(!bulQ)q.focus({preventScroll:true});bulYaz();
  ["ev","moto","ismak"].forEach(b=>{if(!YVERI[b])yVeri(b).then(()=>{if($("#bq")===q)bulYaz()},()=>{})})}
@@ -126,10 +124,11 @@ function bulYaz(){const e=$("#bres");if(!e)return;const s=norm(bulQ).trim();
  let son=kodMu?"":kodH;
  const is=sirala(allIssues(),i=>norm([i.baslik,i.belirti].join(" ")));
  if(is.length)son+=bolum("Arızalar",is.slice(0,4).map(i=>issueCard(i)).join(""));
- const pr=sirala(parcaDizin(),p=>p.n);
- if(pr.length)son+=bolum("Yedek Parça",`<div class="satirlar">${pr.slice(0,6).map(p=>pSat(p.href,pSim((PSIM[p.c]||["car"])[0],"gri"),p.ad,PAD[p.c])).join("")}</div>`);
+ const pr=pTara(s.split(/\s+/),"",[]).sort((a,b)=>a[1].length-b[1].length||alfa(a[0],b[0]));
+ const prH=pr.length?bolum("Yedek Parça",`<div class="satirlar">${pr.slice(0,_bulAc.parca||6).map(x=>pSatir("",x)).join("")}</div>`,pr.length>(_bulAc.parca||6)?`<button class="btn ghost" style="margin-top:8px" onclick="AR.bulDaha('parca')">Daha fazla göster (kalan ${bin(pr.length-(_bulAc.parca||6))})</button>`:""):"";
+ if(tamVar||!V4.length)son+=prH;
  h+=son;
- if(!tamVar&&V4.length)h='<p class="sub">Tam uyan video yok. En yakınları:</p>'+h;
+ if(!tamVar&&V4.length)h=prH+'<p class="sub">Tam uyan video yok. En yakınları:</p>'+h;
  e.innerHTML=h+(bekle?`<div class="empty">Videolar aranıyor…</div>`:h?"":`<div class="empty">“${esc(bulQ)}” için sonuç bulunamadı. Başka bir kelime deneyin.</div>`);isaretle(e,s);ozDoldur(e);a11y(e)}
 /* ---------- bölüm ana sayfası ---------- */
 const anaBtn=`<button class="back" onclick="AR.ana()" aria-label="Bölümlere dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>`;
@@ -147,6 +146,7 @@ function markaIzgara(k,kok,top,t){return [kutu(`${kok}/tumu`,"tumu","mavi","Tüm
  .concat(k==="moto"?[kutu(`${kok}/atv`,"atv","turuncu","ATV’ler",ATVSAYI[t])]:[]).concat(MARKALIST[k].filter(m=>m[2][t]>0).sort((x,y)=>alfa(x[1],y[1])).map(m=>mkutu(`${kok}/${m[0]}`,m,t))).join("")}
 function BolumAna(b){const S=BOLUMSAYI[b],t=secTur,B=BOLUM[b];
  app.innerHTML=`${bBas(b)}
+ ${araKutu()}
  ${b==="moto"?`<h2>${B.liste}</h2>`:""}
  ${b==="moto"?`<div class="izgara">${markaIzgara("moto","#/moto",S,t)}</div>`:evGruplu(S,t)}
  <p class="foot">Sayılar video sayısıdır. Videolar sahiplerinin sayfalarından oynatılır; 33 dakikadan uzun ve canlı videolar alınmaz.</p>`}

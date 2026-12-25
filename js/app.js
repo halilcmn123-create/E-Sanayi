@@ -344,6 +344,7 @@ function bindHome(){if(filter==="ciddi")bindG();if(filter==="obd")bindObd()}
 function Home(){
  const gids=garageIds();const body=homeBody();
  app.innerHTML=`${bBas("araba")}
+ ${araKutu()}
  <div class="chips" id="hchips">${CIPLER.map(([k,t])=>`<button class="chip ${filter===k?"on":""}" data-k="${k}" onclick="AR.setFilter('${k}')">${t}</button>`).join("")}</div>
  ${gids.length?"":`<div class="note">Aracınızı Garajım’a ekleyin: arızaları, bakım hatırlatıcısı ve araç günlüğü tek yerde olsun.</div>`}
  ${yaklasanKart()}
@@ -400,12 +401,12 @@ function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&F
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;return}
  const sib=v.motor?[...new Set(siblings(v.motor).filter(s=>s.brand.id!==v.brand.id||s.model.id!==v.model.id).map(s=>s.brand.ad+" "+s.model.ad))]:[];
  app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}</div></div></header>
- ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a></b></div>`:""}</div></div><div class="note">${v.motor?"Motor ailesi, alt model adı ve yıla göre eşleştirildi. Motor kodunu servisten doğrulayın.":"Bu alt model için motor bilgisi henüz eklenmedi; arıza kaydı bulunmaması sorun olmadığı anlamına gelmez."}</div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
- <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button><button class="btn ghost" onclick="AR.go('#/kontrol/${id}')">2. el kontrol</button></div>
+ ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a></b></div>`:""}</div></div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
+ <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button></div>
  ${vidBtn(v.brand,v.model)}
  ${sib.length?`<div class="note">Aynı motor ailesi: ${esc(sib.slice(0,8).join(", "))}${sib.length>8?` ve ${sib.length-8} model daha`:""}. <a href="${motorHref(v)}">Motor sayfası ›</a></div>`:""}
- <h2>Sık Arızalar (${list.length})</h2>
- <div class="list">${list.length?list.map(i=>issueCard(i,v)).join(""):`<div class="empty">Bu araç için henüz arıza kaydı yok. Kayıtlı araçları görmek için Arızalar listesine ya da model sayfasındaki “Yalnızca arıza kaydı olanlar” seçeneğine bakın.</div>`}</div>
+ ${list.length?`<h2>Sık Arızalar (${list.length})</h2>
+ <div class="list">${list.map(i=>issueCard(i,v)).join("")}</div>`:""}
  <details class="motor basit" style="margin:14px 0"><summary><b>Birçok Araçta Olabilen Arızalar</b><span class="sub">${genelFor(v).length}</span></summary><div class="list">${[...genelFor(v)].sort(bySeverity).map(i=>issueCard(i,v)).join("")}</div></details>
  ${NMAP[`${v.brand.id}|${v.model.ad}`]&&v.motorAd&&!v.tsb?`<h2>ABD verisi (NHTSA)</h2><div class="card" id="nht"></div>`:""}
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;
@@ -556,7 +557,7 @@ function tVideos(b,m){const id=b.id+"/"+m.id;if(_tv.has(id))return _tv.get(id);c
  (KARDES[id]||[]).forEach(([k,g,r])=>(TV[k]||[]).forEach(o=>{const v=vkey(o.x);if(!bOk(o.x)||s.has(v)||g&&o.k<4||r&&!r.test(vAdi(o.x)))return;s.add(v);out.push({...o,kr:kAd(k)})}));_tv.set(id,out);return out}
 const tFind=(p,id)=>{for(const k in TV)for(const o of TV[k])if(bOk(o.x)&&vsame(o.x,p,id))return{x:o.x,k};return null};
 /* Model ve araç sayfasındaki iki düğme: tamir ve bakım videoları */
-const vidBtn=(b,m)=>{const t=tVideos(b,m).length,n=bCount(b,m);return t||n?`<div class="vbtns">${t?`<a class="fbtn" href="#/tamir/${b.id}/${m.id}">▶ Tüm videolar <span>(${bin(mVideos(b,m).length)})</span></a>`:""}${n?`<a class="fbtn" href="#/bakim/${b.id}/${m.id}">▶ Bakım videoları <span>(${bin(n)})</span></a>`:""}</div>`:ARABASAYI.m[b.id]?`<p class="sub" style="margin:10px 0 0">Bu modele özel video henüz yok. Aynı markanın videolarına bakabilirsiniz.</p><div class="vbtns"><a class="fbtn" href="#/araba/marka/${b.id}">▶ Tüm ${esc(b.ad)} videoları <span>(${bin(ARABASAYI.m[b.id])})</span></a></div>`:""};
+const vidBtn=(b,m)=>{const t=tVideos(b,m).length,n=bCount(b,m);return t||n?`<div class="vbtns">${t?`<a class="fbtn" href="#/tamir/${b.id}/${m.id}">▶ Tüm videolar <span>(${bin(mVideos(b,m).length)})</span></a>`:""}${n?`<a class="fbtn" href="#/bakim/${b.id}/${m.id}">▶ Bakım videoları <span>(${bin(n)})</span></a>`:""}</div>`:ARABASAYI.m[b.id]?`<p class="sub" style="margin:10px 0 0">Bu modele özel video henüz yok.</p><div class="vbtns"><a class="fbtn" href="#/araba/marka/${b.id}">▶ Tüm ${esc(b.ad)} videoları <span>(${bin(ARABASAYI.m[b.id])})</span></a></div>`:""};
 /* Genel yorum anahtarı: yorum deposu yalnızca harf, rakam ve tire kabul eder */
 const bKey=(b,m)=>"bakim-"+b.id+"--"+m.id;
 function bModel(k){if(typeof k!=="string"||!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(k))return null;const [bi,mi]=k.split("/"),b=BRANDS.find(x=>x.id===bi),m=b&&b.modeller.find(x=>x.id===mi);return m?{b,m}:null}
@@ -641,7 +642,7 @@ function dizinHazirla(){if(!BRANDS.length)return;const isler=[];
  const ekle=(ad,liste,is)=>{if(!_dizin.has(ad)){_dizin.add(ad);isler.push([liste,is])}};
  ekle("araba",()=>arabaVideolari(),o=>{dizinle(vMetin(o));vidTur(o);arabaKonu(o)});
  for(const b of["ev","ismak","moto"])if(typeof YVERI==="object"&&YVERI[b])ekle(b,()=>YVERI[b].v,x=>{if(!x.q)x.q=norm(x.ad+" "+x.l.map(l=>listeAd(l)+" "+(YES[l.split("/")[0]]||"")).join(" "));dizinle(x.q);dizinle(norm(x.ad))});
- if(!isler.length)return;ekle("parca",()=>parcaDizin(),p=>dizinle(norm(p.n)));
+ if(!isler.length)return;ekle("parca",()=>[1],()=>pTara(["qqqq"],"",[]));
  ekle("kod",()=>Object.entries(OBD),([k,d])=>dizinle(norm(k+" "+d)));ekle("sorun",()=>allIssues(),i=>dizinle(norm([i.baslik,i.belirti].join(" "))));
  /* en son: marka sayfalarındaki arıza eşleşmeleri */
  ekle("ariza",()=>Object.values(VARS),v=>issuesFor(v));
@@ -955,7 +956,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="188";
+const SURUM="189";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1205,7 +1206,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")return closeModal();
  if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&!/^(BUTTON|A|INPUT|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();e.target.click()}});
 /* Alt sekmeler her bölümde aynı: aynı ad, aynı sıra */
-const ortakMenu=h=>[["#/","tumu","Ana Sayfa"],["#/bul","ara","Ara"],["#/garaj","garaj","Garajım"],["#/araclar","araclar","Yardımcılar"],[h,"kesfet","Keşfet"]];
+const ortakMenu=h=>[["#/","tumu","Ana Sayfa"],["#/garaj","garaj","Garajım"],["#/araclar","araclar","Yardımcılar"],[h,"kesfet","Keşfet"]];
 const MENU={videolar:ortakMenu("#/haberler"),araba:ortakMenu("#/haberler"),ev:ortakMenu("#/haberler/ev"),moto:ortakMenu("#/haberler/moto"),ismak:ortakMenu("#/haberler"),parca:ortakMenu("#/haberler/parca")};
 function tabs(b,cur){const n=$("#tabs"),T=MENU[b];n.style.display=T?"":"none";n.innerHTML=T?`<div>${T.map(([h,i,t])=>`<a href="${h}" ${h==="#/bul"?'onclick="AR.yeniAra()" ':""}class="${cur===h?"on":""}" ${cur===h?'aria-current="page"':""}>${ikn("l-m-"+i,20)}${t}</a>`).join("")}</div>`:""}
 const dec=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
