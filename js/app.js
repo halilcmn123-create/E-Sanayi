@@ -966,7 +966,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="166";
+const SURUM="167";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1047,7 +1047,7 @@ const AR={go,toast,secAc,secSec,
  bulGit(b){if(b==="araba"){lastQuery=bulQ;go("#/ara")}else{yQ[b]=bulQ;go(`#/${b}/ara`)}},
  sTur(i){secTur=i;const y=$("#tchips"),s=y?y.scrollLeft:0;render();const c=$("#tchips");if(c){c.scrollLeft=s;cipKay(c)}},
  yDil(i){if(!yL)return;yL.D.dil=i>1?2:i?1:0;yL.D.n=YSAYFA;yCiz()},
- kapak(im){kapakYedek(im,im.dataset.k)},
+ 
  tumHaber(){tumHaber=true;render()},
  garAra:bekle(q=>{const e=$("#gsec");if(e)e.innerHTML=garListe(q)},150),
  esyaEkle(k){const l=esyalar();if(l.length>=60)return toast("Garaj dolu");const i=Date.now().toString(36);if(!save("esya",l.concat({i,k,ad:val("gad"),t:Date.now()})))return;toast("Garajınıza eklendi");history.go(-2)},

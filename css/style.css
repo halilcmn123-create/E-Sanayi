@@ -569,3 +569,9 @@ svg.lg{stroke:none!important}
 .secs.on{background:rgba(232,89,12,.12);font-weight:700;border-radius:10px}
 .asonuc{margin:0 0 10px;font-size:14px;opacity:.75}
 mark{background:#ffe066;color:#111;border-radius:3px;padding:0 1px}
+
+/* Evdeki Usta: resimsiz video satırları */
+body:not([data-bolum=parca]) .vlist:has(.yazili){gap:8px}
+body:not([data-bolum=parca]) .vlist .vcard.yazili{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--card);contain-intrinsic-size:auto 76px}
+body:not([data-bolum=parca]) .vlist .vcard.yazili .vt{padding:0}
+.vcard .vsn{flex:none;align-self:flex-start;font-size:12px;font-weight:600;color:var(--muted,#606060);background:var(--bg,#f2f2f2);border-radius:5px;padding:3px 7px}
