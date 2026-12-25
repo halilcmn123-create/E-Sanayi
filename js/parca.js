@@ -9,17 +9,27 @@ function logoDokun(){if(HERKESE)return;const s=Date.now();logoSay=s-logoT<1500?l
 /* [anahtar, ad, simge, renk] */
 const PGRUP=[
 ["hirdavat","Teknik Malzeme","tool","turuncu",null],
-["beyaz","Beyaz Eşya","fridge","mavi",[["ankastre","Ankastre Fırın","cooker"],["aspirator","Aspiratör ve Davlumbaz","wind"],["bulasik","Bulaşık Makinesi","droplet"],["buzdolabi","Buzdolabı","fridge"],["camasir","Çamaşır Makinesi","wash-machine"],["kurutma","Çamaşır Kurutma Makinesi","wash-dry-1"],["dondurucu","Derin Dondurucu","snowflake"],["firin","Fırın","flame"],["mikrodalga","Mikrodalga Fırın","microwave"],["ocak","Ocak","tools-kitchen-2"],["yikamakurutma","Kurutmalı Çamaşır Makinesi","wash-machine"],["minidolap","Mini Buzdolabı","fridge"],["sarapdolabi","Şarap ve İçecek Dolabı","fridge"],["buzmakinesi","Buz Makinesi","snowflake"],["sebil","Su Sebili","droplet"]]],
-["kucuk","Küçük Ev Aletleri","blender","mor",[["airfryer","Airfryer ve Fritöz","grill"],["supurge","Elektrikli Süpürge (Kablolu)","vacuum-cleaner"],["dikey","Dikey Süpürge","battery-charging"],["robotsupurge","Robot Süpürge","vacuum-cleaner"],["haliyikama","Halı Yıkama Makinesi","bucket-droplet"],["utu","Ütü","ironing-1"],["kahve","Kahve Makinesi","coffee"],["robot","Mutfak Robotu","blender"],["sackurutma","Saç Kurutma Makinesi","wind"],["bakim","Kişisel Bakım Cihazları","cut"],["blender","Blender","blender"],["mikser","Mikser ve Hamur Makinesi","blender"],["tost","Tost ve Waffle Makinesi","grill"],["caymakinesi","Çay Makinesi","coffee"],["suisitici","Su Isıtıcı (Kettle)","temperature"],["kiyma","Kıyma Makinesi","blender"],["ekmek","Ekmek Yapma Makinesi","flame"],["meyvesikacagi","Meyve Sıkacağı","blender"],["havatemizleme","Hava Temizleme Cihazı","wind"],["vantilator","Vantilatör","wind"]]],
-["iklim","Klima ve Isıtma","air-conditioning","cam",[["klima","Klima","air-conditioning"],["kombi","Kombi","flame"],["sofben","Şofben ve Termosifon","temperature"],["isitici","Elektrikli Isıtıcı","sun-high"],["soba","Soba ve Şömine","flame"],["isipompasi","Isı Pompası","air-conditioning"],["nemalma","Nem Alma Cihazı","droplet"]]],
-["elektronik","Elektronik","cpu","mor",null],
+["beyaz","Beyaz Eşya","fridge","mavi",[["ankastre","Ankastre Fırın, Ocak, Davlumbaz","cooker"],["aspirator","Aspiratör ve Davlumbaz","wind"],["bulasik","Bulaşık Makinesi","droplet"],["buzdolabi","Buzdolabı","fridge"],["camasir","Çamaşır Makinesi","wash-machine"],["kurutma","Çamaşır Kurutma Makinesi","wash-dry-1"],["dondurucu","Derin Dondurucu","snowflake"],["firin","Fırın","flame"],["mikrodalga","Mikrodalga Fırın","microwave"],["ocak","Ocak","tools-kitchen-2"],["yikamakurutma","Kurutmalı Çamaşır Makinesi","wash-machine"],["minidolap","Mini Buzdolabı","fridge"],["sarapdolabi","Şarap ve İçecek Dolabı","fridge"],["buzmakinesi","Buz Makinesi","snowflake"],["sebil","Su Sebili","droplet"]]],
+["kucuk","Küçük Ev Aletleri","blender","mor",[["airfryer","Airfryer ve Fritöz","grill"],["supurge","Elektrikli Süpürge (Kablolu)","vacuum-cleaner"],["dikey","Dikey Süpürge","battery-charging"],["robotsupurge","Robot Süpürge","vacuum-cleaner"],["haliyikama","Halı Yıkama Makinesi","bucket-droplet"],["utu","Ütü","ironing-1"],["kahve","Kahve Makinesi","coffee"],["robot","Mutfak Robotu","blender"],["sackurutma","Saç Kurutma Makinesi","wind"],["bakim","Kişisel Bakım Cihazları","cut"],["blender","Blender","blender"],["mikser","Mikser ve Hamur Makinesi","blender"],["tost","Tost ve Waffle Makinesi","grill"],["caymakinesi","Çay Makinesi","coffee"],["suisitici","Su Isıtıcı (Kettle)","temperature"],["kiyma","Kıyma Makinesi","blender"],["ekmek","Ekmek Yapma Makinesi","flame"],["meyvesikacagi","Meyve Sıkacağı","blender"]]],
+["iklim","Klima ve Isıtma","air-conditioning","cam",[["klima","Klima","air-conditioning"],["kombi","Kombi","flame"],["sofben","Şofben ve Termosifon","temperature"],["isitici","Elektrikli Isıtıcı","sun-high"],["soba","Soba ve Şömine","flame"],["isipompasi","Isı Pompası","air-conditioning"],["nemalma","Nem Alma Cihazı","droplet"],["havatemizleme","Hava Temizleme Cihazı","wind"],["vantilator","Vantilatör","wind"]]],
+["elektronik","Elektronik Devre Elemanları","cpu","mor",null],
 ["tv","TV","device-tv","mavi",null],["telefon","Cep Telefonu","device-mobile","cam",null],["bilgisayar","Bilgisayar","device-desktop","mavi",null],["yazici","Yazıcı","device-desktop","mavi",null],
-["aletler","El Aletleri Yedek Parçaları","tool","turuncu",null],["tesisat","Tesisat Malzemeleri","pipeline","cam",null],
-...[["agirvasita","Kamyon, Otobüs ve Dorse"],["bahce","Bahçe Makineleri ve Havuz"],["bisiklet","Bisiklet"],["deniz","Tekne ve Deniz"],["dikis","Dikiş ve Tekstil"],["endmutfak","Sanayi Tipi Mutfak"],["gunes","Güneş Enerjisi"],["guvenlik","Güvenlik ve Kamera Sistemleri"],["isparca","İş Makinesi ve Forklift"],["jenerator","Jeneratör, Kompresör, Kaynak ve Motor"],["kapi","Kapı, Pencere ve Mobilya"],["karavan","Karavan ve Kamp"],["konsol","Oyun Konsolu"],["otomasyon","Otomasyon ve Asansör"],["scooter","Elektrikli Scooter"],["ses","Ses, Müzik ve Oto Ses"],["spor","Spor Aleti, Oyuncak ve Bebek"],["su","Su Arıtma, Pompa ve Sebil"],["tarim","Traktör, Tarım ve Hayvancılık"]].map(g=>[g[0],g[1],"tool","mavi",null]),["tablet","Tablet, Saat, Kamera ve Drone","device-mobile","mavi",[["tabletpc","Tablet","device-mobile"],["akillisaat","Akıllı Saat ve Bileklik","device-mobile"],["fotograf","Fotoğraf ve Video Kamera","device-tv"],["drone","Drone","wind"],["kulaklik","Kulaklık","device-mobile"]]]];
+["aletler","Elektrikli Alet Yedek Parçaları","tool","turuncu",null],["tesisat","Tesisat Malzemeleri","pipeline","cam",null],
+...[["agirvasita","Kamyon, Otobüs ve Dorse"],["bahce","Bahçe Makineleri ve Havuz"],["bisiklet","Bisiklet"],["deniz","Tekne ve Deniz"],["dikis","Dikiş ve Tekstil"],["endmutfak","Sanayi Tipi Mutfak"],["gunes","Güneş Enerjisi"],["guvenlik","Güvenlik ve Kamera Sistemleri"],["isparca","İş Makinesi ve Forklift"],["jenerator","Jeneratör, Kompresör, Kaynak ve Motor"],["kapi","Kapı, Pencere ve Mobilya"],["karavan","Karavan ve Kamp"],["konsol","Oyun Konsolu"],["otomasyon","Otomasyon ve Asansör"],["scooter","Elektrikli Scooter"],["ses","Ses, Müzik ve Kulaklık"],["spor","Spor Aleti, Oyuncak ve Bebek"],["su","Su Arıtma ve Pompa"],["tarim","Traktör, Tarım ve Hayvancılık"]].map(g=>[g[0],g[1],"tool","mavi",null]),["tablet","Tablet, Saat, Kamera ve Drone","device-mobile","mavi",[["tabletpc","Tablet","device-mobile"],["akillisaat","Akıllı Saat ve Bileklik","device-mobile"],["fotograf","Fotoğraf ve Video Kamera","device-tv"],["drone","Drone","wind"]]]];
 const PAD={araba:"Araba",moto:"Motosiklet ve ATV"};PGRUP.forEach(g=>{PAD[g[0]]=g[1];(g[4]||[]).forEach(c=>PAD[c[0]]=c[1])});
 const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSIM[c[0]]=[c[2],g[3]])});
+/* Yanlış yerde duran dallar ait oldukları yere taşınır */
+{const ad=e=>Array.isArray(e)?e[0]:e,al=(l,a)=>{const i=(l||[]).findIndex(e=>ad(e)===a);return i<0?null:l.splice(i,1)[0]},dal=(l,a)=>((l||[]).find(e=>ad(e)===a)||[])[1];
+ const H=PARCA.hirdavat;
+ const oto=al(H,"Oto Sarf ve Servis Malzemeleri");PARCA.otosarf=oto?oto[1]:[];
+ const yay=al(dal(H,"Kaldırma ve Bağlama"),"Yaylar");if(yay)dal(H,"Bağlantı Elemanları").push(yay);
+ const E=dal(H,"Elektrikli ve Akülü Aletler"),gy=(E||[]).find(e=>ad(e)==="Güç ve Yedek Parça"),ky=(E||[]).find(e=>ad(e)==="Kompresör ve Basınçlı Yıkama");
+ if(gy&&ky){const j=al(gy[1],"Jeneratör");if(j)ky[1].push(j);gy[0]="Güç ve Aksesuar";ky[0]="Kompresör, Jeneratör ve Yıkama"}
+ const oses=al(PARCA.ses,"Oto Ses");if(oses&&PARCA.araba)PARCA.araba.push(["Oto Ses ve Multimedya",oses[1]]);
+ al(PARCA.su,"Su Sebili");
+ const kul=al(PARCA.tablet,"Kulaklık");if(kul&&PARCA.ses)PARCA.ses.push(kul);PARCA.kulaklik=kul?kul[1]:[]}
 /* Başka dalın parça listesini kullanan cihazlar */
-{const al=(k,g)=>{const n=(PARCA[k]||[]).find(e=>e[0]===g);return n?n[1]:[]};Object.assign(PARCA,{yazici:al("bilgisayar","Yazıcı"),tabletpc:al("tablet","Tablet"),akillisaat:al("tablet","Akıllı Saat ve Bileklik"),fotograf:al("tablet","Fotoğraf ve Kamera"),drone:al("tablet","Drone"),kulaklik:al("tablet","Kulaklık")})}
+{const al=(k,g)=>{const n=(PARCA[k]||[]).find(e=>e[0]===g);return n?n[1]:[]};Object.assign(PARCA,{yazici:al("bilgisayar","Yazıcı"),tabletpc:al("tablet","Tablet"),akillisaat:al("tablet","Akıllı Saat ve Bileklik"),fotograf:al("tablet","Fotoğraf ve Kamera"),drone:al("tablet","Drone")})}
 const trS=(a,b)=>alfa(a,b);
 const pYol=(...a)=>"#/parca/"+a.map(encodeURIComponent).join("/");
 const pRozet=ad=>`<span class="badge" aria-hidden="true" style="background:${mrenk(ad)}">${esc(mkisa(ad))}</span>`;
@@ -52,11 +62,14 @@ function ParcaSayfa(p){
  if(PDUZ.includes(a))return pParca(a,[],r,PAD[a]);
  pUrun(a,r)}
 /* Marka adımı olmadan doğrudan parça ağacı açılan başlıklar */
-const PDUZ=["hirdavat","elektronik","aletler","tesisat","agirvasita","bahce","bisiklet","deniz","dikis","endmutfak","gunes","guvenlik","isparca","jenerator","kapi","karavan","otomasyon","scooter","ses","spor","su","tarim","kulaklik"];
+const PDUZ=["hirdavat","elektronik","aletler","tesisat","agirvasita","bahce","bisiklet","deniz","dikis","endmutfak","gunes","guvenlik","isparca","jenerator","kapi","karavan","otomasyon","scooter","ses","spor","su","tarim","otosarf"];
 const PBOLUM=[["Araç ve Taşıt",["araba","moto","agirvasita","bisiklet","deniz","isparca","karavan","scooter","tarim"]],
- ["Ev Aletleri",["beyaz","kucuk","iklim","su","kapi","dikis","spor","bahce"]],
- ["Elektronik",["elektronik","tv","telefon","bilgisayar","yazici","tablet","konsol","ses","guvenlik"]],
- ["Atölye, Enerji ve Sanayi",["aletler","tesisat","jenerator","gunes","otomasyon","endmutfak"]]];
+ ["Ev Aletleri",["beyaz","kucuk","iklim","su"]],
+ ["Elektronik",["telefon","tablet","bilgisayar","yazici","tv","ses","konsol","guvenlik","elektronik"]],
+ ["Ev, Yapı ve Hobi",["kapi","tesisat","bahce","dikis","spor"]],
+ ["Atölye, Enerji ve Sanayi",["aletler","jenerator","gunes","otomasyon","endmutfak"]]];
+/* Oto sarf, Araba sayfasının en üstünde durur */
+PAD.otosarf="Oto Sarf ve Servis Malzemeleri";PSIM.otosarf=["car","mavi"];
 function pAna(){const ad=k=>PAD[k]||(PGRUP.find(g=>g[0]===k)||[])[1];
  app.innerHTML=pBas("Yedek Parça ve Malzemeler")+'<a class="fbtn big" style="margin-bottom:12px" href="#/kurallar">Video yükle, puan kazan <span class="pill2">Yakında</span></a><div class="search"><input type="search" placeholder="Parça ara (örnek: rulman, sigorta, kayış)" aria-label="Bütün parçalarda ara" oninput="AR.hAra(this.value)"></div><div id="hsonuc" class="satirlar" hidden></div><div id="pana">'+
  pListe(pSat(pYol("hirdavat"),pLogo("hirdavat"),"Teknik Malzeme","Bağlantı elemanı, el aleti, elektrik, tesisat, rulman ve daha fazlası"))+
@@ -132,7 +145,7 @@ function pPencere(t){const s=t==="Sırala"?["Önerilen Sıralama","En Düşük F
  modal(`<h2>${t}</h2>${s.map(x=>`<div class="row"><div class="t">${x}</div></div>`).join("")}<p class="sub">İlanlar açılınca çalışacak.</p>`)}
 /* Araç: marka → model → yıl → motor → parça */
 function pArac([mid,oid,yil,mot,...r]){
- if(!mid){app.innerHTML=pBas("Araba","Marka seçin")+pListe(BRANDS.map(b=>pSat(pYol("araba",b.id),badge(b),b.ad)).join(""),"Marka ara");return}
+ if(!mid){app.innerHTML=pBas("Araba","Marka seçin")+pListe(pSat(pYol("otosarf"),pResim("i-sprey"),PAD.otosarf,"Sigorta, klips, kimyasal, servis ekipmanı")+BRANDS.map(b=>pSat(pYol("araba",b.id),badge(b),b.ad)).join(""),"Marka ara");return}
  const b=BRANDS.find(x=>x.id===mid);if(!b)return NotFound();
  if(!oid){app.innerHTML=pBas(b.ad,"Model seçin")+pListe([...b.modeller].sort((x,y)=>trS(x.ad,y.ad)).map(m=>pSat(pYol("araba",b.id,m.id),badge(b),m.ad)).join(""),"Model yazın");return}
  const m=b.modeller.find(x=>x.id===oid);if(!m)return NotFound();
