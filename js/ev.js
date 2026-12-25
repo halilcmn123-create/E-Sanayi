@@ -121,7 +121,7 @@ const anaBtn=`<button class="back" onclick="AR.ana()" aria-label="Bölümlere d�
 const bBas=(b)=>`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-"+b,24)}</span><h1>${esc(BOLUM[b].ad)}</h1></header>`;
 let secTur=0;
 const kutu=(href,sim,renk,ad,n)=>`<a class="kutu${n?"":" bos"}" href="${href}"><span class="ks r-${renk}" aria-hidden="true">${ikn(sim,28)}</span><span class="ka">${esc(ad)}</span><small>(${bin(n)})</small></a>`;
-const mkisa=ad=>{const w=ad.split(/[\s+\-]+/).filter(Boolean);return ad.length<=3?ad.toLocaleUpperCase("tr"):w.length>1?(w[0][0]+w[1][0]).toLocaleUpperCase("tr"):ad.slice(0,2).toLocaleUpperCase("tr")};
+const mkisa=ad=>{const w=ad.split(/[\s+\-]+/).filter(Boolean);return (ad.length<=3?ad:w.length>1?w[0][0]+w[1][0]:ad.slice(0,2)).toLocaleUpperCase(/[çğöşüÇĞİÖŞÜ]/.test(ad)?"tr":"en")};
 const mrenk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
 /* Marka satırı her yerde aynı: solda markanın renkli harf logosu, sağında adı */
 const mlogo=(slug,ad)=>`<span class="mlogo" aria-hidden="true" style="background:${mrenk(slug)}">${esc(mkisa(ad))}</span>`;
@@ -344,7 +344,7 @@ const mBas=(k,ust)=>`<header class="top">${backBtn}<div class="badge" aria-hidde
 /* Az videosu olan marka: aynı üretici grubunun markaları, markanın öbür videoları ve her markada işe yarayanlar */
 const GRUPLAR=[["arcelik","beko","grundig","altus","arctic","blomberg","dawlance","defy","elektrabregenz","flavel","leisure"],["vestel","regal","seg","finlux","vestfrost"],["bosch","siemens","profilo","gaggenau"],["haier","candy","hoover"],["tcl","iffalcon"]];
 /* Adı başka bir anlama da gelen markalar başlıkta aranmaz */
-const BELIRSIZ=new Set(["nova","beta","force","total","rapid","kama","hans","brio","conti","leisure","sola","hero","falcon","elta","proter","saba","schock","silverline","lenox","norton","fischer","sgs","sym","skil","retta","tesa"]);
+const BELIRSIZ=new Set(["nova","beta","force","total","rapid","kama","hans","brio","conti","leisure","sola","hero","falcon","elta","proter","saba","schock","silverline","lenox","norton","fischer","sgs","sym","skil","retta","tesa","light","nothing","cat","fly","lava","quick","strong","premier","mystery","elton","google","amazon","guardian","miller","atlas","evolution","vessel","kristal","indian","zero","venom","mash","ural","ij","powel","pit","tch","wep","dmr","dbk","crea","inca","woon","rupa","senna","everest"]);
 function markaEk(k,kok,b,h){if(k[2][0]>=8||!YVERI[b])return "";const V=YVERI[b],ls=`${kok}/${k[0]}`,ad=kok==="moto"?"motosiklet":DUGUM[kok].ad;let o="",ek=[];
  const G=kok==="tv"?GRUPLAR.find(g=>g.includes(k[0])):null,gm=G?G.map(s=>MARKALIST.tv.find(m=>m[0]===s)).filter(m=>m&&m!==k&&m[2][0]):[];
  if(gm.length)o+=`<h2>Aynı üretici grubunun markaları</h2><p class="sub" style="margin:0 0 8px">Aynı gruptan oldukları için onların videoları da işinize yarayabilir.</p><div class="izgara">${gm.map(m=>mkutu(`#/ev/tv/${m[0]}`,m,0)).join("")}</div>`;
