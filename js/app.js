@@ -654,7 +654,7 @@ function aTumCiz(){const e=$("#ablok");if(!e)return;if(!$("#aq")){e.innerHTML=`<
  g=g.filter(o=>konuUy(o)&&bolUy(o));
  $("#adil").innerHTML=`<div class="chips">${["Türkçe Videolar","Yabancı Videolar"].map((t,i)=>`<button class="chip ${aT.dil===i?"on":""}" onclick="AR.aTum('dil',${i})">${t} (${bin(T[i].length)})</button>`).join("")}</div>`;
  const d=$("#aliste");d.innerHTML=` ${bakim?"":`<div class="chips ince" style="flex-wrap:wrap">${turCipleri(c,aT.tur,i=>`AR.aTum('tur',${i})`)}</div>`}${sec}
- ${g.length?(ara?aramaBilgi(g.length,ar.kismi):""):ara?`<p class="sub">Aradığınız kelimeyle video bulunamadı${T[1-aT.dil].length?`. ${aT.dil?"Türkçe":"Yabancı"} videolarda ${bin(T[1-aT.dil].length)} sonuç var`:""}.</p>`:`<p class="sub">Bu seçimde video yok.</p>`}
+ ${g.length?(ara?aramaBilgi(g.length,ar.kismi):""):ara?`<p class="sub">Aradığınız kelimeyle video bulunamadı${T[1-aT.dil].length?`. ${aT.dil?"Türkçe":"Yabancı"} videolarda ${bin(T[1-aT.dil].length)} sonuç var`:""}.</p>`:`<p class="sub">Bu seçimde video yok.</p>${aT.konu||aT.bol?`<button class="btn ghost" onclick="AR.aTemizle()">Seçimi temizle</button>`:""}`}
  <div class="vlist">${g.slice(0,aT.n).map(o=>vcardH(o.x,o.h,o.ad)).join("")}</div>${g.length>aT.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.aTumCok()">Daha fazla göster (kalan ${bin(g.length-aT.n)})</button>`:""}`;isaretle(d,aT.ara);ytFill(d)}
 /* Araba videosunun konusu başlığından okunur */
 const KONU_ARABA=[["Motor","motor|triger|conta|supap|segman|krank|eksantrik|yag yak|turbo|enjektor|buji|bobin|yakit|mazot|benzin|egzoz|atesleme|engine|spark|timing"],["Soğutma ve Klima","hararet|radyator|termostat|devirdaim|antifriz|sogutma|klima|kalorifer|fan |coolant|radiator"],["Debriyaj ve Vites","debriyaj|sanziman|vites|volan|aks |diferansiyel|clutch|gearbox|transmission"],["Fren","\\bfren|balata|\\bdisk|\\babs\\b|brake"],["Ön Takım ve Tekerlek","amortisor|\\brot\\b|rotil|salincak|rulman|lastik|jant|direksiyon|helezon|suspans|on takim|tekerlek|tire|wheel|shock"],["Elektrik ve Lamba","\\baku|mars|sarj|alternator|elektri|sensor|lamba|\\bfar|sigorta|role|beyin|ariza kodu|korna|battery|light|fuse"],["Kapı, Cam ve Kaporta","kapi|\\bcam\\b|kilit|tampon|camur|kaporta|boya|gocuk|ayna|koltuk|tavan|bagaj|kaput|silecek|door|window|mirror|wiper"]].map(([ad,re])=>[ad,new RegExp(re)]);
@@ -958,7 +958,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="164";
+const SURUM="165";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1047,6 +1047,8 @@ const AR={go,toast,secAc,secSec,
 
  yTur(i){if(!yL)return;yL.D.tur=+i||0;yL.D.n=YSAYFA;yCiz()},
  yKon(i){if(!yL)return;yL.D.k=+i;yL.D.n=YSAYFA;yCiz()},
+ yTemizle(){if(!yL)return;yL.D.k=-1;yL.D.m="";yL.D.n=YSAYFA;yCiz()},
+ aTemizle(){aT.konu=aT.bol="";aT.n=40;aTumCiz()},
  yMod(m){if(!yL)return;yL.D.m=String(m||"");yL.D.n=YSAYFA;yCiz()},
  ySuz:bekle(q=>{if(!yL)return;yL.D.q=String(q||"").slice(0,60);yL.D.n=YSAYFA;const e=$("#ylst");if(e){e.innerHTML=yLst();ozDoldur(e)}},220),
  yCok(){if(!yL)return;const y=window.scrollY;yL.D.n+=YSAYFA;yCiz();window.scrollTo(0,y)},
