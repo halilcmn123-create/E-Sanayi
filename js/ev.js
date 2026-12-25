@@ -304,7 +304,7 @@ const ALG=[
 ["Ölçme Aletleri","l-i-cetvel",2,/kumpas|su terazisi|serit metre|lazer|komparator|mikrometre|multimetre|avometre|ampermetre|luksmetre|olc(er|um|me|u )|cirpi|test cihazi|gonye(?! kes)|terazi|metre(si)? |dedektor|termal kamera|sicaklik|nivo/],
 ["Kaynak ve Lehim","l-i-torc",0,/kayna[kg]|lehim|havya|purmuz|punta/],
 ["Ahşap İşleri","l-i-agac",7,/planya|freze|rende|lamba acma|cnc|torna( |$)|torna(da|ya| makine)|zivana|kavela|ahsap|marangoz|oyma/],
-["Boya ve Hava","l-i-boya",4,/kompresor|boya (tabanca|makine|puskurt)|puskurtme|hava (tabanca|pompa|motoru|hortum)|havali|pnomatik|sisirme|airless|boyama|boya |rulo|firca/],
+["Boya Tabancası ve Kompresör","l-i-boya",4,/kompresor|boya (tabanca|makine|puskurt)|puskurtme|hava (tabanca|pompa|motoru|hortum)|havali|pnomatik|sisirme|airless|boyama|boya |rulo|firca/],
 ["Yıkama ve Temizlik","l-i-basincli",3,/basincli|yikama|supurge|temizleme makine|buhar|karcher|polisaj|pasta cila/],
 ["Bahçe Aletleri","l-i-tirpan",1,/motorlu testere|zincirli testere|testere zincir|tirpan|budama|(^| )cim|husqvarna|stihl|oleo|benzinli testere|bahce|yaprak|cit (kesme|budama|makas)|balta|capa|agac kes/],
 ["Yapıştırma ve Montaj","l-i-bant",10,/silikon|yapist|tutkal|sicak hava|isi tabanca|dubel|yapiskan|bant|aski|montaj|sabitle|sika|strafor|kopuk|zimba|civi|vida|fayans|seramik|derz|alci|siva|duvar|lavabo|kapi|merdiven/],
