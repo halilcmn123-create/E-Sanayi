@@ -966,7 +966,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="169";
+const SURUM="171";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1302,9 +1302,9 @@ function News(bol){if(bol==="firsat")return Firsatlar();
  app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Keşfet</h1></header>
  ${firsatKart(bol)}<div id="kvid"></div>
  <h2>Haberler</h2>
- <p class="sub">Son 1 ayın haberleri.${garajli?" Garajınızdakilerle ilgili olanlar biraz daha öne alınır.":""}</p>
+ <p class="sub">Son 1 ayın haberleri.${garajli?" Garajınızdakilerle ilgili haber ve videolar daha sık çıkar.":""}</p>
  ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:`<div class="empty">Son 1 ayda doğrulanmış haber yok.</div>`}
- ${kalan.length?`<div class="vlist" style="margin-top:12px">${kalan.map(n=>ncard(n,0)).join("")}</div>`:""}
+ ${kalan.length?`<div class="vlist" id="hlist" style="margin-top:12px">${kalan.map(n=>ncard(n,0)).join("")}</div>`:""}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
 
 /* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
