@@ -32,7 +32,12 @@ const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSI
 {const H=PARCA.hirdavat,dal=(l,a)=>((l||[]).find(e=>e[0]===a)||[])[1],ek=(l,x)=>{if(l)x.forEach(y=>{if(!l.includes(y))l.push(y)})};
  H.unshift(["Markalar",[
   ["Boya ve Astar",["Dyo","Filli Boya","Hammerite","Marshall","Pamukkale","Permolit","Polisan"]],
-  ["El Aleti ve Elektrikli Alet",["Black+Decker","Bosch","CatPower","DeWalt","Einhell","İngco","İzeltaş","Makita","Milwaukee","Ryobi","Stanley","Würth"]],
+  ["Akıllı Ev",["Alpsmart","Cosa","Polosmart","Tapo","Xiaomi"]],
+  ["Akıllı Saat ve Kulaklık",["Anker","Apple","Huawei","Imiki","Lenovo","Nothing","QCY","Razer","Samsung","Xiaomi"]],
+  ["El Aleti ve Elektrikli Alet",["Attlas","Black+Decker","Bosch","CatPower","DeWalt","Dremel","Einhell","Hikoki","İngco","İzeltaş","KLPRO","Makita","Max Extra","Metabo","Milwaukee","Proxxon","RTRMAX","Ryobi","SGS","Skil","Stanley","Würth"]],
+  ["Küçük Ev Aletleri",["Arzum","Fakir","Grundig","Homend","Karaca","Kärcher","Korkmaz","Luxell","Philips","Russell Hobbs","Sinbo","Tefal"]],
+  ["Robot ve Dikey Süpürge",["Dreame","Dyson","Ecovacs","Roborock","Xiaomi"]],
+  ["Şarj Aleti ve Powerbank",["Mcdodo","Philips","Samsung","S-link","Xiaomi"]],
   ["Elektrik Malzemesi",["Legrand","Makel","Mutlusan","Schneider Electric","Viko"]],
   ["Filtre ve Buji",["Bosch","Filtron","Mahle","Mann-Filter","NGK","UFI"]],
   ["Kaynak ve Lehim",["Askaynak","Hakko","Magmaweld","Weller"]],
@@ -45,6 +50,8 @@ const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSI
  ek(dal(Y,"Yapıştırıcılar"),["Japon Yapıştırıcı","Telefon Ekranı Yapıştırıcısı (B7000)","Sıvı Çivi"]);
  ek(dal(Y,"Temizleyiciler"),["Etiket Sökücü","Yağsız Kontak Sprey","Yağlı Kontak Sprey","Zincir Temizleyici"]);
  ek(dal(dal(H,"Oto Sarf ve Servis Malzemeleri"),"Oto Kimyasal"),["Enjektör Temizleyici","Karbüratör Temizleyici","Oktan Artırıcı","Partikül Filtresi Temizleyici","Radyatör Temizleyici","Zincir Temizleme Fırçası","Zincir Temizleyici"])}
+/* Ürün tanıtım videolarının başlıklarında geçen, listede olmayan markalar (25.12.2026) */
+for(const [c,l] of Object.entries({tabletpc:["Apple","Casper","Honor","Huawei","Lenovo","Samsung","Sunny"],telefon:["Nothing"],drone:["Xiaomi"],firin:["Arzum","Rational"],mikrodalga:["Onvo"],vantilator:["Airking","Fakir","Luxell","Xiaomi"],airfryer:["Onvo","Silverinox"],blender:["Raks"],dikey:["Dreame"],robotsupurge:["Ecovacs","Fakir","Sunny"],tost:["Grundig"],ekmek:["Russell Hobbs"],akillisaat:["Imiki","Polosmart","QCY"]})){const M=PMODEL[c]||(PMODEL[c]={});l.forEach(m=>{M[m]||(M[m]=[])})}
 /* Başka dalın parça listesini kullanan cihazlar */
 {const al=(k,g)=>{const n=(PARCA[k]||[]).find(e=>e[0]===g);return n?n[1]:[]};Object.assign(PARCA,{yazici:al("bilgisayar","Yazıcı"),tabletpc:al("tablet","Tablet"),akillisaat:al("tablet","Akıllı Saat ve Bileklik"),fotograf:al("tablet","Fotoğraf ve Kamera"),drone:al("tablet","Drone")})}
 const trS=(a,b)=>alfa(a,b);
