@@ -274,6 +274,18 @@ function famVideolar(code,h){const hs=h&&h!=="diger"?[h]:famHacim(code),f=FAM[co
  return out.sort((x,y)=>x[2].localeCompare(y[2],"tr",{numeric:true}))}
 const famArizaVideolari=(code,issues)=>{const seen=new Set(),out=[];issues.forEach(i=>videosOf(i).forEach(x=>{const k=vkey(x);if(!seen.has(k)){seen.add(k);out.push([x,i])}}));return out.sort((a,b)=>a[0][2].localeCompare(b[0][2],"tr",{numeric:true}))};
 let fTab="y",fPick=null;
+/* Araç sayfası: düğmelerin altında aracın motor ailesinin videoları (arıza + bakım, tekrarsız) */
+const mv={id:"",dil:"",n:3,l:[]};
+function motorVideolari(v){const el=$("#mvid");if(!el||!v.motor||!FAM[v.motor])return;
+ const h0=vHacim(v),h=famHacim(v.motor).length>1&&famHacim(v.motor).includes(h0)?h0:"";
+ if(mv.id!==v.id)Object.assign(mv,{id:v.id,dil:"",n:3});
+ const gor=new Set();mv.l=[];mv.ad=famBaslik(v.motor,h);
+ famVideolar(v.motor,h).map(x=>[x,null]).concat(famArizaVideolari(v.motor,allIssues().filter(i=>(i.motor||[]).includes(v.motor)))).forEach(p=>{const k=vkey(p[0]);if(!gor.has(k)){gor.add(k);mv.l.push(p)}});
+ mvCiz()}
+function mvCiz(){const el=$("#mvid");if(!el)return;if(!mv.l.length){el.innerHTML="";return}
+ const T={y:mv.l.filter(([x])=>!yabanci(x)),d:mv.l.filter(([x])=>yabanci(x))},k=mv.dil&&T[mv.dil].length?mv.dil:T.y.length?"y":"d",l=T[k];
+ el.innerHTML=`<h2>${esc(mv.ad)} motor videoları</h2><div class="chips" role="tablist" aria-label="Video dili">${[["y","Türkçe"],["d","Yabancı"]].filter(([c])=>T[c].length).map(([c,t])=>`<button class="chip ${k===c?"on":""}" role="tab" aria-selected="${k===c}" onclick="AR.mvDil('${c}')">${t} (${bin(T[c].length)})</button>`).join("")}</div>
+ <div class="vlist">${l.slice(0,mv.n).map(([x,i])=>i?vcard(x,i,null):vcardH(x,`#/video/${x[0]}/${encodeURIComponent(vsid(x))}`,"")).join("")}</div>${l.length>mv.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.mvDaha()">Daha fazla göster (kalan ${bin(l.length-mv.n)})</button>`:""}`;a11y(el);ytFill(el)}
 function FamVideo(code,tur,h){if(!FAM[code]||!(tur==="a"||tur==="b"))return NotFound();const ad=famBaslik(code,h&&h!=="diger"?h:"");
  const all=tur==="a"?famArizaVideolari(code,allIssues().filter(i=>(i.motor||[]).includes(code))):famVideolar(code,h).map(x=>[x,null]);
  const tr=([x])=>!yabanci(x),T={y:all.filter(tr),d:all.filter(p=>!tr(p))};
@@ -404,12 +416,14 @@ function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&F
  ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a></b></div>`:""}</div></div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
  <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button></div>
  ${vidBtn(v.brand,v.model)}
+ <div id="mvid"></div>
  ${sib.length?`<div class="note">Aynı motor ailesi: ${esc(sib.slice(0,8).join(", "))}${sib.length>8?` ve ${sib.length-8} model daha`:""}. <a href="${motorHref(v)}">Motor sayfası ›</a></div>`:""}
  ${list.length?`<h2>Sık Arızalar (${list.length})</h2>
  <div class="list">${list.map(i=>issueCard(i,v)).join("")}</div>`:""}
  <details class="motor basit" style="margin:14px 0"><summary><b>Birçok Araçta Olabilen Arızalar</b><span class="sub">${genelFor(v).length}</span></summary><div class="list">${[...genelFor(v)].sort(bySeverity).map(i=>issueCard(i,v)).join("")}</div></details>
  ${NMAP[`${v.brand.id}|${v.model.ad}`]&&v.motorAd&&!v.tsb?`<h2>ABD verisi (NHTSA)</h2><div class="card" id="nht"></div>`:""}
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;
+ motorVideolari(v);
  if($("#nht"))loadNHTSA(v)}
 function MotorList(){famQ="";app.innerHTML=`<header class="top">${backBtn}<h1>Motor Aileleri</h1></header>${famList()}`}
 function MotorPage(code,h){const f=FAM[code];if(!f)return NotFound();if(h&&h!=="diger"&&!famHacim(code).includes(h))h="";const vs=famVars(code,h),ad=famBaslik(code,h&&h!=="diger"?h:"");const list=allIssues().filter(i=>(i.motor||[]).includes(code)).sort(bySeverity);
@@ -956,7 +970,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="192";
+const SURUM="193";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1050,6 +1064,8 @@ const AR={go,toast,secAc,secSec,
  yMod(m){if(!yL)return;yL.D.m=String(m||"");yL.D.n=YSAYFA;yCiz()},
  ySuz:bekle(q=>{if(!yL)return;yL.D.q=String(q||"").slice(0,60);yL.D.n=YSAYFA;const e=$("#ylst");if(e){e.innerHTML=yLst();ozDoldur(e)}},220),
  yCok(){if(!yL)return;const y=window.scrollY;yL.D.n+=YSAYFA;yCiz();window.scrollTo(0,y)},
+ mvDil(k){mv.dil=k;mv.n=3;mvCiz()},
+ mvDaha(){mv.n+=10;mvCiz()},
  yeniAra(){bulQ="";_bulAc={};if(location.hash==="#/bul")Bul()},
  yTekrar(){render()},
  fSec(m){fSec=m;render();},
