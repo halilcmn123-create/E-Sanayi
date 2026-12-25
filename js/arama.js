@@ -5,8 +5,10 @@ const EKLER=/(larinin|lerinin|lari|leri|lar|ler|sinin|nin|nun|dan|den|tirme|tiri
 function tekHata(a,b){const f=a.length-b.length;if(f>1||f<-1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
  if(f===0)return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
  return f>0?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
-const _kel=new Map();
-const kelimeler=t=>{let k=_kel.get(t);if(!k){k=t.split(/[^a-z0-9]+/).filter(Boolean);if(_kel.size<60000)_kel.set(t,k)}return k};
+/* Hız: her metin bir kez kelime numaralarına çevrilir; her kelime bir aramada yalnız bir kez karşılaştırılır */
+const SOZ=new Map(),KEL=[],_kel=new Map();
+const dizinle=t=>{let k=_kel.get(t);if(!k){const w=t.split(/[^a-z0-9]+/).filter(Boolean),a=new Int32Array(w.length);
+ for(let i=0;i<w.length;i++){let id=SOZ.get(w[i]);if(id===undefined){id=KEL.length;KEL.push(w[i]);SOZ.set(w[i],id)}a[i]=id}k={a,d:w.join("")};_kel.set(t,k)}return k};
 let _son=null;
 function aramaci(q){const s=norm(q||"").trim();if(_son&&_son.s===s)return _son;
  const T=s.split(/[^a-z0-9]+/).filter(Boolean).map(t=>{const kok=[];let k=t;for(let i=0;i<2;i++){const y=k.replace(EKLER,"");if(y===k||y.length<3)break;k=y;kok.push(k);if(k.endsWith("g"))kok.push(k.slice(0,-1)+"k")}
@@ -17,10 +19,13 @@ function aramaci(q){const s=norm(q||"").trim();if(_son&&_son.s===s)return _son;
   if(a.es.some(e=>w===e||e.length>=4&&w.startsWith(e)))return 5;if(t.length>=4&&w.includes(t))return 4;
   if(!a.sayi&&t.length>=4&&w[0]===t[0]&&(tekHata(t,w)||w.length>t.length&&t.length>=6&&tekHata(t,w.slice(0,t.length))))return 3;return 0};
  const kp=w=>{let p=bellek.get(w);if(!p){p=T.map(a=>tek(a,w));bellek.set(w,p)}return p};
+ const no=[],yapisik=s.replace(/[^a-z0-9]+/g,""),en=new Array(T.length),N=T.length;
  /* n = normalleştirilmiş metin; puan: toplam, tutan: kaç kelime tuttu */
- const bak=n=>{const en=T.map(()=>0);for(const w of kelimeler(n)){const p=kp(w);for(let i=0;i<p.length;i++)if(p[i]>en[i])en[i]=p[i]}
-  let puan=0,tutan=0;en.forEach(x=>{if(x){tutan++;puan+=x}});
-  if(tutan<T.length&&T.length){const d=n.replace(/[^a-z0-9]+/g,"");if(d.includes(s.replace(/[^a-z0-9]+/g,"")))return{puan:8*T.length,tutan:T.length}}
+ const bak=n=>{const k=dizinle(n),a=k.a;en.fill(0);
+  for(let j=0;j<a.length;j++){const id=a[j];let p=no[id];if(p===undefined){p=T.map(x=>tek(x,KEL[id]));no[id]=p=p.some(x=>x)?p:0}
+   if(p!==0)for(let i=0;i<N;i++)if(p[i]>en[i])en[i]=p[i]}
+  let puan=0,tutan=0;for(let i=0;i<N;i++)if(en[i]){tutan++;puan+=en[i]}
+  if(tutan<N&&k.d.includes(yapisik))return{puan:8*N,tutan:N};
   return{puan,tutan}};
  return _son={s,n:T.length,bak,tam:n=>{const r=bak(n);return r.tutan===T.length?r.puan||1:0},kelime:w=>kp(w).some(x=>x>0)}}
 /* Metin aramaya uyuyor mu (boş arama her şeye uyar) */

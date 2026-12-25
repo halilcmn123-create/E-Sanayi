@@ -13,7 +13,7 @@ const LS={
 };
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Arama için: büyük/küçük harf, Türkçe I/ı/İ ve aksanlar (ë, é, ç, ş…) farkını yok say */
-const _nm=new Map(),norm=s=>{s=String(s??"");let r=_nm.get(s);if(r===undefined){r=/^[\x00-\x7f]*$/.test(s)?s.toLowerCase():s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");if(s.length<200)_nm.set(s,r)}return r};
+const _nm=new Map(),TRH={"ç":"c","ğ":"g","ı":"i","ö":"o","ş":"s","ü":"u","â":"a","î":"i","û":"u"},norm=s=>{s=String(s??"");let r=_nm.get(s);if(r===undefined){/* sık Türkçe harfler elle çevrilir: telefonda kat kat hızlı */r=(s.indexOf("İ")<0?s:s.replace(/İ/g,"i")).toLowerCase();if(/[^\x00-\x7f]/.test(r)){r=r.replace(/[çğıöşüâîû]/g,c=>TRH[c]);if(/[\u00c0-\u036f]/.test(r))r=r.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}if(s.length<200)_nm.set(s,r)}return r};
 /* Arama kutuları her harfte değil, yazmaya kısa bir ara verince çalışır */
 const bekle=(f,ms=180)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
 const slug=s=>norm(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -240,7 +240,10 @@ function modelUyar(i,v){if(!v.brand||!i.modeller.includes(v.brand.id+"/"+v.model
  if(i.yakit==="B"&&d||i.yakit==="D"&&b)return false;
  if(i.yil){const n=(String(v.kasa||"").match(/\d{4}/g)||[]).map(Number);if(n.length&&(n[0]>i.yil[1]||n[n.length-1]<i.yil[0]))return false}
  return true}
-function issuesFor(v,pool){
+/* Araç başına arıza listesi bir kez hesaplanır */
+let _if=new WeakMap();
+function issuesFor(v,pool){if(pool)return issuesHesap(v,pool);let r=_if.get(v);if(!r)_if.set(v,r=issuesHesap(v));return r.slice()}
+function issuesHesap(v,pool){
  /* Bir kayıt tek bir hedefe (hedef) ya da birden çok marka/model/motora (hedefler) bağlanabilir */
  const l=(pool||allIssues()).filter(i=>(v.eski&&(i.eski||[]).some(s=>eskide(s,v)))||(i.hedef&&hedefte(i.hedef,v))||(i.hedefler||[]).some(h=>hedefte(h,v))||(v.motor&&(i.motor||[]).includes(v.motor))||(i.sanziman||[]).some(g=>(v.sanziman||[]).includes(g))||i.varyant===v.id||(i.modeller&&modelUyar(i,v)));
  /* Aynı sorunu anlatan (ayni anahtarlı) kayıtlardan yalnızca kaynağı en çok olanı göster */
@@ -595,7 +598,7 @@ const _mv={};
 function markaVid(b){if(_mv[b.id])return _mv[b.id];const m=new Map(),ek=(x,q,t,ad)=>{const k=vkey(x);if(!m.has(k))m.set(k,{x,h:`#/video/${x[0]}/${encodeURIComponent(vsid(x))}?${q}`,t,ad})},bq=md=>"b="+encodeURIComponent(b.id+"/"+md.id);
  b.modeller.forEach(md=>tVideos(b,md).forEach(({x})=>ek(x,bq(md),1,md.ad)));
  b.modeller.forEach(md=>bVideos(b,md).forEach(([x])=>ek(x,bq(md),2,md.ad)));
- const is=new Set(),pool=allIssues();b.modeller.forEach(md=>new Set((md.tsb||[]).concat(md.varyant.map(v=>v.id),eskiIds(md))).forEach(id=>{const v=VARS[id];if(v)issuesFor(v,pool).forEach(i=>is.add(i))}));
+ const is=new Set();b.modeller.forEach(md=>new Set((md.tsb||[]).concat(md.varyant.map(v=>v.id),eskiIds(md))).forEach(id=>{const v=VARS[id];if(v)issuesFor(v).forEach(i=>is.add(i))}));
  is.forEach(i=>videosOf(i).forEach(x=>ek(x,"s="+encodeURIComponent(i.id),1,i.baslik)));
  return _mv[b.id]=[...m.values()]}
 function ArabaTum(k,alt){
@@ -637,11 +640,16 @@ let _dizin=new Set();
 /* Sırayla, küçük parçalar halinde: araba videoları, diğer bölümlerin videoları, parça adları */
 function dizinHazirla(){if(!BRANDS.length)return;const isler=[];
  const ekle=(ad,liste,is)=>{if(!_dizin.has(ad)){_dizin.add(ad);isler.push([liste,is])}};
- ekle("araba",()=>arabaVideolari(),vMetin);
- for(const b of["ev","ismak","moto"])if(typeof YVERI==="object"&&YVERI[b])ekle(b,()=>YVERI[b].v,x=>{if(!x.q)x.q=norm(x.ad+" "+x.l.map(l=>listeAd(l)+" "+(YES[l.split("/")[0]]||"")).join(" "));norm(x.ad)});
- if(!isler.length)return;ekle("parca",()=>parcaDizin(),()=>{});
+ ekle("araba",()=>arabaVideolari(),o=>{dizinle(vMetin(o));vidTur(o);arabaKonu(o)});
+ for(const b of["ev","ismak","moto"])if(typeof YVERI==="object"&&YVERI[b])ekle(b,()=>YVERI[b].v,x=>{if(!x.q)x.q=norm(x.ad+" "+x.l.map(l=>listeAd(l)+" "+(YES[l.split("/")[0]]||"")).join(" "));dizinle(x.q);dizinle(norm(x.ad))});
+ if(!isler.length)return;ekle("parca",()=>parcaDizin(),p=>dizinle(norm(p.n)));
+ ekle("kod",()=>Object.entries(OBD),([k,d])=>dizinle(norm(k+" "+d)));ekle("sorun",()=>allIssues(),i=>dizinle(norm([i.baslik,i.belirti].join(" "))));
+ /* en son: marka sayfalarındaki arıza eşleşmeleri */
+ ekle("ariza",()=>Object.values(VARS),v=>issuesFor(v));
  let l,i=0,n=0;const adim=()=>{const[liste,is]=isler[n];l=l||liste();const son=performance.now()+10;while(i<l.length&&performance.now()<son)is(l[i++]);if(i>=l.length){l=null;i=0;n++}if(n<isler.length)setTimeout(adim,25)};setTimeout(adim,30)}
 addEventListener("focusin",e=>{if(e.target.type==="search")dizinHazirla()});
+/* Açılıştan sonra boş zamanda hazırla: liste sayfaları ve arama beklemesin */
+[1500,5000].forEach(t=>setTimeout(dizinHazirla,t));
 function aTumCiz(){const e=$("#ablok");if(!e)return;if(!$("#aq")){e.innerHTML=`<div id="adil"></div><div class="search"><input id="aq" type="search" placeholder="Videolarda ara (örnek: triger, balata)" aria-label="Videolarda ara" autocomplete="off" value="${esc(aT.ara||"")}"></div><div id="aliste"></div>`;const q=$("#aq"),yaz=bekle(()=>{if(q.isConnected&&aT.ara!==q.value){aT.ara=q.value;aT.n=40;aTumCiz()}},220);q.oninput=yaz;dizinHazirla()}const bakim=aT.yol==="bakim-tumu",l=bakim?bakimVideolari():aT.b?markaVid(aT.b):aT.k?konuVid(aT.k):arabaVideolari().filter(o=>aT.yol==="tumu"||o.gen),ar=aramaSuz(l,vMetin,aT.ara),ara=!!aramaci(aT.ara).n,T=[ar.l.filter(o=>!yabanci(o.x)),ar.l.filter(o=>yabanci(o.x))],s=T[aT.dil],c=[s.length,s.filter(o=>vidTur(o)===1).length,s.filter(o=>vidTur(o)===2).length,s.filter(o=>vidTur(o)===0).length];
  let g=aT.tur?s.filter(o=>vidTur(o)===aT.tur%3):s;
  /* Konu ve model (ya da marka) seçicileri; sayılar öteki seçime göre hesaplanır */
@@ -958,7 +966,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="165";
+const SURUM="166";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1133,10 +1141,10 @@ const AR={go,toast,secAc,secSec,
   const coz=val("fcoz");const sev="maliyetli";
   const it={id:"u"+Date.now(),baslik:b,belirti:bel,km:val("fkm")||"Belirtilmedi",obd:obd?[obd]:[],sev,maliyet:1,cozum:coz?[coz]:[],yt:b,kullanici:true,etiket:[]};
   if(v.motor&&$("#fmotor")?.checked)it.motor=[v.motor];else it.varyant=vid;
-  const all=userIssues();all.push(it);if(!save("issues",all))return;toast("Kaydınız eklendi");const hedef=`#/sorun/${it.id}?v=${vid}`;
+  const all=userIssues();all.push(it);if(!save("issues",all))return;_if=new WeakMap();toast("Kaydınız eklendi");const hedef=`#/sorun/${it.id}?v=${vid}`;
   /* Form geçmişte kalmaz: aynı girdinin yerine kayıt sayfası konur */
   try{history.replaceState({d:depth},"",hedef);render();window.scrollTo(0,0)}catch(e){go(hedef)}},
- delIssue(id){ask("Bu kaydınız kalıcı olarak silinsin mi?","Sil",()=>{if(save("issues",userIssues().filter(i=>i.id!==id))){toast("Silindi");AR.back()}})},
+ delIssue(id){ask("Bu kaydınız kalıcı olarak silinsin mi?","Sil",()=>{if(save("issues",userIssues().filter(i=>i.id!==id))){_if=new WeakMap();toast("Silindi");AR.back()}})},
  ck(vid,k,on){const st=checkState(vid);st[k]=on;if(save("check_"+vid,st))render()},
  shareCheck(vid){const sc=checkScope(vid);if(!sc)return;const st=checkState(vid);AR.copy(`${sc.ad} almadan önce kontrol listesi:\n`+checkItems(sc).map(([k,t,d])=>`${st[k]?"[x]":"[ ]"} ${t}: ${d}`).join("\n"))},
  sym(k){symSel=symSel.includes(k)?symSel.filter(x=>x!==k):[...symSel,k];render()},
