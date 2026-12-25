@@ -369,7 +369,7 @@ function switchTab(k){filter=k;famQ="";const hb=$("#hbody");if(!hb)return render
   setTimeout(()=>{switchTab(HOME_TABS[n]);hb=$("#hbody")||el;window.scrollTo(0,0);tr(-dir*W()*0.35,0);hb.offsetWidth;tr(0,200);setTimeout(()=>{if(hb)hb.style.transition="";busy=false},210)},140)},{passive:true});
  addEventListener("touchcancel",()=>{if(hb&&mode===1)tr(0,180);hb=null},{passive:true})}
 function gList(q){const w=norm(q).trim().split(/\s+/).filter(Boolean);
- return allIssues().filter(i=>{const t=norm([i.baslik,i.belirti,i.neden,i.ara?i.ara[0]:"",ilgili(i),(i.obd||[]).join(" ")].join(" "));return w.every(k=>t.includes(k))}).sort((x,y)=>x.baslik.localeCompare(y.baslik,"tr")||ilgili(x).localeCompare(ilgili(y),"tr"))}
+ return allIssues().filter(i=>uyar([i.baslik,i.belirti,i.neden,i.ara?i.ara[0]:"",ilgili(i),(i.obd||[]).join(" ")].join(" "),q)).sort((x,y)=>x.baslik.localeCompare(y.baslik,"tr")||ilgili(x).localeCompare(ilgili(y),"tr"))}
 /* Uzun listeler: ilk parça hemen, kalanı sonraki karelerde eklenir; arayüz takılmaz */
 let _fillTok=0;
 function fillList(el,items,empty){const tok=++_fillTok;if(!items.length){el.innerHTML=empty;return}
@@ -599,16 +599,16 @@ function markaVid(b){if(_mv[b.id])return _mv[b.id];const m=new Map(),ek=(x,q,t,a
  is.forEach(i=>videosOf(i).forEach(x=>ek(x,"s="+encodeURIComponent(i.id),1,i.baslik)));
  return _mv[b.id]=[...m.values()]}
 function ArabaTum(k,alt){
- if(k==="marka"){const b=BRANDS.find(x=>x.id===alt);if(!b)return NotFound();const yol="marka/"+b.id;if(aT.yol!==yol)Object.assign(aT,{ara:"",yol,k:null,b,dil:markaVid(b).length&&markaVid(b).every(o=>yabanci(o.x))?1:0,tur:0,n:40});
+ if(k==="marka"){const b=BRANDS.find(x=>x.id===alt);if(!b)return NotFound();const yol="marka/"+b.id;if(aT.yol!==yol)Object.assign(aT,{ara:"",konu:"",bol:"",yol,k:null,b,dil:markaVid(b).length&&markaVid(b).every(o=>yabanci(o.x))?1:0,tur:0,n:40});
   app.innerHTML=`<header class="top">${backBtn}${badge(b,42)}<div><div class="sub">${esc(b.ad)}</div><h1 class="orta">Tümü</h1></div></header><div id="ablok"></div>`;aTumCiz();return}
- if(k==="bakim-tumu"){if(aT.yol!==k)Object.assign(aT,{ara:"",yol:k,k:null,b:null,dil:0,tur:0,n:40});
+ if(k==="bakim-tumu"){if(aT.yol!==k)Object.assign(aT,{ara:"",konu:"",bol:"",yol:k,k:null,b:null,dil:0,tur:0,n:40});
   app.innerHTML=`<header class="top">${backBtn}<div><div class="sub">Bakım</div><h1 class="orta">Tümü</h1></div></header><div id="ablok"></div>`;aTumCiz();return}
  if(k!=="tumu"&&k!=="diger")return NotFound();
  const K=k==="diger"&&alt&&alt!=="tumu"?GENELKONU.find(x=>x[0]===alt):null;if(alt&&!(k==="diger"&&(alt==="tumu"||K)))return NotFound();
  const bas=(ad,sm,rk,ust)=>`<header class="top">${backBtn}<span class="ks kucuk r-${rk}" aria-hidden="true">${ikn(sm==="digerm"?"l-b-araba":sm,24)}</span><div><div class="sub">${ust}</div><h1 class="orta">${esc(ad)}</h1></div></header>`;
  if(k==="diger"&&!alt){app.innerHTML=`${bas("Birçok Araçta Olabilen Arızalar","digerm","gri","Araba")}
  <div class="izgara">${kutu("#/araba/diger/tumu","r-tumu","mavi","Tümü",arabaVideolari().filter(o=>o.gen).length)}${[...GENELKONU].sort((a,b)=>/^Diğer/.test(b[1])-/^Diğer/.test(a[1])||a[1].localeCompare(b[1],"tr")).map(x=>kutu(`#/araba/diger/${x[0]}`,"r-"+x[0],x[3],x[1],konuVid(x).length)).join("")}</div>`;return}
- const yol=k+(alt?"/"+alt:"");if(aT.yol!==yol)Object.assign(aT,{ara:"",yol,k:K,b:null,dil:0,tur:0,n:40});
+ const yol=k+(alt?"/"+alt:"");if(aT.yol!==yol)Object.assign(aT,{ara:"",konu:"",bol:"",yol,k:K,b:null,dil:0,tur:0,n:40});
  const ar=K?K[4].map(issueById).filter(Boolean):[];
  app.innerHTML=`${k==="tumu"?bas("Tüm videolar","tumu","mavi","Araba"):K?bas(K[1],K[2],K[3],"Birçok Araçta Olabilen Arızalar"):bas("Tümü","tumu","mavi","Birçok Araçta Olabilen Arızalar")}<div id="ablok"></div>
  ${ar.length?`<h2>Bu konudaki arızalar</h2><div class="list">${ar.map(i=>`<a class="row" href="#/sorun/${encodeURIComponent(i.id)}"><div><div class="t">${esc(i.baslik)}</div><div class="sub">Belirtisi, nedeni ve çözümü</div></div>${chev}</a>`).join("")}</div>`:""}`;aTumCiz()}
@@ -642,12 +642,23 @@ function dizinHazirla(){if(!BRANDS.length)return;const isler=[];
  if(!isler.length)return;ekle("parca",()=>parcaDizin(),()=>{});
  let l,i=0,n=0;const adim=()=>{const[liste,is]=isler[n];l=l||liste();const son=performance.now()+10;while(i<l.length&&performance.now()<son)is(l[i++]);if(i>=l.length){l=null;i=0;n++}if(n<isler.length)setTimeout(adim,25)};setTimeout(adim,30)}
 addEventListener("focusin",e=>{if(e.target.type==="search")dizinHazirla()});
-function aTumCiz(){const e=$("#ablok");if(!e)return;if(!$("#aq")){e.innerHTML=`<div id="adil"></div><div class="search"><input id="aq" type="search" placeholder="Videolarda ara (örnek: triger, balata)" aria-label="Videolarda ara" autocomplete="off" value="${esc(aT.ara||"")}"></div><div id="aliste"></div>`;const q=$("#aq"),yaz=bekle(()=>{if(q.isConnected&&aT.ara!==q.value){aT.ara=q.value;aT.n=40;aTumCiz()}},220);q.oninput=yaz;dizinHazirla()}const bakim=aT.yol==="bakim-tumu",l=bakim?bakimVideolari():aT.b?markaVid(aT.b):aT.k?konuVid(aT.k):arabaVideolari().filter(o=>aT.yol==="tumu"||o.gen),w=norm(aT.ara||"").split(/\s+/).filter(Boolean),m=w.length?l.filter(o=>{const t=vMetin(o);return w.every(x=>t.includes(x))}):l,T=[m.filter(o=>!yabanci(o.x)),m.filter(o=>yabanci(o.x))],s=T[aT.dil],c=[s.length,s.filter(o=>vidTur(o)===1).length,s.filter(o=>vidTur(o)===2).length,s.filter(o=>vidTur(o)===0).length];
- const g=aT.tur?s.filter(o=>vidTur(o)===aT.tur%3):s;
+function aTumCiz(){const e=$("#ablok");if(!e)return;if(!$("#aq")){e.innerHTML=`<div id="adil"></div><div class="search"><input id="aq" type="search" placeholder="Videolarda ara (örnek: triger, balata)" aria-label="Videolarda ara" autocomplete="off" value="${esc(aT.ara||"")}"></div><div id="aliste"></div>`;const q=$("#aq"),yaz=bekle(()=>{if(q.isConnected&&aT.ara!==q.value){aT.ara=q.value;aT.n=40;aTumCiz()}},220);q.oninput=yaz;dizinHazirla()}const bakim=aT.yol==="bakim-tumu",l=bakim?bakimVideolari():aT.b?markaVid(aT.b):aT.k?konuVid(aT.k):arabaVideolari().filter(o=>aT.yol==="tumu"||o.gen),ar=aramaSuz(l,vMetin,aT.ara),ara=!!aramaci(aT.ara).n,T=[ar.l.filter(o=>!yabanci(o.x)),ar.l.filter(o=>yabanci(o.x))],s=T[aT.dil],c=[s.length,s.filter(o=>vidTur(o)===1).length,s.filter(o=>vidTur(o)===2).length,s.filter(o=>vidTur(o)===0).length];
+ let g=aT.tur?s.filter(o=>vidTur(o)===aT.tur%3):s;
+ /* Konu ve model (ya da marka) seçicileri; sayılar öteki seçime göre hesaplanır */
+ const bolumAl=o=>aT.b?o.ad:(BRANDS.find(b=>b.id===(/[?&]b=([^%&]+)%2F/.exec(o.h)||[])[1])||{}).ad,
+  konuUy=o=>!aT.konu||arabaKonu(o)===aT.konu,bolUy=o=>!aT.bol||bolumAl(o)===aT.bol,say=(liste,f)=>{const m=new Map();liste.forEach(o=>{const k=f(o);if(k)m.set(k,(m.get(k)||0)+1)});return m};
+ const K=say(g.filter(bolUy),arabaKonu),adlar=aT.b?new Set(aT.b.modeller.map(m=>m.ad)):null,B=say(g.filter(konuUy),o=>{const k=bolumAl(o);return !adlar||adlar.has(k)?k:""});
+ if(aT.konu&&!K.has(aT.konu))K.set(aT.konu,0);if(aT.bol&&!B.has(aT.bol))B.set(aT.bol,0);
+ const sec=seciciler([{id:"konu",ikon:"konu",ad:"Konu",secili:aT.konu||"",ops:[["","Bütün konular",g.filter(bolUy).length],...KONU_ARABA.filter(x=>K.has(x[0])).map(x=>[x[0],x[0],K.get(x[0])])],sec:v=>{aT.konu=v;aT.n=40;aTumCiz()}},
+  {id:"bol",ikon:"model",ad:aT.b?"Model":"Marka",secili:aT.bol||"",ops:[["",aT.b?"Bütün modeller":"Bütün markalar",g.filter(konuUy).length],...[...B].sort((x,y)=>x[0].localeCompare(y[0],"tr",{numeric:true})).map(([k,n])=>[k,k,n])],sec:v=>{aT.bol=v;aT.n=40;aTumCiz()}}]);
+ g=g.filter(o=>konuUy(o)&&bolUy(o));
  $("#adil").innerHTML=`<div class="chips">${["Türkçe Videolar","Yabancı Videolar"].map((t,i)=>`<button class="chip ${aT.dil===i?"on":""}" onclick="AR.aTum('dil',${i})">${t} (${bin(T[i].length)})</button>`).join("")}</div>`;
- const d=$("#aliste");d.innerHTML=` ${bakim?"":`<div class="chips ince" style="flex-wrap:wrap">${turCipleri(c,aT.tur,i=>`AR.aTum('tur',${i})`)}</div>`}
- ${g.length?"":w.length?`<p class="sub">Aradığınız kelimeyle video bulunamadı${T[1-aT.dil].length?`. ${aT.dil?"Türkçe":"Yabancı"} videolarda ${bin(T[1-aT.dil].length)} sonuç var`:""}.</p>`:`<p class="sub">Bu bölümde henüz video yok.</p>`}
- <div class="vlist">${g.slice(0,aT.n).map(o=>vcardH(o.x,o.h,o.ad)).join("")}</div>${g.length>aT.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.aTumCok()">Daha fazla göster (kalan ${bin(g.length-aT.n)})</button>`:""}`;ytFill(d)}
+ const d=$("#aliste");d.innerHTML=` ${bakim?"":`<div class="chips ince" style="flex-wrap:wrap">${turCipleri(c,aT.tur,i=>`AR.aTum('tur',${i})`)}</div>`}${sec}
+ ${g.length?(ara?aramaBilgi(g.length,ar.kismi):""):ara?`<p class="sub">Aradığınız kelimeyle video bulunamadı${T[1-aT.dil].length?`. ${aT.dil?"Türkçe":"Yabancı"} videolarda ${bin(T[1-aT.dil].length)} sonuç var`:""}.</p>`:`<p class="sub">Bu seçimde video yok.</p>`}
+ <div class="vlist">${g.slice(0,aT.n).map(o=>vcardH(o.x,o.h,o.ad)).join("")}</div>${g.length>aT.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.aTumCok()">Daha fazla göster (kalan ${bin(g.length-aT.n)})</button>`:""}`;isaretle(d,aT.ara);ytFill(d)}
+/* Araba videosunun konusu başlığından okunur */
+const KONU_ARABA=[["Motor","motor|triger|conta|supap|segman|krank|eksantrik|yag yak|turbo|enjektor|buji|bobin|yakit|mazot|benzin|egzoz|atesleme|engine|spark|timing"],["Soğutma ve Klima","hararet|radyator|termostat|devirdaim|antifriz|sogutma|klima|kalorifer|fan |coolant|radiator"],["Debriyaj ve Vites","debriyaj|sanziman|vites|volan|aks |diferansiyel|clutch|gearbox|transmission"],["Fren","\\bfren|balata|\\bdisk|\\babs\\b|brake"],["Ön Takım ve Tekerlek","amortisor|\\brot\\b|rotil|salincak|rulman|lastik|jant|direksiyon|helezon|suspans|on takim|tekerlek|tire|wheel|shock"],["Elektrik ve Lamba","\\baku|mars|sarj|alternator|elektri|sensor|lamba|\\bfar|sigorta|role|beyin|ariza kodu|korna|battery|light|fuse"],["Kapı, Cam ve Kaporta","kapi|\\bcam\\b|kilit|tampon|camur|kaporta|boya|gocuk|ayna|koltuk|tavan|bagaj|kaput|silecek|door|window|mirror|wiper"]].map(([ad,re])=>[ad,new RegExp(re)]);
+const arabaKonu=o=>{if(o.kn===undefined){const t=vMetin(o),k=KONU_ARABA.find(x=>x[1].test(t));o.kn=k?k[0]:""}return o.kn};
 /* Diğer video sitelerinde bu model için arama bağlantıları */
 const azMarka=()=>[...BRANDS].sort((x,y)=>x.ad.localeCompare(y.ad,"tr"));
 /* Bütün bakım videoları: modellerin bakım listeleri ve başlığı bakım olanlar */
@@ -785,7 +796,7 @@ function Tools(){const T=[["hesap","Hesap makineleri","Yol yakıt parası, lasti
 function ObdPage(q0){app.innerHTML=`<header class="top">${backBtn}<h1>OBD kod sözlüğü (${Object.keys(OBD).length})</h1></header>`+obdBody(q0);bindObd()}
 const obdBody=q0=>`<div class="search"><input id="oq" placeholder="Kod ya da açıklama, örn. P0299" value="${esc(q0||"")}" aria-label="OBD kodu"></div><div id="ores" class="list"></div><p class="foot">Açıklamalar standart (P0xxx/P2xxx) kod anlamlarıdır; B, C ve U kodları ile üreticiye özel kodlar markaya göre farklı olabilir.</p>`;
 function bindObd(){
- const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>!n||norm(k+" "+d).includes(n));
+ const draw=()=>{const n=norm($("#oq").value).trim();const ents=Object.entries(OBD).sort((x,y)=>x[0].localeCompare(y[0])).filter(([k,d])=>uyar(k+" "+d,n));
   const by={};allIssues().forEach(i=>(i.obd||[]).forEach(o=>(by[o]=by[o]||[]).push(i)));
   fillList($("#ores"),ents.map(([k,d])=>{const rel=by[k]||[];return `<div class="card"><h3>${k}</h3><div>${esc(d)}</div>${rel.length?`<div class="list" style="margin-top:10px">${rel.map(i=>issueCard(i)).join("")}</div>`:""}</div>`}),`<div class="empty">Bu kod sözlükte yok. Aracınızın sayfasından kendi kaydınız olarak ekleyebilirsiniz.</div>`)};
  const yaz=bekle(()=>{if($("#oq"))draw()});$("#oq").oninput=yaz;draw()}
@@ -947,7 +958,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="163";
+const SURUM="164";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1020,7 +1031,7 @@ function restore(text){
   if(Object.prototype.hasOwnProperty.call(CLEAN,k))ok=save(k,CLEAN[k](v))&&ok;
   else if(k.startsWith("check_")&&okKey(k.slice(6)))ok=save(k,cleanCheck(v))&&ok});
  migrate();closeModal();render();if(ok)toast("Yedek geri yüklendi")}
-const AR={go,toast,
+const AR={go,toast,secAc,secSec,
  back(){if(depth>0)history.back();else go(sonBolum&&location.hash!=="#/"+sonBolum?"#/"+sonBolum:"#/")},
  /* Bölüm ana sayfasından açılış ekranına: geçmişte varsa oraya geri gider, yoksa yeni açar */
  ana(){const h=/^\/(ev|araba|moto|ismak)$/.test(YOLLAR[depth]||"")?"/videolar":"/";for(let d=depth-1;d>=0;d--)if(YOLLAR[d]===h)return history.go(d-depth);go("#"+h)},

@@ -49,7 +49,7 @@ const pBas=(ad,ust)=>`<header class="top">${backBtn}<div>${ust?`<div class="sub"
 const pListe=(s,ara)=>`${ara?`<div class="search"><input type="search" placeholder="${ara}" aria-label="${ara}" oninput="AR.pAra(this.value)"></div>`:""}<div class="satirlar">${s}</div>`;
 let PZAMAN;
 function pAra(q){clearTimeout(PZAMAN);PZAMAN=setTimeout(()=>pSuz(q),150)}
-function pSuz(q){q=norm(q||"").trim();document.querySelectorAll("#app .satirlar .satir").forEach(e=>{e.hidden=!!q&&!norm(e.textContent).includes(q)});document.querySelectorAll("#app .satirlar details").forEach(d=>{if(q)d.open=true;d.hidden=![...d.querySelectorAll(".satir")].some(e=>!e.hidden)})}
+function pSuz(q){q=norm(q||"").trim();document.querySelectorAll("#app .satirlar .satir").forEach(e=>{e.hidden=!!q&&!uyar(e.textContent,q)});document.querySelectorAll("#app .satirlar details").forEach(d=>{if(q)d.open=true;d.hidden=![...d.querySelectorAll(".satir")].some(e=>!e.hidden)})}
 function ParcaSayfa(p){
  if(!gelistirici()){app.innerHTML=pBas("Yakında")+`<div class="empty">Yedek parça bölümü henüz açık değil.</div>`;return}
  const [a,...r]=p;
@@ -129,7 +129,7 @@ function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.
  liste.hidden=!!k.length;kutu.hidden=!k.length;if(!k.length){kutu.innerHTML="";return}
  const s=[],bellek=new Map(),kucult=a=>{let v=bellek.get(a);if(v===undefined)bellek.set(a,v=norm(a));return v};
  /* kalan: yolda henüz geçmemiş kelimeler */
- const gez=(kok,on,l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!m.includes(w));
+ const gez=(kok,on,l,yol,kalan)=>{for(const e of l){if(s.length>=500)return;const ad=Array.isArray(e)?e[0]:e,m=kucult(ad),r=kalan.filter(w=>!(/\d/.test(w)?m.includes(w):uyar(m,w)));
   if(!r.length)s.push([ad,[...yol,ad],kok,on]);else if(Array.isArray(e))gez(kok,on,e[1],[...yol,ad],r)}};
  if(HKOK){let d=PARCA[HKOK];for(const x of HDAL)d=d.find(e=>Array.isArray(e)&&e[0]===x)[1];gez(HKOK,HDAL,d,[],k)}
  else Object.keys(PARCA).forEach(c=>{if(c!=="araba"&&c!=="moto")gez(c,[],PARCA[c],[],k)});
