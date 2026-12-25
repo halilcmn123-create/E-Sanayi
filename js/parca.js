@@ -248,3 +248,11 @@ function pMoto([mid,yil,...r]){
 /* Oto klips ve bağlantı: metal cıvata yerine plastik klips çizimi */
 LOGO["i-klips"]='<g><path fill="#2b2b33" d="M12 10h8v13l-4 7-4-7z"/><path fill="#3f3f4a" d="M12 13l-5 4v2l5-2zm8 0l5 4v2l-5-2zM12 19l-4 3.500v2l4-2zm8 0l4 3.500v2l-4-2z"/><ellipse cx="16" cy="8" rx="13" ry="5.500" fill="#2b2b33"/><ellipse cx="16" cy="6.500" rx="13" ry="4.800" fill="#4a4a57"/><ellipse cx="16" cy="6.200" rx="5.500" ry="2.200" fill="#23232a"/><path fill="none" stroke="#9a9aab" stroke-width="1.200" stroke-linecap="round" d="M6 5.500q3-2.500 8-2.800"/></g>';
 IKKURAL.unshift([/oto klips|tampon klips|doseme klips|davlumbaz klips|plastik percin|klips seti/,"klips"]);
+/* Servis ekipmanları ayrı alt bölümde değil, doğrudan Oto Sarf menüsünde */
+{const L=PARCA.otosarf,i=L.findIndex(e=>e[0]==="Servis Ekipmanı");if(i>-1)L.splice(i,1,...L[i][1])}
+LOGO["i-kriko"]='<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path stroke="#e03131" stroke-width="3" d="M16 8l11 9-11 9-11-9z"/><path stroke="#4a4a57" stroke-width="2" d="M5 17h24m1-2v4"/><path fill="#4a4a57" d="M11 5h10v3H11zM8 26h16v3H8z"/></g>';
+LOGO["i-lift"]='<g><path fill="#1c7ed6" d="M3 3h4v26H3zm22 0h4v26h-4z"/><path fill="#4a4a57" d="M1 28h8v3H1zm22 0h8v3h-8zM6 18h20v2.500H6z"/><path fill="#e03131" d="M9 17v-4l3-4h8l3 4v4z"/><path fill="#cfe8ff" d="M12.500 10.500h7l1.800 2.500H10.700z"/></g>';
+LOGO["i-sehpa"]='<g><path fill="#4a4a57" d="M13 5h6v3h-6z"/><path fill="#9a9aab" d="M14.500 8h3v9h-3z"/><path fill="#f08c00" d="M11 15h10l6 13h-5l-3-7h-6l-3 7H5z"/><path fill="#4a4a57" d="M3 28h26v2.500H3z"/></g>';
+LOGO["i-balans"]='<g><path fill="#1c7ed6" d="M3 14h13v16H3z"/><path fill="#cfe8ff" d="M5.500 17h8v5h-8z"/><path fill="#9a9aab" d="M16 18h8v3h-8z"/><circle cx="23" cy="13" r="8" fill="#2b2b33"/><circle cx="23" cy="13" r="4" fill="#ced4da"/><circle cx="23" cy="13" r="1.500" fill="#4a4a57"/></g>';
+LOGO["i-yagkabi"]='<g><path fill="#495057" d="M3 19h26l-3 10H6z"/><path fill="#868e96" d="M2 17h28v3H2z"/><path fill="#f08c00" d="M16 2s5 6.500 5 9.500a5 5 0 0 1-10 0C11 8.500 16 2 16 2z"/></g>';
+IKKURAL.unshift([/^kriko$/,"kriko"],[/^lift$/,"lift"],[/^sehpa$/,"sehpa"],[/balans makinesi/,"balans"],[/yag bosaltma/,"yagkabi"]);
