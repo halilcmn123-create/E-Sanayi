@@ -252,7 +252,7 @@ function yListe(o){if(yBekle(o.b,o.ad))return;
  let D=YDUR.get(o.yol);if(!D){D={dil:null,tur:secTur,n:YSAYFA,m:"",q:"",k:-1,s:0};YDUR.set(o.yol,D)}
  const V=YVERI[o.b],ix=ySira(o.b,o.ls),T=[[],[]];ix.forEach(i=>{const x=V.v[i];if(!o.suz||o.suz(x))T[x.yab?1:0].push(x)});T.forEach(l=>l.sort((x,y)=>!!x.dis-!!y.dis));const k0=o.konu||(o.b==="ismak"?"ismak":o.yol.split("/")[1]),ka=EVKONU[k0]?k0:"";yL={o,T,D,ka,M:o.kok&&!(ka&&o.kok==="urun")?yModeller(T.flat(),o):null};
  if(D.dil===null||!T[D.dil].length)D.dil=Math.max(0,T.findIndex(l=>l.length));
- app.innerHTML=`${o.bas}${o.uy||""}<div id="yblok">${yBlok()}</div>${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;ozDoldur(app);["#ydilc","#yturc"].forEach(c=>cipKay($(c)))}
+ app.innerHTML=`${o.bas}<div id="yblok">${yBlok()}</div>${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;ozDoldur(app);["#ydilc","#yturc"].forEach(c=>cipKay($(c)))}
 /* Seçili dil, tür, model ve arama sözcüğüne uyan videolar */
 const ySecili=()=>{const {T,D}=yL,M=yL.M||yL.MM;return T[D.dil].filter(x=>(!D.tur||yTip(x)===D.tur)&&(!D.m||M&&M.get(x)===D.m)&&yKonu(x,D.k)&&yUyar(x,D.q)).sort((a,b)=>(yTip(a)===4)-(yTip(b)===4))};
 const yKonu=(x,k)=>k<0||!yL.ka||konuRe(yL.ka,k).test(norm(x.ad));

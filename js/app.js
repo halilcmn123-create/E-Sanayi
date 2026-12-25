@@ -686,7 +686,7 @@ const tT={m:"",dil:0,k:0,tur:0,n:30};
 function mVideos(b,m){const t=tVideos(b,m),s=new Set(t.map(o=>vkey(o.x)));
  return t.map(o=>({...o,tur:vidTur({x:o.x,t:1})})).concat(bVideos(b,m).filter(([x])=>!s.has(vkey(x))).map(([x,f])=>({x,k:0,f,tur:vidTur({x,t:2})})))}
 /* Boş kalan düğmede 0 yazılmaz, düğme soluk olur */
-const turCipleri=(c,secili,is)=>["Hepsi","Arıza ve tamir","Bakım","Diğer","İnceleme ve Tanıtım"].slice(0,c.length).map((t,i)=>`<button class="cipt ${secili===i?"on":""}" ${c[i]||secili===i?"":"disabled"} onclick="${is(i)}">${t}${c[i]?` (${bin(c[i])})`:""}</button>`).join("");
+const turCipleri=(c,secili,is)=>["Hepsi","Arıza ve tamir","Bakım","Diğer","İnceleme ve Tanıtım"].slice(0,c.length).map((t,i)=>i===4&&!c[i]&&secili!==i?"":`<button class="cipt ${secili===i?"on":""}" ${c[i]||secili===i?"":"disabled"} onclick="${is(i)}">${t}${c[i]?` (${bin(c[i])})`:""}</button>`).join("");
 const PARCA_KUTU=[["clipboard-check","yesil"],["engine","mor"],["temperature","kirmizi"],["manual-gearbox","mavi"],["disc","kirmizi"],["steering-wheel","gri"],["bulb","sari"],["paint","turuncu"]];
 /* Modelin videoları: önce bölüm kutuları, kutunun içinde "Hepsi / Arıza ve tamir / Bakım" */
 function TamirModel(bid,mid,bolum){const b=BRANDS.find(x=>x.id===bid),m=b&&b.modeller.find(x=>x.id===mid);if(!m)return NotFound();
@@ -956,7 +956,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="189";
+const SURUM="190";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
