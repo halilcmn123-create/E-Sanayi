@@ -574,3 +574,9 @@ mark{background:#ffe066;color:#111;border-radius:3px;padding:0 1px}
 body:is([data-bolum=araba],[data-bolum=ismak],[data-bolum=ev],[data-bolum=moto]) #app .list{gap:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 body:is([data-bolum=araba],[data-bolum=ismak],[data-bolum=ev],[data-bolum=moto]) #app .list>.row{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;min-height:60px}
 body:is([data-bolum=araba],[data-bolum=ismak],[data-bolum=ev],[data-bolum=moto]) #app .list>.row:last-child{border-bottom:0}
+
+/* Liste süzme kutusu "arama"ya benzemesin: huni simgesi, ince ve düz kutu (tek arama alttaki "Ara") */
+#app .search:has(input):not(header .search){border-radius:10px;box-shadow:none;background:transparent;padding:9px 12px;cursor:text}
+#app .search:has(input):not(header .search)>svg{display:none}
+#app .search:has(input):not(header .search)::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18l-7 9v6l-4 2v-8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18l-7 9v6l-4 2v-8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hepsi>summary{list-style:none;text-align:center}.hepsi>summary::-webkit-details-marker{display:none}.hepsi[open]>summary{display:none}
