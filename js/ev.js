@@ -146,7 +146,7 @@ const EVGRUP=[["Ev Aletleri ve Televizyon","evaletleri tv ses kulaklik projeksiy
  ["Bebek, Oyuncak ve Hobi","besik puset ahsapoyuncak kompozitoyuncak metaloyuncak plastikoyuncak muzik sanat taki saat koleksiyon antika kendinyap"]];
 /* Evdeki Usta'da resim yok: her başlık kendi simgesiyle gösterilir */
 const foto=(href,id,ad,n)=>kutu(href,"l-"+id,(DUGUM[id]||{}).r||"mavi",ad,n);
-function evGruplu(S,t){const M=new Map(AGAC.filter(d=>!t||d[4][t]).map(d=>[d[0],d])),k=([id,ad,s,r,n])=>foto(`#/ev/${id}`,id,ad,n[t]),
+function evGruplu(S,t){const M=new Map(AGAC.filter(d=>d[0]!=="alet"&&(!t||d[4][t])).map(d=>[d[0],d])),k=([id,ad,s,r,n])=>foto(`#/ev/${id}`,id,ad,n[t]),
  G=EVGRUP.map(([ad,ids])=>[ad,ids.split(" ").map(id=>{const d=M.get(id);M.delete(id);return d}).filter(Boolean)]);
  G.forEach(g=>g[1].sort((x,y)=>alfa(x[1],y[1])));G.sort((x,y)=>alfa(x[0],y[0]));
  G.push(["Diğer",[...M.values()].sort((x,y)=>alfa(x[1],y[1]))]);
@@ -246,8 +246,11 @@ function yLst(){const {o,T,D}=yL,g=ySecili(),cok=o.ls.length>1;
  if(!T[D.dil].length)return `<div class="empty">Bu başlıkta ${D.dil?"yabancı":"Türkçe"} video yok; “${YDILAD[1-D.dil]}” bölümüne bakın.</div>`;
  if(!g.length&&!D.q&&(D.k>=0||D.m))return `<div class="empty">Bu seçimde bu dilde video yok.<br><button class="btn ghost" style="margin-top:12px" onclick="AR.yTemizle()">Seçimi temizle</button></div>`;
  if(!g.length)return `<div class="empty">“${esc(D.q)}” için ${D.m?esc(D.m)+" videolarında sonuç":"burada video"} yok.${D.m&&T[D.dil].some(x=>yUyar(x,D.q))?`<br><button class="btn ghost" style="margin-top:12px" onclick="AR.yMod('')">Bütün listede ara</button>`:T[1-D.dil].some(x=>yUyar(x,D.q))?` <b>${YDILAD[1-D.dil]}</b> bölümünde var.`:" Daha kısa yazmayı deneyin."}</div>`;
- return `<div class="vlist">${g.slice(0,D.n).map(x=>yKart(x,o.yol,cok?listeAd(x.l.find(y=>o.ls.includes(y))||x.l[0]):"")).join("")}</div>${g.length>D.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.yCok()">${bin(Math.min(YSAYFA,g.length-D.n))} video daha göster (kalan ${bin(g.length-D.n)})</button>`:""}`}
-function yMarkaHarita(){const {o,T}=yL,u=o.b!=="ismak"&&/\/(tumu|k-\d+)$/.test(o.yol)&&o.yol.split("/")[1];if(!u)return null;const B=ALTM[u],M=new Map();
+ return `<div class="vlist">${g.slice(0,D.n).map(x=>yKart(x,o.yol,cok&&!o.el?listeAd(x.l.find(y=>o.ls.includes(y))||x.l[0]):"")).join("")}</div>${g.length>D.n?`<button class="btn ghost" style="margin-top:10px" onclick="AR.yCok()">${bin(Math.min(YSAYFA,g.length-D.n))} video daha göster (kalan ${bin(g.length-D.n)})</button>`:""}`}
+/* El aletlerinde marka: videonun marka listesinden, yoksa başlığında geçen marka adından */
+function elMarka(T){const M=new Map(),B=MARKALIST.alet.filter(m=>!BELIRSIZ.has(m[0])).map(m=>[m[1],new RegExp("(^| )"+norm(m[1]).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($| |['’:,])")]);
+ T.flat().forEach(x=>{const l=x.l.find(y=>y.startsWith("alet/")&&!/diger$/.test(y)),t=norm(x.ad),m=l?(MARKALIST.alet.find(k=>"alet/"+k[0]===l)||[])[1]:(B.find(b=>b[1].test(t))||[])[0];if(m)M.set(x,m)});return M.size?M:null}
+function yMarkaHarita(){const {o,T}=yL;if(o.el)return elMarka(T);const u=o.b!=="ismak"&&/\/(tumu|k-\d+)$/.test(o.yol)&&o.yol.split("/")[1];if(!u)return null;const B=ALTM[u],M=new Map();
  T.flat().forEach(x=>{const m=B?B.find(m=>altUyar(x,m)):listeAd(x.l.find(y=>o.ls.includes(y)&&!/diger$/.test(y))||"");if(m)M.set(x,m.split(": ").pop())});return M.size?M:null}
 function yModSec(l){const {o,D}=yL;let M=yL.M,marka=false;if(!M){M=yL.MM!==undefined?yL.MM:(yL.MM=yMarkaHarita());marka=!!M}if(!M||l.length<6){D.m="";return null}const c=new Map();l.forEach(x=>{const m=(!D.tur||yTip(x)===D.tur)&&(D.k<0||yKonu(x,D.k))&&M.get(x);if(m)c.set(m,(c.get(m)||0)+1)});
  if(D.m&&!c.has(D.m))c.set(D.m,0);const s=[...c].filter(x=>!(o.diger||o.kok==="urun"&&!marka)||x[1]>1||x[0]===D.m).sort((a,b)=>String(a[0]).localeCompare(String(b[0]),"tr",{numeric:true}));if(!s.length||s.length<2&&!D.m)return null;
@@ -290,11 +293,40 @@ function KodSayfa(d){const K=KODLAR[d.id],M=Object.entries(K.markalar).sort((a,b
 function kodAra(q){q=q.toLowerCase().replace(/\s/g,"");document.querySelectorAll(".kodm").forEach(d=>{let n=0;d.querySelectorAll(".kodsat").forEach(s=>{const u=!q||s.dataset.k.includes(q);s.hidden=!u;if(u)n++});d.hidden=!n;d.open=!!q&&n>0})}
 function SikSayfa(d){const K=KODLAR[d.id];
  app.innerHTML=`${dBas({...d,ad:"Sık Arızalar"},d.ad)}${uyariKart(d.id)}<p class="sub">Genel bilgidir. Gaz, kart ya da yüksek elektrik gerektiren işte yetkili servis çağırın.</p>${K.sik.map(([b,be,ne,ya])=>`<details class="motor"><summary><b>${esc(b)}</b></summary><p><b>Belirti:</b> ${esc(be)}</p><p><b>Olası neden:</b> ${esc(ne)}</p><p><b>Ne yapılır:</b> ${esc(ya)}</p></details>`).join("")}<a class="btn ghost" href="#/ev/${d.id}/tumu">Çözüm videolarını gör</a>`}
+/* ---------- El Aletleri: iki ayrı bölümün videoları işe göre kutulara ayrılır ---------- */
+LOGO["i-elmatkap"]='<g><path fill="#f08c00" d="M5 7h16a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H5z"/><path fill="#4a4a57" d="M24 9.500h3v4h-3z"/><path fill="#9a9aab" d="M27 10.700h5v1.600h-5z"/><path fill="#e8590c" d="M9 16h7l-2 9H8z"/><path fill="#2b2b33" d="M5 24h11v6H5zM16 17h3v3h-2z"/><path fill="#ffd8a8" d="M7 9h9v2H7z"/></g>';
+/* Sıra ekrandaki sıradır; oncelik sınama sırasıdır (ilk uyan kazanır) */
+const ALG=[
+["Matkap ve Vidalama","l-i-elmatkap",8,/matkap|vidalama|vida sik|kirici|delici|sds|mandren|sarjli tornavida|somun sik|bijon|darbeli|hilti|kademeli uc|karot|ixo|gdx|gsb|gsr|gbh|delme|delik|burgu|pancar|uc adaptor/],
+["Testere ve Kesme","l-i-testere-m",6,/testere|dekupaj|tilki kuyrugu|gonye kes|daire kes|hizar|kazi(yici|ma)|kesme|kesici|makas|maket|bicak|(^| )keski|falcata|giyotin/],
+["Taşlama ve Zımpara","l-i-disli",5,/taslama|spiral|zimpara|flex|fiber disk|bile(me|n|r|y)|masat|gravur|dremel|parlat|proxxon|kesme (tasi|diski)|avuc/],
+["Anahtar, Pense, Tornavida","l-i-anahtar",9,/anahtar|lokma|circir|pense|kargaburun|yan ?keski|tornavida|torx|allen|alyan|cektirme|takim (seti|canta|dolab)|alet (seti|cantasi|kutusu)|mengene|iskence|cekic|keser|levye|tork|segman|knipex|wera|wiha|egme|bukme|sikma|krimp|percin/],
+["Ölçme Aletleri","l-i-cetvel",2,/kumpas|su terazisi|serit metre|lazer|komparator|mikrometre|multimetre|avometre|ampermetre|luksmetre|olc(er|um|me|u )|cirpi|test cihazi|gonye(?! kes)|terazi|metre(si)? |dedektor|termal kamera|sicaklik|nivo/],
+["Kaynak ve Lehim","l-i-torc",0,/kayna[kg]|lehim|havya|purmuz|punta/],
+["Ahşap İşleri","l-i-agac",7,/planya|freze|rende|lamba acma|cnc|torna( |$)|torna(da|ya| makine)|zivana|kavela|ahsap|marangoz|oyma/],
+["Boya ve Hava","l-i-boya",4,/kompresor|boya (tabanca|makine|puskurt)|puskurtme|hava (tabanca|pompa|motoru|hortum)|havali|pnomatik|sisirme|airless|boyama|boya |rulo|firca/],
+["Yıkama ve Temizlik","l-i-basincli",3,/basincli|yikama|supurge|temizleme makine|buhar|karcher|polisaj|pasta cila/],
+["Bahçe Aletleri","l-i-tirpan",1,/motorlu testere|zincirli testere|testere zincir|tirpan|budama|(^| )cim|husqvarna|stihl|oleo|benzinli testere|bahce|yaprak|cit (kesme|budama|makas)|balta|capa|agac kes/],
+["Yapıştırma ve Montaj","l-i-bant",10,/silikon|yapist|tutkal|sicak hava|isi tabanca|dubel|yapiskan|bant|aski|montaj|sabitle|sika|strafor|kopuk|zimba|civi|vida|fayans|seramik|derz|alci|siva|duvar|lavabo|kapi|merdiven/],
+["Akü ve Şarj","l-i-aku",11,/aku|batarya|sarj|pil |jenerator|adaptor/],
+["Kendin Yap","l-i-alet",12,/kendin yap|atolye|aparat|tezgah|yapimi|nasil yapilir|dolap|sehpa/],
+["Diğer","l-i-paket",13,null]];
+const ALSIRA=ALG.map((g,i)=>i).sort((a,b)=>ALG[a][2]-ALG[b][2]);
+const alGrup=x=>{if(x.alg===undefined){const t=norm(x.ad);x.alg=ALSIRA.find(i=>ALG[i][3]&&ALG[i][3].test(t));if(x.alg===undefined)x.alg=ALG.length-1}return x.alg};
+const alListeler=()=>["manuel","sarjli","elektrikli",...markaYap("alet",MARKALIST.alet)];
+function ElAletleri(d,m){if(yBekle("ev",d.ad))return;const ls=alListeler(),V=YVERI.ev;
+ const o={b:"ev",konu:"-",el:1,ls,uy:uyariKart(d.id)};
+ if(m==="tumu")return yListe({...o,yol:"ev/elaletleri/tumu",ad:"Tümü",bas:dBas({...d,ad:"Tümü"},d.ad)});
+ if(m){const i=+m.slice(2),g=ALG[i];if(!g)return NotFound();return yListe({...o,yol:`ev/elaletleri/${m}`,ad:g[0],suz:x=>alGrup(x)===i,bas:dBas({...d,ad:g[0]},d.ad)})}
+ const say=ALG.map(()=>0),l=ySira("ev",ls).map(i=>V.v[i]);l.forEach(x=>say[alGrup(x)]++);
+ const k=i=>kutu(`#/ev/elaletleri/k-${i}`,ALG[i][1],"gri",ALG[i][0],say[i]);
+ app.innerHTML=`${dBas(d,ustAdi(d))}${uyariKart(d.id)}<a class="row" href="#/ev/elaletleri/tumu"><span class="ks kucuk r-mavi" aria-hidden="true">${ikn("r-tumu",24)}</span><div class="t">Tümü (${bin(l.length)})</div>${chev}</a><a class="row" href="#/ev/alet"><span class="ks kucuk r-turuncu" aria-hidden="true">${ikn("l-i-canta",24)}</span><div class="t">Markaya Göre Bul</div>${chev}</a><h2>Ne yapacaksınız?</h2><div class="izgara">${ALG.map((g,i)=>say[i]?k(i):"").join("")}</div>`}
 /* ---------- adresler ---------- */
 function EvSayfa(p){const [a,m]=p;if(!a)return BolumAna("ev");if(a==="ara")return yAra("ev");if(a==="kayit")return Kayitlar("ev");
  const tum={id:"tumu",ad:"Tüm videolar",s:"tumu",r:"mavi"};
  if(a==="tumu")return yListe({b:"ev",yol:"ev/tumu",ad:"Tüm videolar",ls:AGAC.flatMap(d=>yapraklari(DUGUM[d[0]])),bas:dBas(tum,BOLUM.ev.ad)});
  const d=DUGUM[a];if(!d)return NotFound();
+ if(a==="elaletleri"&&(!m||m==="tumu"||/^k-\d+$/.test(m)))return ElAletleri(d,m);
  if(!m){if(d.c==="m")return MarkaSec(d);if(d.c)return AltSec(d);if(ALTM[a]||KODLAR[a])return AltMarka(d);return yListe({b:"ev",kok:"urun",konu:a,yol:"ev/"+a,ad:d.ad,ls:[a],bas:dBas(d,ustAdi(d)),uy:uyariKart(a)})}
  const g=(ls,ad,yol=`ev/${a}/${m}`,ek)=>yListe({b:"ev",...ek,yol,ad,ls,bas:dBas({...d,ad},d.ad),uy:uyariKart(a)});
  if(!d.c&&(ALTM[a]||KODLAR[a])){if(m==="kodlar"&&KODLAR[a])return KodSayfa(d);if(m==="sik"&&KODLAR[a])return SikSayfa(d);
