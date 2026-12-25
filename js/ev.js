@@ -152,7 +152,7 @@ const EVGRUP=[["Ev Aletleri ve Televizyon","evaletleri tv ses kulaklik projeksiy
  ["Telefon, Bilgisayar ve Elektronik","telefon bilgisayar elektronik yazici yazici3d teknoloji sarj akilliev guvenlik fotograf kamera drone gamer"],
  ["Evin Tamiri ve Tadilatı","tesisat elektriktes insaat cati gunesel gunessu bahceinsaat dekor mobilya koltuk baza fermuar genel temizlik bocek gozluk"],
  ["Aletler ve Atölye","alet elaletleri hizar kaynak kompresor jenerator supompasi basincli ahsap atolye"],
- ["Bahçe, Tarım ve Akvaryum","bahce capa traktor akvaryum evcil havuz karkureme"],
+ ["Bahçe, Tarım ve Akvaryum","bahce cimbicme capa traktor akvaryum evcil havuz karkureme"],
  ["Bisiklet, Scooter, Spor ve Gezi","bisiklet scooter akuluaraba kaykay paten karavan spor kamp"],
  ["Bebek, Oyuncak ve Hobi","besik puset ahsapoyuncak kompozitoyuncak metaloyuncak plastikoyuncak muzik sanat taki saat koleksiyon antika kendinyap"]];
 /* Evdeki Usta'da resim yok: her başlık kendi simgesiyle gösterilir */
@@ -305,6 +305,7 @@ function kodAra(q){q=q.toLowerCase().replace(/\s/g,"");document.querySelectorAll
 function SikSayfa(d){const K=KODLAR[d.id];
  app.innerHTML=`${dBas({...d,ad:"Sık Arızalar"},d.ad)}${uyariKart(d.id)}<p class="sub">Genel bilgidir. Gaz, kart ya da yüksek elektrik gerektiren işte yetkili servis çağırın.</p>${K.sik.map(([b,be,ne,ya])=>`<details class="motor"><summary><b>${esc(b)}</b></summary><p><b>Belirti:</b> ${esc(be)}</p><p><b>Olası neden:</b> ${esc(ne)}</p><p><b>Ne yapılır:</b> ${esc(ya)}</p></details>`).join("")}<a class="btn ghost" href="#/ev/${d.id}/tumu">Çözüm videolarını gör</a>`}
 /* ---------- El Aletleri: iki ayrı bölümün videoları işe göre kutulara ayrılır ---------- */
+LOGO.cimbicme=LOGO["i-tirpan"];
 LOGO["i-elmatkap"]='<g><path fill="#f08c00" d="M5 7h16a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H5z"/><path fill="#4a4a57" d="M24 9.500h3v4h-3z"/><path fill="#9a9aab" d="M27 10.700h5v1.600h-5z"/><path fill="#e8590c" d="M9 16h7l-2 9H8z"/><path fill="#2b2b33" d="M5 24h11v6H5zM16 17h3v3h-2z"/><path fill="#ffd8a8" d="M7 9h9v2H7z"/></g>';
 /* Sıra ekrandaki sıradır; oncelik sınama sırasıdır (ilk uyan kazanır) */
 const ALG=[
@@ -407,7 +408,7 @@ function MotoSayfa(p){const [a,alt]=p;if(!a)return BolumAna("moto");if(a==="ara"
   return yListe({...o,konu:"",yol:`moto/${a}/${alt}`,ad,son:"",bas:bas(ad,"mk-"+i),suz:i<K.length?x=>konuRe("moto",i).test(norm(x.ad)):konuKalan("moto")})}
  NotFound()}
 /* ---------- arama ---------- */
-const YES={supompasi:"dalgıç pompa su motoru kuyu",kaynak:"elektrik kaynağı argon gazaltı",kisiselbakim:"fön saç kesme sakal tıraş",basincli:"oto yıkama karcher",fermuar:"çanta fermuar",akvaryum:"balık filtre",tv:"televizyon ekran",telefon:"cep telefonu akıllı telefon",dizustu:"laptop notebook",masaustu:"pc bilgisayar kasa",kettle:"su ısıtıcı ketıl",supurge:"elektrik süpürgesi",dikey:"şarjlı süpürge",kapipencere:"kapı pencere pvc sineklik kilit menteşe",tesisat:"musluk batarya sifon klozet boru petek kalorifer lavabo",elektrik:"priz anahtar sigorta kablo",gamer:"oyun konsol playstation xbox joystick klavye",hizar:"testere motorlu ağaç kesme",guvenlik:"alarm kamera kilit",uydu:"çanak anten receiver",capa:"çapa motoru",sofben:"termosifon su ısıtıcı",kompozitoyuncak:"maket model reçine",terstavan:"asma tavan alçıpan",airfryer:"yağsız fritöz",klima:"hava temizleyici nem"};
+const YES={cimbicme:"çim biçme makinesi tırpan çim traktörü",supompasi:"dalgıç pompa su motoru kuyu",kaynak:"elektrik kaynağı argon gazaltı",kisiselbakim:"fön saç kesme sakal tıraş",basincli:"oto yıkama karcher",fermuar:"çanta fermuar",akvaryum:"balık filtre",tv:"televizyon ekran",telefon:"cep telefonu akıllı telefon",dizustu:"laptop notebook",masaustu:"pc bilgisayar kasa",kettle:"su ısıtıcı ketıl",supurge:"elektrik süpürgesi",dikey:"şarjlı süpürge",kapipencere:"kapı pencere pvc sineklik kilit menteşe",tesisat:"musluk batarya sifon klozet boru petek kalorifer lavabo",elektrik:"priz anahtar sigorta kablo",gamer:"oyun konsol playstation xbox joystick klavye",hizar:"testere motorlu ağaç kesme",guvenlik:"alarm kamera kilit",uydu:"çanak anten receiver",capa:"çapa motoru",sofben:"termosifon su ısıtıcı",kompozitoyuncak:"maket model reçine",terstavan:"asma tavan alçıpan",airfryer:"yağsız fritöz",klima:"hava temizleyici nem"};
 const listeYol=l=>l.startsWith("moto/")||l.startsWith("ismak/")?l:GENELLISTE[l]?`ev/${GENELLISTE[l][0]}/genel`:"ev/"+l;
 /* ---------- video sayfası ---------- */
 function Izle(k,yol){k=String(k||"");const m=/^([ydmztlso])([\w-]{5,24})$/.exec(k);if(!m||!VPL[m[1]].re.test(m[2]))return NotFound();
