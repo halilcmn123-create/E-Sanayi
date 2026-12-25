@@ -443,13 +443,14 @@ function esyaVideo(x){const b=x.k==="moto"?"moto":"ev",V=YVERI[b],bos={l:[],tam:
  return{l:m.concat(l.filter(v=>!m.includes(v))),tam:m.length,ust}}
 const esyaAd=x=>x.ad?x.ad+" · "+esyaTur(x.k):esyaTur(x.k);
 const esyaKart=(x,r,v)=>{const i=r.l.indexOf(v);return yKart(v,listeYol(v.l[0]),r.ust?"Benzer: "+r.ust:x.ad&&i>=r.tam?"Benzer: "+esyaTur(x.k):esyaAd(x))};
-/* Garajdaki eşyalarla ilgili haberler; birebir haber yoksa o ailenin (bölümün) haberleri */
-function esyaHaber(E){const ar=garageIds().map(i=>VARS[i]).filter(Boolean),kel=[];
+/* Bütün haberler tek havuz. Garajdakilerle ilgili olanlar hafifçe öne alınır: her 1 ilgili habere 2 genel haber */
+function haberHavuz(){const E=esyalar(),ar=garageIds().map(i=>VARS[i]).filter(Boolean),kel=[];
  E.forEach(x=>{kel.push(norm(esyaTur(x.k)));const d=DUGUM[x.k];if(d&&d.ust)kel.push(norm(DUGUM[d.ust].ad));norm(x.ad||"").split(/\s+/).filter(w=>w.length>2).forEach(w=>kel.push(w))});
  ar.forEach(v=>kel.push(norm(v.brand.ad||v.brand.name||"")));
  const uy=n=>kel.some(k=>k&&new RegExp("(^|[^a-z0-9])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(norm(n.b)));
  const bol=new Set(E.map(x=>x.k==="moto"?"moto":"ev").concat(ar.length?["araba"]:[]));
- const tam=NLIST.filter(uy),aile=NLIST.filter(n=>!tam.includes(n)&&bol.has(n.bol||"araba"));return tam.concat(aile).slice(0,8)}
+ const tam=NLIST.filter(uy),ilg=tam.concat(NLIST.filter(n=>!tam.includes(n)&&bol.has(n.bol||"araba"))),gen=NLIST.filter(n=>!ilg.includes(n)),l=[];
+ while(ilg.length||gen.length)l.push(...ilg.splice(0,1),...gen.splice(0,2));return l}
 function GarEsya(i){const x=esyalar().find(e=>e.i===i);if(!x)return NotFound();if(yBekle(x.k==="moto"?"moto":"ev",esyaTur(x.k)))return;
  const r=esyaVideo(x),l=r.l,tum=x.k==="moto"?"#/moto":"#/ev/"+x.k;
  app.innerHTML=`<header class="top">${backBtn}<h1>${esc(x.ad||esyaTur(x.k))}</h1></header>
@@ -457,7 +458,7 @@ function GarEsya(i){const x=esyalar().find(e=>e.i===i);if(!x)return NotFound();i
  <a class="btn ghost" style="margin-top:12px" href="${tum}">Bütün videoları gör</a>
  <button class="link" style="display:block;margin:16px auto;min-height:44px" onclick="AR.esyaSil('${x.i}')">Garajdan çıkar</button>`;ozDoldur(app)}
 /* ---------- Keşfet: eşyalarla ilgili videolar döngü hâlinde ---------- */
-let kTimer=null,tumHaber=false;
+let kTimer=null;
 const karis=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 function kesfetVideo(bol){const h=location.hash,E=esyalar(),moto=bol==="moto"&&!E.length;
  const gerek=new Set(E.length?E.map(x=>x.k==="moto"?"moto":"ev"):[moto?"moto":"ev"]);
@@ -470,7 +471,6 @@ function kesfetVideo(bol){const h=location.hash,E=esyalar(),moto=bol==="moto"&&!
   if(hazir)garageIds().forEach(id=>{const c=VARS[id];let cl=bVideos(c.brand,c.model).map(p=>p[0]).filter(v=>!yabanci(v));if(!cl.length)cl=tVideos(c.brand,c.model).map(o=>o.x).filter(v=>!yabanci(v));karis(cl.slice(0,30)).slice(0,pay).forEach(v=>kart.push(vcardH(v,`#/video/${v[0]}/${encodeURIComponent(vsid(v))}?b=${encodeURIComponent(c.brand.id+"/"+c.model.id)}`,vname(c))))});
   kart=karis(kart).slice(0,12);
   e.innerHTML=!kart.length?"":`<h2>${E.length||garageIds().length?"Eşyalarınız için videolar":"Videolar"}</h2><div class="vlist kdon" id="kdon">${kart.join("")}</div>${E.length||garageIds().length?"":`<a class="btn ghost" href="#/garaj/ekle">Kendi eşyanızı ekleyin</a>`}`;
-  const hb=E.length||garageIds().length?esyaHaber(E):[];if(hb.length)e.insertAdjacentHTML("beforeend",`<h2>Eşyalarınız için haberler</h2><div class="vlist">${hb.map(n=>ncard(n,0)).join("")}</div>`);
   ozDoldur(e);ytFill(e);kDon()},()=>{})}
 /* Şerit 4 saniyede bir kayar, sonda başa döner; dokunulunca bir süre durur */
 function kDon(){clearInterval(kTimer);const b=$("#kdon");if(!b||b.children.length<2)return;let dur=0;

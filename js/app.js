@@ -966,7 +966,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="168";
+const SURUM="169";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
@@ -1047,8 +1047,6 @@ const AR={go,toast,secAc,secSec,
  bulGit(b){if(b==="araba"){lastQuery=bulQ;go("#/ara")}else{yQ[b]=bulQ;go(`#/${b}/ara`)}},
  sTur(i){secTur=i;const y=$("#tchips"),s=y?y.scrollLeft:0;render();const c=$("#tchips");if(c){c.scrollLeft=s;cipKay(c)}},
  yDil(i){if(!yL)return;yL.D.dil=i>1?2:i?1:0;yL.D.n=YSAYFA;yCiz()},
- 
- tumHaber(){tumHaber=true;render()},
  garAra:bekle(q=>{const e=$("#gsec");if(e)e.innerHTML=garListe(q)},150),
  esyaEkle(k){const l=esyalar();if(l.length>=60)return toast("Garaj dolu");const i=Date.now().toString(36);if(!save("esya",l.concat({i,k,ad:val("gad"),t:Date.now()})))return;toast("Garajınıza eklendi");history.go(-2)},
  esyaSil(i){if(!save("esya",esyalar().filter(x=>x.i!==i)))return;toast("Garajdan çıkarıldı");AR.back()},
@@ -1299,22 +1297,14 @@ function nSil(im){if(!navigator.onLine){im.remove();return}const c=im.closest(".
  else{c.remove();if(p.classList.contains("vlist")&&!p.children.length){p.previousElementSibling&&p.previousElementSibling.remove();p.remove()}}}
 function ncard(n,big){return `<a class="ncard${big?" big":""}" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer">${big?nsvg(n.k,1,n.r):""}<div class="nt"><div class="t">${esc(n.b)}</div><div class="sub">${esc(nAd(n))} · ${esc(n.s)}${n.t?" · "+esc(n.t):""}</div></div>${big?"":nsvg(n.k,0,n.r)}</a>`}
 function News(bol){if(bol==="firsat")return Firsatlar();
- const B=NBOL[bol]||NBOL.araba,L=NLIST.filter(n=>(n.bol||"araba")===(NBOL[bol]?bol:"araba")),g=k=>L.filter(n=>n.k===k);
- setTimeout(()=>kesfetVideo(bol),0);
- /* Garajında eşya olan kullanıcı yalnızca kendi eşyalarıyla ilgili videoları ve haberleri görür */
- if(!tumHaber&&(read("garaj",[]).length||esyalar().length)){app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Keşfet</h1></header>
-  ${firsatKart(bol)}
-  <div id="kvid"><div class="empty">Yükleniyor…</div></div>
-  <button class="btn ghost" style="margin-top:14px" onclick="AR.tumHaber()">Bütün haberleri göster</button>`;return}
- setTimeout(nAuto,0);
- const one=L;
+ const L=haberHavuz(),one=L.slice(0,5),kalan=L.slice(5),garajli=read("garaj",[]).length||esyalar().length;
+ setTimeout(()=>kesfetVideo(bol),0);setTimeout(nAuto,0);
  app.innerHTML=`<header class="top">${bol&&bol!=="araba"?backBtn:""}<h1>Keşfet</h1></header>
  ${firsatKart(bol)}<div id="kvid"></div>
  <h2>Haberler</h2>
- <p class="sub">${B.alt} Son 1 ay.</p>
- ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:""}
- ${B.kat.map(k=>g(k).length?`<h2>${nAd(g(k)[0])}</h2><div class="vlist">${g(k).map(n=>ncard(n,0)).join("")}</div>`:"").join("")}
- ${L.length?"":`<div class="empty">Son 1 ayda doğrulanmış haber yok.</div>`}
+ <p class="sub">Son 1 ayın haberleri.${garajli?" Garajınızdakilerle ilgili olanlar biraz daha öne alınır.":""}</p>
+ ${one.length?`<div class="nbigs" id="nbigs">${one.map(n=>`<div class="nslide">${ncard(n,1)}</div>`).join("")}</div>${one.length>1?`<div class="ndots" id="ndots">${one.map((_,k)=>`<span class="${k?"":"on"}"></span>`).join("")}</div>`:""}`:`<div class="empty">Son 1 ayda doğrulanmış haber yok.</div>`}
+ ${kalan.length?`<div class="vlist" style="margin-top:12px">${kalan.map(n=>ncard(n,0)).join("")}</div>`:""}
  <p class="foot">Haberler bağımsız kaynaklardan derlenmiştir. Kaynak sitelerin içeriği kendi sahiplerine aittir.</p>`}
 
 /* Haberler şeridi: her 3 saniyede bir sonraki haber, sonda başa döner. Dokunulunca bir süre durur. */
