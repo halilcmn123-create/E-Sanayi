@@ -28,6 +28,23 @@ const PSIM={};PGRUP.forEach(g=>{PSIM[g[0]]=[g[2],g[3]];(g[4]||[]).forEach(c=>PSI
  const oses=al(PARCA.ses,"Oto Ses");if(oses&&PARCA.araba)PARCA.araba.push(["Oto Ses ve Multimedya",oses[1]]);
  al(PARCA.su,"Su Sebili");
  const kul=al(PARCA.tablet,"Kulaklık");if(kul&&PARCA.ses)PARCA.ses.push(kul);PARCA.kulaklik=kul?kul[1]:[]}
+/* Tamir forumlarında ve satış sitelerinde adı geçen markalar ile eksik kalan bakım kimyasalları (25.12.2026) */
+{const H=PARCA.hirdavat,dal=(l,a)=>((l||[]).find(e=>e[0]===a)||[])[1],ek=(l,x)=>{if(l)x.forEach(y=>{if(!l.includes(y))l.push(y)})};
+ H.unshift(["Markalar",[
+  ["Boya ve Astar",["Dyo","Filli Boya","Hammerite","Marshall","Pamukkale","Permolit","Polisan"]],
+  ["El Aleti ve Elektrikli Alet",["Black+Decker","Bosch","CatPower","DeWalt","Einhell","İngco","İzeltaş","Makita","Milwaukee","Ryobi","Stanley","Würth"]],
+  ["Elektrik Malzemesi",["Legrand","Makel","Mutlusan","Schneider Electric","Viko"]],
+  ["Filtre ve Buji",["Bosch","Filtron","Mahle","Mann-Filter","NGK","UFI"]],
+  ["Kaynak ve Lehim",["Askaynak","Hakko","Magmaweld","Weller"]],
+  ["Kombi ve Radyatör",["Arçelik","Baymak","Daikin","DemirDöküm","E.C.A.","Warmhaus"]],
+  ["Oto Yağ ve Kimyasal",["Castrol","Liqui Moly","Motul","Petrol Ofisi","Shell","Würth"]],
+  ["Pas Sökücü ve Yağlayıcı Sprey",["404","Akfix","Best","Loctite","Selsil","WD-40","Würth"]],
+  ["Sıhhi Tesisat",["Artema","E.C.A.","Kalde","Sanica","VitrA"]],
+  ["Yapıştırıcı ve Silikon",["3M","Akfix","Bally","Bison","Dayson","Derby","Loctite","Pattex","Selsil","Somafix","Soudal","Sun-Fix","Tangit","Weicon","Würth"]]]]);
+ const Y=dal(H,"Yapıştırıcı, Silikon ve Kimyasal");
+ ek(dal(Y,"Yapıştırıcılar"),["Japon Yapıştırıcı","Telefon Ekranı Yapıştırıcısı (B7000)","Sıvı Çivi"]);
+ ek(dal(Y,"Temizleyiciler"),["Etiket Sökücü","Yağsız Kontak Sprey","Yağlı Kontak Sprey","Zincir Temizleyici"]);
+ ek(dal(dal(H,"Oto Sarf ve Servis Malzemeleri"),"Oto Kimyasal"),["Enjektör Temizleyici","Karbüratör Temizleyici","Oktan Artırıcı","Partikül Filtresi Temizleyici","Radyatör Temizleyici","Zincir Temizleme Fırçası","Zincir Temizleyici"])}
 /* Başka dalın parça listesini kullanan cihazlar */
 {const al=(k,g)=>{const n=(PARCA[k]||[]).find(e=>e[0]===g);return n?n[1]:[]};Object.assign(PARCA,{yazici:al("bilgisayar","Yazıcı"),tabletpc:al("tablet","Tablet"),akillisaat:al("tablet","Akıllı Saat ve Bileklik"),fotograf:al("tablet","Fotoğraf ve Kamera"),drone:al("tablet","Drone")})}
 const trS=(a,b)=>alfa(a,b);
@@ -136,7 +153,7 @@ function hBul(q){const k=norm(q||"").split(/\s+/).filter(Boolean),kutu=document.
  s.sort((a,b)=>alfa(a[1].join(" "),b[1].join(" ")));
  /* cihaz parçasında önce marka seçilir */
  kutu.innerHTML=s.slice(0,60).map(([ad,y,c,on])=>pSat(PDUZ.includes(c)?pYol(c,...on,...y):pYol(c),pLogoSatir(c,[...on,...y]),ad,[...(HKOK?[]:[PAD[c]]),...on,...y.slice(0,-1)].join(" › "))).join("")+(s.length?s.length>60?`<div class="empty">${s.length>=500?"500’den fazla":s.length} sonuç var, ilk 60 tanesi gösteriliyor. Bir kelime daha yazın.</div>`:"":'<div class="empty">Bulunamadı. Başka bir kelime deneyin.</div>')}
-const HSIM={"Bağlantı Elemanları":"bolt","El Aletleri":"hammer","Ölçme ve Kontrol Aletleri":"ruler-2","Elektrikli ve Akülü Aletler":"plug-connected","Kesici Takımlar":"disc","Aşındırıcılar":"disc","Kaynak ve Lehim":"flame","Elektrik Tesisatı":"plug-connected","Pano ve Şalt Malzemeleri":"cpu","Aydınlatma":"bulb","Sıhhi Tesisat":"droplet","Isıtma, Gaz ve İklimlendirme":"air-conditioning","Pompa ve Motor":"engine","Pnömatik ve Hidrolik":"pipeline","Rulman ve Güç Aktarımı":"settings-cog","Sızdırmazlık Elemanları":"droplet-half","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon ve Kimyasal":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya":"door","Kaldırma ve Bağlama":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Depolama, Merdiven ve Taşıma":"stairs"};
+const HSIM={"Markalar":"tool","Bağlantı Elemanları":"bolt","El Aletleri":"hammer","Ölçme ve Kontrol Aletleri":"ruler-2","Elektrikli ve Akülü Aletler":"plug-connected","Kesici Takımlar":"disc","Aşındırıcılar":"disc","Kaynak ve Lehim":"flame","Elektrik Tesisatı":"plug-connected","Pano ve Şalt Malzemeleri":"cpu","Aydınlatma":"bulb","Sıhhi Tesisat":"droplet","Isıtma, Gaz ve İklimlendirme":"air-conditioning","Pompa ve Motor":"engine","Pnömatik ve Hidrolik":"pipeline","Rulman ve Güç Aktarımı":"settings-cog","Sızdırmazlık Elemanları":"droplet-half","Boya ve Boya Malzemeleri":"paint","Yapıştırıcı, Silikon ve Kimyasal":"spray","Yapı Malzemeleri":"home","Kapı, Pencere ve Mobilya":"door","Kaldırma ve Bağlama":"settings-cog","Bahçe ve Sulama":"plant-2","İş Güvenliği":"helmet","Depolama, Merdiven ve Taşıma":"stairs"};
 /* İlan sayfası: filtre ve sıralama hazır; satıcılar açılmadığı için ilan yok */
 function pIlan(c,on,ad,yol){const v=c==="araba"||c==="moto"?c==="moto"?"#/moto":"#/araba":typeof DUGUM!=="undefined"&&DUGUM[c]&&PGRUP.some(g=>(g[4]||[]).some(x=>x[0]===c))?`#/ev/${c}`:"#/ev";
  app.innerHTML=pBas(ad[ad.length-1],[yol,...ad.slice(0,-1)].join(", "))+`<div class="fsatir"><button class="fbtn2" onclick="AR.pPencere('Filtrele')">Filtrele</button><button class="fbtn2" onclick="AR.pPencere('Sırala')">Sırala</button></div>
