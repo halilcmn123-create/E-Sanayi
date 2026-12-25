@@ -194,9 +194,7 @@ let yL=null;
 function ySira(b,ls){const V=YVERI[b],a=ls.map(l=>V.l[l]||[]).filter(x=>x.length),gor=new Set(),out=[];if(a.length===1)return a[0].filter(i=>!V.v[i].yok);
  for(let j=0,var_=true;var_;j++){var_=false;for(const l of a)if(j<l.length){var_=true;const i=l[j];if(!gor.has(i)){gor.add(i);if(!V.v[i].yok)out.push(i)}}}return out}
 function yKart(x,yol,ek){const P=VPL[x.p],n=vcomments(x.p+":"+x.id).length;
- /* Evdeki Usta'da video resmi yok: yalnız yazı */
- const yazi=document.body.dataset.bolum==="ev";
- return `<a class="vcard${x.yab?" yab":""}${yazi?" yazili":""}"${ozVar(x)?` data-oz="${x.k}"`:""} href="#/izle/${x.k}?y=${encodeURIComponent(yol)}"><div class="vt"><div class="t">${esc(x.ad)}</div>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}<div class="sub">${YTIPAD[yTip(x)]}${x.dis?" · Dailymotion’da açılır":""}${ek?` · ${esc(ek)}`:""}${n?` · ${n} yorum`:""}${izlendi(x.k)?` · <b class="izl">İzlendi ✓</b>`:""}</div></div>${yazi?`<span class="vsn">${sure(x.sn)}</span>`:`<div class="vth">${yKapak(x)}<span class="vsure">${sure(x.sn)}</span></div>`}</a>`}
+ return `<a class="vcard${x.yab?" yab":""}"${ozVar(x)?` data-oz="${x.k}"`:""} href="#/izle/${x.k}?y=${encodeURIComponent(yol)}"><div class="vt"><div class="t">${esc(x.ad)}</div>${x.yab||x.cf?`<div class="sub oz">${esc(YOZ(x))}</div>`:""}<div class="sub">${YTIPAD[yTip(x)]}${x.dis?" · Dailymotion’da açılır":""}${ek?` · ${esc(ek)}`:""}${n?` · ${n} yorum`:""}${izlendi(x.k)?` · <b class="izl">İzlendi ✓</b>`:""}</div></div><div class="vth">${yKapak(x)}<span class="vsure">${sure(x.sn)}</span></div></a>`}
 const yKapak=x=>{const P=VPL[x.p],s=PKAP[x.p]?MTEK[x.id]&&MTEK[x.id][0]&&PKAP[x.p]+kapakAd(x.p,MTEK[x.id][0]):P.img&&P.img(x.id);return s?`<img src="${s}" alt="" loading="lazy" referrerpolicy="no-referrer" onload="AR.vimg(this)" onerror="AR.vimg(this,1)">`:`<div class="vph" aria-hidden="true">▶</div>`};
 /* Özgün adı (ve PeerTube kapağı) açılınca okunacak videolar */
 const ozVar=x=>(x.yab||x.cf)&&!(PKAP[x.p]&&MTEK[x.id]);

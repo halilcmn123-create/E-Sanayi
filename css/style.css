@@ -450,13 +450,13 @@ body:is([data-bolum=videolar],[data-bolum=ev],[data-bolum=araba],[data-bolum=mot
 #kybl button.link{min-height:44px;padding:0 6px}
 
 /* Video kartları: büyük resim, altında başlık */
-body:not([data-bolum=parca]) .vlist{gap:12px}
-body:not([data-bolum=parca]) .vlist .vcard{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;contain-intrinsic-size:auto 280px}
-body:not([data-bolum=parca]) .vlist .vth{order:-1;width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
-body:not([data-bolum=parca]) .vlist .vt{padding:10px 12px 12px}
-body:not([data-bolum=parca]) .vlist .vsure{font-size:12px;right:8px;bottom:8px;padding:3px 6px}
-body:not([data-bolum=parca]) .vlist .vph{font-size:34px}
-@media(min-width:700px){body:not([data-bolum=parca]) .vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body[data-bolum] .vlist{gap:12px}
+body[data-bolum] .vlist .vcard{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;contain-intrinsic-size:auto 280px}
+body[data-bolum] .vlist .vth{order:-1;width:100%;height:auto;aspect-ratio:16/9;border-radius:0}
+body[data-bolum] .vlist .vt{padding:10px 12px 12px}
+body[data-bolum] .vlist .vsure{font-size:12px;right:8px;bottom:8px;padding:3px 6px}
+body[data-bolum] .vlist .vph{font-size:34px}
+@media(min-width:700px){body[data-bolum] .vlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Fotoğraflı kategori kutuları */
 .izgara.fotolu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 10px;background:none;border:0;border-radius:0!important;box-shadow:none;overflow:visible}
@@ -473,8 +473,8 @@ body:not([data-bolum=parca]) .vlist .vph{font-size:34px}
 .top .b-ic{display:none}
 body:not([data-bolum=parca]) .uyari{background:none;border:0;padding:0;font-weight:400;font-size:13px;color:#606060}
 /* Telefonda video listesi kenardan kenara */
-@media(max-width:699px){body:not([data-bolum=parca]) .vlist .vcard{border:0;border-radius:0;box-shadow:none;margin:0 -16px;background:none}
-body:not([data-bolum=parca]) .vlist .vt{padding:10px 16px 6px}}
+@media(max-width:699px){body[data-bolum] .vlist .vcard{border:0;border-radius:0;box-shadow:none;margin:0 -16px;background:none}
+body[data-bolum] .vlist .vt{padding:10px 16px 6px}}
 .izgara.tek{margin-top:10px}
 
 /* Garajım: sade liste */
@@ -569,9 +569,3 @@ svg.lg{stroke:none!important}
 .secs.on{background:rgba(232,89,12,.12);font-weight:700;border-radius:10px}
 .asonuc{margin:0 0 10px;font-size:14px;opacity:.75}
 mark{background:#ffe066;color:#111;border-radius:3px;padding:0 1px}
-
-/* Evdeki Usta: resimsiz video satırları */
-body:not([data-bolum=parca]) .vlist:has(.yazili){gap:8px}
-body:not([data-bolum=parca]) .vlist .vcard.yazili{flex-direction:row;align-items:center;gap:10px;padding:12px 14px;margin:0;border:1px solid var(--line);border-radius:8px;background:var(--card);contain-intrinsic-size:auto 76px}
-body:not([data-bolum=parca]) .vlist .vcard.yazili .vt{padding:0}
-.vcard .vsn{flex:none;align-self:flex-start;font-size:12px;font-weight:600;color:var(--muted,#606060);background:var(--bg,#f2f2f2);border-radius:5px;padding:3px 7px}
