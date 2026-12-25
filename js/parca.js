@@ -217,3 +217,31 @@ function pMoto([mid,yil,...r]){
  const m=MARKALIST.moto.find(x=>x[0]===mid);if(!m)return NotFound();
  if(!yil){const s=[];for(let y=2026;y>=1990;y--)s.push(pSat(pYol("moto",mid,y),pSim("motorbike","turuncu"),String(y)));app.innerHTML=pBas(m[1],"Model yılı seçin")+pListe(s.join(""));return}
  pParca("moto",[mid,yil],r,m[1]+", "+yil)}
+/* Evdeki Usta konularıyla ilgili plastik parçalar; satış sitesi başlıklarından derlendi (25.12.2026). Kısayol bölümüdür, parça başka grupta da durabilir. */
+{const ss=(k,l)=>{const L=PARCA[k];if(L&&!L.some(e=>e[0]==="Plastik Aksamlar"))L.unshift(["Plastik Aksamlar",l])};
+ ss("camasir",["Tambur Paleti"]);
+ ss("bulasik",["Alt Sepet Tekerleği","Çatal Kaşık Sepeti","Ön Ray Kapağı Stoperi","Ray Tekeri","Sepet Stoper Pimi","Üst Sepet Tekerleği"]);
+ ss("buzdolabi",["Çekmece","Kapı Kolu","Kapak Rafı","Raf","Şişe Rafı","Yumurtalık"]);
+ ss("kurutma",["Bakım Kapağı","Döner Düğme Klipsi","Kablo Kanalı","Kapı Kilidi Kapağı","Kontrol Paneli","Ön Gövde","Ön Ray","Pompa Kapağı","Pompa Tutucusu","Sabunluk Çekmece Kapağı","Su Haznesi Gövdesi","Üst Kapak"]);
+ ss("mikrodalga",["Döner Tabla Kavrama Plastiği","Döner Tabla Rulo Kılavuzu"]);
+ ss("aspirator",["Aspiratör Borusu","Davlumbaz Klapesi"]);
+ for(const k of ["supurge","dikey","robotsupurge"])ss(k,["Ana Fırça","Hortum","Toz Haznesi","Turbo Başlık","Yan Fırça"].filter(x=>k==="supurge"?x!=="Yan Fırça"&&x!=="Ana Fırça":k==="dikey"?x!=="Yan Fırça"&&x!=="Hortum":x!=="Hortum"&&x!=="Turbo Başlık"));
+ for(const k of ["blender","mikser","robot"])ss(k,["Alt Bıçak Yuvası","Çırpıcı Adaptörü","Çırpıcı Başlık","Dişli Kutusu","Doğrayıcı Kapağı","Hazne","Hazne Kapağı","Kaplin","Motor Gövdesi","Parçalayıcı Ayak","Rende Taşıyıcı","Sürahi"]);
+ ss("sebil",["Soğuk Su Musluğu"]);ss("vantilator",["Pervane","Pervane Sıkma Somunu"]);ss("kahve",["Cezve Konnektörü"]);
+ ss("tv",["Kumanda","TV Ayağı","TV Duvar Askı Aparatı"]);
+ ss("telefon",["Arka Kapak","Kasa","Orta Kasa","Pil Kapağı","SIM Kart Tepsisi","Tuş Takımı"]);
+ for(const k of ["tablet","tabletpc"])ss(k,["Arka Kapak","Pil Kapağı","Tuş Takımı"]);
+ ss("bilgisayar",["Ekran Arka Kapağı","Ekran Çerçevesi (Bezel)","Laptop Kasası"]);
+ ss("yazici",["Kâğıt Tepsisi","Yaprak Besleyici"]);ss("drone",["Pervane Koruyucu"]);
+ ss("fotograf",["Objektif Kapağı","Parasoley"]);ss("guvenlik",["Dış Mekân Koruyucu Muhafaza","Kamera Montaj Buatı"]);
+ ss("kulaklik",["Kulak Pedi","Kulaklık Ucu"]);ss("konsol",["Konsol Kapağı","Tetik Kiti"]);
+ ss("aletler",["Buton","Şalter Tetiği","Yan Kapak (Zincir Kapağı)"]);
+ ss("jenerator",["Starter Yan Kapağı","Yakıt Deposu Kapağı"]);ss("su",["Pompa Gövde Kapağı"]);
+ ss("bahce",["Akvaryum Filtre Modülü","Akvaryum Pervane Kapağı","Akvaryum Vantuzu","Ayarlı Sulama Tabancası","Damlama Dirseği","Damlama Düz Eki","Damlama Tapası","Damlama Te Eki","Damlatıcı","Fıskiye","Havuz Izgarası","Havuz Skimmer Sepeti","Hortum Bağlantı Aparatı","Musluk Hortum Rekoru","Tırpan Bobin Kaseti","Tırpan Starter Kapağı"]);
+ ss("tarim",["Plastik Takım Sandığı"]);
+ ss("bisiklet",["Çamurluk","Çamurluk Bağlantı Ayağı","Elcik","Pedal","Takmatik Sepet"]);
+ ss("scooter",["Arka Fren Lambası","Ön Çamurluk","Yan Kapak"]);
+ ss("spor",["Çek Bırak Pimi","Koşu Bandı Emniyet Anahtarı"]);
+ ss("karavan",["Çatı Penceresi Havalandırma Kapağı","Pencere Kilitleme Mandalı"]);
+ ss("deniz",["Güverte Kapağı Açacağı","Korna Düğmesi","Tuvalet Tamir Takımı"]);
+ ss("hirdavat",[["Yağmur Oluğu (PVC)",["İniş Borusu","İniş Dirseği","İniş Manşeti","İniş Manşonu","İniş Profili","İniş Redüksiyonu","Kör Tapa","Köşeli Yağmur Oluğu","Manşon","Oluk Kelepçesi","Tek Çatal","Çift Çatal","Yağmur Oluğu"]],["PVC Kapı ve Pencere",["İspanyolet (Pencere Kilidi)","Kapı Pencere Fitili","PVC Kapı Kilidi","PVC Kapı Kolu","PVC Menteşe"]],["Mobilya ve Baza",["Baza Destek Ayağı","Koltuk Ayağı","Mantar Düğme Kulp","Pingo","Plastik Ayak","Raf Ayağı"]],["Gözlük",["Burun Pedi","Gözlük Klipsi","Silikon Sap Ucu"]],["Bebek Arabası",["Adaptör Seti","İkiz Araba Bağlantı Aparatı","Ön Teker","Puset Kancası"]]])}
