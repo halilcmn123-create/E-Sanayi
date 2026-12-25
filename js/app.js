@@ -412,8 +412,8 @@ function Vehicle(id){const v=VARS[id];if(!v)return NotFound();const f=v.motor&&F
  <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button></div>
  <button class="btn fab" onclick="AR.go('#/ekle?v=${id}')">+ Kendi kaydımı ekle</button>`;return}
  const sib=v.motor?[...new Set(siblings(v.motor).filter(s=>s.brand.id!==v.brand.id||s.model.id!==v.model.id).map(s=>s.brand.ad+" "+s.model.ad))]:[];
- app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}</div></div></header>
- ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a></b></div>`:""}</div></div>`:v.motorAd?`<div class="card"><div class="spec"><div class="wide"><small>Motor</small><b>${esc(v.motorAd)}</b></div><div><small>Motor ailesi</small><b>${v.motor?`<a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a>`:"-"}</b></div><div><small>Yakıt</small><b>${esc(v.yakit||"-")}</b></div><div><small>Triger</small><b>${esc((f&&f.triger)||"-")}</b></div><div><small>Güç</small><b>${v.hp?esc(v.hp)+" BG":"-"}</b></div><div class="wide"><small>Şanzıman</small><b>${esc(gearTxt(v)||"-")}</b></div>${v.kasaTip.length?`<div class="wide"><small>Kasa</small><b>${esc(v.kasaTip.join(", "))}</b></div>`:""}${f&&f.yag?`<div class="wide"><small>Motor yağı</small><b>${esc(f.yag)}</b></div>`:""}</div></div>`:`<div class="note">Bu model için motor ve kasa detayları henüz eklenmedi. Yaşadığınız sorunu kendi kaydınız olarak ekleyebilirsiniz.</div>`}
+ app.innerHTML=`<header class="top">${backBtn}<div><h1 style="font-size:22px">${esc(v.brand.ad+" "+v.model.ad)}</h1><div class="sub">${esc(v.kasa)}${!v.tsb&&v.motorAd?" · "+esc(v.motorAd):""}</div></div></header>
+ ${v.tsb?`<div class="card"><div class="spec"><div class="wide"><small>Alt model</small><b>${esc(v.tip)}</b></div>${v.motor?`<div class="wide"><small>Motor ailesi (tahmini)</small><b><a href="${motorHref(v)}">${esc(famBaslik(v.motor,famHacim(v.motor).includes(vHacim(v))?vHacim(v):""))}</a></b></div>`:""}</div></div>`:""}
  <div class="btns" style="margin-top:10px"><button class="btn ${inG?"ghost":""}" onclick="AR.toggleGarage('${id}')">${inG?"✓ Garajımda":"+ Garajıma ekle"}</button></div>
  ${vidBtn(v.brand,v.model)}
  <div id="mvid"></div>
@@ -970,7 +970,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="193";
+const SURUM="194";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
