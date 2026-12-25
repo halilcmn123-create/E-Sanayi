@@ -11,7 +11,8 @@ const BOLUM={
  videolar:{ad:"Videolar",sim:"ev",alt:"Ev, araba ve motosiklet için tamir ve kurulum videoları",vit:["wash-machine","flame","car","motorbike","plant-2","tools"]},
  yonetici:{ad:"Yönetim",sim:"kalkan",vit:["b-yonetim"],alt:"Mağaza girişi ve bize yazın"}};
 /* Her yerde aynı dört düğme: Hepsi, Arıza ve Tamir, Bakım, Diğer (kurulum, yapım, tanıtım, kutu açılışı da Diğer'dedir) */
-const YTIPAD=["","Arıza ve tamir","Bakım","Diğer"],yTip=x=>x.tip||(x.tip=x.tur===1?turSinif(x.ad,0)||3:3);
+const INCELEME=/incele|tanıtım|kutu açılış|karşılaştır|denemesi/i,TAMIRLI=/tamir|onarım|değişim|arıza|söküm|sökme|bakım|kurulum|montaj|temizl|yenile/i;
+const YTIPAD=["","Arıza ve tamir","Bakım","Diğer","İnceleme ve Tanıtım"],yTip=x=>x.tip||(x.tip=INCELEME.test(x.ad)&&!TAMIRLI.test(x.ad)?4:x.tur===1?turSinif(x.ad,0)||3:3);
 /* Menü yazılarında her kelime büyük harfle başlar ("ve" hariç). Rakamlı ya da içinde büyük harf olan adlara (i20, iPhone, dCi) dokunulmaz. */
 const BASLIK="h1,h2,h3,.ka,.brand>span,.chip,.cipt,.tabs a,.tabs button,.dk>b,.ust-sim";
 const basYap=t=>t.replace(/(^|[\s(\/\-–])([a-zçğıöşü][a-zçğıöşü’']*)(?=$|[\s),.:\/?!\-–])/g,(m,o,k)=>k==="ve"||k==="km"||o==="-"&&k.length<3?m:o+k[0].toLocaleUpperCase("tr")+k.slice(1));
@@ -47,6 +48,8 @@ function yCoz(b,V){const v=V.v.split("\n").map(s=>{const [k,sn,dt,ad]=s.split("\
  const say=new Map();v.forEach(x=>{if(!x.yab)say.set(x.ad,(say.get(x.ad)||0)+1)});v.forEach(x=>{x.cf=!x.yab&&(x.p==="y"||x.p==="d")&&say.get(x.ad)>1});
  v.forEach((x,i)=>{x.b=b;x.l=[];x.dis=VPL[x.p]&&VPL[x.p].dis?1:0;if(VPL[x.p]&&VPL[x.p].re.test(x.id)&&!(x.sn>VMAX))kim.set(x.k,i);else x.yok=1});
  Object.entries(V.l).forEach(([l,a])=>a.forEach(i=>v[i].l.push(l)));
+ /* hiçbir bölümde olmayan (alakasız bulunup çıkarılan) video hiçbir yerde görünmez */
+ v.forEach(x=>{if(!x.l.length){x.yok=1;kim.delete(x.k)}});
  if(V.m)mtekEkle(V.m);
  return YVERI[b]={v,l:V.l,kim}}
 function yVeri(b){if(YVERI[b])return Promise.resolve(YVERI[b]);const g=b.toUpperCase()+"_VERI";if(window[g])return Promise.resolve(yCoz(b,window[g]));
@@ -152,7 +155,7 @@ const EVGRUP=[["Ev Aletleri ve Televizyon","evaletleri tv ses kulaklik projeksiy
  ["Telefon, Bilgisayar ve Elektronik","telefon bilgisayar elektronik yazici yazici3d teknoloji sarj akilliev guvenlik fotograf kamera drone gamer"],
  ["Evin Tamiri ve Tadilatı","tesisat elektriktes insaat cati gunesel gunessu bahceinsaat dekor mobilya koltuk baza fermuar genel temizlik bocek gozluk"],
  ["Aletler ve Atölye","alet elaletleri hizar kaynak kompresor jenerator supompasi basincli ahsap atolye"],
- ["Bahçe, Tarım ve Akvaryum","bahce cimbicme capa traktor akvaryum evcil havuz karkureme"],
+ ["Bahçe, Tarım ve Akvaryum","bahce cimbicme aricilik mangal capa traktor akvaryum evcil havuz karkureme"],
  ["Bisiklet, Scooter, Spor ve Gezi","bisiklet scooter akuluaraba kaykay paten karavan spor kamp"],
  ["Bebek, Oyuncak ve Hobi","besik puset ahsapoyuncak kompozitoyuncak metaloyuncak plastikoyuncak muzik sanat taki saat koleksiyon antika kendinyap"]];
 /* Evdeki Usta'da resim yok: her başlık kendi simgesiyle gösterilir */
@@ -251,7 +254,7 @@ function yListe(o){if(yBekle(o.b,o.ad))return;
  if(D.dil===null||!T[D.dil].length)D.dil=Math.max(0,T.findIndex(l=>l.length));
  app.innerHTML=`${o.bas}${o.uy||""}<div id="yblok">${yBlok()}</div>${o.son||""}${yorumKart("bolum-"+o.yol.replace(/\//g,"--"),o.ad)}`;ozDoldur(app);["#ydilc","#yturc"].forEach(c=>cipKay($(c)))}
 /* Seçili dil, tür, model ve arama sözcüğüne uyan videolar */
-const ySecili=()=>{const {T,D}=yL,M=yL.M||yL.MM;return T[D.dil].filter(x=>(!D.tur||yTip(x)===D.tur)&&(!D.m||M&&M.get(x)===D.m)&&yKonu(x,D.k)&&yUyar(x,D.q))};
+const ySecili=()=>{const {T,D}=yL,M=yL.M||yL.MM;return T[D.dil].filter(x=>(!D.tur||yTip(x)===D.tur)&&(!D.m||M&&M.get(x)===D.m)&&yKonu(x,D.k)&&yUyar(x,D.q)).sort((a,b)=>(yTip(a)===4)-(yTip(b)===4))};
 const yKonu=(x,k)=>k<0||!yL.ka||konuRe(yL.ka,k).test(norm(x.ad));
 function yLst(){const {o,T,D}=yL,g=ySecili(),cok=o.ls.length>1;
  if(!T[D.dil].length)return `<div class="empty">Bu başlıkta ${D.dil?"yabancı":"Türkçe"} video yok; “${YDILAD[1-D.dil]}” bölümüne bakın.</div>`;
@@ -271,7 +274,7 @@ function yKonuSec(l){const {D,ka}=yL;if(!ka||l.length<4){D.k=-1;return null}
  const M=yL.M||yL.MM,yUy=x=>(!D.tur||yTip(x)===D.tur)&&(!D.m||M&&M.get(x)===D.m);
  const c=EVKONU[ka].map(([ad],i)=>[i,ad,l.filter(x=>yUy(x)&&yKonu(x,i)).length]).filter(x=>x[2]&&!konuGizli(x[1]));if(!c.some(x=>x[0]===D.k))D.k=-1;if(!c.length)return null;
  return{id:"konu",ikon:"konu",ad:"Konu",secili:D.k<0?"":D.k,ops:[["","Bütün konular",l.filter(yUy).length],...c.map(([i,ad,n])=>[i,ad,n])],sec:v=>AR.yKon(v===""?-1:v)}}
-function yBlok(){const {o,T,D}=yL,l=T[D.dil],c=[l.length,0,0,0];l.forEach(x=>c[yTip(x)]++);if(D.tur&&!c[D.tur])D.tur=0;
+function yBlok(){const {o,T,D}=yL,l=T[D.dil],c=[l.length,0,0,0,0];l.forEach(x=>c[yTip(x)]++);if(D.tur&&!c[D.tur])D.tur=0;
  if(!T.some(x=>x.length))return `<div class="empty">Bu başlıkta henüz video yok${o.son?"; aşağıdakiler işinize yarayabilir":""}. İsterseniz yöneticiye yazarak video isteyin.<br><a class="btn ghost" style="margin-top:12px" href="#/yonetici">Yöneticiye yaz</a></div>`;
  const ara=l.length>1;if(!ara)D.q="";
  if(D.k>=0&&!l.some(x=>(!D.tur||yTip(x)===D.tur)&&yKonu(x,D.k)))D.k=-1;
@@ -306,6 +309,9 @@ function SikSayfa(d){const K=KODLAR[d.id];
  app.innerHTML=`${dBas({...d,ad:"Sık Arızalar"},d.ad)}${uyariKart(d.id)}<p class="sub">Genel bilgidir. Gaz, kart ya da yüksek elektrik gerektiren işte yetkili servis çağırın.</p>${K.sik.map(([b,be,ne,ya])=>`<details class="motor"><summary><b>${esc(b)}</b></summary><p><b>Belirti:</b> ${esc(be)}</p><p><b>Olası neden:</b> ${esc(ne)}</p><p><b>Ne yapılır:</b> ${esc(ya)}</p></details>`).join("")}<a class="btn ghost" href="#/ev/${d.id}/tumu">Çözüm videolarını gör</a>`}
 /* ---------- El Aletleri: iki ayrı bölümün videoları işe göre kutulara ayrılır ---------- */
 LOGO.cimbicme=LOGO["i-tirpan"];
+LOGO.aricilik='<g><ellipse cx="17" cy="19" rx="10" ry="8" fill="#fcc419"/><path fill="none" stroke="#2b2b2b" stroke-width="2.6" d="M14 12v14M20 12v14"/><ellipse cx="12" cy="9" rx="5" ry="4" fill="#a5d8ff"/><ellipse cx="21" cy="9" rx="5" ry="4" fill="#d0ebff"/><circle cx="6" cy="18" r="3.500" fill="#2b2b2b"/></g>';
+LOGO.soba='<g><path fill="#495057" d="M14 2h4v8h-4z"/><rect x="6" y="9" width="20" height="18" rx="3" fill="#343a40"/><rect x="10" y="14" width="12" height="9" rx="2" fill="#ffd8a8"/><path fill="#f76707" d="M16 15c3 3 4 4 3 6.500-1 2-5 2-6 0-.8-2 1-3 1-4 1 1 1.500 1.500 2 1 .5-.8 0-2.200 0-3.500z"/><path fill="#343a40" d="M8 27h3v3H8zm13 0h3v3h-3z"/></g>';
+LOGO.mangal='<g><path fill="#c92a2a" d="M4 13h24c0 7-5 11-12 11S4 20 4 13z"/><path stroke="#495057" stroke-width="2.400" fill="none" d="M11 23l-4 7M21 23l4 7M3 13h26"/><path stroke="#adb5bd" stroke-width="2" fill="none" stroke-linecap="round" d="M11 9c-2-2 2-3 0-6M18 9c-2-2 2-3 0-6"/></g>';
 LOGO["i-elmatkap"]='<g><path fill="#f08c00" d="M5 7h16a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3H5z"/><path fill="#4a4a57" d="M24 9.500h3v4h-3z"/><path fill="#9a9aab" d="M27 10.700h5v1.600h-5z"/><path fill="#e8590c" d="M9 16h7l-2 9H8z"/><path fill="#2b2b33" d="M5 24h11v6H5zM16 17h3v3h-2z"/><path fill="#ffd8a8" d="M7 9h9v2H7z"/></g>';
 /* Sıra ekrandaki sıradır; oncelik sınama sırasıdır (ilk uyan kazanır) */
 const ALG=[
