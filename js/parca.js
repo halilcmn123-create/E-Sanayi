@@ -63,6 +63,28 @@ for(const [c,l] of Object.entries({tabletpc:["Apple","Casper","Honor","Huawei","
   ["Motor Bölümü Plastikleri",["Alt Muhafaza","Beyin Kapağı","Cam Suyu Deposu","Motor Üst Kapağı","Soğutucu Flanşı","Termostat Kapağı","Yağ Filtre Kapağı","Yedek Su Deposu Kapağı"]]]);
  /* Plastik aksam en sık aranan bölüm: listenin başında durur */
  PARCA.araba.splice(PARCA.araba.indexOf(P),1);PARCA.araba.unshift(P)}
+/* Uygulamadaki video başlıklarında geçip parça listesinde bulunmayanlar (25.12.2026) */
+{const duz=l=>l.flatMap(e=>Array.isArray(e)?[e[0],...duz(e[1])]:[e]),
+ ek=(k,g,l)=>{const L=PARCA[k],var_=new Set(duz(L)),yeni=l.filter(e=>!var_.has(Array.isArray(e)?e[0]:e));if(!yeni.length)return;
+  if(!g){L.push(...yeni);return}const G=L.find(e=>e[0]===g);G?G[1].push(...yeni):L.push([g,yeni])};
+ ek("araba","Elektrik",["Gösterge Paneli","Korna","Anahtar Pili"]);
+ ek("araba","Motor ve Mekanik",["Motor Kulağı","V Kayışı","Alternatör Kayışı","Gergi Rulmanı","Selenoid Valf","PCV Valfi","Supap İtici","Değişken Supap Zamanlama (VANOS)","Yağ Tapası"]);
+ ek("araba","Cam ve Ayna",["Cam Mekanizması","Cam Rezistansı"]);
+ ek("araba","İç Aksam",["Direksiyon Zembereği","Gaz Pedalı","Debriyaj Pedalı"]);
+ ek("araba","Kaporta",["Kaput Kilidi","Bagaj Amortisörü"]);
+ ek("araba","Lastik ve Jantlar",["Stepne","Kriko","Çeki Demiri","Bijon Saplaması"]);
+ ek("araba","Fren Sistemleri",["Balata İkaz Kablosu"]);
+ ek("araba","Soğutma ve Klima",["Klima Gazı"]);
+ ek("moto","Motor Mekanik",["Vites Yayı","Perno","Manifold"]);
+ ek("moto","Yakıt, Hava ve Egzoz",["Benzin Şamandırası","Benzin Hortumu","Benzin Pompası","Jikle"]);
+ ek("moto","Elektrik ve Elektronik",["Sigorta","Akü Kablosu","Regülatör","Elcik Isıtma","Sis Farı"]);
+ ek("moto","Fren",["Fren Kampanası","Kaliper"]);
+ ek("moto","Şase ve Süspansiyon",["Amortisör Keçesi","Direksiyon Bilyası","Teker Rulmanı","Yan Ayak"]);
+ ek("moto","Tel Grubu",["Gaz Teli","Debriyaj Teli","Fren Teli","Kilometre Teli"]);
+ ek("moto","Grenaj ve Kaporta",["Sakal (Ön Grenaj)","Arka Çanta"]);
+ ek("moto","Yağ ve Sıvılar",["Motor Yağı","Şanzıman Yağı","Dişli Yağı","Amortisör Yağı","Diferansiyel Yağı","Fren Hidroliği","Antifriz","Yağ Filtresi","Yağ Süzgeci"]);
+ ek("camasir","",["Deterjan Gözü"]);ek("bulasik","",["Deterjan Gözü","Kapak Teli"]);
+ ek("sackurutma","",["Saç Düzleştirici"]);ek("supurge","",["Süpürge Pili"])}
 /* Başka dalın parça listesini kullanan cihazlar */
 {const al=(k,g)=>{const n=(PARCA[k]||[]).find(e=>e[0]===g);return n?n[1]:[]};Object.assign(PARCA,{yazici:al("bilgisayar","Yazıcı"),tabletpc:al("tablet","Tablet"),akillisaat:al("tablet","Akıllı Saat ve Bileklik"),fotograf:al("tablet","Fotoğraf ve Kamera"),drone:al("tablet","Drone")})}
 const trS=(a,b)=>alfa(a,b);
