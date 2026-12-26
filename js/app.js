@@ -540,7 +540,7 @@ const bOk=x=>Array.isArray(x)&&!!VPL[x[0]]&&VPL[x[0]].re.test(x[1])&&typeof x[2]
 /* Modele göre tamir ve bakım videoları (js/araba-video.js). Bakım olanlar bakım sayfalarına, kalanlar modelin "Tamir videoları" sayfasına gider. */
 const TV={};
 if(typeof MVV==="string")(()=>{if(typeof MVO==="object")mtekEkle(MVO);const v=MVV.split("\n").map((s,i)=>{const a=s.indexOf(" "),b=s.indexOf(" ",a+1),c=s.indexOf(" ",b+1),en=i>=MVT,o=s[1]===":",p=o?s[0]:"y",id=s.slice(o?2:0,a),ad=s.slice(c+1);if(en&&typeof VTR==="object")VTR[p+":"+id]=ad;return{k:+s.slice(b+1,c),x:[p,id,en?o&&(MTEK[id]||[])[1]||"":ad,en?o&&(MTEK[id]||[])[3]||"en":"tr",+s.slice(a+1,b)]}});
- Object.entries(MVM).forEach(([m,l])=>l.split(",").forEach(n=>{const o=v[+n];if(!o)return;if(o.k)(TV[m]=TV[m]||[]).push(o);else(BV.m[m]=BV.m[m]||[]).push(o.x)}));
+ Object.entries(MVM).forEach(([m,l])=>l.split(",").forEach(n=>{const o=v[+n];if(!o)return;if(o.k)(TV[m]=TV[m]||[]).push(o);else{const t=BV.m[m]=BV.m[m]||[];if(!t.some(y=>y[0]===o.x[0]&&y[1]===o.x[1]))t.push(o.x)}}));
  /* Her araçta görülen arızaların ve "Diğer" sayfasının Odysee videoları */
  if(typeof MVG==="object")for(const g in MVG){const l=VLIST[g]=VLIST[g]||[];MVG[g].forEach(([id,sn,en,ad])=>{if(en&&typeof VTR==="object")VTR["o:"+id]=ad;l.push(["o",id,en?(MTEK[id]||[])[1]||"":ad,en?(MTEK[id]||[])[3]||"en":"tr",sn])})}})();
 /* Kardeş modeller: aynı gövdeyi ya da altyapıyı kullanan araçlar. hedef: [kaynak model, kapsam ("g": motor dışındaki işler), başlıkta aranan kuşak] */
@@ -970,7 +970,7 @@ function replaceWith(h){try{history.replaceState({d:depth},"",h)}catch(e){locati
 function leavePicker(target){const n=pickBase===null?0:depth-pickBase+(pickBase>0?1:0);pickQuery="";
  if(n>0){pending=target;history.go(-n)}else replaceWith(target)}
 
-const SURUM="198";
+const SURUM="199";
 function About(){
  const standalone=isStandalone(),A=ARABASAYI,E=BOLUMSAYI.ev[0],M=BOLUMSAYI.moto[0],I=BOLUMSAYI.ismak[0];
  app.innerHTML=`<span class="tente ince" aria-hidden="true"></span><header class="top">${anaBtn}<span class="b-ic" aria-hidden="true">${ikn("l-b-hakkinda",24)}</span><h1>Hakkında</h1></header>
